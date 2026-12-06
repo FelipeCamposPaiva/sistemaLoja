@@ -1,3 +1,4 @@
+import { dadosForamApagados } from "./dadosApagados";
 import { produtosLoja } from "./catalogoLoja";
 import { lerContatos } from "./contatos";
 import { listarFuncionarios } from "./rh";
@@ -96,7 +97,13 @@ export function gravarPdv(dados) {
 
 function baseProdutos() {
     const loja = produtosLoja();
-    return loja.length ? loja : PRODUTOS_PDV;
+    if (loja.length) {
+        return loja;
+    }
+    if (dadosForamApagados()) {
+        return [];
+    }
+    return PRODUTOS_PDV;
 }
 
 export function produtoPorId(id) {

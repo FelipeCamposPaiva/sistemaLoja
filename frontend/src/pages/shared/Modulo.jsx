@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 
 import { acharItemMenu } from "../../constants/menu";
+import { sementeBloqueada } from "../../constants/dadosApagados";
 import { configLista } from "../../constants/listasModulo";
 import ROTAS from "../../constants/rotas";
 import GatoPlug from "../ferramentas/GatoPlug";
@@ -13,6 +14,9 @@ import "../../styles/pages/ferramentas.css";
 import "../../styles/pages/integracoes.css";
 
 function ler(key, seed) {
+    if (sementeBloqueada(key)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(key);
         if (bruto) {
@@ -24,7 +28,15 @@ function ler(key, seed) {
     } catch {
         /* ignore */
     }
-    return seed.map((item) => ({ ...item }));
+    const lista = seed.map((item) => ({ ...item }));
+    if (lista.length) {
+        try {
+            localStorage.setItem(key, JSON.stringify(lista));
+        } catch {
+            /* segue em memória */
+        }
+    }
+    return lista;
 }
 
 export default function Modulo() {

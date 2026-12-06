@@ -45,11 +45,13 @@ public class LocaisEstoqueSchema {
             } catch (Exception ignored) {
                 /* índice já existe */
             }
-            inserir(stmt, "Água Limpa", "AL", "LOJA");
-            inserir(stmt, "Santo Agostinho", "STG", "LOJA");
-            inserir(stmt, "Estoque", "EST", "DEPOSITO");
-            inserir(stmt, "Depósito", "DEP", "DEPOSITO");
-            inserir(stmt, "Em transferência", "TRANS", "DEPOSITO");
+            if (!DadosApagados.marcado(conexao)) {
+                inserir(stmt, "Água Limpa", "AL", "LOJA");
+                inserir(stmt, "Santo Agostinho", "STG", "LOJA");
+                inserir(stmt, "Estoque", "EST", "DEPOSITO");
+                inserir(stmt, "Depósito", "DEP", "DEPOSITO");
+                inserir(stmt, "Em transferência", "TRANS", "DEPOSITO");
+            }
         } catch (Exception ignored) {
             /* ambiente sem MySQL */
         }

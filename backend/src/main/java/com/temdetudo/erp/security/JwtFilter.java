@@ -40,6 +40,11 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
+        if (entradaPublica(request)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String authorizationHeader = request.getHeader("Authorization");
 
         if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
@@ -50,7 +55,7 @@ public class JwtFilter extends OncePerRequestFilter {
         String token = authorizationHeader.substring(7);
 
         if (!jwtService.tokenValido(token)) {
-            filterChain.doFilter(request, response);
+            recusarSessao(response);
             return;
         }
 
@@ -63,13 +68,13 @@ public class JwtFilter extends OncePerRequestFilter {
                 );
 
         if (usuarioOpt.isEmpty()) {
-            filterChain.doFilter(request, response);
+            recusarSessao(response);
             return;
         }
 
         Usuario usuario = usuarioOpt.get();
         if (Boolean.FALSE.equals(usuario.getAtivo()) || Boolean.TRUE.equals(usuario.getBloqueado())) {
-            filterChain.doFilter(request, response);
+            recusarSessao(response);
             return;
         }
 
@@ -94,5 +99,20 @@ public class JwtFilter extends OncePerRequestFilter {
                 .setAuthentication(authentication);
 
         filterChain.doFilter(request, response);
+    }
+
+    private static boolean entradaPublica(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        return "/api/auth/login".equals(uri)
+                || "/api/auth/verificar-2fa".equals(uri)
+                || "/api/auth/recuperar".equals(uri)
+                || "/api/auth/redefinir".equals(uri);
+    }
+
+    private void recusarSessao(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write("{\"mensagem\":\"Sua sessão expirou. Entre de novo.\"}");
     }
 }

@@ -408,6 +408,13 @@ public class ProdutoController {
 
     private Produto localizar(Produto recebido) {
 
+        if (recebido.getOrigemId() != null) {
+            var porOrigem = repository.findFirstByOrigemId(recebido.getOrigemId());
+            if (porOrigem.isPresent()) {
+                return porOrigem.get();
+            }
+        }
+
         if (recebido.getSku() != null && !recebido.getSku().isBlank()) {
             var porSku = repository.findFirstBySkuIgnoreCase(recebido.getSku().trim());
             if (porSku.isPresent()) {
@@ -426,6 +433,9 @@ public class ProdutoController {
 
     private void copiar(Produto destino, Produto origem) {
 
+        if (origem.getOrigemId() != null) {
+            destino.setOrigemId(origem.getOrigemId());
+        }
         if (origem.getSku() != null) {
             destino.setSku(origem.getSku());
         }
@@ -437,6 +447,7 @@ public class ProdutoController {
         destino.setUnidade(origem.getUnidade());
         destino.setCusto(origem.getCusto());
         destino.setCustoCompra(origem.getCustoCompra());
+        destino.setCustoMedio(origem.getCustoMedio());
         if (origem.getPreco() != null && origem.getPreco().compareTo(BigDecimal.ZERO) > 0) {
             destino.setPreco(origem.getPreco());
         }
@@ -449,6 +460,12 @@ public class ProdutoController {
         destino.setLocalizacao(origem.getLocalizacao());
         destino.setNcm(origem.getNcm());
         destino.setCest(origem.getCest());
+        if (origem.getMarcaId() != null) {
+            destino.setMarcaId(origem.getMarcaId());
+        }
+        if (origem.getFornecedorId() != null) {
+            destino.setFornecedorId(origem.getFornecedorId());
+        }
         destino.setProdutoProducao(origem.getProdutoProducao());
         destino.setConsomeEstoque(origem.getConsomeEstoque());
         destino.setAtivo(origem.getAtivo());

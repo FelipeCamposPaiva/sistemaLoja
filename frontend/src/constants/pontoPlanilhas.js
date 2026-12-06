@@ -8529,38 +8529,6 @@ export const PONTO_PLANILHAS = {
         "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
         "status": "ok"
       },
-      "2026-09-01": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-02": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-03": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-04": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
       "2026-09-05": {
         "e1": "",
         "s1": "",
@@ -8576,46 +8544,6 @@ export const PONTO_PLANILHAS = {
         "s2": "",
         "justificativa": "*Descanso*",
         "status": "descanso"
-      },
-      "2026-09-07": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-08": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-09": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-10": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-11": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
       },
       "2026-09-12": {
         "e1": "",
@@ -8633,46 +8561,6 @@ export const PONTO_PLANILHAS = {
         "justificativa": "*Descanso*",
         "status": "descanso"
       },
-      "2026-09-14": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-15": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-16": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-17": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-18": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
       "2026-09-19": {
         "e1": "",
         "s1": "",
@@ -8688,46 +8576,6 @@ export const PONTO_PLANILHAS = {
         "s2": "",
         "justificativa": "*Descanso*",
         "status": "descanso"
-      },
-      "2026-09-21": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-22": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-23": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-24": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-25": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
       },
       "2026-09-26": {
         "e1": "",
@@ -8745,53 +8593,14 @@ export const PONTO_PLANILHAS = {
         "justificativa": "*Descanso*",
         "status": "descanso"
       },
-      "2026-09-28": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-29": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-09-30": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-01": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-02": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
       "2026-10-03": {
-        "e1": "",
+        "e1": "16:53:54",
         "s1": "",
         "e2": "",
         "s2": "",
-        "justificativa": "*Descanso*",
-        "status": "descanso"
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
       },
       "2026-10-04": {
         "e1": "",
@@ -8802,52 +8611,49 @@ export const PONTO_PLANILHAS = {
         "status": "descanso"
       },
       "2026-10-05": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-06": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-07": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-08": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-09": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-10": {
-        "e1": "",
+        "e1": "13:02:00",
         "s1": "",
         "e2": "",
         "s2": "",
-        "justificativa": "*Descanso*",
-        "status": "descanso"
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-06": {
+        "e1": "14:13:45",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-07": {
+        "e1": "13:23:38",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-08": {
+        "e1": "18:33:35",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-10": {
+        "e1": "13:12:30",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
       },
       "2026-10-11": {
         "e1": "",
@@ -8856,46 +8662,6 @@ export const PONTO_PLANILHAS = {
         "s2": "",
         "justificativa": "*Descanso*",
         "status": "descanso"
-      },
-      "2026-10-12": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-13": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-14": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-15": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-16": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
       },
       "2026-10-17": {
         "e1": "",
@@ -8913,46 +8679,6 @@ export const PONTO_PLANILHAS = {
         "justificativa": "*Descanso*",
         "status": "descanso"
       },
-      "2026-10-19": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-20": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-21": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-22": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-23": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
       "2026-10-24": {
         "e1": "",
         "s1": "",
@@ -8968,46 +8694,6 @@ export const PONTO_PLANILHAS = {
         "s2": "",
         "justificativa": "*Descanso*",
         "status": "descanso"
-      },
-      "2026-10-26": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-27": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-28": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-29": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
-      },
-      "2026-10-30": {
-        "e1": "00:00:00",
-        "s1": "00:00:00",
-        "e2": "00:00:00",
-        "s2": "00:00:00",
-        "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
-        "status": "ok"
       },
       "2026-10-31": {
         "e1": "",
@@ -9505,6 +9191,26 @@ export const PONTO_PLANILHAS = {
         "justificativa": "Sat Dec 30 1899 05:45:00 GMT-0306 (Horário Padrão de Brasília)",
         "status": "ok"
       }
+    },
+    "relogio": {
+      "origem": "AGL",
+      "enNo": "5",
+      "nomeNoRelogio": "Arthur",
+      "dept": "Dept 1",
+      "turno": "Turno 1",
+      "periodos": [
+        "08:00-12:00",
+        "13:00-17:00"
+      ],
+      "cronogramaOutubro": "1100111110011111001111100111110",
+      "arquivos": [
+        "AGL_001 (2).TXT",
+        "Utilizador (2).xls",
+        "Turno&&Dept.xls",
+        "09-Relatorio (2).xls",
+        "10-Relatorio (2).xls",
+        "10-Cronograma.xls"
+      ]
     }
   },
   "32": {
@@ -15322,7 +15028,216 @@ export const PONTO_PLANILHAS = {
         "s2": "18:30:00",
         "justificativa": "Sat Dec 30 1899 00:55:00 GMT-0306 (Horário Padrão de Brasília)",
         "status": "ok"
+      },
+      "2026-09-28": {
+        "e1": "14:02:20",
+        "s1": "14:13:55",
+        "e2": "15:39:00",
+        "s2": "18:38:37",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-09-29": {
+        "e1": "08:19:34",
+        "s1": "12:28:09",
+        "e2": "13:19:12",
+        "s2": "18:46:43",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-09-30": {
+        "e1": "08:24:20",
+        "s1": "14:04:04",
+        "e2": "15:05:05",
+        "s2": "18:31:55",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-01": {
+        "e1": "08:06:58",
+        "s1": "11:58:19",
+        "e2": "12:56:36",
+        "s2": "18:31:40",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-02": {
+        "e1": "08:33:43",
+        "s1": "12:02:46",
+        "e2": "12:53:27",
+        "s2": "18:38:03",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-06": {
+        "e1": "14:13:51",
+        "s1": "",
+        "e2": "",
+        "s2": "18:35:01",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-07": {
+        "e1": "08:27:35",
+        "s1": "12:05:28",
+        "e2": "",
+        "s2": "18:37:42",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-08": {
+        "e1": "08:28:51",
+        "s1": "12:05:35",
+        "e2": "12:31:44",
+        "s2": "17:35:15",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-09": {
+        "e1": "08:28:16",
+        "s1": "12:01:07",
+        "e2": "12:54:57",
+        "s2": "18:35:37",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-10": {
+        "e1": "08:30:41",
+        "s1": "",
+        "e2": "",
+        "s2": "14:28:59",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-11": {
+        "e1": "08:19:00",
+        "s1": "",
+        "e2": "",
+        "s2": "12:39:25",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-12": {
+        "e1": "08:22:56",
+        "s1": "",
+        "e2": "",
+        "s2": "12:56:05",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-13": {
+        "e1": "08:26:19",
+        "s1": "12:35:36",
+        "e2": "13:24:53",
+        "s2": "18:40:03",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-14": {
+        "e1": "08:29:51",
+        "s1": "13:48:51",
+        "e2": "14:50:38",
+        "s2": "18:39:57",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-15": {
+        "e1": "08:31:24",
+        "s1": "",
+        "e2": "",
+        "s2": "18:39:37",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-16": {
+        "e1": "08:31:13",
+        "s1": "12:26:01",
+        "e2": "13:33:53",
+        "s2": "18:43:47",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-19": {
+        "e1": "08:15:55",
+        "s1": "13:58:38",
+        "e2": "15:00:53",
+        "s2": "18:54:34",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-20": {
+        "e1": "08:35:03",
+        "s1": "12:40:18",
+        "e2": "13:21:05",
+        "s2": "18:43:45",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-21": {
+        "e1": "08:33:44",
+        "s1": "13:06:52",
+        "e2": "14:03:22",
+        "s2": "18:58:35",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-22": {
+        "e1": "08:28:35",
+        "s1": "14:02:42",
+        "e2": "14:55:37",
+        "s2": "18:34:44",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-23": {
+        "e1": "08:28:34",
+        "s1": "13:28:01",
+        "e2": "",
+        "s2": "18:33:33",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
       }
+    },
+    "relogio": {
+      "origem": "AGL",
+      "enNo": "3",
+      "nomeNoRelogio": "Gabi",
+      "dept": "Dept 1",
+      "turno": "Turno 1",
+      "periodos": [
+        "08:00-12:00",
+        "13:00-17:00"
+      ],
+      "cronogramaOutubro": "1100111110011111001111100111110",
+      "arquivos": [
+        "AGL_001 (2).TXT",
+        "Utilizador (2).xls",
+        "Turno&&Dept.xls",
+        "09-Relatorio (2).xls",
+        "10-Relatorio (2).xls",
+        "10-Cronograma.xls"
+      ]
     }
   },
   "216": {
@@ -18736,7 +18651,108 @@ export const PONTO_PLANILHAS = {
         "s2": "00:00:00",
         "justificativa": "Sat Dec 30 1899 04:00:00 GMT-0306 (Horário Padrão de Brasília)",
         "status": "ok"
+      },
+      "2026-10-01": {
+        "e1": "13:03:35",
+        "s1": "",
+        "e2": "",
+        "s2": "13:44:32",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-02": {
+        "e1": "07:56:11",
+        "s1": "",
+        "e2": "",
+        "s2": "13:31:51",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-03": {
+        "e1": "08:30:23",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-07": {
+        "e1": "08:00:23",
+        "s1": "",
+        "e2": "",
+        "s2": "13:29:27",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-08": {
+        "e1": "07:57:27",
+        "s1": "",
+        "e2": "",
+        "s2": "13:29:56",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-09": {
+        "e1": "08:00:17",
+        "s1": "",
+        "e2": "",
+        "s2": "13:29:41",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-10": {
+        "e1": "08:26:47",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-17": {
+        "e1": "08:31:05",
+        "s1": "",
+        "e2": "",
+        "s2": "12:25:06",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      },
+      "2026-10-24": {
+        "e1": "08:28:47",
+        "s1": "",
+        "e2": "",
+        "s2": "12:28:09",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
       }
+    },
+    "relogio": {
+      "origem": "AGL",
+      "enNo": "4",
+      "nomeNoRelogio": "Nadia",
+      "dept": "Dept 1",
+      "turno": "Turno 1",
+      "periodos": [
+        "08:00-12:00",
+        "13:00-17:00"
+      ],
+      "cronogramaOutubro": "1100111110011111001111100111110",
+      "arquivos": [
+        "AGL_001 (2).TXT",
+        "Utilizador (2).xls",
+        "Turno&&Dept.xls",
+        "09-Relatorio (2).xls",
+        "10-Relatorio (2).xls",
+        "10-Cronograma.xls"
+      ]
     }
   },
   "2194": {
@@ -24740,5 +24756,40 @@ export const PONTO_PLANILHAS = {
     "nome": "GABRIELA RIBEIRO MELLO DE LIMA",
     "arquivo": "Ponto Gabi  - Atualizar.xlsx",
     "dias": {}
+  },
+  "90": {
+    "nome": "FELIPE CAMPOS PAIVA",
+    "arquivo": "AGL_001 (2).TXT",
+    "dias": {
+      "2026-09-28": {
+        "e1": "13:59:09",
+        "s1": "",
+        "e2": "",
+        "s2": "",
+        "justificativa": "",
+        "status": "ok",
+        "local": "Relógio AGL"
+      }
+    },
+    "relogio": {
+      "origem": "AGL",
+      "enNo": "1",
+      "nomeNoRelogio": "Felipe",
+      "dept": "Dept 1",
+      "turno": "Turno 1",
+      "periodos": [
+        "08:00-12:00",
+        "13:00-17:00"
+      ],
+      "cronogramaOutubro": "1100111110011111001111100111110",
+      "arquivos": [
+        "AGL_001 (2).TXT",
+        "Utilizador (2).xls",
+        "Turno&&Dept.xls",
+        "09-Relatorio (2).xls",
+        "10-Relatorio (2).xls",
+        "10-Cronograma.xls"
+      ]
+    }
   }
 };

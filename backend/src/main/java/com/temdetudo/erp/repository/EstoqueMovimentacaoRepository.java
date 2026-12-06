@@ -23,4 +23,10 @@ public interface EstoqueMovimentacaoRepository
             String tipo,
             LocalDateTime inicio
     );
+
+    List<EstoqueMovimentacao> findByDataMovimentoGreaterThanEqualOrderByDataMovimentoAscIdAsc(
+            LocalDateTime inicio
+    );
+
+    List<EstoqueMovimentacao> findByTipoIgnoreCase(String tipo);
 }

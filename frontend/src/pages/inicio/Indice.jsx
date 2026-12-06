@@ -185,7 +185,7 @@ export default function Indice() {
                                     </header>
                                     <em>{lojaItem.pedidos} pedidos</em>
                                     <footer>
-                                        <Link to="/pedido-ecommerce">ver pedidos</Link>
+                                        <Link to="/vendas#list">ver pedidos</Link>
                                         <span>
                                             <Clock3 size={13} />
                                             {lojaItem.quando}

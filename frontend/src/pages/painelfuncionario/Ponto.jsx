@@ -26,6 +26,7 @@ import "../../styles/layout/app-shell.css";
 import "../../styles/pages/ponto.css";
 
 const PONTO_KEY = "erp-ponto-v5";
+const PONTO_FOLHA_VERSAO = "agl-2026-10-25";
 const JORNADA_UTIL = 8 * 60;
 const JORNADA_SAB = 4 * 60;
 const SEMANA = JORNADA_UTIL * 5 + JORNADA_SAB;
@@ -255,30 +256,55 @@ function amostraPassado(data, hoje) {
     };
 }
 
+function relogioDoDia(reg, agora) {
+    if (!reg?.data) {
+        return agora;
+    }
+    const dia = new Date(reg.data.getFullYear(), reg.data.getMonth(), reg.data.getDate()).getTime();
+    const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime();
+    return dia < hoje ? null : agora;
+}
+
 function totalPeriodos(reg, agora) {
     const a = minutos(reg.e1);
     const b = minutos(reg.s1);
     const c = minutos(reg.e2);
     const d = minutos(reg.s2);
-    const agoraMin = agora.getHours() * 60 + agora.getMinutes() + agora.getSeconds() / 60;
+    const ref = relogioDoDia(reg, agora);
+    const agoraMin = ref ? ref.getHours() * 60 + ref.getMinutes() + ref.getSeconds() / 60 : null;
     if (a == null) {
         return { trabalhado: 0, intervalo: 0, aberto: false };
     }
     if (b == null && c == null) {
         if (d == null) {
+            if (agoraMin == null) {
+                return { trabalhado: 0, intervalo: 0, aberto: false };
+            }
             return { trabalhado: Math.max(0, agoraMin - a), intervalo: 0, aberto: true };
         }
         return { trabalhado: Math.max(0, d - a), intervalo: 0, aberto: false };
     }
     if (b == null) {
+        if (agoraMin == null) {
+            return { trabalhado: 0, intervalo: 0, aberto: false };
+        }
         return { trabalhado: Math.max(0, agoraMin - a), intervalo: 0, aberto: true };
     }
     const manha = Math.max(0, b - a);
     if (c == null) {
+        if (d != null) {
+            return { trabalhado: manha + Math.max(0, d - b), intervalo: 0, aberto: false };
+        }
+        if (agoraMin == null) {
+            return { trabalhado: manha, intervalo: 0, aberto: false };
+        }
         return { trabalhado: manha, intervalo: Math.max(0, agoraMin - b), aberto: true };
     }
     const pause = Math.max(0, c - b);
     if (d == null) {
+        if (agoraMin == null) {
+            return { trabalhado: manha, intervalo: pause, aberto: false };
+        }
         return { trabalhado: manha + Math.max(0, agoraMin - c), intervalo: pause, aberto: true };
     }
     return { trabalhado: manha + Math.max(0, d - c), intervalo: pause, aberto: false };
@@ -405,7 +431,7 @@ export default function Ponto() {
         setStore((atual) => {
             const atualBloco = atual[funcId] || { dias: {}, ajustes: [], statusMes: {} };
             if (PONTO_PLANILHAS[String(funcId)]) {
-                if (atualBloco.origem === "planilha") {
+                if (atualBloco.origem === "planilha" && atualBloco.versao === PONTO_FOLHA_VERSAO) {
                     return atual;
                 }
                 const folha = PONTO_PLANILHAS[String(funcId)].dias || {};
@@ -414,6 +440,7 @@ export default function Ponto() {
                     [funcId]: {
                         ...atualBloco,
                         origem: "planilha",
+                        versao: PONTO_FOLHA_VERSAO,
                         dias: { ...(folha || {}) }
                     }
                 };

@@ -384,6 +384,139 @@
     color: #b42318;
 }
 
+.reaj-olist {
+    max-width: 1080px;
+}
+
+.reaj-olist h2 {
+    margin: 0 0 22px;
+    font-size: 28px;
+    font-weight: 650;
+}
+
+.reaj-crumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reaj-crumb nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.reaj-crumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.reaj-crumb a:hover {
+    color: var(--text);
+}
+
+.reaj-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 10px 4px 6px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.reaj-grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.reaj-grade label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reaj-grade input,
+.reaj-grade select {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    padding: 0 12px;
+    font: inherit;
+}
+
+.reaj-marca {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+}
+
+.reaj-produto {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.reaj-tag {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.reaj-cat {
+    grid-column: 3 / span 2;
+    grid-row: 3;
+}
+
+.reaj-busca {
+    position: relative;
+}
+
+.reaj-busca svg {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    color: #9a7384;
+    pointer-events: none;
+}
+
+.reaj-busca input {
+    padding-right: 36px;
+}
+
+.reaj-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 18px;
+    font-size: 14px;
+}
+
+.reaj-checks label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reaj-listar {
+    min-height: 38px;
+}
+
+.reaj-resultado {
+    margin-top: 28px;
+}
+
 @media (max-width: 900px) {
     .promo-acoes-espaco {
         display: none;
@@ -399,5 +532,17 @@
 
     .promo-foot-dir {
         margin-left: 0;
+    }
+
+    .reaj-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .reaj-marca,
+    .reaj-produto,
+    .reaj-tag,
+    .reaj-cat {
+        grid-column: auto;
+        grid-row: auto;
     }
 }

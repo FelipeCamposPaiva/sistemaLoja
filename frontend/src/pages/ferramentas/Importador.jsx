@@ -8,7 +8,7 @@ import { importarOSLote } from "../../services/os.service";
 import { baixarLayoutOS, COLUNAS_LAYOUT_OS, EXEMPLO_LAYOUT_OS, lerArquivoOS, lerPlanilhaOS, mesclarLeiturasOS } from "../../services/osImport.service";
 import { importarPedidosLote } from "../../services/pedidoVenda.service";
 import { baixarLayoutPedido, COLUNAS_LAYOUT_PEDIDO, EXEMPLO_LAYOUT_PEDIDO, lerArquivoPedido, lerPlanilhaPedidos, mesclarLeiturasPedidos } from "../../services/pedidoVendaImport.service";
-import { lerPlanilhaKits, mesclarComponentes, skuChave } from "../../services/kitComposicao";
+import { juntarPlanilhasKits, lerPlanilhaKits, montarImportacaoKit } from "../../services/kitComposicao";
 import { importarProdutosLote, listarProdutos } from "../../services/produto.service";
 import ImportadorMassa from "../cadastros/ImportadorMassa";
 
@@ -45,27 +45,22 @@ export default function Importador() {
         setOcupado(true);
         try {
             if (tipo === "kits") {
-                const lido = await lerPlanilhaKits(arquivo);
-                if (!lido.itens.length) {
-                    setAviso("A planilha não tem SKU de kit ou componente.");
+                const lista = [...(arquivo?.length ? arquivo : [arquivo])].filter(Boolean);
+                const leituras = [];
+                for (const item of lista) {
+                    leituras.push(await lerPlanilhaKits(item));
+                }
+                const itens = juntarPlanilhasKits(leituras);
+                if (!itens.length) {
+                    setAviso("A planilha não tem kit ou componente com SKU ou ID.");
                     return;
                 }
                 const atuais = await listarProdutos();
-                const payload = lido.itens.map((kit) => {
-                    const atual = atuais.find((p) => skuChave(p.sku) === skuChave(kit.sku));
-                    return {
-                        ...atual,
-                        sku: kit.sku,
-                        nome: kit.nome || atual?.nome || kit.sku,
-                        tipoCadastro: "kits",
-                        componentes: mesclarComponentes(atual?.componentes, kit.componentes),
-                        observacoes: atual?.observacoes || "",
-                        ativo: atual?.ativo !== false
-                    };
-                });
+                const payload = itens.map((kit) => montarImportacaoKit(kit, atuais, "kits"));
                 const resumo = await importarProdutosLote(payload);
                 const falhas = resumo.erros ? `, ${resumo.erros} com erro` : "";
-                setAviso(`${arquivo.name}: ${lido.itens.length} kit(s) (${resumo.novos} novos, ${resumo.atualizados} atualizados${falhas}).`);
+                const nome = lista.length === 1 ? lista[0].name : `${lista.length} planilhas`;
+                setAviso(`${nome}: ${itens.length} composição(ões) (${resumo.novos} novos, ${resumo.atualizados} atualizados${falhas}).`);
                 navigate(`${ROTAS.PRODUTOS}#list`);
                 return;
             }
@@ -148,8 +143,9 @@ export default function Importador() {
                 ref={fileRef}
                 type="file"
                 hidden
+                multiple={tipo === "kits"}
                 accept=".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                onChange={(e) => importarArquivo(e.target.files?.[0])}
+                onChange={(e) => importarArquivo(tipo === "kits" ? e.target.files : e.target.files?.[0])}
             />
             <p className="fer-ajuda">Exemplo de planilha compatível com o Sistema ERP</p>
             <div className="fer-scroll">

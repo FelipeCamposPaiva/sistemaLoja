@@ -21,10 +21,41 @@ export const REGIMES_TRIBUTARIOS = [
     { id: "", nome: "Não informado" },
     { id: "SIMPLES", nome: "Simples Nacional" },
     { id: "MEI", nome: "MEI" },
+    { id: "REGIME_NORMAL", nome: "Regime normal" },
     { id: "LUCRO_PRESUMIDO", nome: "Lucro presumido" },
     { id: "LUCRO_REAL", nome: "Lucro real" },
     { id: "ISENTO", nome: "Isento" }
 ];
+
+export function normalizarRegime(valor) {
+    const texto = String(valor || "").trim();
+    if (!texto) {
+        return "";
+    }
+    const chave = texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    const mapa = {
+        "nao informado": "",
+        "simples nacional": "SIMPLES",
+        simples: "SIMPLES",
+        "1": "SIMPLES",
+        mei: "MEI",
+        "regime normal": "REGIME_NORMAL",
+        "3": "REGIME_NORMAL",
+        "lucro presumido": "LUCRO_PRESUMIDO",
+        "lucro real": "LUCRO_REAL",
+        isento: "ISENTO"
+    };
+    if (Object.prototype.hasOwnProperty.call(mapa, chave)) {
+        return mapa[chave];
+    }
+    const conhecido = REGIMES_TRIBUTARIOS.find((item) => item.id.toLowerCase() === chave || item.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === chave);
+    return conhecido ? conhecido.id : texto;
+}
 
 export const NATUREZAS_OPERACAO = [
     {

@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { Minus, Plus, Trash2 } from "lucide-react";
 
 import {
+    addCarrinho,
+    alertaFreteCarrinho,
     brl,
     lerCarrinho,
     limparCarrinho,
     resumoCarrinho,
+    rotuloDesconto,
     setQtdCarrinho,
+    sugestaoCarrinho,
     urlProduto
 } from "../../constants/loja";
 
@@ -25,6 +29,9 @@ export default function LojaCarrinho() {
     }, []);
 
     const resumo = resumoCarrinho(itens, cfg);
+    const frete = alertaFreteCarrinho(itens, cfg);
+    const sugestao = useMemo(() => sugestaoCarrinho(itens), [itens]);
+    const ck = cfg.checkout || {};
 
     if (!itens.length) {
         return (
@@ -38,7 +45,13 @@ export default function LojaCarrinho() {
 
     return (
         <section className="lj-sec lj-cart">
-            <p className="lj-alerta">{t.freteGratis || "FRETE GRÁTIS"}</p>
+            {ck.alertaAntigo ? <p className="lj-alerta">{ck.alertaTxt || t.freteGratis || "FRETE GRÁTIS"}</p> : null}
+            {frete ? (
+                <p className="lj-alerta">
+                    {frete.falta > 0 ? `Faltam ${brl(frete.falta)} para frete grátis` : "Frete grátis nesta compra"}
+                    {frete.aviso ? <> · <Link to="/p/frete">ver regras</Link></> : null}
+                </p>
+            ) : null}
             <h1>Carrinho</h1>
             <ul>
                 {itens.map((item) => (
@@ -63,17 +76,32 @@ export default function LojaCarrinho() {
             </ul>
             <div className="lj-cupom">
                 {resumo.atual ? (
-                    <p>Cupom <strong>{resumo.atual.codigo}</strong> aplicado: {resumo.atual.desconto}% off</p>
+                    <p>
+                        Cupom <strong>{resumo.atual.codigo}</strong> aplicado
+                        {resumo.automatico ? (resumo.atual.beneficio ? `: ${resumo.atual.beneficio}` : "") : `: ${rotuloDesconto(resumo.atual.desconto, resumo.fixo)} off`}
+                    </p>
                 ) : null}
                 {resumo.proximo ? (
                     <p>
-                        Faltam {resumo.proximo.qtd - resumo.qtd} item(ns) para {resumo.proximo.codigo} ({resumo.proximo.desconto}% off)
+                        {resumo.medeValor
+                            ? `Faltam ${brl(Number(resumo.proximo.minimo) - resumo.base)} para ${resumo.proximo.codigo}`
+                            : `Faltam ${Number(resumo.proximo.minimo) - resumo.qtd} item(ns) para ${resumo.proximo.codigo}`}
+                        {resumo.automatico ? "" : ` (${rotuloDesconto(resumo.proximo.desconto, resumo.fixo)} off)`}
                     </p>
                 ) : null}
-                {(cfg.cupons || []).map((c) => (
-                    <span key={c.codigo}>{c.qtd}+ un. = {c.codigo} {c.desconto}%</span>
-                ))}
             </div>
+            {sugestao ? (
+                <div className="lj-sugestao">
+                    <p>Aproveite também</p>
+                    <strong>{sugestao.nome}</strong>
+                    <span>{brl(sugestao.preco)}</span>
+                    {sugestao.variacoes?.length || sugestao.grades?.length ? (
+                        <Link to={urlProduto(sugestao)}>Ver produto</Link>
+                    ) : (
+                        <button type="button" onClick={() => addCarrinho(sugestao, 1)}>Adicionar</button>
+                    )}
+                </div>
+            ) : null}
             <footer>
                 <div>
                     <p>Subtotal <strong>{brl(resumo.bruto)}</strong></p>

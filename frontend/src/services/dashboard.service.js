@@ -41,8 +41,21 @@ export async function dashboardSuprimentos() {
     return data || {};
 }
 
-export async function gerarPedidosCompra(ids) {
-    const { data } = await api.post("/dashboard-suprimentos/pedidos-compra", { ids: ids || [] });
+export async function giroEstoque(params) {
+    const { data } = await api.get("/giro-estoque", { params });
+    return data || {};
+}
+
+export async function relatorioNecessidadeCompra(params) {
+    const { data } = await api.get("/relatorio-necessidade-compra", { params });
+    return data || {};
+}
+
+export async function gerarPedidosCompra(ids, quantidades) {
+    const { data } = await api.post("/dashboard-suprimentos/pedidos-compra", {
+        ids: ids || [],
+        quantidades: quantidades || {}
+    });
     return data || {};
 }
 

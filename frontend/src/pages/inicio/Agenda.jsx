@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
     CalendarDays,
     ChevronLeft,
@@ -9,8 +9,15 @@ import {
 
 import useAuth from "../../hooks/useAuth.jsx";
 import { listarAgenda, salvarAgenda } from "../../services/agenda.service";
+import { listarContasPagar } from "../../services/contaPagar.service";
+import { listarOS } from "../../services/os.service";
+import { listarClientes } from "../../services/clientes.service";
 import { normalizarEmpresas, unidadeAtual, unidadesDestino } from "../../constants/empresas";
 import { equipeAtiva, mesmoNome } from "../../constants/rh";
+import { contaAberta, moedaConta } from "../../constants/parcelamentoContas";
+import { codigoStatus, isoDate } from "../../constants/ordensServico";
+import ROTAS, { rotaContato } from "../../constants/rotas";
+import { lerConfigAgenda } from "../configuracoes/AgendaConfig";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -186,7 +193,142 @@ function envolve(item, nome) {
     return (item.usuarios || []).some((usuario) => mesmoNome(usuario, nome));
 }
 
+const OS_OCULTA = new Set(["NAO_APROVADA", "CANCELADA", "FINALIZADA", "ENTREGUE"]);
+
+function mmdd(valor) {
+    const iso = isoDate(valor);
+    return iso.length >= 10 ? iso.slice(5, 10) : "";
+}
+
+function dataNoAno(diaMes, ano) {
+    const [mes, dia] = String(diaMes).split("-").map(Number);
+    if (!mes || !dia) {
+        return "";
+    }
+    const ultimo = new Date(ano, mes, 0).getDate();
+    const seguro = Math.min(dia, ultimo);
+    return `${ano}-${String(mes).padStart(2, "0")}-${String(seguro).padStart(2, "0")}`;
+}
+
+function horaDe(valor) {
+    const texto = String(valor || "");
+    const match = texto.match(/(\d{1,2}):(\d{2})/);
+    if (!match) {
+        return { hora: "09", min: "00" };
+    }
+    return {
+        hora: String(Math.min(23, Number(match[1]))).padStart(2, "0"),
+        min: match[2]
+    };
+}
+
+function eventosMarcados({ config, contas, ordens, contatos, ano }) {
+    const lista = [];
+    const nomes = new Map((contatos || []).map((contato) => [
+        String(contato.id),
+        contato.fantasia || contato.nome || ""
+    ]));
+    const empresa = unidadeAtual().id;
+
+    if (config.contasPagar) {
+        (contas || []).forEach((conta) => {
+            if (!contaAberta(conta, "pagar")) {
+                return;
+            }
+            const data = isoDate(conta.vencimento);
+            if (!data) {
+                return;
+            }
+            const nome = nomes.get(String(conta.fornecedorId)) || conta.observacao || "Conta a pagar";
+            const parcela = conta.parcela && Number(conta.parcelas) > 1
+                ? ` ${conta.parcela}/${conta.parcelas}`
+                : "";
+            lista.push({
+                id: `pagar-${conta.id}`,
+                data,
+                hora: "08",
+                min: "00",
+                descricao: `Pagar ${moedaConta(conta.valor)} · ${nome}${parcela}`,
+                status: "pagar",
+                virtual: true,
+                href: ROTAS.CONTAS_PAGAR,
+                empresas: [empresa],
+                usuarios: [],
+                criadoPor: ""
+            });
+        });
+    }
+
+    if (config.ordensServico) {
+        (ordens || []).forEach((ordem) => {
+            if (OS_OCULTA.has(codigoStatus(ordem.status))) {
+                return;
+            }
+            const abertura = isoDate(ordem.dataAbertura);
+            const previsao = isoDate(ordem.dataPrevisao);
+            const data = previsao && (!abertura || previsao >= abertura) ? previsao : abertura;
+            if (!data) {
+                return;
+            }
+            const quando = horaDe(ordem.hora);
+            lista.push({
+                id: `os-${ordem.id}`,
+                data,
+                hora: quando.hora,
+                min: quando.min,
+                descricao: `OS ${ordem.numero || ordem.id} · ${ordem.cliente || ordem.fantasia || "sem cliente"}`,
+                status: "os",
+                virtual: true,
+                href: `${ROTAS.ORDEM_SERVICO}#edit/${ordem.id}`,
+                empresas: [empresa],
+                usuarios: [],
+                criadoPor: ""
+            });
+        });
+    }
+
+    if (config.aniversario) {
+        (contatos || []).forEach((contato) => {
+            if (contato.ativo === false) {
+                return;
+            }
+            const tipos = (contato.tipos || []).map((tipo) => String(tipo).toLowerCase());
+            if (tipos.length && !tipos.includes("cliente")) {
+                return;
+            }
+            const dia = mmdd(contato.nascimento) || mmdd(contato.fundacao);
+            if (!dia) {
+                return;
+            }
+            const nome = contato.nome || contato.fantasia || "Cliente";
+            [ano - 1, ano, ano + 1].forEach((y) => {
+                lista.push({
+                    id: `niver-${contato.id}-${y}`,
+                    data: dataNoAno(dia, y),
+                    hora: "09",
+                    min: "00",
+                    descricao: `Aniversário · ${nome}`,
+                    status: "niver",
+                    virtual: true,
+                    href: rotaContato(contato),
+                    empresas: [empresa],
+                    usuarios: [],
+                    criadoPor: ""
+                });
+            });
+        });
+    }
+
+    return lista;
+}
+
+function abrirVirtual(navigate, href) {
+    const [pathname, hash] = String(href || "").split("#");
+    navigate({ pathname, hash: hash ? `#${hash}` : undefined });
+}
+
 export default function Agenda() {
+    const navigate = useNavigate();
     const { usuario } = useAuth();
     const meuNome = usuario?.nome || "Administrador";
     const hoje = useMemo(() => inicioDoDia(new Date()), []);
@@ -206,6 +348,9 @@ export default function Agenda() {
     const [painel, setPainel] = useState(null);
     const [form, setForm] = useState(() => formVazio(hoje));
     const [listaUsuarios, setListaUsuarios] = useState(false);
+    const [configAgenda, setConfigAgenda] = useState(lerConfigAgenda);
+    const [fontes, setFontes] = useState({ contas: [], ordens: [], contatos: [], falhas: [] });
+    const [carregandoFontes, setCarregandoFontes] = useState(false);
 
     useEffect(() => {
         let vivo = true;
@@ -234,13 +379,81 @@ export default function Agenda() {
         localStorage.setItem(SYNC_KEY, JSON.stringify(sync));
     }, [sync]);
 
+    useEffect(() => {
+        function atualizarConfig() {
+            setConfigAgenda((atual) => {
+                const nova = lerConfigAgenda();
+                return JSON.stringify(atual) === JSON.stringify(nova) ? atual : nova;
+            });
+        }
+        window.addEventListener("focus", atualizarConfig);
+        return () => window.removeEventListener("focus", atualizarConfig);
+    }, []);
+
+    useEffect(() => {
+        const precisa = configAgenda.contasPagar || configAgenda.ordensServico || configAgenda.aniversario;
+        if (!precisa) {
+            setFontes({ contas: [], ordens: [], contatos: [], falhas: [] });
+            return undefined;
+        }
+        let vivo = true;
+        setCarregandoFontes(true);
+        const contasPedido = configAgenda.contasPagar
+            ? listarContasPagar().then((dados) => dados).catch(() => null)
+            : Promise.resolve([]);
+        const ordensPedido = configAgenda.ordensServico
+            ? listarOS().then((dados) => dados).catch(() => null)
+            : Promise.resolve([]);
+        const contatosPedido = (configAgenda.aniversario || configAgenda.contasPagar)
+            ? listarClientes().then((dados) => dados).catch(() => null)
+            : Promise.resolve([]);
+        Promise.all([contasPedido, ordensPedido, contatosPedido])
+            .then(([contas, ordens, contatos]) => {
+                if (!vivo) {
+                    return;
+                }
+                const falhas = [];
+                if (contas === null) {
+                    falhas.push("contas a pagar");
+                }
+                if (ordens === null) {
+                    falhas.push("ordens de serviço");
+                }
+                if (contatos === null) {
+                    falhas.push(configAgenda.aniversario ? "aniversários" : "nomes dos fornecedores");
+                }
+                setFontes({
+                    contas: Array.isArray(contas) ? contas : [],
+                    ordens: Array.isArray(ordens) ? ordens : [],
+                    contatos: Array.isArray(contatos) ? contatos : [],
+                    falhas
+                });
+            })
+            .finally(() => {
+                if (vivo) {
+                    setCarregandoFontes(false);
+                }
+            });
+        return () => {
+            vivo = false;
+        };
+    }, [configAgenda]);
+
     const usuariosBase = useMemo(() => {
         const equipe = equipeAtiva().map((pessoa) => pessoa.nome);
         return Array.from(new Set([meuNome, ...USUARIOS, ...equipe]));
     }, [meuNome]);
 
+    const marcados = useMemo(() => eventosMarcados({
+        config: configAgenda,
+        contas: fontes.contas,
+        ordens: fontes.ordens,
+        contatos: fontes.contatos,
+        ano: cursor.getFullYear()
+    }), [configAgenda, cursor, fontes]);
+
     const visiveis = useMemo(() => {
-        return itens.filter((item) => {
+        const compromissos = itens.filter((item) => {
             const empresasItem = normalizarEmpresas(item.empresas);
             const nasEmpresas = empresasItem.some((id) => sync.empresas.includes(id));
             if (!nasEmpresas) {
@@ -251,7 +464,29 @@ export default function Agenda() {
             }
             return !envolve(item, meuNome);
         });
-    }, [aba, itens, meuNome, sync.empresas]);
+        if (aba !== "meus") {
+            return compromissos;
+        }
+        return [...compromissos, ...marcados];
+    }, [aba, itens, marcados, meuNome, sync.empresas]);
+
+    const resumoMarcados = useMemo(() => {
+        const prefixo = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}`;
+        const doMes = marcados.filter((item) => item.data.startsWith(prefixo));
+        const contar = (status) => doMes.filter((item) => item.status === status).length;
+        const referencia = new Date(cursor.getFullYear(), cursor.getMonth(), 1).getTime();
+        const proximo = marcados
+            .filter((item) => !item.data.startsWith(prefixo))
+            .map((item) => ({ ...item, quando: new Date(`${item.data}T12:00:00`).getTime() }))
+            .sort((a, b) => Math.abs(a.quando - referencia) - Math.abs(b.quando - referencia))[0] || null;
+        return {
+            pagar: contar("pagar"),
+            os: contar("os"),
+            niver: contar("niver"),
+            total: doMes.length,
+            proximo
+        };
+    }, [cursor, marcados]);
 
     function irHoje() {
         setCursor(hoje);
@@ -282,6 +517,12 @@ export default function Agenda() {
     }
 
     function abrirItem(item) {
+        if (item.virtual) {
+            if (item.href) {
+                abrirVirtual(navigate, item.href);
+            }
+            return;
+        }
         setForm({
             id: item.id,
             dataBr: brDia(item.data),
@@ -344,7 +585,8 @@ export default function Agenda() {
     }
 
     function sincronizarGoogle() {
-        const blob = new Blob([icsDe(visiveis)], { type: "text/calendar;charset=utf-8" });
+        const reais = visiveis.filter((item) => !item.virtual);
+        const blob = new Blob([icsDe(reais)], { type: "text/calendar;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -356,8 +598,8 @@ export default function Agenda() {
             google: true,
             googleQuando: new Date().toISOString()
         }));
-        if (visiveis[0]) {
-            abrirNoGoogle(visiveis[0]);
+        if (reais[0]) {
+            abrirNoGoogle(reais[0]);
         }
     }
 
@@ -435,6 +677,41 @@ export default function Agenda() {
                     </div>
                 </div>
 
+                {aba === "meus" && (configAgenda.contasPagar || configAgenda.ordensServico || configAgenda.aniversario) ? (
+                    <p className="agenda-fontes">
+                        {carregandoFontes ? "Buscando contas a pagar, ordens de serviço e aniversários…" : null}
+                        {!carregandoFontes && fontes.falhas.length ? `Não foi possível ler ${fontes.falhas.join(", ")}.` : null}
+                        {!carregandoFontes && resumoMarcados.total ? (
+                            <span>
+                                Neste mês:
+                                {resumoMarcados.pagar ? ` ${resumoMarcados.pagar} conta${resumoMarcados.pagar > 1 ? "s" : ""} a pagar` : ""}
+                                {resumoMarcados.os ? `${resumoMarcados.pagar ? "," : ""} ${resumoMarcados.os} ${resumoMarcados.os > 1 ? "ordens" : "ordem"} de serviço` : ""}
+                                {resumoMarcados.niver ? `${resumoMarcados.pagar || resumoMarcados.os ? "," : ""} ${resumoMarcados.niver} aniversário${resumoMarcados.niver > 1 ? "s" : ""}` : ""}
+                                .
+                            </span>
+                        ) : null}
+                        {!carregandoFontes && !fontes.falhas.length && !resumoMarcados.total && !marcados.length ? (
+                            <span>As opções estão ligadas. Não há conta em aberto, ordem em aberto nem cliente com data de aniversário.</span>
+                        ) : null}
+                        {!carregandoFontes && !resumoMarcados.total && resumoMarcados.proximo ? (
+                            <>
+                                <span>
+                                    Nada em {MESES[cursor.getMonth()]}. O mais próximo é {resumoMarcados.proximo.descricao} em {brDia(resumoMarcados.proximo.data)}.
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const [y, m, d] = resumoMarcados.proximo.data.split("-").map(Number);
+                                        setCursor(new Date(y, m - 1, d));
+                                    }}
+                                >
+                                    ir para essa data
+                                </button>
+                            </>
+                        ) : null}
+                    </p>
+                ) : null}
+
                 {vista === "mensal" ? (
                     <div className="agenda-month">
                         {DIAS.map((dia) => (
@@ -467,6 +744,19 @@ export default function Agenda() {
                                                 {item.hora}:{item.min} {item.descricao}
                                             </button>
                                         ))}
+                                        {lista.length > 3 ? (
+                                            <button
+                                                type="button"
+                                                className="agenda-mais"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setCursor(dia);
+                                                    setVista("diario");
+                                                }}
+                                            >
+                                                +{lista.length - 3}
+                                            </button>
+                                        ) : null}
                                     </div>
                                 </div>
                             );

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import {
     ChevronLeft,
@@ -26,6 +26,7 @@ import {
 } from "../../constants/integracoes";
 import ROTAS from "../../constants/rotas";
 import { salvarChatGpt, statusChatGpt, testarChatGpt } from "../../services/ia.service";
+import WhatsappIntegracao from "./WhatsappIntegracao";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -112,6 +113,8 @@ export default function IntegracaoEditar() {
     const [gptStatus, setGptStatus] = useState({ configurado: false });
     const [gptMsg, setGptMsg] = useState("");
     const [gptBusy, setGptBusy] = useState(false);
+    const [waBusy, setWaBusy] = useState(false);
+    const waRef = useRef(null);
 
     useEffect(() => {
         setCfg(lerCfgIntegracao(id));
@@ -151,12 +154,17 @@ export default function IntegracaoEditar() {
         setCampo(chave, lista);
     }
 
-    function salvar() {
+    async function salvar() {
         if (id === "chatgpt") {
             gravarGpt();
             return;
         }
         gravarCfgIntegracao(id, cfg);
+        if (id === "whatsapp-business") {
+            const ok = await waRef.current?.salvar();
+            setSalvo(ok !== false);
+            return;
+        }
         setSalvo(true);
     }
 
@@ -213,6 +221,31 @@ export default function IntegracaoEditar() {
     }
 
     const subs = SUB[aba] || [];
+
+    if (id === "whatsapp-business") {
+        return (
+            <div className="int-edit">
+                <nav className="dash-crumb" aria-label="Trilha">
+                    <button type="button" className="int-voltar" onClick={() => navigate(ROTAS.INTEGRACOES)}>
+                        <ChevronLeft size={16} />
+                        voltar
+                    </button>
+                    <Link to="/index">início</Link>
+                    <span>›</span>
+                    <Link to={ROTAS.INTEGRACOES}>integrações</Link>
+                    <span>›</span>
+                    <span>WhatsApp Business</span>
+                </nav>
+                <WhatsappIntegracao
+                    ref={waRef}
+                    nome={cfg.nome}
+                    onNome={(valor) => setCampo("nome", valor)}
+                    onBusy={setWaBusy}
+                    onPersistir={() => gravarCfgIntegracao(id, cfg)}
+                />
+            </div>
+        );
+    }
 
     return (
         <div className="int-edit">
@@ -800,7 +833,9 @@ export default function IntegracaoEditar() {
 
             <footer className="int-save">
                 {salvo ? <span>Configurações salvas.</span> : <span />}
-                <button type="button" className="idx-pill int-add" onClick={salvar}>salvar</button>
+                <button type="button" className="idx-pill int-add" onClick={salvar} disabled={gptBusy || waBusy}>
+                    {gptBusy || waBusy ? "salvando…" : "salvar"}
+                </button>
             </footer>
 
             {painel === "conexao" ? (

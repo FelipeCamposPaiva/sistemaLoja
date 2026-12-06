@@ -81,7 +81,7 @@ const DESTAQUES = [
         produto: "ecommerce",
         titulo: "Pedidos do e-commerce",
         texto: "Importe pedidos das lojas, responda perguntas e faça o pós-venda sem trocar de ferramenta. O canal entra no mesmo estoque e faturamento.",
-        rota: "/pedido-ecommerce",
+        rota: "/vendas#list",
         ancora: "ecom-pedidos",
         tom: "ecom"
     },
@@ -199,7 +199,7 @@ const LISTA = [
         categoria: "PEDIDOS",
         titulo: "Pedidos do e-commerce no mesmo estoque",
         texto: "Os pedidos das lojas entram no ERP para faturar, separar e expedir como qualquer venda.",
-        rota: "/pedido-ecommerce"
+        rota: "/vendas#list"
     },
     {
         id: "ecom-pos",

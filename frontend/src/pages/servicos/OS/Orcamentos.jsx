@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
     CalendarDays,
     Check,
@@ -31,6 +31,7 @@ import { baixarLayoutOrcamento, lerArquivoOrcamento, lerPlanilhaOrcamentos, mesc
 import "../../../styles/pages/orcamentos.css";
 
 const STATUS = {
+    orcamento: { label: "Orçamento", tom: "amarelo" },
     em_aberto: { label: "Em aberto", tom: "amarelo" },
     rascunho: { label: "Rascunho", tom: "cinza" },
     pendente: { label: "Pendente", tom: "ambar" },
@@ -159,14 +160,16 @@ function vazioForm() {
 }
 
 export default function Orcamentos() {
+    const [params] = useSearchParams();
     const raiz = useRef(null);
+    const propostaUrl = useRef(false);
     const planilhaRef = useRef(null);
     const [lista, setLista] = useState([]);
     const [loading, setLoading] = useState(true);
     const [aviso, setAviso] = useState("");
     const [importando, setImportando] = useState(false);
     const [importadorMassa, setImportadorMassa] = useState(false);
-    const [busca, setBusca] = useState("");
+    const [busca, setBusca] = useState(() => params.get("q") || "");
     const [aba, setAba] = useState("aberto");
     const [periodo, setPeriodo] = useState("todos");
     const [cliente, setCliente] = useState("");
@@ -184,6 +187,16 @@ export default function Orcamentos() {
     useEffect(() => {
         carregar();
     }, []);
+
+    useEffect(() => {
+        const nome = params.get("contatoNome");
+        if (!nome || propostaUrl.current) {
+            return;
+        }
+        propostaUrl.current = true;
+        setForm({ ...vazioForm(), cliente: nome, fantasia: params.get("fantasia") || "" });
+        setPainel({ modo: "novo" });
+    }, [params]);
 
     useEffect(() => {
         function fechar(ev) {

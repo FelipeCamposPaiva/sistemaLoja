@@ -50,7 +50,13 @@ export default function LojaConta() {
     const cliente = clienteLojaAtual();
     const [aba, setAba] = useState(() => (window.location.hash === "#colaborador" ? "colab" : "cliente"));
     const [modoCliente, setModoCliente] = useState("entrar");
-    const [cli, setCli] = useState({ nome: "", email: "", senha: "", telefone: "" });
+    const [cli, setCli] = useState({
+        nome: "",
+        email: "",
+        senha: "",
+        telefone: "",
+        pessoa: cfg.checkout?.quemCompra === 2 ? "pj" : "pf"
+    });
     const [colab, setColab] = useState({ usuario: "", senha: "" });
     const [verCli, setVerCli] = useState(false);
     const [verColab, setVerColab] = useState(false);
@@ -150,6 +156,18 @@ export default function LojaConta() {
                                         onChange={(e) => setCli({ ...cli, nome: e.target.value })}
                                         autoComplete="name"
                                     />
+                                </label>
+                            ) : null}
+                            {modoCliente === "cadastrar" ? (
+                                <label className="lj-portal-campo">
+                                    <select
+                                        value={cli.pessoa}
+                                        disabled={cfg.checkout?.quemCompra === 2 || cfg.checkout?.quemCompra === 3}
+                                        onChange={(e) => setCli({ ...cli, pessoa: e.target.value })}
+                                    >
+                                        {cfg.checkout?.quemCompra !== 2 ? <option value="pf">Pessoa física</option> : null}
+                                        {cfg.checkout?.quemCompra !== 3 ? <option value="pj">Pessoa jurídica</option> : null}
+                                    </select>
                                 </label>
                             ) : null}
                             <Campo

@@ -1,8 +1,39 @@
 import api, { resource } from "./api";
-import { contatoVazio, normalizarTipoPessoa } from "../constants/contatos";
-import { formatarLimite } from "../constants/mascarasContato";
+import { contatoVazio, DIA_PAGAMENTO_UTIL, ehPessoaFisica, normalizarTipoPessoa } from "../constants/contatos";
+import { normalizarRegime } from "../constants/naturezasOperacao";
+import { capitalizarNome, formatarLimite } from "../constants/mascarasContato";
 
 const clientes = resource("/clientes");
+
+function separarEnderecoLegado(contato) {
+    if (contato.numero || contato.bairro || contato.complemento) {
+        return contato;
+    }
+    const bruto = String(contato.endereco || "").trim();
+    const soNumero = bruto.match(/^n[ºo°]\s*([^,]+?)(?:,\s*(.*))?$/i);
+    if (soNumero) {
+        const resto = String(soNumero[2] || "").split(",").map((item) => item.trim()).filter(Boolean);
+        return {
+            ...contato,
+            endereco: "",
+            numero: soNumero[1].trim(),
+            complemento: resto.length > 1 ? resto.slice(0, -1).join(", ") : "",
+            bairro: resto.length ? resto[resto.length - 1] : ""
+        };
+    }
+    const partes = bruto.match(/^(.*?),\s*n[ºo°]\s*([^,]+?)(?:,\s*(.*))?$/i);
+    if (!partes) {
+        return contato;
+    }
+    const resto = String(partes[3] || "").split(",").map((item) => item.trim()).filter(Boolean);
+    return {
+        ...contato,
+        endereco: partes[1].trim(),
+        numero: partes[2].trim(),
+        complemento: resto.length > 1 ? resto.slice(0, -1).join(", ") : "",
+        bairro: resto.length ? resto[resto.length - 1] : ""
+    };
+}
 
 export function contatoDaApi(raw) {
     const base = contatoVazio();
@@ -10,7 +41,7 @@ export function contatoDaApi(raw) {
         .split(",")
         .map((item) => item.trim().toLowerCase())
         .filter(Boolean);
-    return {
+    const contato = separarEnderecoLegado({
         ...base,
         id: raw?.id,
         nome: raw?.nome || "",
@@ -35,7 +66,7 @@ export function contatoDaApi(raw) {
         inscricaoMunicipal: raw?.inscricaoMunicipal || "",
         consumidorFinal: raw?.consumidorFinal !== false && raw?.consumidorFinal !== 0,
         finalidade: raw?.finalidade || (String(raw?.contribuinte) === "1" ? "REVENDA" : "CONSUMO"),
-        regimeTributario: raw?.regimeTributario || "",
+        regimeTributario: normalizarRegime(raw?.regimeTributario),
         naturezaOperacaoId: raw?.naturezaOperacaoId || "",
         vendedor: raw?.vendedor || "",
         vendedorId: raw?.vendedorId || "",
@@ -48,7 +79,23 @@ export function contatoDaApi(raw) {
         ...dadosPessoaisDe(raw?.dadosPessoais),
         dataCadastro: raw?.dataCadastro || new Date().toISOString(),
         tinyId: raw?.tinyId || null
-    };
+    });
+    if (contato.diaPagamentoModo === DIA_PAGAMENTO_UTIL) {
+        contato.diaPagamento = DIA_PAGAMENTO_UTIL;
+    }
+    contato.nome = capitalizarNome(contato.nome);
+    contato.fantasia = capitalizarNome(contato.fantasia);
+    contato.nomePai = capitalizarNome(contato.nomePai);
+    contato.nomeMae = capitalizarNome(contato.nomeMae);
+    contato.vendedor = capitalizarNome(contato.vendedor);
+    contato.pessoasContato = (contato.pessoasContato || []).map((pessoa) => ({
+        ...pessoa,
+        nome: capitalizarNome(pessoa?.nome)
+    }));
+    if (ehPessoaFisica(contato.tipoPessoa) && !contato.rg && contato.ie) {
+        return { ...contato, rg: contato.ie, ie: "" };
+    }
+    return contato;
 }
 
 function dadosPessoaisDe(valor) {
@@ -77,7 +124,11 @@ function dadosPessoaisDe(valor) {
         bairroCobranca: "",
         numeroCobranca: "",
         complementoCobranca: "",
-        pessoasContato: []
+        pessoasContato: [],
+        condicaoCompra: "",
+        fechamentoFatura: "",
+        historicoObservacoes: [],
+        diaPagamentoModo: ""
     };
     if (!valor) {
         return vazio;
@@ -88,7 +139,8 @@ function dadosPessoaisDe(valor) {
             ...vazio,
             ...dados,
             cobrancaDif: Boolean(dados?.cobrancaDif),
-            pessoasContato: Array.isArray(dados?.pessoasContato) ? dados.pessoasContato : []
+            pessoasContato: Array.isArray(dados?.pessoasContato) ? dados.pessoasContato : [],
+            historicoObservacoes: Array.isArray(dados?.historicoObservacoes) ? dados.historicoObservacoes : []
         };
     } catch {
         return vazio;
@@ -132,13 +184,13 @@ export function contatoParaApi(contato) {
     const tiny = Number(contato.tinyId);
     return {
         id: contato.id || null,
-        nome: texto(contato.nome, 150) || "",
+        nome: texto(capitalizarNome(contato.nome), 150) || "",
         cpfCnpj: texto(contato.cpfCnpj, 20),
         telefone: texto(contato.celular || contato.telefone || contato.telefone2, 20),
         email: texto(contato.email, 150),
         endereco: contato.endereco || null,
         tipo: (contato.tipos || ["cliente"]).join(","),
-        nomeFantasia: texto(contato.fantasia, 255),
+        nomeFantasia: texto(capitalizarNome(contato.fantasia), 255),
         cidade: texto(contato.municipio, 100),
         estado: texto(contato.uf, 2),
         cep: texto(contato.cep, 10),
@@ -155,10 +207,10 @@ export function contatoParaApi(contato) {
         finalidade: texto(contato.finalidade, 20) || "CONSUMO",
         regimeTributario: texto(contato.regimeTributario, 30),
         naturezaOperacaoId: contato.naturezaOperacaoId ? Number(contato.naturezaOperacaoId) : null,
-        vendedor: texto(contato.vendedor, 150),
+        vendedor: texto(capitalizarNome(contato.vendedor), 150),
         vendedorId: contato.vendedorId ? Number(contato.vendedorId) : null,
         condicaoPagamento: texto(contato.condicaoPagamento, 80),
-        diaPagamento: diaValido(contato.diaPagamento),
+        diaPagamento: contato.diaPagamento === DIA_PAGAMENTO_UTIL ? null : diaValido(contato.diaPagamento),
         listaPreco: texto(contato.listaPreco, 80),
         fundacao: texto(contato.fundacao, 10),
         foto: contato.foto || null,
@@ -169,9 +221,9 @@ export function contatoParaApi(contato) {
             sexo: contato.sexo || "",
             nascimento: contato.nascimento || "",
             naturalidade: contato.naturalidade || "",
-            nomePai: contato.nomePai || "",
+            nomePai: capitalizarNome(contato.nomePai),
             cpfPai: contato.cpfPai || "",
-            nomeMae: contato.nomeMae || "",
+            nomeMae: capitalizarNome(contato.nomeMae),
             cpfMae: contato.cpfMae || "",
             rg: contato.rg || "",
             bairro: contato.bairro || "",
@@ -190,7 +242,15 @@ export function contatoParaApi(contato) {
             bairroCobranca: contato.bairroCobranca || "",
             numeroCobranca: contato.numeroCobranca || "",
             complementoCobranca: contato.complementoCobranca || "",
-            pessoasContato: Array.isArray(contato.pessoasContato) ? contato.pessoasContato : []
+            pessoasContato: (Array.isArray(contato.pessoasContato) ? contato.pessoasContato : []).map((pessoa) => ({
+                ...pessoa,
+                nome: capitalizarNome(pessoa?.nome)
+            })),
+            condicaoCompra: contato.condicaoCompra || "",
+            fechamentoFatura: contato.fechamentoFatura || "",
+            historicoObservacoes: Array.isArray(contato.historicoObservacoes) ? contato.historicoObservacoes : [],
+            diaPagamentoModo: contato.diaPagamento === DIA_PAGAMENTO_UTIL ? DIA_PAGAMENTO_UTIL : "",
+            statusCrm: contato.statusCrm || "Cliente"
         })
     };
 }
@@ -209,6 +269,26 @@ export async function buscarCliente(id) {
     return contatoDaApi(await clientes.get(id));
 }
 
+const consultaSilenciosa = { aviso: false, headers: { "X-Silencioso": "1" } };
+
+function sessaoRecusada(erro) {
+    const status = erro?.response?.status;
+    return status === 401 || status === 403;
+}
+
+export async function buscarClientePorChave(chave) {
+    const texto = String(chave || "").trim();
+    try {
+        return contatoDaApi(await clientes.get(texto, consultaSilenciosa));
+    } catch (erro) {
+        if (sessaoRecusada(erro)) {
+            throw erro;
+        }
+        const { data } = await api.get(`/clientes/por-tiny/${encodeURIComponent(texto)}`, consultaSilenciosa);
+        return contatoDaApi(data);
+    }
+}
+
 export async function salvarCliente(contato) {
     return contatoDaApi(await clientes.create(contatoParaApi(contato)));
 }
@@ -221,13 +301,47 @@ export async function excluirCliente(id) {
     await clientes.remove(id);
 }
 
+function dataLocal(iso) {
+    const data = new Date(iso);
+    if (!iso || Number.isNaN(data.getTime())) {
+        return null;
+    }
+    const p = (n) => String(n).padStart(2, "0");
+    return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}T${p(data.getHours())}:${p(data.getMinutes())}:${p(data.getSeconds())}`;
+}
+
+export async function unificarClientes(principalId, ids, contato) {
+    if (contato) {
+        const corpo = contatoParaApi({ ...contato, id: principalId });
+        const quando = dataLocal(contato.dataCadastro);
+        if (quando) {
+            corpo.dataCadastro = quando;
+        }
+        await api.put(`/clientes/${principalId}`, corpo);
+    }
+    await api.post("/clientes/unificar", { principalId, ids });
+}
+
+function falhasImportacao(dados) {
+    if (!Array.isArray(dados?.falhas)) {
+        return [];
+    }
+    return dados.falhas.map((falha) => ({
+        nome: String(falha?.nome || ""),
+        documento: String(falha?.documento || ""),
+        tinyId: falha?.tinyId == null ? "" : String(falha.tinyId),
+        motivo: String(falha?.motivo || "Não foi possível gravar este contato.")
+    }));
+}
+
 function resumoImportacao(corpo, total) {
     const dados = corpo?.data && typeof corpo.data === "object" && "novos" in corpo.data ? corpo.data : corpo;
     return {
         novos: Number(dados?.novos || 0),
         atualizados: Number(dados?.atualizados || 0),
         total: Number(dados?.total ?? total),
-        erros: Number(dados?.erros || 0)
+        erros: Number(dados?.erros || 0),
+        falhas: falhasImportacao(dados)
     };
 }
 
@@ -246,6 +360,7 @@ async function enviarLote(payload) {
         let novos = 0;
         let atualizados = 0;
         let erros = 0;
+        const falhas = [];
         for (const item of payload) {
             const existe = atuais.find((c) =>
                 (item.tinyId && Number(c.tinyId) === Number(item.tinyId))
@@ -261,20 +376,29 @@ async function enviarLote(payload) {
                     atuais.push(criado);
                     novos++;
                 }
-            } catch {
+            } catch (falha) {
                 erros++;
+                if (falhas.length < 40) {
+                    const dados = falha?.response?.data;
+                    falhas.push({
+                        nome: item.nome || "",
+                        documento: item.cpfCnpj || "",
+                        tinyId: item.tinyId ? String(item.tinyId) : "",
+                        motivo: dados?.mensagem || dados?.message || "Não foi possível gravar este contato."
+                    });
+                }
             }
         }
-        return { novos, atualizados, total: novos + atualizados, erros };
+        return { novos, atualizados, total: novos + atualizados, erros, falhas };
     }
 }
 
 export async function importarClientesLote(lista, onProgress) {
     const payload = (Array.isArray(lista) ? lista : []).map(contatoParaApi).filter((c) => c.nome);
     if (!payload.length) {
-        return { novos: 0, atualizados: 0, total: 0, erros: 0 };
+        return { novos: 0, atualizados: 0, total: 0, erros: 0, falhas: [] };
     }
-    const totais = { novos: 0, atualizados: 0, total: 0, erros: 0 };
+    const totais = { novos: 0, atualizados: 0, total: 0, erros: 0, falhas: [] };
     const partes = [];
     for (let i = 0; i < payload.length; i += TAMANHO_LOTE) {
         partes.push(payload.slice(i, i + TAMANHO_LOTE));
@@ -285,6 +409,11 @@ export async function importarClientesLote(lista, onProgress) {
         totais.atualizados += resumo.atualizados;
         totais.total += resumo.total;
         totais.erros += resumo.erros;
+        (resumo.falhas || []).forEach((falha) => {
+            if (totais.falhas.length < 40) {
+                totais.falhas.push(falha);
+            }
+        });
         onProgress?.({
             parte: i + 1,
             partes: partes.length,

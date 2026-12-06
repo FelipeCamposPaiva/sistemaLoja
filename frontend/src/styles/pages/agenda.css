@@ -258,6 +258,35 @@
 .st-finalizado { background: #86efac; }
 .st-atrasado { background: #fdba74; }
 .st-cancelado { background: #fca5a5; }
+.st-pagar { background: #fecdd3; }
+.st-os { background: #bfdbfe; }
+.st-niver { background: #fde68a; }
+
+.agenda-fontes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.agenda-fontes button,
+.agenda-mais {
+    border: 0;
+    background: transparent;
+    color: #db2777;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.agenda-mais {
+    font-size: 11px;
+    text-align: left;
+}
 
 .agenda-drawer {
     width: 360px;

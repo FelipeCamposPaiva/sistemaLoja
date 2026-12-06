@@ -1,4 +1,5 @@
 import { calcularComissoes } from "./vendaVendedores";
+import { dadosForamApagados } from "./dadosApagados";
 
 export const MES_ATUAL = "2026-09";
 
@@ -144,13 +145,16 @@ export function rotuloPeriodo(competencia, de, ate) {
 }
 
 export function lancamentosDoMes(funcId, competencia) {
-    if (competencia !== MES_ATUAL) {
+    if (dadosForamApagados() || competencia !== MES_ATUAL) {
         return [];
     }
     return COMISSOES_MES[funcId] || [];
 }
 
 export function pendentesDe(funcId, extras) {
+    if (dadosForamApagados()) {
+        return [];
+    }
     return (PENDENTES[funcId] || []).filter((p) => !extras.pendentesRemovidos.includes(p.id));
 }
 

@@ -8,6 +8,7 @@ import {
 
 import { clearAuthorization, setAuthorization } from "../services/api";
 import { loginApi, verificar2faApi } from "../services/auth.service";
+import { puxarEspelhoBanco } from "../services/espelhoBanco";
 
 const SESSAO_EXPLICITA_KEY = "erp-sessao-ok";
 
@@ -135,6 +136,7 @@ export function AuthProvider({ children }) {
         persistirSessao(tokenRecebido, dadosUsuario);
         setToken(tokenRecebido);
         setUsuario(dadosUsuario);
+        puxarEspelhoBanco();
     }, []);
 
     const login = useCallback(async (usuarioLogin, senha) => {

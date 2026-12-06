@@ -1,8 +1,9 @@
 import { lerContatos } from "./contatos";
+import { sementeBloqueada } from "./dadosApagados";
 import { gravarMinhasIntegracoes, lerMinhasIntegracoes } from "./integracoes";
 
 export const WABA_KEY = "erp-waba-v2";
-export const INBOX_KEY = "erp-crm-inbox-v2";
+export const INBOX_KEY = "erp-crm-inbox-v3";
 export const ASSUNTOS_KEY = "erp-crm-assuntos-v1";
 
 export const ATENDENTE_CRM = {
@@ -14,7 +15,7 @@ export const ATENDENTE_CRM = {
 };
 
 export const STATUS_CONVERSA = [
-    { id: "todas", label: "Todos" },
+    { id: "todas", label: "Todas" },
     { id: "aberta", label: "Abertas" },
     { id: "atendimento", label: "Em atendimento" },
     { id: "resolvida", label: "Resolvidas" }
@@ -115,17 +116,14 @@ export function gravarContaWaba(conta) {
 }
 
 export function marcarIntegracaoWhatsapp(ativa) {
-    const minhas = lerMinhasIntegracoes();
-    const existe = minhas.some((item) => item.id === "whatsapp-business");
-    if (ativa && !existe) {
-        gravarMinhasIntegracoes([...minhas, { id: "whatsapp-business", ativa: true }]);
+    if (!ativa) {
         return;
     }
-    if (existe) {
-        gravarMinhasIntegracoes(
-            minhas.map((item) => (item.id === "whatsapp-business" ? { ...item, ativa } : item))
-        );
+    const minhas = lerMinhasIntegracoes();
+    if (minhas.some((item) => item.id === "whatsapp-business")) {
+        return;
     }
+    gravarMinhasIntegracoes([...minhas, { id: "whatsapp-business", ativa: true }]);
 }
 
 export function novoId(prefixo) {
@@ -134,6 +132,12 @@ export function novoId(prefixo) {
 
 function isoHoras(h) {
     return new Date(Date.now() - h * 3600 * 1000).toISOString();
+}
+
+function hojeAs(h, m, s = 0) {
+    const d = new Date();
+    d.setHours(h, m, s, 0);
+    return d.toISOString();
 }
 
 function iniciaisDe(nome) {
@@ -174,8 +178,8 @@ export const INBOX_PADRAO = [
         cidade: "Volta Redonda - RJ",
         tags: ["Cliente", "E-commerce", "Orçamento"],
         status: "aberta",
-        naoLidas: 1,
-        digitando: true,
+        naoLidas: 0,
+        digitando: false,
         pedidos: [
             { id: "4921", titulo: "Orçamento personalizados", valor: "186,00" },
             { id: "4888", titulo: "Cartão de visita 500un", valor: "95,00" },
@@ -183,9 +187,12 @@ export const INBOX_PADRAO = [
         ],
         observacao: "Cliente de teste do e-commerce. Prefere atendimento por WhatsApp.",
         mensagens: [
-            { id: "m-t1", de: "cliente", texto: "Olá! Segue o orçamento da Tem de Tudo. Qualquer ajuste me avise por aqui.", em: isoHoras(0.8) },
-            { id: "m-t2", de: "loja", texto: "Olá! Já vou conferir e te retorno em instantes.", em: isoHoras(0.7) },
-            { id: "m-t3", de: "cliente", texto: "Perfeito! Obrigado!", em: isoHoras(0.6) }
+            { id: "m-t1", de: "cliente", texto: "Olá! Segue o orçamento da Tem de Tudo. Qualquer ajuste me avise por aqui.", em: hojeAs(1, 20) },
+            { id: "m-t2", de: "loja", texto: "Olá! Já vou conferir e te retorno em instantes.", em: hojeAs(1, 33) },
+            { id: "m-t3", de: "cliente", texto: "Perfeito! Obrigado!", em: hojeAs(1, 27) },
+            { id: "m-t4", de: "loja", texto: "Claro! Me conta o que você precisa que eu te ajudo por aqui.", em: hojeAs(2, 36) },
+            { id: "m-t5", de: "loja", texto: "Olá! Segue o orçamento da Tem de Tudo. Qualquer ajuste me avise por aqui.", em: hojeAs(5, 0) },
+            { id: "m-t6", de: "loja", texto: "Olá! Segue o orçamento da Tem de Tudo. Qualquer ajuste me avise por aqui.", em: hojeAs(19, 20) }
         ]
     }),
     conversa({
@@ -200,7 +207,7 @@ export const INBOX_PADRAO = [
         naoLidas: 2,
         mensagens: [
             { id: "m-j1", de: "cliente", texto: "O folder da farmácia ficou ótimo, obrigado!", em: isoHoras(8) },
-            { id: "m-j2", de: "loja", texto: "Pedido despachado! Qualquer dúvida de prazo ou acabamento, é só responder esta conversa.", em: isoHoras(5.2) }
+            { id: "m-j2", de: "loja", texto: "Pedido despachado! Qualquer dúvida de prazo ou acabamento, é só responder esta conversa.", em: hojeAs(14, 5, 40) }
         ]
     }),
     conversa({
@@ -214,7 +221,7 @@ export const INBOX_PADRAO = [
         status: "aberta",
         mensagens: [
             { id: "m-e1", de: "loja", texto: "Segue o orçamento dos 1000 cartões 4x4 com verniz local: R$ 190,00.", em: isoHoras(10) },
-            { id: "m-e2", de: "cliente", texto: "Qual o prazo de entrega?", em: isoHoras(7.8) }
+            { id: "m-e2", de: "cliente", texto: "Qual o prazo de entrega?", em: hojeAs(14, 5, 20) }
         ]
     }),
     conversa({
@@ -226,7 +233,7 @@ export const INBOX_PADRAO = [
         tags: ["Cliente"],
         status: "atendimento",
         mensagens: [
-            { id: "m-f1", de: "loja", texto: "Seu material está pronto para retirada na loja Tem de Tudo. Horário: 9h às 18h.", em: isoHoras(17) }
+            { id: "m-f1", de: "loja", texto: "Seu material está pronto para retirada na loja Tem de Tudo. Horário: 9h às 18h.", em: hojeAs(14, 5, 10) }
         ]
     }),
     conversa({
@@ -240,7 +247,7 @@ export const INBOX_PADRAO = [
         mensagens: [
             { id: "m1", de: "cliente", texto: "Bom dia! O banner 3x1,20 já saiu da produção?", em: isoHoras(22) },
             { id: "m2", de: "loja", texto: "Bom dia! Está no acabamento com ilhós. Previsão de retirada hoje à tarde.", em: isoHoras(21) },
-            { id: "m3", de: "cliente", texto: "bb", em: isoHoras(20.5) }
+            { id: "m3", de: "cliente", texto: "bb", em: hojeAs(14, 5, 5) }
         ]
     }),
     conversa({
@@ -252,8 +259,9 @@ export const INBOX_PADRAO = [
         tags: ["Cliente", "Convite"],
         status: "atendimento",
         mensagens: [
+            { id: "m5", de: "loja", texto: "Fazemos sim! Me conta a quantidade e o papel.", em: hojeAs(13, 50) },
             { id: "m6", de: "cliente", texto: "Vocês fazem convite de 15 anos com impressão digital?", em: isoHoras(28) },
-            { id: "m7", de: "cliente", texto: "Preciso 80 unidades, papel couchê.", em: isoHoras(26) }
+            { id: "m7", de: "cliente", texto: "Preciso 80 unidades, papel couchê.", em: hojeAs(14, 4, 50) }
         ]
     }),
     conversa({
@@ -266,7 +274,7 @@ export const INBOX_PADRAO = [
         status: "resolvida",
         mensagens: [
             { id: "m-l1", de: "cliente", texto: "Vocês fazem personalizados de aniversário?", em: isoHoras(30) },
-            { id: "m-l2", de: "loja", texto: "Fazemos sim! Caneca, camiseta e convite.", em: isoHoras(29) }
+            { id: "m-l2", de: "loja", texto: "Fazemos sim! Caneca, camiseta e convite.", em: hojeAs(13, 8) }
         ]
     }),
     conversa({
@@ -279,7 +287,7 @@ export const INBOX_PADRAO = [
         status: "resolvida",
         mensagens: [
             { id: "m-r1", de: "cliente", texto: "Tem este caderno em outras cores?", em: isoHoras(32) },
-            { id: "m-r2", de: "loja", texto: "Temos rosa, azul e verde. Quer que eu separe?", em: isoHoras(31) }
+            { id: "m-r2", de: "loja", texto: "Temos rosa, azul e verde. Quer que eu separe?", em: hojeAs(12, 10) }
         ]
     }),
     conversa({
@@ -291,7 +299,8 @@ export const INBOX_PADRAO = [
         tags: ["E-commerce"],
         status: "aberta",
         mensagens: [
-            { id: "m-a1", de: "cliente", texto: "O kit festa chega até sábado?", em: isoHoras(3) }
+            { id: "m-a0", de: "loja", texto: "Oi Ana! Já vou ver o prazo do kit festa.", em: hojeAs(13, 50) },
+            { id: "m-a1", de: "cliente", texto: "O kit festa chega até sábado?", em: hojeAs(14, 5, 50) }
         ]
     }),
     conversa({
@@ -303,7 +312,8 @@ export const INBOX_PADRAO = [
         tags: ["Escola"],
         status: "aberta",
         mensagens: [
-            { id: "m-s1", de: "cliente", texto: "Preciso de 200 crachás para os professores.", em: isoHoras(6) }
+            { id: "m-s0", de: "loja", texto: "Olá! Posso montar o orçamento dos crachás.", em: hojeAs(13, 40) },
+            { id: "m-s1", de: "cliente", texto: "Preciso de 200 crachás para os professores.", em: hojeAs(14, 5, 30) }
         ]
     }),
     conversa({
@@ -315,7 +325,7 @@ export const INBOX_PADRAO = [
         tags: ["Cliente"],
         status: "resolvida",
         mensagens: [
-            { id: "m-b1", de: "loja", texto: "Faixa da promoção entregue. Qualquer ajuste nos chama.", em: isoHoras(40) }
+            { id: "m-b1", de: "loja", texto: "Faixa da promoção entregue. Qualquer ajuste nos chama.", em: hojeAs(11, 40) }
         ]
     }),
     conversa({
@@ -327,7 +337,8 @@ export const INBOX_PADRAO = [
         tags: ["Cliente"],
         status: "resolvida",
         mensagens: [
-            { id: "m-c1", de: "cliente", texto: "Obrigada pelas canecas, ficaram lindas!", em: isoHoras(48) }
+            { id: "m-c0", de: "loja", texto: "Que bom que gostou, Carla! Qualquer coisa é só chamar.", em: hojeAs(10, 40) },
+            { id: "m-c1", de: "cliente", texto: "Obrigada pelas canecas, ficaram lindas!", em: hojeAs(11, 0) }
         ]
     }),
     conversa({
@@ -339,6 +350,7 @@ export const INBOX_PADRAO = [
         status: "aberta",
         naoLidas: 1,
         mensagens: [
+            { id: "m-i0", de: "loja", texto: "Fazemos sim, com a foto que você enviar.", em: isoHoras(2.2) },
             { id: "m-i1", de: "cliente", texto: "Vi o story das canecas! Fazem com foto?", em: isoHoras(2) }
         ]
     }),
@@ -350,7 +362,20 @@ export const INBOX_PADRAO = [
         telefone: "(24) 3340-0001",
         status: "aberta",
         mensagens: [
+            { id: "m-fb0", de: "loja", texto: "Claro! Me passa a medida do banner.", em: isoHoras(9.2) },
             { id: "m-fb1", de: "cliente", texto: "Queria um banner para o arraial.", em: isoHoras(9) }
+        ]
+    }),
+    conversa({
+        id: "cv-ig-2",
+        canal: "instagram",
+        nome: "Ateliê Rosa",
+        iniciais: "AR",
+        telefone: "(24) 98800-3344",
+        status: "aberta",
+        naoLidas: 1,
+        mensagens: [
+            { id: "m-i2", de: "cliente", texto: "Vocês entregam em Volta Redonda?", em: isoHoras(4) }
         ]
     })
 ];
@@ -389,6 +414,9 @@ export const ASSUNTOS_PADRAO = [
 ];
 
 export function lerInbox() {
+    if (sementeBloqueada(INBOX_KEY)) {
+        return [];
+    }
     try {
         const bruto = JSON.parse(localStorage.getItem(INBOX_KEY) || "null");
         if (Array.isArray(bruto) && bruto.length) {
@@ -397,14 +425,67 @@ export function lerInbox() {
     } catch {
         /* ignore */
     }
-    return INBOX_PADRAO.map((item) => ({ ...item, mensagens: [...item.mensagens] }));
+    const seed = INBOX_PADRAO.map((item) => ({ ...item, mensagens: [...item.mensagens] }));
+    gravarInbox(seed);
+    return seed;
+}
+
+function fotoGravavel(valor) {
+    const texto = String(valor || "");
+    if (!texto || texto.startsWith("data:") || texto.length > 300) {
+        return "";
+    }
+    return texto;
+}
+
+function conversaLeve(item) {
+    const mensagens = Array.isArray(item?.mensagens) ? item.mensagens.slice(-80) : [];
+    return {
+        ...item,
+        mensagens: mensagens.map((msg) => {
+            const foto = fotoGravavel(msg?.autorFoto);
+            if (foto === (msg?.autorFoto || "")) {
+                return msg;
+            }
+            const copia = { ...msg };
+            if (foto) {
+                copia.autorFoto = foto;
+            } else {
+                delete copia.autorFoto;
+            }
+            return copia;
+        })
+    };
+}
+
+function estourouCota(erro) {
+    return erro?.name === "QuotaExceededError" || erro?.code === 22 || erro?.code === 1014;
 }
 
 export function gravarInbox(lista) {
-    localStorage.setItem(INBOX_KEY, JSON.stringify(lista));
+    const leve = (Array.isArray(lista) ? lista : []).map(conversaLeve);
+    const texto = JSON.stringify(leve);
+    try {
+        localStorage.setItem(INBOX_KEY, texto);
+        return;
+    } catch (erro) {
+        if (!estourouCota(erro)) {
+            return;
+        }
+    }
+    try {
+        localStorage.removeItem("erp-pedidos-venda-v1");
+        localStorage.removeItem(INBOX_KEY);
+        localStorage.setItem(INBOX_KEY, texto);
+    } catch {
+        /* a tela continua com as conversas que já estão na memória */
+    }
 }
 
 export function lerAssuntos() {
+    if (sementeBloqueada(ASSUNTOS_KEY)) {
+        return [];
+    }
     try {
         const bruto = JSON.parse(localStorage.getItem(ASSUNTOS_KEY) || "null");
         if (Array.isArray(bruto) && bruto.length) {
@@ -413,7 +494,9 @@ export function lerAssuntos() {
     } catch {
         /* ignore */
     }
-    return ASSUNTOS_PADRAO.map((item) => ({ ...item }));
+    const seed = ASSUNTOS_PADRAO.map((item) => ({ ...item }));
+    gravarAssuntos(seed);
+    return seed;
 }
 
 export function gravarAssuntos(lista) {

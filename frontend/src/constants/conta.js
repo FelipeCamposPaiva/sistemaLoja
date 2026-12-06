@@ -17,6 +17,27 @@ export const CARGOS_CONTA = [
     "Vendedor"
 ];
 
+export const SETORES_CONTA = [
+    "Financeiro",
+    "Vendas",
+    "Loja",
+    "E-commerce",
+    "Gráfica",
+    "Produção",
+    "Administração"
+];
+
+export function rotuloSetor(setor) {
+    const nome = String(setor || "").trim();
+    if (!nome) {
+        return "";
+    }
+    if (/^setor\b/i.test(nome)) {
+        return nome;
+    }
+    return `Setor do ${nome}`;
+}
+
 export const EMPRESA_CONTA = {
     razao: "Tem de Tudo Papelaria, Presentes e Personalizados LTDA",
     cnpj: "40.424.076/0001-69",
@@ -58,6 +79,7 @@ function padrao(usuario) {
         telefone: "",
         empresa: "Tem de Tudo — Água Limpa",
         cargo: usuario?.perfil || "ADMIN",
+        setor: "",
         foto: "",
         ativo: true,
         doisFatores: false,
@@ -80,7 +102,8 @@ export function lerConta(usuario) {
             ...bruto,
             nome: bruto.nome || usuario?.nome || base.nome,
             email: bruto.email || usuario?.email || base.email,
-            cargo: bruto.cargo || usuario?.perfil || base.cargo
+            cargo: bruto.cargo || usuario?.perfil || base.cargo,
+            setor: bruto.setor || base.setor
         };
     } catch {
         return base;

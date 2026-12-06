@@ -1,0 +1,65 @@
+.lj-insta-user {
+    display: inline-flex;
+    margin-top: 8px;
+    color: var(--lj-menu-txt, #8632c1);
+    font-weight: 700;
+}
+
+.lj-insta-perfil {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.lj-insta-perfil img,
+.lj-insta-perfil > svg {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.lj-insta-perfil div {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.lj-insta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lj-insta-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f6f6f6;
+}
+
+.lj-insta.is-rodape {
+    margin: 8px 0 12px;
+    text-align: left;
+}
+
+.lj-insta.is-rodape .lj-insta-grid {
+    grid-template-columns: repeat(4, 56px);
+}
+
+.lj-fb {
+    margin: 8px 0 12px;
+    min-height: 70px;
+}
+
+@media (max-width: 720px) {
+    .lj-insta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

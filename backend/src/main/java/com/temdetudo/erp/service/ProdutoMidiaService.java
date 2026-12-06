@@ -162,6 +162,7 @@ public class ProdutoMidiaService {
             mapa.put("fotosEnviadas", anuncio.getFotosEnviadas());
             mapa.put("videoRemoto", anuncio.getVideoRemoto());
             mapa.put("mensagem", anuncio.getMensagem());
+            mapa.put("atualizadoEm", anuncio.getAtualizadoEm());
             pubs.add(mapa);
         }
         Map<String, Object> midia = new LinkedHashMap<>();

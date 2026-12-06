@@ -21,6 +21,7 @@ const FILTROS = [
     { id: "todas", nome: "todas as integrações" },
     { id: "marketplaces", nome: "marketplaces e hubs" },
     { id: "ecommerce", nome: "plataformas de e-commerce" },
+    { id: "atendimento", nome: "canais de atendimento" },
     { id: "outras", nome: "outras integrações" }
 ];
 
@@ -34,6 +35,11 @@ const GRUPOS = [
         id: "ecommerce",
         titulo: "Plataformas de e-commerce",
         desc: "Sistemas que permitem a criação, publicação e gerenciamento de lojas virtuais. As plataformas de e-commerce disponibilizam a vitrine online para a divulgação dos produtos oferecidos por empresas dos mais variados segmentos."
+    },
+    {
+        id: "atendimento",
+        titulo: "Canais de atendimento",
+        desc: "WhatsApp, Instagram, Facebook, Telegram, e-mail, chat do site, telefone, Messenger e SMS usados no CRM."
     },
     {
         id: "outras",

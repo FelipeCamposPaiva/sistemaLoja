@@ -1,0 +1,217 @@
+.nfc-page {
+    padding-bottom: 28px;
+}
+
+.nfc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.nfc-head h1 {
+    margin: 6px 0 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nfc-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.nfc-texto {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    padding: 8px 6px;
+}
+
+.nfc-texto:hover {
+    color: var(--accent);
+}
+
+.nfc-busca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 12px;
+}
+
+.nfc-busca input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    padding: 9px 0;
+    outline: none;
+}
+
+.nfc-busca svg {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.nfc-page .fer-filtros {
+    margin-bottom: 6px;
+}
+
+.nfc-page .nfe-tag {
+    background: #1f2937;
+    color: #fff;
+}
+
+.nfc-tabs {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid var(--line);
+    margin: 6px 0 0;
+}
+
+.nfc-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 0 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.nfc-tabs button em {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nfc-tabs button.is-active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+.nfc-tabs button.is-active em {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.nfc-table {
+    margin-top: 4px;
+}
+
+.nfc-table th button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.nfc-num {
+    border: 0;
+    background: transparent;
+    color: #7dd3fc;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nfc-num:hover {
+    color: var(--accent);
+}
+
+.nfc-cli {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nfc-cli a {
+    color: var(--muted);
+    display: inline-flex;
+}
+
+.nfc-ints {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.nfc-erro {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.nfc-sinal {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.nfc-sinal.is-amarelo { background: #eab308; }
+.nfc-sinal.is-rosa { background: #f43f5e; }
+.nfc-sinal.is-verde { background: #22c55e; }
+
+.nfc-drawer label {
+    margin-bottom: 12px;
+}
+
+.nfc-drawer select,
+.nfc-drawer textarea {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+.nfc-sit {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    background: #2a2a30;
+}
+
+.nfc-sit.is-pendente { color: #fbbf24; }
+.nfc-sit.is-emitida { color: #4ade80; }
+.nfc-sit.is-cancelada { color: #f87171; }

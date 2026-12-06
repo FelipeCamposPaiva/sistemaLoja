@@ -4,14 +4,29 @@ import { Calendar, Clock, Lightbulb, ShoppingBag, ShoppingCart, Wallet } from "l
 
 import { formatarLimite } from "../../constants/mascarasContato";
 import ROTAS from "../../constants/rotas";
-import { listarContasReceber } from "../../services/contaReceber.service";
-import { listarPedidosVenda } from "../../services/pedidoVenda.service";
+import { listarContasDoContato } from "../../services/contaReceber.service";
+import { listarPedidosDoContato } from "../../services/pedidoVenda.service";
 
 const PERIODOS = [
-    { id: 3, nome: "Últimos 3 meses" },
-    { id: 6, nome: "Últimos 6 meses" },
-    { id: 12, nome: "Últimos 12 meses" }
+    { id: "30", nome: "Últimos 30 dias" },
+    { id: "3", nome: "Últimos 3 meses" },
+    { id: "6", nome: "Últimos 6 meses" },
+    { id: "12", nome: "Últimos 12 meses" },
+    { id: "mes", nome: "Este mês" },
+    { id: "ano", nome: "Este ano" },
+    { id: "tudo", nome: "Todo o período" },
+    { id: "personalizado", nome: "Personalizar período" }
 ];
+
+function periodoPadrao() {
+    return { modo: "12", de: "", ate: "" };
+}
+
+function isoDia(data) {
+    const mes = String(data.getMonth() + 1).padStart(2, "0");
+    const dia = String(data.getDate()).padStart(2, "0");
+    return `${data.getFullYear()}-${mes}-${dia}`;
+}
 
 const FECHADOS = new Set(["CANCELADO", "ENTREGUE", "CONCLUIDO", "FATURADO", "ENVIADO"]);
 
@@ -38,6 +53,57 @@ function dataCurta(data) {
     return data.toLocaleDateString("pt-BR");
 }
 
+function dataHora(data) {
+    if (!data) {
+        return "—";
+    }
+    const hora = data.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return `${data.toLocaleDateString("pt-BR")} ${hora}`;
+}
+
+function normalizarNome(valor) {
+    return String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function nomeCitado(descricao) {
+    const primeiro = String(descricao || "").trim().split(/\s+[—–]\s+/)[0].trim();
+    if (!primeiro || primeiro.length < 3 || (primeiro.match(/\d/g) || []).length > 2) {
+        return "";
+    }
+    return primeiro;
+}
+
+function contaDesteContato(conta, id, nome) {
+    const citado = normalizarNome(nomeCitado(conta?.descricao));
+    const alvo = normalizarNome(nome);
+    if (citado && alvo) {
+        return citado === alvo;
+    }
+    return String(conta?.clienteId || conta?.cliente_id || "") === String(id || "");
+}
+
+function partesConta(descricao) {
+    const partes = String(descricao || "").split(/\s+[—–]\s+/).map((parte) => parte.trim()).filter(Boolean);
+    const documento = partes.length >= 2 && /^[\d./-]+$/.test(partes[1]) ? partes[1] : "";
+    const historico = partes.length >= 3 ? partes.slice(2).join(" — ") : "";
+    const venda = (historico.match(/pedido de venda n[ºo°.]?\s*(\d+)/i) || [])[1] || "";
+    const parcela = historico.match(/parcela\s+(\d+)\s*\/\s*(\d+)/i);
+    let texto = "Conta a receber";
+    if (parcela) {
+        texto = `Parcela ${parcela[1]}/${parcela[2]}`;
+    } else if (/pedido de venda/i.test(historico)) {
+        texto = "Recebimento do pedido";
+    } else if (historico) {
+        texto = historico;
+    }
+    return { documento, venda, descricao: texto };
+}
+
 function haDias(data) {
     if (!data) {
         return "";
@@ -61,14 +127,147 @@ function inicioMes(data) {
     return new Date(data.getFullYear(), data.getMonth(), 1);
 }
 
-function dentroDe(data, meses) {
+function intervaloDe(periodo) {
+    const hoje = new Date();
+    hoje.setHours(23, 59, 59, 999);
+    const inicio = new Date();
+    inicio.setHours(0, 0, 0, 0);
+    if (periodo.modo === "personalizado") {
+        return {
+            de: periodo.de ? new Date(`${periodo.de}T00:00:00`) : null,
+            ate: periodo.ate ? new Date(`${periodo.ate}T23:59:59`) : null
+        };
+    }
+    if (periodo.modo === "tudo") {
+        return { de: null, ate: null };
+    }
+    if (periodo.modo === "mes") {
+        return { de: new Date(inicio.getFullYear(), inicio.getMonth(), 1), ate: hoje };
+    }
+    if (periodo.modo === "ano") {
+        return { de: new Date(inicio.getFullYear(), 0, 1), ate: hoje };
+    }
+    if (periodo.modo === "30") {
+        const de = new Date(inicio);
+        de.setDate(de.getDate() - 29);
+        return { de, ate: hoje };
+    }
+    const meses = Number(periodo.modo) || 12;
+    return {
+        de: new Date(inicio.getFullYear(), inicio.getMonth() - (meses - 1), 1),
+        ate: hoje
+    };
+}
+
+function dentroDe(data, faixa) {
     if (!data) {
         return false;
     }
-    const limite = new Date();
-    limite.setMonth(limite.getMonth() - meses);
-    limite.setHours(0, 0, 0, 0);
-    return data >= limite;
+    if (faixa.de && data < faixa.de) {
+        return false;
+    }
+    if (faixa.ate && data > faixa.ate) {
+        return false;
+    }
+    return true;
+}
+
+function mesesDaFaixa(faixa, datas) {
+    let de = faixa.de ? inicioMes(faixa.de) : null;
+    let ate = faixa.ate ? inicioMes(faixa.ate) : inicioMes(new Date());
+    if (!de) {
+        const antigos = datas.filter(Boolean).sort((a, b) => a - b);
+        de = antigos.length ? inicioMes(antigos[0]) : new Date(ate.getFullYear(), ate.getMonth() - 11, 1);
+    }
+    if (de > ate) {
+        const troca = de;
+        de = ate;
+        ate = troca;
+    }
+    const meses = [];
+    const cursor = new Date(de);
+    while (cursor <= ate && meses.length < 36) {
+        meses.push(new Date(cursor));
+        cursor.setMonth(cursor.getMonth() + 1);
+    }
+    return meses;
+}
+
+function rotuloPeriodo(prefixo, periodo) {
+    if (periodo.modo === "personalizado") {
+        const de = dataCurta(periodo.de ? new Date(`${periodo.de}T12:00:00`) : null);
+        const ate = dataCurta(periodo.ate ? new Date(`${periodo.ate}T12:00:00`) : null);
+        if (periodo.de && periodo.ate) {
+            return `${prefixo} de ${de} a ${ate}`;
+        }
+        if (periodo.de) {
+            return `${prefixo} a partir de ${de}`;
+        }
+        if (periodo.ate) {
+            return `${prefixo} até ${ate}`;
+        }
+        return `${prefixo} no período`;
+    }
+    const item = PERIODOS.find((opcao) => opcao.id === periodo.modo);
+    if (periodo.modo === "tudo") {
+        return `${prefixo} em todo o período`;
+    }
+    if (periodo.modo === "mes") {
+        return `${prefixo} deste mês`;
+    }
+    if (periodo.modo === "ano") {
+        return `${prefixo} deste ano`;
+    }
+    if (periodo.modo === "30") {
+        return `${prefixo} nos últimos 30 dias`;
+    }
+    return `${prefixo} nos últimos ${item?.id || 12} meses`;
+}
+
+function SeletorPeriodo({ periodo, onChange }) {
+    function mudarModo(modo) {
+        if (modo !== "personalizado") {
+            onChange({ ...periodo, modo });
+            return;
+        }
+        const hoje = new Date();
+        const inicio = new Date(hoje.getFullYear(), hoje.getMonth() - 11, 1);
+        onChange({
+            modo,
+            de: periodo.de || isoDia(inicio),
+            ate: periodo.ate || isoDia(hoje)
+        });
+    }
+
+    return (
+        <div className="nct-fin-periodo">
+            <select value={periodo.modo} onChange={(e) => mudarModo(e.target.value)}>
+                {PERIODOS.map((item) => <option key={item.id} value={item.id}>{item.nome}</option>)}
+            </select>
+            {periodo.modo === "personalizado" ? (
+                <>
+                    <label>
+                        De
+                        <input
+                            type="date"
+                            value={periodo.de}
+                            max={periodo.ate || undefined}
+                            onChange={(e) => onChange({ ...periodo, de: e.target.value })}
+                        />
+                    </label>
+                    <label>
+                        Até
+                        <input
+                            type="date"
+                            value={periodo.ate}
+                            min={periodo.de || undefined}
+                            onChange={(e) => onChange({ ...periodo, ate: e.target.value })}
+                        />
+                    </label>
+                </>
+            ) : null}
+        </div>
+    );
 }
 
 function statusConta(conta) {
@@ -95,8 +294,8 @@ function valorConta(conta) {
 export default function PainelFinanceiroContato({ contatoId, nome, limite, onLimite }) {
     const [pedidos, setPedidos] = useState([]);
     const [contas, setContas] = useState([]);
-    const [mesesCompras, setMesesCompras] = useState(6);
-    const [mesesPagamentos, setMesesPagamentos] = useState(6);
+    const [periodoCompras, setPeriodoCompras] = useState(periodoPadrao);
+    const [periodoPagamentos, setPeriodoPagamentos] = useState(periodoPadrao);
     const [carregando, setCarregando] = useState(Boolean(contatoId));
 
     useEffect(() => {
@@ -109,8 +308,8 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
         let vivo = true;
         setCarregando(true);
         Promise.all([
-            listarPedidosVenda().catch(() => []),
-            listarContasReceber().catch(() => [])
+            listarPedidosDoContato(contatoId, nome).catch(() => []),
+            listarContasDoContato(contatoId, nome).catch(() => [])
         ]).then(([listaPedidos, listaContas]) => {
             if (!vivo) {
                 return;
@@ -121,7 +320,7 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                 String(pedido.clienteId || "") === id
                 || (nomeNormal && String(pedido.cliente || "").trim().toLowerCase() === nomeNormal)
             )));
-            setContas((listaContas || []).filter((conta) => String(conta.clienteId || conta.cliente_id || "") === id));
+            setContas((listaContas || []).filter((conta) => contaDesteContato(conta, id, nomeNormal ? nome : "")));
         }).finally(() => {
             if (vivo) {
                 setCarregando(false);
@@ -160,22 +359,24 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
             .filter(Boolean)
             .sort((a, b) => b - a)[0] || null;
 
-        const barras = [];
-        const base = inicioMes(new Date());
-        for (let i = mesesCompras - 1; i >= 0; i -= 1) {
-            const mes = new Date(base.getFullYear(), base.getMonth() - i, 1);
+        const faixaCompras = intervaloDe(periodoCompras);
+        const barras = mesesDaFaixa(
+            faixaCompras,
+            pedidos.map((pedido) => comoData(pedido.data))
+        ).map((mes) => {
             const fim = new Date(mes.getFullYear(), mes.getMonth() + 1, 1);
             const valor = pedidos
                 .filter((pedido) => {
                     const data = comoData(pedido.data);
-                    return data && data >= mes && data < fim;
+                    return data && data >= mes && data < fim && dentroDe(data, faixaCompras);
                 })
                 .reduce((total, pedido) => total + Number(pedido.valor || 0), 0);
-            barras.push({ rotulo: mesAno(mes), valor });
-        }
+            return { rotulo: mesAno(mes), valor };
+        });
 
+        const faixaPagamentos = intervaloDe(periodoPagamentos);
         const janela = contas.filter((conta) => (
-            dentroDe(comoData(conta.dataRecebimento) || comoData(conta.vencimento), mesesPagamentos)
+            dentroDe(comoData(conta.dataRecebimento) || comoData(conta.vencimento), faixaPagamentos)
         ));
         const pagos = janela.filter(paga).reduce((total, conta) => total + valorConta(conta), 0);
         const atrasoValor = janela.filter((conta) => atrasada(conta, hoje)).reduce((total, conta) => total + valorConta(conta), 0);
@@ -184,39 +385,59 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
             .reduce((total, conta) => total + valorConta(conta), 0);
         const totalSituacao = pagos + atrasoValor + abertoValor;
 
-        const vendas = pedidos.map((pedido) => {
-            const numero = String(pedido.numero || pedido.id || "");
-            const ligadas = contas.filter((conta) => String(conta.descricao || "").includes(numero));
+        const contasDoCliente = contas.filter((conta) => contaDesteContato(conta, contatoId, nome));
+        const vendasCitadas = new Set();
+        const pagamentos = contasDoCliente.map((conta) => {
+            const partes = partesConta(conta.descricao);
+            if (partes.venda) {
+                vendasCitadas.add(partes.venda);
+            }
+            const recebida = paga(conta);
             let status = "Em aberto";
-            if (ligadas.some((conta) => atrasada(conta, hoje))) {
+            if (recebida) {
+                status = "Pago";
+            } else if (atrasada(conta, hoje)) {
                 status = "Atrasado";
-            } else if (ligadas.length && ligadas.every(paga)) {
-                status = "Pago";
-            } else if (FECHADOS.has(String(pedido.status || "").toUpperCase())) {
-                status = "Pago";
             }
             return {
-                id: `ped-${pedido.id}`,
-                data: comoData(pedido.data),
-                tipo: "Venda",
-                documento: numero,
-                descricao: "Pedido de venda",
-                valor: Number(pedido.valor || 0),
+                id: `rec-${conta.id}`,
+                data: comoData(conta.dataRecebimento) || comoData(conta.vencimento),
+                tipo: recebida ? "Pagamento" : "Cobrança",
+                documento: partes.documento || `REC-${String(conta.id || "").padStart(6, "0")}`,
+                descricao: partes.descricao,
+                venda: partes.venda || "—",
+                valor: recebida ? Number(conta.valorPago || conta.valor || 0) : valorConta(conta),
                 status
             };
         });
-        const pagamentos = contas.filter(paga).map((conta) => ({
-            id: `rec-${conta.id}`,
-            data: comoData(conta.dataRecebimento) || comoData(conta.vencimento),
-            tipo: "Pagamento",
-            documento: `REC-${String(conta.id || "").padStart(6, "0")}`,
-            descricao: conta.descricao || "Recebimento",
-            valor: Number(conta.valorPago || conta.valor || 0),
-            status: "Pago"
-        }));
+        const vendas = pedidos
+            .filter((pedido) => Number(pedido.valor || 0) > 0)
+            .filter((pedido) => !vendasCitadas.has(String(pedido.numero || "").replace(/\D/g, "")))
+            .map((pedido) => {
+                const numero = String(pedido.numero || pedido.id || "");
+                const ligadas = contasDoCliente.filter((conta) => numero && String(conta.descricao || "").includes(numero));
+                let status = "Em aberto";
+                if (ligadas.some((conta) => atrasada(conta, hoje))) {
+                    status = "Atrasado";
+                } else if (ligadas.length && ligadas.every(paga)) {
+                    status = "Pago";
+                } else if (FECHADOS.has(String(pedido.status || "").toUpperCase())) {
+                    status = "Pago";
+                }
+                return {
+                    id: `ped-${pedido.id}`,
+                    data: comoData(pedido.data),
+                    tipo: "Venda",
+                    documento: numero,
+                    descricao: "Pedido de venda",
+                    venda: numero || "—",
+                    valor: Number(pedido.valor || 0),
+                    status
+                };
+            });
         const movimentos = [...vendas, ...pagamentos]
-            .sort((a, b) => (b.data?.getTime() || 0) - (a.data?.getTime() || 0))
-            .slice(0, 6);
+            .filter((item) => dentroDe(item.data, faixaPagamentos))
+            .sort((a, b) => (b.data?.getTime() || 0) - (a.data?.getTime() || 0));
 
         return {
             atual,
@@ -233,7 +454,7 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
             totalSituacao,
             movimentos
         };
-    }, [pedidos, contas, mesesCompras, mesesPagamentos]);
+    }, [pedidos, contas, periodoCompras, periodoPagamentos, contatoId, nome]);
 
     const topo = Math.max(...painel.barras.map((item) => item.valor), 1);
     const total = painel.totalSituacao || 1;
@@ -253,38 +474,36 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                 <article>
                     <span className="nct-fin-ico is-verde"><ShoppingCart size={16} /></span>
                     <small>Total de compras (30 dias)</small>
-                    <strong>{reais(painel.atual)}</strong>
+                    <strong>{carregando ? "…" : reais(painel.atual)}</strong>
                     <em className={painel.variacao < 0 ? "is-baixa" : ""}>
-                        {painel.variacao > 0 ? "+" : ""}{painel.variacao}% vs. 30 dias anteriores
+                        {carregando ? "Buscando compras deste contato" : `${painel.variacao > 0 ? "+" : ""}${painel.variacao}% vs. 30 dias anteriores`}
                     </em>
                 </article>
                 <article>
                     <span className="nct-fin-ico is-roxo"><ShoppingBag size={16} /></span>
                     <small>Pedidos em aberto</small>
-                    <strong>{painel.abertos}</strong>
-                    <em>{reais(painel.abertosValor)}</em>
+                    <strong>{carregando ? "…" : painel.abertos}</strong>
+                    <em>{carregando ? "…" : reais(painel.abertosValor)}</em>
                 </article>
                 <article>
                     <span className="nct-fin-ico is-laranja"><Clock size={16} /></span>
                     <small>Atrasados</small>
-                    <strong>{painel.atrasados}</strong>
-                    <em>{reais(painel.atrasadosValor)}</em>
+                    <strong>{carregando ? "…" : painel.atrasados}</strong>
+                    <em>{carregando ? "…" : reais(painel.atrasadosValor)}</em>
                 </article>
                 <article>
                     <span className="nct-fin-ico is-azul"><Calendar size={16} /></span>
                     <small>Última compra</small>
-                    <strong>{dataCurta(painel.ultima)}</strong>
-                    <em>{haDias(painel.ultima) || "Sem compras"}</em>
+                    <strong>{carregando ? "…" : dataCurta(painel.ultima)}</strong>
+                    <em>{carregando ? "…" : (haDias(painel.ultima) || "Sem compras")}</em>
                 </article>
             </div>
 
             <div className="nct-fin-graficos">
                 <section className="nct-card">
                     <header>
-                        <h3>Compras nos últimos {mesesCompras} meses</h3>
-                        <select value={mesesCompras} onChange={(e) => setMesesCompras(Number(e.target.value))}>
-                            {PERIODOS.map((item) => <option key={item.id} value={item.id}>{item.nome}</option>)}
-                        </select>
+                        <h3>{rotuloPeriodo("Compras", periodoCompras)}</h3>
+                        <SeletorPeriodo periodo={periodoCompras} onChange={setPeriodoCompras} />
                     </header>
                     <div className="nct-fin-barras" style={{ gridTemplateColumns: `repeat(${painel.barras.length}, 1fr)` }}>
                         {painel.barras.map((item) => (
@@ -297,10 +516,8 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                 </section>
                 <section className="nct-card">
                     <header>
-                        <h3>Situação de pagamentos</h3>
-                        <select value={mesesPagamentos} onChange={(e) => setMesesPagamentos(Number(e.target.value))}>
-                            {PERIODOS.map((item) => <option key={item.id} value={item.id}>{item.nome}</option>)}
-                        </select>
+                        <h3>{rotuloPeriodo("Pagamentos", periodoPagamentos)}</h3>
+                        <SeletorPeriodo periodo={periodoPagamentos} onChange={setPeriodoPagamentos} />
                     </header>
                     <div className="nct-fin-dona">
                         <div
@@ -312,16 +529,31 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                             }}
                         >
                             <span>
-                                <strong>{reais(painel.totalSituacao)}</strong>
-                                <small>Total</small>
+                                <strong>{painel.totalSituacao ? `${pagosPct}%` : "—"}</strong>
+                                <small>{painel.totalSituacao ? "pagos" : "sem dados"}</small>
                             </span>
                         </div>
                         <ul>
-                            <li><i className="is-pago" /> Pagos <b>{pagosPct}%</b> <span>{reais(painel.pagos)}</span></li>
-                            <li><i className="is-aberto" /> Em aberto <b>{abertoPct}%</b> <span>{reais(painel.abertoValor)}</span></li>
-                            <li><i className="is-atraso" /> Atrasados <b>{atrasoPct}%</b> <span>{reais(painel.atrasoValor)}</span></li>
+                            {[
+                                { classe: "is-pago", nome: "Pagos", pct: pagosPct, valor: painel.pagos },
+                                { classe: "is-aberto", nome: "Em aberto", pct: abertoPct, valor: painel.abertoValor },
+                                { classe: "is-atraso", nome: "Atrasados", pct: atrasoPct, valor: painel.atrasoValor }
+                            ].map((item) => (
+                                <li key={item.nome}>
+                                    <i className={item.classe} />
+                                    <div>
+                                        <b>{item.nome}</b>
+                                        <small>{item.pct}%</small>
+                                    </div>
+                                    <span>{reais(item.valor)}</span>
+                                </li>
+                            ))}
                         </ul>
                     </div>
+                    <p className="nct-fin-soma">
+                        <span>Total no período</span>
+                        <strong>{reais(painel.totalSituacao)}</strong>
+                    </p>
                 </section>
             </div>
 
@@ -355,7 +587,7 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
             <section className="nct-card">
                 <header>
                     <h3>Últimas movimentações financeiras</h3>
-                    <Link to={ROTAS.CONTAS_RECEBER}>Ver todas</Link>
+                    <Link to={contatoId ? `${ROTAS.CONTAS_RECEBER}?contato=${contatoId}` : ROTAS.CONTAS_RECEBER}>Ver todas</Link>
                 </header>
                 {carregando ? <p className="nct-vazio">Carregando movimentações...</p> : null}
                 {!carregando && !painel.movimentos.length ? (
@@ -367,10 +599,11 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                     <table className="nct-fin-tabela">
                         <thead>
                             <tr>
-                                <th>Data</th>
+                                <th>Data e hora</th>
                                 <th>Tipo</th>
                                 <th>Documento</th>
                                 <th>Descrição</th>
+                                <th>Nº da venda</th>
                                 <th>Valor</th>
                                 <th>Status</th>
                             </tr>
@@ -378,10 +611,11 @@ export default function PainelFinanceiroContato({ contatoId, nome, limite, onLim
                         <tbody>
                             {painel.movimentos.map((item) => (
                                 <tr key={item.id}>
-                                    <td>{dataCurta(item.data)}</td>
+                                    <td>{dataHora(item.data)}</td>
                                     <td>{item.tipo}</td>
                                     <td>{item.documento}</td>
                                     <td>{item.descricao}</td>
+                                    <td>{item.venda || "—"}</td>
                                     <td>{reais(item.valor)}</td>
                                     <td><span className={`nct-fin-status is-${item.status === "Pago" ? "pago" : item.status === "Atrasado" ? "atraso" : "aberto"}`}>{item.status}</span></td>
                                 </tr>

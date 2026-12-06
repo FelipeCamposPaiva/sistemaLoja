@@ -1,0 +1,438 @@
+@import "./minha-conta.css";
+
+.dc-page {
+    max-width: 1080px;
+    padding-bottom: 40px;
+}
+
+.dc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dc-page h2 {
+    margin: 4px 0 14px;
+    font-size: 22px;
+}
+
+.dc-tools,
+.dc-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dc-acoes {
+    position: relative;
+}
+
+.dc-acoes ul,
+.dc-filtro ul {
+    position: absolute;
+    right: 0;
+    top: 36px;
+    z-index: 4;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    min-width: 140px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.dc-acoes button,
+.dc-filtro > button,
+.dc-ghost,
+.dc-boleto {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dc-acoes ul button,
+.dc-filtro ul button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.dc-filtro ul button.is-on,
+.dc-acoes ul button:hover,
+.dc-filtro ul button:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.dc-upgrade {
+    border: 0;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dc-abas {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+}
+
+.dc-abas button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 0;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.dc-abas button.is-on {
+    color: var(--text);
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+.dc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dc-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
+.dc-card h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.dc-aneis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dc-eco {
+    max-width: 280px;
+}
+
+.dc-anel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.dc-anel strong {
+    font-size: 13px;
+}
+
+.dc-anel svg {
+    width: 132px;
+    height: 132px;
+}
+
+.dc-anel small,
+.dc-nota,
+.dc-form > p,
+.dc-promo {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dc-trilha,
+.dc-arco {
+    fill: none;
+    stroke-width: 8;
+}
+
+.dc-trilha {
+    stroke: color-mix(in srgb, var(--line) 80%, #fff);
+}
+
+.dc-arco {
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50px 50px;
+}
+
+.dc-anel text {
+    fill: var(--text);
+    font-size: 9px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.dc-tabela {
+    overflow: auto;
+}
+
+.dc-tabela table,
+.dc-simples {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.dc-tabela th,
+.dc-simples th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.dc-tabela td,
+.dc-simples td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.dc-tabela td:last-child,
+.dc-simples td:last-child,
+.dc-tabela th:last-child,
+.dc-simples th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dc-plano,
+.dc-cap {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin: 0;
+}
+
+.dc-cap {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dc-plano dt,
+.dc-cap dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dc-plano dd,
+.dc-cap dd {
+    margin: 2px 0 0;
+    font-weight: 700;
+}
+
+.dc-plano .is-ok {
+    color: #16a34a;
+}
+
+.dc-uso {
+    display: grid;
+    grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+.dc-legenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    font-size: 12px;
+}
+
+.dc-legenda li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dc-legenda i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex: 0 0 auto;
+}
+
+.dc-form h3 {
+    margin-top: 18px;
+}
+
+.dc-form h3:first-child {
+    margin-top: 0;
+}
+
+.dc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dc-form label,
+.dc-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.dc-form input,
+.dc-form select {
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    padding: 0 10px;
+    font: inherit;
+    font-weight: 500;
+}
+
+.dc-form .is-full,
+.dc-grid .is-wide {
+    grid-column: 1 / -1;
+}
+
+.dc-ie {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dc-ie input[type="text"],
+.dc-ie > input {
+    flex: 1;
+}
+
+.dc-ie label {
+    flex-direction: row;
+    align-items: center;
+    font-weight: 500;
+}
+
+.dc-promo {
+    margin: 14px 0 0;
+}
+
+.dc-promo strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--text);
+}
+
+.dc-cartao,
+.dc-boleto {
+    text-align: left;
+}
+
+.dc-cartao {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: min(280px, 100%);
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.dc-cartao span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dc-cartao small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dc-cartao.is-on,
+.dc-boleto.is-on {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+.dc-nota {
+    max-width: 460px;
+}
+
+.dc-filtro {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.dc-alerta {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #7f1d1d;
+    color: #fff;
+    font-size: 13px;
+}
+
+.dc-pago::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.dc-link {
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .dc-aneis,
+    .dc-plano,
+    .dc-cap,
+    .dc-uso,
+    .dc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dc-eco {
+        max-width: none;
+    }
+}

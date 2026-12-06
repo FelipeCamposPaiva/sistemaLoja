@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 const KEY = "erp-painel-producao-v1";
 
 export const PRIORIDADES = [
@@ -90,6 +92,9 @@ export function painelVazio() {
 }
 
 export function lerPainelProducao() {
+    if (sementeBloqueada(KEY)) {
+        return { colunas: COLUNAS_PADRAO, cards: [] };
+    }
     try {
         const bruto = JSON.parse(localStorage.getItem(KEY) || "null");
         if (bruto?.colunas?.length && Array.isArray(bruto.cards)) {
@@ -98,7 +103,9 @@ export function lerPainelProducao() {
     } catch {
         /* ignore */
     }
-    return painelVazio();
+    const seed = painelVazio();
+    gravarPainelProducao(seed);
+    return seed;
 }
 
 export function gravarPainelProducao(painel) {

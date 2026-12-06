@@ -6,8 +6,6 @@ LOJA:"/loja",
 
 LOJA_ADMIN:"/loja-admin",
 
-PEDIDO_ECOMMERCE:"/pedido-ecommerce",
-
 INDICE:"/index",
 
 DASHBOARD:"/dashboard",
@@ -19,6 +17,8 @@ CLIENTES:"/contatos",
 FORNECEDORES:"/fornecedores",
 
 PRODUTOS:"/produtos",
+
+CADASTRO_SERVICOS:"/servicos#list",
 
 MARCAS:"/marcas#list",
 
@@ -36,17 +36,25 @@ DASHBOARD_SUPRIMENTOS:"/dashboard#/estoque",
 
 ORDENS_COMPRA:"/pedidos_compra",
 
-NECESSIDADES_COMPRA:"/necessidades-compra",
+NECESSIDADES_COMPRA:"/relatorio_necessidade_compra",
 
-GIRO_ESTOQUE:"/dashboard#/estoque",
+GIRO_ESTOQUE:"/giro_estoque",
+
+FCI:"/fci#list",
 
 NOTAS_ENTRADA:"/notas_entrada",
+
+SERVICOS_TOMADOS:"/servicos_tomados#/",
 
 COMPRAS:"/compras",
 
 PEDIDOS:"/pedidos",
 
 PEDIDO_VENDA:"/vendas",
+
+NOTAS_FISCAIS:"/notas_fiscais#list",
+
+NOTAS_FISCAIS_CONSUMIDOR:"/notas_fiscais_consumidor#list",
 
 SEPARACAO:"/separacao",
 
@@ -72,7 +80,7 @@ ORCAMENTOS:"/orcamentos_servicos",
 
 ORDEM_SERVICO:"/ordem_servicos",
 
-TECNICOS:"/tecnicos",
+TECNICOS:"/tecnicos#list",
 
 RELATORIO_TECNICOS:"/ordem_servicos/relatorio-tecnicos",
 
@@ -150,13 +158,17 @@ COMISSOES:"/comissoes",
 
 PDV:"/pdv",
 
-PROMOCOES:"/promocoes",
+PROMOCOES:"/relatorio_produtos_lista_precos?reajustar_precos=1",
 
-REAJUSTE_PRECOS:"/produtos/reajuste",
+REAJUSTE_PRECOS:"/relatorio_produtos_lista_precos?reajustar_precos=1",
 
 CRM:"/crm",
 
 RELATORIOS:"/relatorios",
+
+PROBLEMAS_FISCAIS:"/relatorio_produtos_problemas_fiscais",
+
+PRECOS_ANUNCIO:"/precos_anuncio",
 
 RELATORIO_GRUPO:"/relatorio",
 
@@ -171,5 +183,54 @@ EMBALAGENS:"/embalagens#list",
 AUDITORIA:"/auditoria"
 
 };
+
+function chaveContato(contato) {
+    const objeto = contato && typeof contato === "object" ? contato : null;
+    const chave = objeto ? (objeto.tinyId || objeto.id) : contato;
+    if (chave === undefined || chave === null || chave === "") {
+        return "";
+    }
+    return encodeURIComponent(chave);
+}
+
+export function rotaContato(contato) {
+    const chave = chaveContato(contato);
+    return chave ? `/contatos#/view/${chave}` : "/contatos#/";
+}
+
+export function rotaContatoEditar(contato) {
+    const chave = chaveContato(contato);
+    return chave ? `/contatos#/edit/${chave}` : "/contatos#/add";
+}
+
+export function rotaTornarVendedor(contato) {
+    const chave = chaveContato(contato);
+    return chave ? `/vendedores#transform/${chave}` : "/vendedores#/add";
+}
+
+export function rotaVendedor(vendedor) {
+    const id = vendedor?.id;
+    return id ? `/vendedores#/view/${encodeURIComponent(id)}` : "/vendedores#list";
+}
+
+export function rotaVendedorEditar(vendedor) {
+    const id = vendedor?.id;
+    return id ? `/vendedores#/edit/${encodeURIComponent(id)}` : "/vendedores#/add";
+}
+
+export function rotaTornarTecnico(contato) {
+    const chave = chaveContato(contato);
+    return chave ? `/tecnicos#transform/${chave}` : "/tecnicos#/add";
+}
+
+export function rotaTecnico(tecnico) {
+    const id = tecnico?.id;
+    return id ? `/tecnicos#/view/${encodeURIComponent(id)}` : "/tecnicos#list";
+}
+
+export function rotaTecnicoEditar(tecnico) {
+    const id = tecnico?.id;
+    return id ? `/tecnicos#/edit/${encodeURIComponent(id)}` : "/tecnicos#/add";
+}
 
 export default ROTAS;

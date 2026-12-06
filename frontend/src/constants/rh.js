@@ -1,3 +1,5 @@
+import { dadosForamApagados } from "./dadosApagados";
+
 export const EMPRESA_RH = {
     nome: "TEM DE TUDO PAPELARIA, PRESENTES E PERSONALIZADOS LTDA",
     nomeCurto: "TEM DE TUDO PAPELARIA, PRESENTES E PERSO",
@@ -829,12 +831,33 @@ export function gravarRhExtra(dados) {
 }
 
 export function listarFuncionarios() {
-    return [...FUNCIONARIOS_RH, ...lerRhExtra().funcionarios];
+    try {
+        if (!dadosForamApagados() && !localStorage.getItem("erp-rh-base-v1")) {
+            localStorage.setItem("erp-rh-base-v1", JSON.stringify(FUNCIONARIOS_RH));
+        }
+    } catch {
+        /* o cadastro em memória segue valendo */
+    }
+    const extras = lerRhExtra().funcionarios;
+    if (dadosForamApagados()) {
+        return [...extras];
+    }
+    return [...FUNCIONARIOS_RH, ...extras];
 }
 
 export function proximaMatricula() {
     const nums = listarFuncionarios().map((f) => Number(f.matricula) || 0);
     return String(Math.max(0, ...nums) + 1).padStart(3, "0");
+}
+
+export function codigoDaMatricula(matricula, prefixo) {
+    const numero = String(matricula ?? "").replace(/\D/g, "");
+    if (!numero) {
+        return "";
+    }
+    const corpo = numero.padStart(3, "0");
+    const sigla = String(prefixo || "").trim();
+    return sigla ? `${sigla}-${corpo}` : corpo;
 }
 
 export function salvarFuncionario(ficha) {
@@ -856,7 +879,11 @@ export function movimentosPorTipo(tipo) {
 }
 
 export function listarFerias() {
-    return [...FERIAS, ...(lerRhExtra().ferias || [])];
+    const extras = lerRhExtra().ferias || [];
+    if (dadosForamApagados()) {
+        return [...extras];
+    }
+    return [...FERIAS, ...extras];
 }
 
 export function salvarFerias(item) {
@@ -867,14 +894,23 @@ export function salvarFerias(item) {
 }
 
 export function documentosDe(funcId) {
+    if (dadosForamApagados()) {
+        return [];
+    }
     return DOCUMENTOS_RH.filter((d) => String(d.funcId) === String(funcId));
 }
 
 export function documentosEmpresa() {
+    if (dadosForamApagados()) {
+        return [];
+    }
     return DOCUMENTOS_RH.filter((d) => d.funcId == null);
 }
 
 export function holeritesDe(funcId) {
+    if (dadosForamApagados()) {
+        return [];
+    }
     return HOLERITES.filter((h) => String(h.funcId) === String(funcId));
 }
 

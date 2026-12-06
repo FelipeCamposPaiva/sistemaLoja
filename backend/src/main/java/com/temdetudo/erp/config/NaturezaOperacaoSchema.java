@@ -83,6 +83,7 @@ public class NaturezaOperacaoSchema {
                     "ALTER TABLE pedidos_venda ADD COLUMN natureza_operacao VARCHAR(180) DEFAULT NULL");
             adicionar(conexao, stmt, "pedidos_venda", "cfop",
                     "ALTER TABLE pedidos_venda ADD COLUMN cfop VARCHAR(4) DEFAULT NULL");
+            if (!DadosApagados.marcado(conexao)) {
             semear(stmt,
                     "VENDA_CONSUMIDOR",
                     "Venda de mercadorias de terceiros para consumidor final",
@@ -99,6 +100,7 @@ public class NaturezaOperacaoSchema {
                     "VENDA_PROPRIA",
                     "Venda de mercadoria própria / produção do estabelecimento",
                     "5101", "6101", "NFE", 1, 1, 1, 1, "AMBOS", 0, 40);
+            }
         } catch (Exception ignored) {
             /* ambiente sem MySQL */
         }

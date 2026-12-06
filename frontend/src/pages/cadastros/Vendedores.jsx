@@ -1,50 +1,114 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
+    ArrowUp,
+    Ban,
+    Briefcase,
+    Building2,
+    Check,
     ChevronDown,
     ChevronLeft,
     ChevronRight,
-    Eye,
+    ChevronsUpDown,
+    CircleX,
+    Clock,
+    Download,
     Filter,
+    KeyRound,
+    LayoutGrid,
+    Mail,
+    MapPin,
     MoreVertical,
-    PenLine,
+    Phone,
     Plus,
+    Printer,
     RotateCcw,
     Search,
+    SlidersHorizontal,
     Trash2,
-    UserRound,
+    Upload,
+    UserCheck,
+    UserRoundPlus,
+    Users,
+    UserX,
     X
 } from "lucide-react";
 
 import ROTAS from "../../constants/rotas";
-import { lerContatos } from "../../constants/contatos";
+import VendedorForm from "./VendedorForm";
 import {
     corAvatar,
     excluirVendedorCadastro,
-    inicialDe,
+    gravarVendedoresCadastro,
     listarVendedoresCadastro,
+    importarPlanilhaVendedores,
     restaurarVendedorCadastro,
-    rotuloStatus,
-    salvarVendedorCadastro
+    rotuloStatus
 } from "../../constants/vendedoresCadastro";
+import { UNIDADE_EVT, unidadeAtual } from "../../constants/empresas";
+import { depositosDaEmpresa } from "../../services/estoqueLocais";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
 import "../../styles/pages/ferramentas.css";
 import "../../styles/pages/clientes.css";
-import "../../styles/pages/localizacao.css";
 import "../../styles/pages/vendedores.css";
 
-const FORM_VAZIO = {
-    nome: "",
-    email: "",
-    telefone: "",
-    cidade: "Volta Redonda",
-    uf: "RJ",
-    cargo: "Vendedor",
-    comissao: 5,
-    status: "ativo"
+const POR_PAGINA = 10;
+const TAMANHOS = [10, 20, 50, 100, 200];
+
+const ABAS = [
+    { id: "todos", label: "Total", icon: Users, cor: "#e11d78", fundo: "#ffe4f0" },
+    { id: "ativos", label: "Ativos", icon: UserCheck, cor: "#16a34a", fundo: "#dcfce7" },
+    { id: "pendentes", label: "Pendentes", icon: Clock, cor: "#f59e0b", fundo: "#ffedd5" },
+    { id: "inativos", label: "Inativos", icon: UserX, cor: "#ef4444", fundo: "#fee2e2" },
+    { id: "excluidos", label: "Excluídos", icon: Trash2, cor: "#9333ea", fundo: "#f4e8ff" }
+];
+
+const COLUNAS_EXTRA = [
+    { id: "codigo", label: "Código" },
+    { id: "comissao", label: "Comissão" }
+];
+
+const REFINOS = [
+    { id: "nome", label: "Nome" },
+    { id: "codigo", label: "Código" },
+    { id: "email", label: "E-mail" },
+    { id: "telefone", label: "Telefone" },
+    { id: "", label: "Não refinar" }
+];
+
+const PLACEHOLDERS = {
+    "": "Pesquise por nome, código, e-mail ou telefone...",
+    nome: "Pesquise por nome",
+    codigo: "Pesquise por código",
+    email: "Pesquise por e-mail",
+    telefone: "Pesquise por telefone"
 };
+
+const ORDENS = [
+    { id: "nome", label: "Nome" },
+    { id: "codigo", label: "Código" },
+    { id: "cidade", label: "Cidade" },
+    { id: "status", label: "Situação" }
+];
+
+const UFS_BASE = ["RJ", "SP", "MG"];
+
+const SITUACOES_FILTRO = [
+    { id: "", label: "Todas" },
+    { id: "ativo", label: "Ativo" },
+    { id: "pendente", label: "Pendente" },
+    { id: "inativo", label: "Inativo" }
+];
+
+const ACESSOS_FILTRO = [
+    { id: "", label: "Qualquer acesso" },
+    { id: "sistema", label: "Com acesso ao sistema" },
+    { id: "sem", label: "Sem acesso ao sistema" }
+];
+
+const FILTRO_VAZIO = { cidade: "", uf: "", situacao: "", cargo: "", deposito: "", acesso: "" };
 
 function visivelNaAba(vendedor, aba) {
     if (aba === "excluidos") {
@@ -56,42 +120,97 @@ function visivelNaAba(vendedor, aba) {
     if (aba === "ativos") {
         return vendedor.status === "ativo";
     }
+    if (aba === "pendentes") {
+        return vendedor.status === "pendente";
+    }
     if (aba === "inativos") {
         return vendedor.status === "inativo";
     }
     return true;
 }
 
-export default function Vendedores() {
-    const [params] = useSearchParams();
-    const contatoInicial = (() => {
-        const id = params.get("contato");
-        if (!id) {
-            return null;
-        }
-        return lerContatos().find((item) => String(item.id) === String(id)) || null;
-    })();
+function iniciaisDe(nome) {
+    const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+    if (!partes.length) {
+        return "?";
+    }
+    const primeira = partes[0][0] || "";
+    const ultima = partes.length > 1 ? partes[partes.length - 1][0] : partes[0][1] || "";
+    return `${primeira}${ultima}`.toUpperCase();
+}
+
+function classeSituacao(status) {
+    if (status === "ativo") {
+        return "is-on";
+    }
+    if (status === "pendente") {
+        return "is-pend";
+    }
+    return "is-off";
+}
+
+function exportarPlanilha(itens) {
+    const linhas = [["Código", "Nome", "E-mail", "Telefone", "Cidade", "Estado", "Cargo", "Comissão", "Situação"].join(";")];
+    itens.forEach((item) => {
+        linhas.push([
+            item.codigo,
+            item.nome,
+            item.email,
+            item.telefone,
+            item.cidade,
+            item.uf,
+            item.cargo,
+            item.comissao,
+            rotuloStatus(item.status)
+        ].map((valor) => `"${String(valor ?? "").replaceAll("\"", "\"\"")}"`).join(";"));
+    });
+    const blob = new Blob([`\uFEFF${linhas.join("\n")}`], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "vendedores.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function ListaVendedores() {
+    const navigate = useNavigate();
     const [lista, setLista] = useState(() => listarVendedoresCadastro());
-    const [busca, setBusca] = useState(contatoInicial?.nome || "");
+    const [busca, setBusca] = useState("");
+    const [refino, setRefino] = useState("");
     const [aba, setAba] = useState("todos");
     const [cidade, setCidade] = useState("");
     const [uf, setUf] = useState("");
-    const [filtrosAberto, setFiltrosAberto] = useState(false);
+    const [situacao, setSituacao] = useState("");
+    const [cargo, setCargo] = useState("");
+    const [deposito, setDeposito] = useState("");
+    const [empresaId, setEmpresaId] = useState(() => unidadeAtual().id);
+    const [acesso, setAcesso] = useState("");
+    const [rascunho, setRascunho] = useState(FILTRO_VAZIO);
+    const [rascunhoOrdem, setRascunhoOrdem] = useState("nome");
+    const [rascunhoDir, setRascunhoDir] = useState(1);
+    const [aberto, setAberto] = useState(null);
     const [ordem, setOrdem] = useState({ campo: "nome", dir: 1 });
     const [pagina, setPagina] = useState(1);
-    const [porPagina, setPorPagina] = useState(10);
+    const [porPagina, setPorPagina] = useState(POR_PAGINA);
+    const [colunas, setColunas] = useState({ codigo: false, comissao: false });
     const [marcados, setMarcados] = useState([]);
     const [menuId, setMenuId] = useState("");
-    const [modal, setModal] = useState(contatoInicial ? { modo: "editar" } : null);
-    const [form, setForm] = useState(contatoInicial ? {
-        ...FORM_VAZIO,
-        nome: contatoInicial.nome || "",
-        email: contatoInicial.email || "",
-        telefone: contatoInicial.celular || contatoInicial.telefone || "",
-        cidade: contatoInicial.cidade || FORM_VAZIO.cidade,
-        uf: contatoInicial.uf || FORM_VAZIO.uf
-    } : FORM_VAZIO);
     const [aviso, setAviso] = useState("");
+    const arquivoRef = useRef(null);
+
+    useEffect(() => {
+        function fechar(evento) {
+            const alvo = evento.target;
+            if (alvo?.closest?.(".ctt-drop, .ctt-row-menu, .ctt-filtros-painel")) {
+                return;
+            }
+            setAberto(null);
+            setMenuId("");
+        }
+        document.addEventListener("mousedown", fechar);
+        return () => document.removeEventListener("mousedown", fechar);
+    }, []);
 
     function recarregar() {
         setLista(listarVendedoresCadastro());
@@ -100,6 +219,7 @@ export default function Vendedores() {
     const totais = useMemo(() => ({
         todos: lista.filter((v) => !v.excluido && v.status !== "excluido").length,
         ativos: lista.filter((v) => !v.excluido && v.status === "ativo").length,
+        pendentes: lista.filter((v) => !v.excluido && v.status === "pendente").length,
         inativos: lista.filter((v) => !v.excluido && v.status === "inativo").length,
         excluidos: lista.filter((v) => v.excluido || v.status === "excluido").length
     }), [lista]);
@@ -108,9 +228,44 @@ export default function Vendedores() {
         () => [...new Set(lista.map((v) => v.cidade).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt")),
         [lista]
     );
+    const ufs = useMemo(
+        () => [...new Set([...UFS_BASE, ...lista.map((v) => v.uf).filter(Boolean)])].sort(),
+        [lista]
+    );
+    const cargos = useMemo(
+        () => [...new Set(lista.map((v) => v.cargo).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt")),
+        [lista]
+    );
+    const depositos = useMemo(
+        () => depositosDaEmpresa(empresaId).map((item) => item.nome),
+        [empresaId]
+    );
+
+    useEffect(() => {
+        function sync() {
+            setEmpresaId(unidadeAtual().id);
+        }
+        window.addEventListener(UNIDADE_EVT, sync);
+        return () => window.removeEventListener(UNIDADE_EVT, sync);
+    }, []);
+
+    useEffect(() => {
+        const nomes = new Set(depositos);
+        setDeposito((atual) => (atual && !nomes.has(atual) ? "" : atual));
+        setRascunho((atual) => (
+            atual.deposito && !nomes.has(atual.deposito) ? { ...atual, deposito: "" } : atual
+        ));
+    }, [depositos]);
 
     const filtrados = useMemo(() => {
         const termo = busca.trim().toLowerCase();
+        const campos = {
+            "": ["nome", "codigo", "email", "telefone"],
+            nome: ["nome"],
+            codigo: ["codigo"],
+            email: ["email"],
+            telefone: ["telefone"]
+        }[refino] || ["nome", "codigo", "email", "telefone"];
         const dados = lista.filter((v) => {
             if (!visivelNaAba(v, aba)) {
                 return false;
@@ -121,55 +276,82 @@ export default function Vendedores() {
             if (uf && v.uf !== uf) {
                 return false;
             }
+            if (situacao && v.status !== situacao) {
+                return false;
+            }
+            if (cargo && v.cargo !== cargo) {
+                return false;
+            }
+            if (deposito && (v.deposito || "Água Limpa") !== deposito) {
+                return false;
+            }
+            if (acesso === "sistema" && v.situacaoAcesso !== "ativo-sistema") {
+                return false;
+            }
+            if (acesso === "sem" && v.situacaoAcesso === "ativo-sistema") {
+                return false;
+            }
             if (!termo) {
                 return true;
             }
-            return [v.nome, v.codigo, v.email, v.telefone, v.cidade]
-                .join(" ")
-                .toLowerCase()
-                .includes(termo);
+            return campos.some((campo) => String(v[campo] || "").toLowerCase().includes(termo));
         });
         return [...dados].sort((a, b) => {
-            const campo = ordem.campo;
-            const va = String(a[campo] || a.nome || "");
-            const vb = String(b[campo] || b.nome || "");
+            const va = String(a[ordem.campo] || a.nome || "");
+            const vb = String(b[ordem.campo] || b.nome || "");
             return va.localeCompare(vb, "pt-BR", { numeric: true }) * ordem.dir;
         });
-    }, [lista, busca, aba, cidade, uf, ordem]);
+    }, [lista, busca, refino, aba, cidade, uf, situacao, cargo, deposito, acesso, ordem]);
 
     const paginas = Math.max(1, Math.ceil(filtrados.length / porPagina));
     const paginaAtual = Math.min(pagina, paginas);
     const inicio = (paginaAtual - 1) * porPagina;
     const visiveis = filtrados.slice(inicio, inicio + porPagina);
+    const temFiltro = Boolean(busca || refino || cidade || uf || situacao || cargo || deposito || acesso);
+    const qtdFiltros = [cidade, uf, situacao, cargo, deposito, acesso].filter(Boolean).length;
+    const selecionados = lista.filter((v) => marcados.includes(v.id));
+    const podeAtivar = selecionados.some((v) => !v.excluido && v.status !== "ativo");
+    const podeInativar = selecionados.some((v) => !v.excluido && v.status === "ativo");
+    const podeRestaurar = selecionados.some((v) => v.excluido || v.status === "excluido");
+    const podeExcluir = selecionados.some((v) => !v.excluido && v.status !== "excluido");
 
     useEffect(() => {
         setPagina(1);
-    }, [busca, aba, cidade, uf, porPagina]);
+    }, [busca, refino, aba, cidade, uf, situacao, cargo, deposito, acesso, porPagina]);
 
     function ordenar(campo) {
         setOrdem((atual) => ({ campo, dir: atual.campo === campo ? -atual.dir : 1 }));
     }
 
     function abrirNovo() {
-        setForm(FORM_VAZIO);
-        setModal({ modo: "editar" });
+        navigate("/vendedores#/add");
+        setAberto(null);
+    }
+
+    function importarArquivo(arquivo) {
+        if (!arquivo) {
+            return;
+        }
+        const leitor = new FileReader();
+        leitor.onload = () => {
+            try {
+                const resumo = importarPlanilhaVendedores(String(leitor.result || ""));
+                setLista(resumo.lista);
+                setAviso(resumo.novos || resumo.atualizados
+                    ? `${resumo.novos} vendedor(es) incluído(s) e ${resumo.atualizados} atualizado(s).`
+                    : "Nenhum vendedor encontrado na planilha.");
+            } catch {
+                setAviso("Não foi possível importar a planilha.");
+            }
+        };
+        leitor.readAsText(arquivo);
     }
 
     function abrir(vendedor, modo) {
-        setForm({ ...FORM_VAZIO, ...vendedor });
-        setModal({ modo, vendedor });
+        const acao = modo === "ver" ? "view" : "edit";
+        navigate(`/vendedores#/${acao}/${encodeURIComponent(vendedor.id)}`);
         setMenuId("");
-    }
-
-    function salvar() {
-        if (!String(form.nome || "").trim()) {
-            setAviso("Informe o nome do vendedor.");
-            return;
-        }
-        salvarVendedorCadastro({ ...modal?.vendedor, ...form, nome: form.nome.trim() });
-        recarregar();
-        setModal(null);
-        setAviso("Vendedor salvo.");
+        setAberto(null);
     }
 
     function excluir(vendedor) {
@@ -179,237 +361,693 @@ export default function Vendedores() {
         excluirVendedorCadastro(vendedor.id);
         recarregar();
         setMenuId("");
+        setMarcados((ids) => ids.filter((id) => id !== vendedor.id));
         setAviso("Vendedor movido para excluídos.");
     }
 
-    const leitura = modal?.modo === "ver";
+    function aplicarNos(ids, patch) {
+        const alvo = new Set(ids.map(String));
+        const proxima = listarVendedoresCadastro().map((v) => (
+            alvo.has(String(v.id))
+                ? { ...v, ...patch, atualizadoEm: new Date().toISOString() }
+                : v
+        ));
+        gravarVendedoresCadastro(proxima);
+        setLista(proxima);
+        setMarcados([]);
+        setAberto(null);
+    }
+
+    function excluirSelecionados() {
+        const nomes = selecionados.filter((v) => !v.excluido && v.status !== "excluido");
+        if (!nomes.length) {
+            return;
+        }
+        if (!window.confirm(`Excluir ${nomes.length} vendedor(es)? Os registros vão para Excluídos.`)) {
+            return;
+        }
+        aplicarNos(nomes.map((v) => v.id), { excluido: true, status: "excluido", ativo: false });
+        setAviso("Vendedores movidos para excluídos.");
+    }
+
+    function limparFiltros() {
+        setBusca("");
+        setRefino("");
+        setCidade("");
+        setUf("");
+        setSituacao("");
+        setCargo("");
+        setDeposito("");
+        setAcesso("");
+        setRascunho(FILTRO_VAZIO);
+        setRascunhoOrdem("nome");
+        setRascunhoDir(1);
+        setAberto(null);
+    }
+
+    function abrirFiltros() {
+        const abrindo = aberto !== "filtros";
+        setRascunho({ cidade, uf, situacao, cargo, deposito, acesso });
+        setRascunhoOrdem(ordem.campo);
+        setRascunhoDir(ordem.dir);
+        setAberto(abrindo ? "filtros" : null);
+    }
+
+    function aplicarFiltros() {
+        setCidade(rascunho.cidade);
+        setUf(rascunho.uf);
+        setSituacao(rascunho.situacao);
+        setCargo(rascunho.cargo);
+        setDeposito(rascunho.deposito);
+        setAcesso(rascunho.acesso);
+        setOrdem({ campo: rascunhoOrdem, dir: rascunhoDir });
+        if (rascunho.situacao) {
+            setAba("todos");
+        }
+        setAberto(null);
+    }
 
     return (
-        <div className="ctt-page ctt-loja vend-page has-pager">
+        <div className="ctt-page ctt-loja vend-page">
             <nav className="dash-crumb" aria-label="Trilha">
                 <Link to={ROTAS.INDICE}>Início</Link>
                 <span>›</span>
-                <span>Cadastros</span>
+                <Link to="/contatos#/">Cadastros</Link>
                 <span>›</span>
-                <Link to={ROTAS.VENDEDORES}>Vendedores</Link>
+                <Link to={ROTAS.VENDEDORES} aria-current="page">Vendedores</Link>
             </nav>
 
             <div className="ctt-hero">
-                <div>
-                    <h2><UserRound size={28} /> Vendedores</h2>
-                    <p className="ctt-sub">Cadastre e gerencie os vendedores que têm acesso ao sistema.</p>
-                    {aviso ? <p className="ctt-sub ctt-ok">{aviso}</p> : null}
+                <div className="vend-titulo">
+                    <span className="vend-titulo-ico" aria-hidden="true"><Users size={18} /></span>
+                    <div>
+                        <h2>Vendedores</h2>
+                        <p className="ctt-sub">Gerencie vendedores, contatos e desempenho comercial.</p>
+                        {aviso ? <p className="ctt-sub ctt-ok">{aviso}</p> : null}
+                    </div>
                 </div>
                 <div className="ctt-acoes">
-                    <button type="button" className="ctt-btn-incluir" onClick={abrirNovo}>
-                        <Plus size={16} /> Incluir vendedor
-                    </button>
-                </div>
-            </div>
-
-            <div className="vend-filtros">
-                <label className="vend-busca">
-                    <Search size={16} />
-                    <input
-                        value={busca}
-                        onChange={(e) => setBusca(e.target.value)}
-                        placeholder="Pesquise por nome, código ou e-mail..."
-                    />
-                    {busca ? (
-                        <button type="button" className="vend-limpar" onClick={() => setBusca("")} aria-label="Limpar busca">
-                            <X size={14} />
+                    <div className="ctt-drop">
+                        <button type="button" className="ctt-btn-incluir" onClick={abrirNovo}>
+                            <Plus size={16} />
+                            Incluir vendedor
                         </button>
-                    ) : null}
-                </label>
-                <div className="loc-menu-wrap">
-                    <button type="button" className="vend-mais" onClick={() => setFiltrosAberto((v) => !v)}>
-                        <Filter size={15} /> Mais filtros <ChevronDown size={14} />
-                    </button>
-                    {filtrosAberto ? (
-                        <div className="loc-pop">
-                            <label>
-                                Cidade
-                                <select value={cidade} onChange={(e) => setCidade(e.target.value)}>
-                                    <option value="">Todas</option>
-                                    {cidades.map((c) => <option key={c} value={c}>{c}</option>)}
-                                </select>
-                            </label>
-                            <label>
-                                Estado
-                                <select value={uf} onChange={(e) => setUf(e.target.value)}>
-                                    <option value="">Todos</option>
-                                    <option value="RJ">RJ</option>
-                                    <option value="SP">SP</option>
-                                    <option value="MG">MG</option>
-                                </select>
-                            </label>
-                            <button type="button" onClick={() => { setCidade(""); setUf(""); setFiltrosAberto(false); }}>
-                                Limpar filtros
-                            </button>
-                        </div>
-                    ) : null}
+                        <button
+                            type="button"
+                            className={`ctt-btn-incluir-mais${aberto === "mais" ? " is-on" : ""}`}
+                            aria-label="Mais ações"
+                            onClick={() => setAberto(aberto === "mais" ? null : "mais")}
+                        >
+                            <ChevronDown size={16} />
+                        </button>
+                        {aberto === "mais" ? (
+                            <div className="ctt-menu ctt-menu-mais">
+                                <button type="button" onClick={() => { exportarPlanilha(filtrados); setAberto(null); }}>
+                                    <Download size={15} />
+                                    Exportar vendedores para planilha
+                                </button>
+                                <button type="button" onClick={() => { arquivoRef.current?.click(); setAberto(null); }}>
+                                    <Upload size={15} />
+                                    Importar vendedores de uma planilha
+                                </button>
+                                <button type="button" onClick={() => { window.print(); setAberto(null); }}>
+                                    <Printer size={15} />
+                                    Imprimir
+                                </button>
+                            </div>
+                        ) : null}
+                        <input
+                            ref={arquivoRef}
+                            type="file"
+                            accept=".csv,text/csv,.txt"
+                            hidden
+                            onChange={(evento) => {
+                                importarArquivo(evento.target.files?.[0]);
+                                evento.target.value = "";
+                            }}
+                        />
+                    </div>
                 </div>
             </div>
 
-            <div className="vend-chips">
-                {[
-                    ["todos", "Todos", totais.todos],
-                    ["ativos", "Ativos", totais.ativos],
-                    ["inativos", "Inativos", totais.inativos],
-                    ["excluidos", "Excluídos", totais.excluidos]
-                ].map(([id, nome, qtd]) => (
-                    <button type="button" key={id} className={aba === id ? "is-on" : ""} onClick={() => setAba(id)}>
-                        <i className={`vend-dot is-${id}`} />
-                        {nome} <strong>{qtd}</strong>
-                    </button>
-                ))}
-            </div>
-
-            <div className="os-scroll vend-tabela">
-                <table className="fer-table os-table">
-                    <thead>
-                        <tr>
-                            <th className="ctt-check">
-                                <input
-                                    type="checkbox"
-                                    checked={visiveis.length > 0 && visiveis.every((v) => marcados.includes(v.id))}
-                                    onChange={() => {
-                                        const ids = visiveis.map((v) => v.id);
-                                        const todos = ids.every((id) => marcados.includes(id));
-                                        setMarcados(todos ? marcados.filter((id) => !ids.includes(id)) : [...new Set([...marcados, ...ids])]);
-                                    }}
-                                    aria-label="Selecionar visíveis"
-                                />
-                            </th>
-                            <th><button type="button" className="vend-ord" onClick={() => ordenar("nome")}>Nome</button></th>
-                            <th><button type="button" className="vend-ord" onClick={() => ordenar("codigo")}>Código</button></th>
-                            <th>E-mail</th>
-                            <th>Telefone</th>
-                            <th><button type="button" className="vend-ord" onClick={() => ordenar("cidade")}>Cidade</button></th>
-                            <th>Estado</th>
-                            <th><button type="button" className="vend-ord" onClick={() => ordenar("status")}>Status</button></th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {visiveis.length === 0 ? (
-                            <tr><td colSpan={9} className="ctt-vazio">Nenhum vendedor nesta lista.</td></tr>
-                        ) : visiveis.map((v, i) => (
-                            <tr key={v.id} className={marcados.includes(v.id) ? "is-sel" : ""}>
-                                <td className="ctt-check">
-                                    <input type="checkbox" checked={marcados.includes(v.id)} onChange={() => setMarcados((ids) => ids.includes(v.id) ? ids.filter((x) => x !== v.id) : [...ids, v.id])} />
-                                </td>
-                                <td>
-                                    <button type="button" className="vend-nome" onClick={() => abrir(v, "editar")}>
-                                        <span className="vend-avatar" style={{ background: corAvatar(v.nome, i) }}>{inicialDe(v.nome)}</span>
-                                        {v.nome}
+            <div className="ctt-toolbar">
+                <div className="ctt-busca-linha">
+                    <label className="fer-search ctt-busca">
+                        <input
+                            value={busca}
+                            onChange={(e) => setBusca(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Escape") {
+                                    setBusca("");
+                                }
+                            }}
+                            placeholder={PLACEHOLDERS[refino] || PLACEHOLDERS[""]}
+                            aria-label="Pesquisar vendedores"
+                            autoComplete="off"
+                            spellCheck={false}
+                        />
+                        {busca ? (
+                            <button type="button" className="ctt-busca-limpar" onClick={() => setBusca("")} aria-label="Limpar busca">
+                                <X size={14} />
+                            </button>
+                        ) : null}
+                        <Search size={16} />
+                    </label>
+                    <div className="ctt-drop">
+                        <button
+                            type="button"
+                            className={`ctt-refinar${refino || aberto === "refino" ? " is-on" : ""}`}
+                            aria-label="Refinar busca"
+                            onClick={() => setAberto(aberto === "refino" ? null : "refino")}
+                        >
+                            <SlidersHorizontal size={16} />
+                            <ChevronDown size={14} />
+                        </button>
+                        {aberto === "refino" ? (
+                            <div className="ctt-menu ctt-menu-refino">
+                                <p>Refinar Busca</p>
+                                {REFINOS.map((opcao) => (
+                                    <button
+                                        key={opcao.id || "nao"}
+                                        type="button"
+                                        className={refino === opcao.id ? "is-sel" : ""}
+                                        onClick={() => { setRefino(opcao.id); setAberto(null); }}
+                                    >
+                                        {opcao.label}
                                     </button>
-                                </td>
-                                <td>{v.codigo}</td>
-                                <td>{v.email || "—"}</td>
-                                <td>{v.telefone || "—"}</td>
-                                <td>{v.cidade || "—"}</td>
-                                <td>{v.uf || "—"}</td>
-                                <td>
-                                    <span className={`vend-status is-${v.status}`}>{rotuloStatus(v.status)}</span>
-                                </td>
-                                <td>
-                                    <div className="vend-acoes">
-                                        <button type="button" title="Ver" onClick={() => abrir(v, "ver")}><Eye size={15} /></button>
-                                        <button type="button" title="Editar" onClick={() => abrir(v, "editar")}><PenLine size={15} /></button>
-                                        <div className="loc-menu-wrap">
-                                            <button type="button" title="Mais" onClick={() => setMenuId(menuId === String(v.id) ? "" : String(v.id))}>
-                                                <MoreVertical size={15} />
+                                ))}
+                            </div>
+                        ) : null}
+                    </div>
+                    <div className="ctt-chips">
+                        <div className="ctt-drop">
+                            <button type="button" className={`ctt-filtros-btn${qtdFiltros ? " is-on" : ""}`} onClick={abrirFiltros}>
+                                <Filter size={16} />
+                                Filtros{qtdFiltros ? ` (${qtdFiltros})` : ""}
+                            </button>
+                            {aberto === "filtros" ? (
+                                <div className="ctt-filtros-bg" onClick={() => setAberto(null)}>
+                                    <div className="ctt-menu ctt-menu-form ctt-filtros-painel" onClick={(evento) => evento.stopPropagation()}>
+                                        <header className="ctt-filtros-topo">
+                                            <span className="ctt-filtros-marca" aria-hidden="true"><Filter size={18} /></span>
+                                            <h3>Filtros</h3>
+                                            <button type="button" className="ctt-filtros-fechar" onClick={() => setAberto(null)}>
+                                                fechar
+                                                <X size={14} />
                                             </button>
-                                            {menuId === String(v.id) ? (
-                                                <div className="loc-pop">
-                                                    {aba === "excluidos" ? (
-                                                        <button type="button" onClick={() => { restaurarVendedorCadastro(v.id); recarregar(); setMenuId(""); }}>
-                                                            <RotateCcw size={13} /> Restaurar
+                                        </header>
+                                        <div className="ctt-filtros-corpo">
+                                            <div className="ctt-filtros-card">
+                                                <p className="ctt-filtros-titulo">Ordenar por</p>
+                                                <div className="ctt-pills">
+                                                    {ORDENS.map((item) => (
+                                                        <button
+                                                            key={item.id}
+                                                            type="button"
+                                                            className={rascunhoOrdem === item.id ? "is-on" : ""}
+                                                            onClick={() => setRascunhoOrdem(item.id)}
+                                                        >
+                                                            {item.label}
                                                         </button>
-                                                    ) : (
-                                                        <button type="button" onClick={() => excluir(v)}>
-                                                            <Trash2 size={13} /> Excluir
-                                                        </button>
-                                                    )}
+                                                    ))}
                                                 </div>
-                                            ) : null}
+                                                <div className="ctt-pills">
+                                                    <button type="button" className={rascunhoDir === 1 ? "is-on" : ""} onClick={() => setRascunhoDir(1)}>A–Z</button>
+                                                    <button type="button" className={rascunhoDir === -1 ? "is-on" : ""} onClick={() => setRascunhoDir(-1)}>Z–A</button>
+                                                </div>
+                                                <p className="ctt-filtros-titulo">Situação</p>
+                                                <div className="ctt-pills">
+                                                    {SITUACOES_FILTRO.map((item) => (
+                                                        <button
+                                                            key={item.id || "todas"}
+                                                            type="button"
+                                                            className={rascunho.situacao === item.id ? "is-on" : ""}
+                                                            onClick={() => setRascunho((atual) => ({ ...atual, situacao: item.id }))}
+                                                        >
+                                                            {item.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                                <label>
+                                                    Cargo
+                                                    <span className="ctt-campo-ico">
+                                                        <Briefcase size={16} />
+                                                        <select
+                                                            value={rascunho.cargo}
+                                                            onChange={(e) => setRascunho((atual) => ({ ...atual, cargo: e.target.value }))}
+                                                        >
+                                                            <option value="">Todos</option>
+                                                            {cargos.map((nome) => (
+                                                                <option key={nome} value={nome}>{nome}</option>
+                                                            ))}
+                                                        </select>
+                                                    </span>
+                                                </label>
+                                                <p className="ctt-filtros-titulo">Colunas</p>
+                                                <div className="vend-cols-filtro">
+                                                    {COLUNAS_EXTRA.map((coluna) => (
+                                                        <label key={coluna.id}>
+                                                            <input
+                                                                type="checkbox"
+                                                                checked={colunas[coluna.id]}
+                                                                onChange={() => setColunas((atual) => ({ ...atual, [coluna.id]: !atual[coluna.id] }))}
+                                                            />
+                                                            {coluna.label}
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="ctt-filtros-card">
+                                                <div className="ctt-filtros-cabeca">
+                                                    <span className="ctt-filtros-marca" aria-hidden="true"><Filter size={18} /></span>
+                                                    <div>
+                                                        <strong>Filtros de pesquisa</strong>
+                                                        <p>Refine a listagem por local, depósito e acesso.</p>
+                                                    </div>
+                                                </div>
+                                                <label>
+                                                    Estado
+                                                    <span className="ctt-campo-ico">
+                                                        <MapPin size={16} />
+                                                        <select
+                                                            value={rascunho.uf}
+                                                            onChange={(e) => setRascunho((atual) => ({ ...atual, uf: e.target.value, cidade: "" }))}
+                                                        >
+                                                            <option value="">Todos</option>
+                                                            {ufs.map((sigla) => (
+                                                                <option key={sigla} value={sigla}>{sigla}</option>
+                                                            ))}
+                                                        </select>
+                                                    </span>
+                                                </label>
+                                                <label>
+                                                    Cidade
+                                                    <span className="ctt-campo-ico">
+                                                        <Building2 size={16} />
+                                                        <select
+                                                            value={rascunho.cidade}
+                                                            onChange={(e) => setRascunho((atual) => ({ ...atual, cidade: e.target.value }))}
+                                                        >
+                                                            <option value="">Todas</option>
+                                                            {cidades
+                                                                .filter((nome) => !rascunho.uf || lista.some((v) => v.cidade === nome && v.uf === rascunho.uf))
+                                                                .map((nome) => (
+                                                                    <option key={nome} value={nome}>{nome}</option>
+                                                                ))}
+                                                        </select>
+                                                    </span>
+                                                </label>
+                                                <label>
+                                                    Depósito
+                                                    <span className="ctt-campo-ico">
+                                                        <Building2 size={16} />
+                                                        <select
+                                                            value={rascunho.deposito}
+                                                            onChange={(e) => setRascunho((atual) => ({ ...atual, deposito: e.target.value }))}
+                                                        >
+                                                            <option value="">Todos</option>
+                                                            {depositos.map((nome) => (
+                                                                <option key={nome} value={nome}>{nome}</option>
+                                                            ))}
+                                                        </select>
+                                                    </span>
+                                                </label>
+                                                <label>
+                                                    Acesso
+                                                    <span className="ctt-campo-ico">
+                                                        <UserCheck size={16} />
+                                                        <select
+                                                            value={rascunho.acesso}
+                                                            onChange={(e) => setRascunho((atual) => ({ ...atual, acesso: e.target.value }))}
+                                                        >
+                                                            {ACESSOS_FILTRO.map((item) => (
+                                                                <option key={item.id || "qualquer"} value={item.id}>{item.label}</option>
+                                                            ))}
+                                                        </select>
+                                                    </span>
+                                                </label>
+                                                <div className="ctt-filtros-acoes">
+                                                    <button type="button" className="ctt-aplicar" onClick={aplicarFiltros}>
+                                                        <Filter size={14} />
+                                                        Aplicar filtros
+                                                    </button>
+                                                    <button type="button" className="ctt-filtros-limpar" onClick={limparFiltros}>
+                                                        <RotateCcw size={15} />
+                                                        Limpar filtros
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                                </div>
+                            ) : null}
+                        </div>
+                        {temFiltro ? (
+                            <button type="button" className="ctt-limpar" onClick={limparFiltros}>
+                                <Ban size={14} />
+                                limpar filtros
+                            </button>
+                        ) : null}
+                    </div>
+                </div>
+
+                <div className="ctt-tabs-linha">
+                    <div className="ctt-tabs">
+                        {ABAS.map((tab) => {
+                            const Icone = tab.icon;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    className={`ctt-card${aba === tab.id ? " is-active" : ""}`}
+                                    style={{ "--card": tab.cor, "--card-bg": tab.fundo }}
+                                    onClick={() => setAba(tab.id)}
+                                >
+                                    <span className="ctt-card-ico" aria-hidden="true">
+                                        <Icone size={18} />
+                                    </span>
+                                    <span className="ctt-card-txt">
+                                        <strong>{totais[tab.id]}</strong>
+                                        <span>{tab.label}</span>
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
             </div>
 
-            <div className="vend-rodape">
-                <span>
-                    Mostrando {filtrados.length ? inicio + 1 : 0} a {Math.min(inicio + visiveis.length, filtrados.length)} de {filtrados.length} vendedores
-                </span>
-                <div className="vend-pagina">
-                    <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina((n) => n - 1)} aria-label="Anterior">
-                        <ChevronLeft size={14} />
-                    </button>
-                    <button type="button" className="is-on">{paginaAtual}</button>
-                    <button type="button" disabled={paginaAtual >= paginas} onClick={() => setPagina((n) => n + 1)} aria-label="Próxima">
-                        <ChevronRight size={14} />
-                    </button>
+            <div className="erp-table-scroll">
+                {aba === "excluidos" && !visiveis.length && !temFiltro ? (
+                    <div className="vend-vazio">
+                        <span className="vend-vazio-ico" aria-hidden="true">
+                            <Trash2 size={22} />
+                        </span>
+                        <h3>Nenhum vendedor excluído</h3>
+                        <p>Quando um vendedor for excluído, ele aparece aqui e pode ser restaurado.</p>
+                        <button type="button" className="vend-vazio-voltar" onClick={() => setAba("todos")}>
+                            Voltar à lista
+                        </button>
+                    </div>
+                ) : !visiveis.length && temFiltro ? (
+                    <div className="ctt-vazio-filtros">
+                        <h3>Nenhum vendedor com esses filtros.</h3>
+                        <p>Não encontramos vendedores que atendam aos filtros selecionados.</p>
+                        <button type="button" className="ctt-vazio-limpar" onClick={limparFiltros}>
+                            <CircleX size={16} />
+                            Limpar filtros
+                        </button>
+                    </div>
+                ) : (
+                    <table className="fer-table ctt-table vend-table">
+                        <thead>
+                            <tr>
+                                <th className="ctt-check">
+                                    <input
+                                        type="checkbox"
+                                        checked={visiveis.length > 0 && visiveis.every((v) => marcados.includes(v.id))}
+                                        onChange={() => {
+                                            const ids = visiveis.map((v) => v.id);
+                                            const todos = ids.every((id) => marcados.includes(id));
+                                            setMarcados(todos ? marcados.filter((id) => !ids.includes(id)) : [...new Set([...marcados, ...ids])]);
+                                        }}
+                                        aria-label="Selecionar página"
+                                    />
+                                </th>
+                                <th>
+                                    <button type="button" className="ctt-th" onClick={() => ordenar("nome")}>
+                                        Vendedor <ChevronsUpDown size={14} />
+                                    </button>
+                                </th>
+                                {colunas.codigo ? (
+                                    <th>
+                                        <button type="button" className="ctt-th" onClick={() => ordenar("codigo")}>
+                                            Código <ChevronsUpDown size={14} />
+                                        </button>
+                                    </th>
+                                ) : null}
+                                <th>Telefone / E-mail</th>
+                                <th>
+                                    <button type="button" className="ctt-th" onClick={() => ordenar("cidade")}>
+                                        Unidade / Cidade <ChevronsUpDown size={14} />
+                                    </button>
+                                </th>
+                                {colunas.comissao ? <th>Comissão</th> : null}
+                                <th>
+                                    <button type="button" className="ctt-th" onClick={() => ordenar("status")}>
+                                        Situação <ChevronsUpDown size={14} />
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {visiveis.length ? visiveis.map((v, indice) => {
+                                const fone = v.celular || v.telefone;
+                                return (
+                                    <tr
+                                        key={v.id}
+                                        className={`ctt-linha${marcados.includes(v.id) ? " is-sel" : ""}`}
+                                        onClick={() => abrir(v, "ver")}
+                                    >
+                                        <td className="ctt-check" onClick={(e) => e.stopPropagation()}>
+                                            <input
+                                                type="checkbox"
+                                                checked={marcados.includes(v.id)}
+                                                onChange={() => setMarcados((ids) => ids.includes(v.id) ? ids.filter((x) => x !== v.id) : [...ids, v.id])}
+                                                aria-label={`Selecionar ${v.nome}`}
+                                            />
+                                        </td>
+                                        <td>
+                                            <div className="vend-pessoa-cell">
+                                                <div className="ctt-row-menu" onClick={(e) => e.stopPropagation()}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setMenuId(menuId === String(v.id) ? "" : String(v.id))}
+                                                        aria-label={`Ações de ${v.nome}`}
+                                                    >
+                                                        <MoreVertical size={16} />
+                                                    </button>
+                                                    {menuId === String(v.id) ? (
+                                                        <div className={`vend-acoes-menu${indice >= visiveis.length - 3 ? " is-cima" : ""}`} role="menu">
+                                                            <div className="vend-acoes-cab">
+                                                                <span className="ctt-avatar" style={{ background: corAvatar(v.nome, indice) }}>{iniciaisDe(v.nome)}</span>
+                                                                <span>
+                                                                    <strong title={v.nome}>{v.nome}</strong>
+                                                                    <small>Ações do vendedor</small>
+                                                                </span>
+                                                            </div>
+                                                            <Link role="menuitem" className="is-comissao" to={`${ROTAS.COMISSOES}?vendedor=${encodeURIComponent(v.nome || "")}`} onClick={() => setMenuId("")}>
+                                                                <LayoutGrid size={16} />
+                                                                Gerenciar comissões
+                                                                <ChevronRight size={16} />
+                                                            </Link>
+                                                            {aba === "excluidos" || v.excluido ? (
+                                                                <button type="button" role="menuitem" className="is-senha" onClick={() => { restaurarVendedorCadastro(v.id); recarregar(); setMenuId(""); setAviso("Vendedor restaurado."); }}>
+                                                                    <RotateCcw size={16} />
+                                                                    Restaurar vendedor
+                                                                </button>
+                                                            ) : (
+                                                                <button type="button" role="menuitem" className="is-excluir" onClick={() => excluir(v)}>
+                                                                    <Trash2 size={16} />
+                                                                    Excluir vendedor
+                                                                </button>
+                                                            )}
+                                                            {aba === "excluidos" || v.excluido ? null : (
+                                                                <button
+                                                                    type="button"
+                                                                    role="menuitem"
+                                                                    className="is-senha"
+                                                                    onClick={() => navigate({ pathname: "/vendedores", search: "senha=1", hash: `#/view/${encodeURIComponent(v.id)}` })}
+                                                                >
+                                                                    <KeyRound size={16} />
+                                                                    Alterar senha de acesso
+                                                                    <ChevronRight size={16} />
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    ) : null}
+                                                </div>
+                                                <button type="button" className="vend-pessoa" onClick={(e) => { e.stopPropagation(); abrir(v, "ver"); }}>
+                                                    <span className="ctt-avatar" style={{ background: corAvatar(v.nome, indice) }}>{iniciaisDe(v.nome)}</span>
+                                                    <span>
+                                                        <strong>{v.nome}</strong>
+                                                        {v.cargo ? <small>{v.cargo}</small> : null}
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        {colunas.codigo ? <td>{v.codigo || "—"}</td> : null}
+                                        <td>
+                                            {fone || v.email ? (
+                                                <div className="ctt-contato vend-contato">
+                                                    {fone ? (
+                                                        <a className="ctt-fone-num" href={`tel:${String(fone).replace(/\D/g, "")}`} onClick={(e) => e.stopPropagation()}>
+                                                            <Phone size={14} />
+                                                            {fone}
+                                                        </a>
+                                                    ) : null}
+                                                    {v.email ? (
+                                                        <a className="ctt-mail" href={`mailto:${v.email}`} onClick={(e) => e.stopPropagation()}>
+                                                            <Mail size={14} />
+                                                            {v.email}
+                                                        </a>
+                                                    ) : null}
+                                                </div>
+                                            ) : "—"}
+                                        </td>
+                                        <td className="vend-cidade">{v.cidade ? `${v.cidade}${v.uf ? ` - ${v.uf}` : ""}` : "—"}</td>
+                                        {colunas.comissao ? <td>{v.comissao != null && v.comissao !== "" ? (String(v.comissao).includes("%") ? v.comissao : `${v.comissao}%`) : "—"}</td> : null}
+                                        <td>
+                                            <span className={`vend-sit ${classeSituacao(v.status)}`}>
+                                                <i />
+                                                {rotuloStatus(v.status)}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                );
+                            }) : (
+                                <tr>
+                                    <td colSpan={5 + (colunas.codigo ? 1 : 0) + (colunas.comissao ? 1 : 0)} className="ctt-vazio">
+                                        <strong>Nenhum vendedor encontrado.</strong>
+                                        <button type="button" className="ctt-btn-incluir" onClick={abrirNovo}>
+                                            <Plus size={16} />
+                                            Incluir vendedor
+                                        </button>
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                )}
+            </div>
+
+            {marcados.length && filtrados.length ? (
+                <div className="ctt-lote">
+                    <div className="ctt-lote-esq">
+                        <span className="ctt-lote-qtd">
+                            <ArrowUp size={16} />
+                            <strong>{String(marcados.length).padStart(2, "0")}</strong>
+                            <span>de {filtrados.length} Vendedores</span>
+                            <button
+                                type="button"
+                                className="ctt-lote-limpar"
+                                aria-label="Limpar seleção"
+                                onClick={() => { setMarcados([]); setAberto(null); }}
+                            >
+                                <X size={14} />
+                            </button>
+                        </span>
+                        {podeAtivar ? (
+                            <button
+                                type="button"
+                                className="ctt-lote-primario"
+                                onClick={() => {
+                                    aplicarNos(selecionados.filter((v) => !v.excluido && v.status !== "ativo").map((v) => v.id), { status: "ativo", excluido: false, ativo: true });
+                                    setAviso("Vendedores ativados.");
+                                }}
+                            >
+                                <Check size={15} />
+                                ativar vendedores
+                            </button>
+                        ) : null}
+                        {podeInativar ? (
+                            <button
+                                type="button"
+                                className="ctt-lote-sec"
+                                onClick={() => {
+                                    aplicarNos(selecionados.filter((v) => !v.excluido && v.status === "ativo").map((v) => v.id), { status: "inativo", excluido: false, ativo: false });
+                                    setAviso("Vendedores inativados.");
+                                }}
+                            >
+                                <X size={15} />
+                                inativar vendedores
+                            </button>
+                        ) : null}
+                        {podeRestaurar ? (
+                            <button
+                                type="button"
+                                className="ctt-lote-sec"
+                                onClick={() => {
+                                    aplicarNos(selecionados.filter((v) => v.excluido || v.status === "excluido").map((v) => v.id), { status: "inativo", excluido: false, ativo: false });
+                                    setAviso("Vendedores restaurados.");
+                                }}
+                            >
+                                <UserRoundPlus size={15} />
+                                restaurar cadastros
+                            </button>
+                        ) : null}
+                        {podeExcluir ? (
+                            <button type="button" className="ctt-lote-sec" onClick={excluirSelecionados}>
+                                <Trash2 size={15} />
+                                excluir vendedor
+                            </button>
+                        ) : null}
+                    </div>
                 </div>
-                <label className="erp-pager-size">
-                    <select value={porPagina} onChange={(e) => setPorPagina(Number(e.target.value))} aria-label="Por página">
-                        <option value={10}>10 por página</option>
-                        <option value={20}>20 por página</option>
-                        <option value={50}>50 por página</option>
+            ) : null}
+
+            <div className="ctt-foot">
+                <p>
+                    {filtrados.length
+                        ? `Mostrando ${inicio + 1} a ${Math.min(inicio + visiveis.length, filtrados.length)} de ${filtrados.length} vendedores`
+                        : aba === "excluidos"
+                            ? "Nenhum vendedor excluído"
+                            : "Nenhum vendedor encontrado"}
+                </p>
+                {filtrados.length ? (
+                <nav className="ctt-pag" aria-label="Páginas">
+                    <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Anterior">
+                        <ChevronLeft size={16} />
+                    </button>
+                    {Array.from({ length: paginas }, (_, indice) => indice + 1).map((numero) => (
+                        <button
+                            key={numero}
+                            type="button"
+                            className={numero === paginaAtual ? "is-active" : ""}
+                            onClick={() => setPagina(numero)}
+                        >
+                            {numero}
+                        </button>
+                    ))}
+                    <button type="button" disabled={paginaAtual >= paginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima">
+                        <ChevronRight size={16} />
+                    </button>
+                </nav>
+                ) : null}
+                <label className="erp-pager-size vend-por-pagina">
+                    Itens por página:
+                    <select value={porPagina} onChange={(e) => setPorPagina(Number(e.target.value))} aria-label="Itens por página">
+                        {TAMANHOS.map((n) => (
+                            <option key={n} value={n}>{n}</option>
+                        ))}
                     </select>
                 </label>
             </div>
 
-            <aside className="vend-promo" aria-hidden>
-                <svg viewBox="0 0 120 88" width="88" height="64">
-                    <circle cx="28" cy="22" r="12" fill="#f9a8d4" />
-                    <circle cx="52" cy="18" r="13" fill="#fb7185" />
-                    <circle cx="76" cy="22" r="12" fill="#f472b6" />
-                    <circle cx="98" cy="28" r="11" fill="#c4b5fd" />
-                    <ellipse cx="28" cy="58" rx="16" ry="18" fill="#fbcfe8" />
-                    <ellipse cx="52" cy="56" rx="18" ry="20" fill="#fb7185" />
-                    <ellipse cx="76" cy="58" rx="16" ry="18" fill="#f9a8d4" />
-                    <ellipse cx="98" cy="62" rx="14" ry="16" fill="#ddd6fe" />
-                </svg>
-                <p>Pessoas que <b>vendem resultados!</b></p>
-            </aside>
-
-            {modal ? (
-                <div className="pv-modal-bg" onClick={() => setModal(null)}>
-                    <div className="pv-modal vend-modal" onClick={(e) => e.stopPropagation()}>
-                        <h3>{leitura ? "Ver vendedor" : modal.vendedor ? "Editar vendedor" : "Incluir vendedor"}</h3>
-                        <div className="vend-form">
-                            <label>Nome<input value={form.nome} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} /></label>
-                            <label>E-mail<input value={form.email} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} /></label>
-                            <label>Telefone<input value={form.telefone} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))} /></label>
-                            <label>Cidade<input value={form.cidade} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, cidade: e.target.value }))} /></label>
-                            <label>Estado<input value={form.uf} disabled={leitura} maxLength={2} onChange={(e) => setForm((f) => ({ ...f, uf: e.target.value.toUpperCase() }))} /></label>
-                            <label>Cargo<input value={form.cargo} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, cargo: e.target.value }))} /></label>
-                            <label>Comissão (%)<input type="number" value={form.comissao} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, comissao: Number(e.target.value) }))} /></label>
-                            <label>Status
-                                <select value={form.status} disabled={leitura} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
-                                    <option value="ativo">Ativo</option>
-                                    <option value="inativo">Inativo</option>
-                                    <option value="pendente">Pendente</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="ctt-menu-acoes">
-                            {leitura ? null : (
-                                <button type="button" className="ctt-btn-incluir" onClick={salvar}>Salvar</button>
-                            )}
-                            <button type="button" className="vend-cancelar" onClick={() => setModal(null)}>
-                                {leitura ? "Fechar" : "Cancelar"}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            ) : null}
         </div>
     );
+}
+
+export default function Vendedores() {
+    const { hash, search } = useLocation();
+    const contato = new URLSearchParams(search).get("contato");
+    const transformar = String(hash || "").match(/^#transform\/([^/?#]+)/);
+    if (transformar) {
+        return <VendedorForm contatoChave={decodeURIComponent(transformar[1])} />;
+    }
+    if (contato && (hash === "#list" || hash === "#/" || hash === "#" || hash === "#/add" || hash === "#add" || !hash)) {
+        return <Navigate to={{ pathname: "/vendedores", hash: `transform/${encodeURIComponent(contato)}` }} replace />;
+    }
+    if (hash === "#/add" || hash === "#add") {
+        return <VendedorForm />;
+    }
+    const ver = String(hash || "").match(/^#\/?view\/([^/?#]+)/);
+    if (ver) {
+        return <VendedorForm chave={decodeURIComponent(ver[1])} visualizando />;
+    }
+    const editar = String(hash || "").match(/^#\/?edit\/([^/?#]+)/);
+    if (editar) {
+        return <VendedorForm chave={decodeURIComponent(editar[1])} />;
+    }
+    return <ListaVendedores />;
 }

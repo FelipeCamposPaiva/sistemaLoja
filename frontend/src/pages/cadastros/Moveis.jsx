@@ -1,9 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-    Ban,
-    Box,
-    CheckCircle2,
     ChevronDown,
     Filter,
     LayoutGrid,
@@ -11,7 +8,6 @@ import {
     Plus,
     Ruler,
     Search,
-    Wrench,
     X
 } from "lucide-react";
 
@@ -30,15 +26,7 @@ import "../../styles/pages/indice.css";
 import "../../styles/pages/ferramentas.css";
 import "../../styles/pages/clientes.css";
 import "../../styles/pages/produtos.css";
-import "../../styles/pages/maquinas.css";
 import "../../styles/pages/moveis.css";
-
-const CARDS = [
-    { id: "todos", label: "Total de Móveis", icon: Box, tom: "azul" },
-    { id: "uso", label: "Em Uso", icon: CheckCircle2, tom: "verde" },
-    { id: "montagem", label: "Em Montagem", icon: Wrench, tom: "amarelo" },
-    { id: "inativo", label: "Inativos", icon: Ban, tom: "vermelho" }
-];
 
 function textoDe(m) {
     return [m.nome, m.detalhe, m.descricao, m.tipo, m.setor, m.loja].join(" ").toLowerCase();
@@ -53,7 +41,6 @@ export default function Moveis() {
     const navigate = useNavigate();
     const [lista] = useState(lerMoveis);
     const [busca, setBusca] = useState("");
-    const [card, setCard] = useState("todos");
     const [tipo, setTipo] = useState("");
     const [setor, setSetor] = useState("");
     const [status, setStatus] = useState("");
@@ -65,9 +52,6 @@ export default function Moveis() {
         const termo = busca.toLowerCase().trim();
         return lista.filter((m) => {
             if (loja && m.loja !== loja) {
-                return false;
-            }
-            if (card !== "todos" && m.status !== card) {
                 return false;
             }
             if (tipo && m.tipo !== tipo) {
@@ -84,21 +68,14 @@ export default function Moveis() {
             }
             return true;
         });
-    }, [lista, busca, card, tipo, setor, status, loja]);
+    }, [lista, busca, tipo, setor, status, loja]);
 
     const daLoja = useMemo(() => lista.filter((m) => !loja || m.loja === loja), [lista, loja]);
-    const contagens = useMemo(() => ({
-        todos: daLoja.length,
-        uso: daLoja.filter((m) => m.status === "uso").length,
-        montagem: daLoja.filter((m) => m.status === "montagem").length,
-        inativo: daLoja.filter((m) => m.status === "inativo").length
-    }), [daLoja]);
 
-    const temFiltro = busca || card !== "todos" || tipo || setor || status;
+    const temFiltro = busca || tipo || setor || status;
 
     function limparFiltros() {
         setBusca("");
-        setCard("todos");
         setTipo("");
         setSetor("");
         setStatus("");
@@ -138,28 +115,6 @@ export default function Moveis() {
                         ))}
                     </select>
                 </div>
-            </div>
-
-            <div className="mq-cards">
-                {CARDS.map((c) => {
-                    const Icone = c.icon;
-                    return (
-                        <button
-                            key={c.id}
-                            type="button"
-                            className={`mq-card is-${c.tom}${card === c.id ? " is-active" : ""}`}
-                            onClick={() => setCard(c.id)}
-                        >
-                            <span className="mq-card-ico" aria-hidden>
-                                <Icone size={18} />
-                            </span>
-                            <span>
-                                {c.label}
-                                <strong>{contagens[c.id]}</strong>
-                            </span>
-                        </button>
-                    );
-                })}
             </div>
 
             <div className="fer-filtros prd-filtros">

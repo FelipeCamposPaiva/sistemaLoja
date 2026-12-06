@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft, MoreHorizontal, Plus, Search } from "lucide-react";
 
 import ROTAS from "../../constants/rotas";
+import { sementeBloqueada } from "../../constants/dadosApagados";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -27,6 +28,9 @@ const SEMENTE = [
 ];
 
 function ler() {
+    if (sementeBloqueada(CHAVE)) {
+        return [];
+    }
     try {
         const bruto = JSON.parse(localStorage.getItem(CHAVE) || "null");
         if (Array.isArray(bruto) && bruto.length) {
@@ -35,7 +39,9 @@ function ler() {
     } catch {
         /* seed */
     }
-    return SEMENTE.map((item) => ({ ...item }));
+    const seed = SEMENTE.map((item) => ({ ...item }));
+    gravar(seed);
+    return seed;
 }
 
 function gravar(lista) {

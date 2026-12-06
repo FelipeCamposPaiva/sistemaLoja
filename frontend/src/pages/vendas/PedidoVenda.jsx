@@ -1,28 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
-    BarChart3,
     CalendarDays,
     Check,
     ChevronDown,
     ChevronLeft,
     ChevronRight,
-    CircleCheck,
     CircleX,
     ClipboardList,
-    Clock,
+    Copy,
+    Factory,
+    Mail,
+    Pencil,
+    Tag,
+    Undo2,
     Columns3,
     CreditCard,
-    DollarSign,
     Download,
     FileSpreadsheet,
     FileText,
     Filter,
+    Info,
+    Share2,
     MapPin,
     MoreHorizontal,
     MoreVertical,
     Package,
-    Plus,
     Printer,
     RefreshCw,
     ScanLine,
@@ -55,14 +58,16 @@ import {
     passaAbaPedido,
     rotuloStatusPedido
 } from "../../constants/pedidosVenda";
+import { CONTRIBUINTES, ehPessoaFisica, usaCnpj } from "../../constants/contatos";
 import { ehDevolucao } from "../../constants/devolucoes";
 import { MESES, isoDate, osVazia } from "../../constants/ordensServico";
-import ROTAS from "../../constants/rotas";
+import ROTAS, { rotaContato } from "../../constants/rotas";
 import EquipeVenda from "../../components/EquipeVenda";
 import { registrarComissaoVenda } from "../../constants/comissoes";
 import { rotuloNatureza, sugerirNatureza } from "../../constants/naturezasOperacao";
 import { linhaVendedor, nomesEquipe, PCT_COMISSAO_PADRAO } from "../../constants/vendaVendedores";
 import { listarClientes } from "../../services/clientes.service";
+import { listarContasDoContato } from "../../services/contaReceber.service";
 import { listarNaturezasOperacao } from "../../services/naturezaOperacao.service";
 import { salvarOS } from "../../services/os.service";
 import { rotaOrdemDoPedido } from "../../services/producao.service";
@@ -70,8 +75,11 @@ import { listarProdutos } from "../../services/produto.service";
 import { ouvirPrecos } from "../../constants/precoPromocional";
 import ImportadorMassa from "../cadastros/ImportadorMassa";
 import {
+    carregarPainelVendasContato,
+    excluirPedidoVenda,
     lancarEstoquePedido,
     lancarEstoquePedidos,
+    listarPedidosDoContato,
     listarPedidosVenda,
     marcarFlagsPedido,
     salvarPedidoVenda,
@@ -84,6 +92,7 @@ import {
     lerPlanilhaPedidos,
     mesclarLeiturasPedidos
 } from "../../services/pedidoVendaImport.service";
+import { DEPOSITOS } from "../../services/estoqueLocais";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -115,60 +124,6 @@ function janelaPaginas(atual, total) {
         return [1, "…", total - 4, total - 3, total - 2, total - 1, total];
     }
     return [1, "…", atual - 1, atual, atual + 1, "…", total];
-}
-
-function seriePedidos(pedidos, modo) {
-    const mapa = new Map();
-    pedidos.forEach((pedido) => {
-        const iso = String(pedido.data || "").slice(0, 10);
-        if (!iso) {
-            return;
-        }
-        const atual = mapa.get(iso) || 0;
-        mapa.set(iso, atual + (modo === "valor" ? Number(pedido.valor || 0) : 1));
-    });
-    const vals = [...mapa.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, valor]) => valor);
-    if (!vals.length) {
-        return [0, 0, 0, 0];
-    }
-    if (vals.length === 1) {
-        return [vals[0], vals[0], vals[0], vals[0]];
-    }
-    return vals.slice(-8);
-}
-
-function variacaoPct(atual, anterior) {
-    if (!anterior) {
-        return atual ? 100 : 0;
-    }
-    return Math.round(((atual - anterior) / anterior) * 100);
-}
-
-function Spark({ valores, cor }) {
-    const vals = valores?.length ? valores : [1, 2, 1.4, 2.2];
-    const w = 92;
-    const h = 34;
-    const min = Math.min(...vals);
-    const max = Math.max(...vals);
-    const span = max - min || 1;
-    const pontos = vals.map((valor, i) => {
-        const x = vals.length === 1 ? w / 2 : (i / (vals.length - 1)) * w;
-        const y = h - ((valor - min) / span) * (h - 6) - 3;
-        return `${x},${y}`;
-    }).join(" ");
-    return (
-        <svg className="pv2-spark" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-            <polyline fill="none" stroke={cor} strokeWidth="2.2" points={pontos} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function Tendencia({ valor }) {
-    if (valor == null || Number.isNaN(valor)) {
-        return null;
-    }
-    const alta = valor >= 0;
-    return <em className={alta ? "is-up" : "is-down"}>{alta ? "↑ +" : "↓ "}{Math.abs(valor)}%</em>;
 }
 
 const VISTAS = {
@@ -446,12 +401,13 @@ function produtoDoPedido(pedido, produtos) {
 
 function rotaProdutoPedido(pedido, produtos) {
     const produto = produtoDoPedido(pedido, produtos);
-    return produto?.id ? `${ROTAS.PRODUTOS}#edit/${encodeURIComponent(produto.id)}` : "";
+    const id = String(produto?.origemId || produto?.id || "").trim();
+    return id ? `${ROTAS.PRODUTOS}#edit/${encodeURIComponent(id)}` : "";
 }
 
 function rotaContatoPedido(pedido, clientes) {
     const contato = clienteDoPedido(pedido, clientes);
-    return contato?.id ? `/contatos/${encodeURIComponent(contato.id)}` : "";
+    return contato?.id ? rotaContato(contato) : "";
 }
 
 function rotaAndamentoPedido(pedido) {
@@ -531,13 +487,256 @@ function acharPedido(lista, chave) {
         || null;
 }
 
+function qtdItem(item) {
+    const qtd = Number(item?.quantidade ?? item?.qtd ?? 1);
+    return Number.isFinite(qtd) && qtd > 0 ? qtd : 1;
+}
+
+function dinheiroItem(valor) {
+    const n = Number(valor);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function linhasDoPedido(pedido) {
+    const itens = pedido?.itens || [];
+    return itens.map((item, indice) => {
+        const qtd = qtdItem(item);
+        const direto = item.valorUnitario ?? item.preco ?? item.precoUnitario ?? item.valor;
+        let precoUn = Number(direto);
+        if (!Number.isFinite(precoUn)) {
+            precoUn = itens.length === 1 ? dinheiroItem(pedido.valor) / qtd : 0;
+        }
+        const desc = dinheiroItem(item.desconto ?? item.percentualDesconto);
+        const total = Number.isFinite(Number(item.total ?? item.valorTotal))
+            ? Number(item.total ?? item.valorTotal)
+            : qtd * precoUn * (1 - desc / 100);
+        return {
+            n: indice + 1,
+            descricao: item.descricao || item.nome || "—",
+            sku: item.sku || "—",
+            qtd,
+            un: item.unidade || item.un || "UN",
+            lista: dinheiroItem(item.precoLista ?? item.precoTabela ?? precoUn),
+            desc,
+            precoUn,
+            total,
+            peso: dinheiroItem(item.peso ?? item.pesoBruto),
+            icms: dinheiroItem(item.icms),
+            icmsSt: dinheiroItem(item.icmsSt),
+            pis: dinheiroItem(item.pis),
+            cofins: dinheiroItem(item.cofins),
+            ipi: dinheiroItem(item.ipi)
+        };
+    });
+}
+
+function numQtd(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+}
+
+function numPeso(valor) {
+    return `${Number(valor || 0).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
+}
+
+function dataCliente(valor) {
+    const texto = String(valor || "");
+    const partes = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return partes ? `${partes[3]}/${partes[2]}/${partes[1]}` : "—";
+}
+
+function cepCliente(valor) {
+    const digitos = String(valor || "").replace(/\D/g, "");
+    if (digitos.length !== 8) {
+        return valor || "—";
+    }
+    return `${digitos.slice(0, 2)}.${digitos.slice(2, 5)}-${digitos.slice(5)}`;
+}
+
+function rotuloContribuinte(codigo) {
+    const item = CONTRIBUINTES.find((opcao) => opcao.id === String(codigo || "0"));
+    if (!item || item.id === "0") {
+        return "Não informado";
+    }
+    return item.nome.replace(/^\d+\s*-\s*/, "");
+}
+
+function saldoConta(conta) {
+    const status = String(conta?.status || "").toUpperCase();
+    if (status === "RECEBIDO" || status === "PAGO" || status === "QUITADO") {
+        return 0;
+    }
+    return Number(conta?.valorAtualizado ?? conta?.valor ?? 0);
+}
+
+function UltimasVendasPedido({ pedido, aberto, onFechar }) {
+    const [abaPainel, setAbaPainel] = useState("produtos");
+    const [busca, setBusca] = useState("");
+    const [produtos, setProdutos] = useState([]);
+    const [contas, setContas] = useState([]);
+    const [carregando, setCarregando] = useState(false);
+
+    useEffect(() => {
+        if (!aberto) {
+            return undefined;
+        }
+        let vivo = true;
+        setCarregando(true);
+        Promise.all([
+            carregarPainelVendasContato(pedido.clienteId, pedido.cliente).catch(() => ({ produtos: [] })),
+            listarContasDoContato(pedido.clienteId, pedido.cliente).catch(() => [])
+        ]).then(([painel, financeiro]) => {
+            if (!vivo) {
+                return;
+            }
+            setProdutos((painel.produtos || []).filter((item) => String(item.numero) !== String(pedido.numero)));
+            setContas(Array.isArray(financeiro) ? financeiro : []);
+        }).finally(() => {
+            if (vivo) {
+                setCarregando(false);
+            }
+        });
+        return () => {
+            vivo = false;
+        };
+    }, [aberto, pedido]);
+
+    if (!aberto) {
+        return null;
+    }
+    const termo = busca.trim().toLocaleLowerCase("pt-BR");
+    const visiveis = termo
+        ? produtos.filter((item) => String(item.descricao || "").toLocaleLowerCase("pt-BR").startsWith(termo))
+        : produtos;
+
+    return (
+        <div className="pv-ultimas" role="presentation" onClick={onFechar}>
+            <aside className="pv-ultimas-painel" role="dialog" aria-label="Últimas vendas para este cliente" onClick={(evento) => evento.stopPropagation()}>
+                <header>
+                    <h2>Últimas vendas para este cliente</h2>
+                    <button type="button" onClick={onFechar}>fechar <X size={14} /></button>
+                </header>
+                <div className="pv-ficha-abas" role="tablist">
+                    <button type="button" className={abaPainel === "produtos" ? "is-on" : ""} onClick={() => setAbaPainel("produtos")}>produtos</button>
+                    <button type="button" className={abaPainel === "financeiro" ? "is-on" : ""} onClick={() => setAbaPainel("financeiro")}>financeiro</button>
+                </div>
+                {abaPainel === "produtos" ? (
+                    <>
+                        <p className="pv-ultimas-sub">Outros produtos</p>
+                        <label className="pv-ultimas-busca">
+                            <Search size={15} />
+                            <input value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Utilize as primeiras letras da descrição do produto." />
+                        </label>
+                        <div className="pv-ultimas-tabela">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th className="is-num">Valor un.</th>
+                                        <th className="is-num">Qtde.</th>
+                                        <th>Data</th>
+                                        <th>Tipo</th>
+                                        <th>Número</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {carregando ? <tr><td colSpan={6}>Carregando vendas...</td></tr> : visiveis.length === 0 ? (
+                                        <tr><td colSpan={6}>{termo ? "Nenhum produto começa com esse texto." : "Nenhum outro produto vendido para este cliente."}</td></tr>
+                                    ) : visiveis.map((item, indice) => (
+                                        <tr key={`${item.numero}-${item.descricao}-${indice}`}>
+                                            <td>{item.descricao}</td>
+                                            <td className="is-num">{moedaPedido(item.valor)}</td>
+                                            <td className="is-num">{numQtd(item.quantidade)}</td>
+                                            <td>{dataPedidoBr(item.data)}</td>
+                                            <td>{item.tipo || "Venda"}</td>
+                                            <td><Link to={`${ROTAS.PEDIDO_VENDA}#edit/${encodeURIComponent(item.numero)}`} onClick={onFechar}>{item.numero}</Link></td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
+                ) : (
+                    <div className="pv-ultimas-tabela">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Histórico</th>
+                                    <th>Vencimento</th>
+                                    <th className="is-num">Saldo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {carregando ? <tr><td colSpan={3}>Carregando financeiro...</td></tr> : contas.length === 0 ? (
+                                    <tr><td colSpan={3}>Nenhum lançamento financeiro deste cliente.</td></tr>
+                                ) : contas.map((conta) => {
+                                    const saldo = saldoConta(conta);
+                                    return (
+                                        <tr key={conta.id}>
+                                            <td>{conta.descricao || "Conta a receber"}</td>
+                                            <td>{dataPedidoBr(conta.vencimento)}</td>
+                                            <td className="is-num">{moedaPedido(saldo)} <i className={saldo > 0 ? "is-aberto" : ""} /></td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+                <footer>
+                    <button type="button" onClick={onFechar}>fechar</button>
+                </footer>
+            </aside>
+        </div>
+    );
+}
+
+function FichaClientePedido({ contato, rota }) {
+    if (!contato) {
+        return (
+            <section className="pv-ficha-cliente">
+                <h2>Dados do cliente</h2>
+                <p>Este cliente não está no cadastro.</p>
+            </section>
+        );
+    }
+    const fisica = ehPessoaFisica(contato.tipoPessoa);
+    const valor = (texto) => texto || "—";
+    return (
+        <section className="pv-ficha-cliente">
+            <h2>Dados do cliente</h2>
+            <div>
+                <span>Tipo de pessoa<strong>{fisica ? "Física" : usaCnpj(contato.tipoPessoa) ? "Jurídica" : valor(contato.tipoPessoa)}</strong></span>
+                <span>{fisica ? "CPF" : "CNPJ"}<strong>{valor(contato.cpfCnpj)}</strong></span>
+                <span>Contribuinte<strong>{rotuloContribuinte(contato.contribuinte)}</strong></span>
+                <span>{fisica ? "RG" : "Inscrição estadual"}<strong>{valor(fisica ? contato.rg : contato.ie)}</strong></span>
+                {fisica ? <span>Data nascimento<strong>{dataCliente(contato.nascimento)}</strong></span> : null}
+                <span>CEP<strong>{cepCliente(contato.cep)}</strong></span>
+                <span>Cidade<strong>{valor(contato.municipio || contato.cidade)}</strong></span>
+                <span>UF<strong>{valor(contato.uf)}</strong></span>
+                <span className="is-largo">Endereço<strong>{valor(contato.endereco)}</strong></span>
+                <span>Bairro<strong>{valor(contato.bairro)}</strong></span>
+                <span>Número<strong>{valor(contato.numero)}</strong></span>
+                <span>Complemento<strong>{valor(contato.complemento)}</strong></span>
+                <span>Celular<strong>{valor(contato.celular || contato.telefone)}</strong></span>
+            </div>
+            {rota ? <Link to={rota}>abrir cadastro</Link> : null}
+        </section>
+    );
+}
+
 function PedidoEditar({ chave }) {
     const navigate = useNavigate();
     const [pedido, setPedido] = useState(null);
     const [clientes, setClientes] = useState([]);
+    const [primeiraVenda, setPrimeiraVenda] = useState(false);
     const [loading, setLoading] = useState(true);
     const [trabalhando, setTrabalhando] = useState(false);
     const [aviso, setAviso] = useState("");
+    const [aba, setAba] = useState("itens");
+    const [abaPag, setAbaPag] = useState("pagamento");
+    const [menu, setMenu] = useState(false);
+    const [fichaCliente, setFichaCliente] = useState(false);
+    const [ultimas, setUltimas] = useState(false);
     const [form, setForm] = useState({
         clienteId: "",
         cliente: "",
@@ -576,14 +775,36 @@ function PedidoEditar({ chave }) {
         };
     }, [chave]);
 
+    useEffect(() => {
+        if (!pedido?.clienteId && !pedido?.cliente) {
+            setPrimeiraVenda(false);
+            return;
+        }
+        let vivo = true;
+        listarPedidosDoContato(pedido.clienteId, pedido.cliente).then((lista) => {
+            if (!vivo) {
+                return;
+            }
+            const outras = (lista || []).filter((item) => String(item.numero) !== String(pedido.numero));
+            setPrimeiraVenda(outras.length === 0);
+        }).catch(() => {
+            if (vivo) {
+                setPrimeiraVenda(false);
+            }
+        });
+        return () => {
+            vivo = false;
+        };
+    }, [pedido]);
+
     async function salvar() {
-        if (!pedido) {
+        if (!pedido || notaFiscalPedido(pedido)) {
             return;
         }
         setTrabalhando(true);
         try {
             const cliente = clientes.find((c) => String(c.id) === String(form.clienteId));
-            await atualizarPedidoVenda(pedido.id, {
+            const salvo = await atualizarPedidoVenda(pedido.id, {
                 ...pedido,
                 clienteId: form.clienteId || pedido.clienteId,
                 cliente: cliente?.nome || form.cliente,
@@ -592,9 +813,137 @@ function PedidoEditar({ chave }) {
                 status: form.status,
                 vendedor: form.vendedor
             });
-            navigate(`${ROTAS.PEDIDO_VENDA}#list`);
+            setPedido(salvo);
+            setAviso("Pedido salvo.");
         } catch {
             setAviso("Não foi possível salvar o pedido.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    function copiarLink() {
+        const url = `${window.location.origin}${rotaEditarPedido(pedido)}`;
+        setMenu(false);
+        navigator.clipboard?.writeText(url).then(() => setAviso("Link do pedido copiado.")).catch(() => setAviso(url));
+    }
+
+    function editarAlgunsDados() {
+        setMenu(false);
+        if (notaFiscalPedido(pedido)) {
+            setAviso("Edição desabilitada. Não é possível editar pedidos de venda que possuem nota fiscal gerada.");
+            return;
+        }
+        document.querySelector(".pv-ficha-dados select, .pv-ficha-dados input")?.focus();
+    }
+
+    async function gerarOs() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const salvo = await salvarOS({
+                ...osVazia(),
+                clienteId: pedido.clienteId || "",
+                cliente: pedido.cliente,
+                descricao: (pedido.itens || []).map((item) => `${item.quantidade || 1} × ${item.descricao || item.sku || "item"}`).join("; ") || `Pedido ${pedido.numero}`,
+                valor: Number(pedido.valor || 0),
+                status: "EM_ABERTO",
+                vendedor: pedido.vendedor || "",
+                observacoes: `Gerada a partir do pedido ${pedido.numero}`,
+                itens: pedido.itens || []
+            });
+            navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${salvo.id}` });
+        } catch {
+            setAviso("Não foi possível gerar a ordem de serviço.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function emitirCobranca() {
+        setMenu(false);
+        if (!pedido.contasLancadas) {
+            await mudarFlag({ contasLancadas: true }, `Cobrança lançada em ${pedido.numero}.`);
+        }
+        navigate(ROTAS.CONTAS_RECEBER);
+    }
+
+    async function clonarVenda() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const salvo = await salvarPedidoVenda({
+                ...pedido,
+                id: undefined,
+                numero: undefined,
+                status: "EM_ABERTO",
+                estoqueLancado: false,
+                contasLancadas: false,
+                separacao: "PENDENTE",
+                expedicao: "PENDENTE",
+                notaFiscal: "",
+                olistId: "",
+                data: new Date().toISOString()
+            });
+            setAviso(`Pedido ${salvo.numero} clonado.`);
+            navigate(rotaEditarPedido(salvo));
+        } catch {
+            setAviso("Não foi possível clonar o pedido.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function excluirVenda() {
+        setMenu(false);
+        if (!window.confirm(`Excluir o pedido ${pedido.numero}?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            await excluirPedidoVenda(pedido.id);
+            navigate(`${ROTAS.PEDIDO_VENDA}#list`);
+        } catch {
+            setAviso("Não foi possível excluir o pedido.");
+            setTrabalhando(false);
+        }
+    }
+
+    async function enviarSeparacao() {
+        setMenu(false);
+        await mudarFlag({ separacao: "SEPARANDO" }, `Pedido ${pedido.numero} enviado para separação.`);
+        navigate(`${ROTAS.SEPARACAO}/${pedido.id}`);
+    }
+
+    async function mandarExpedicao() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const salvo = await atualizarPedidoVenda(pedido.id, {
+                ...pedido,
+                separacao: "SEPARADO",
+                embalagem: "EMBALADO",
+                expedicao: "PENDENTE"
+            });
+            setPedido(salvo);
+            setAviso(`Pedido ${pedido.numero} enviado para expedição.`);
+            navigate(ROTAS.EXPEDICAO);
+        } catch {
+            setAviso("Não foi possível enviar para expedição.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function mudarFlag(flags, mensagem) {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const salvo = await marcarFlagsPedido(pedido.id, flags);
+            setPedido({ ...pedido, ...salvo });
+            setAviso(mensagem);
+        } catch {
+            setAviso("Não foi possível atualizar o pedido.");
         } finally {
             setTrabalhando(false);
         }
@@ -617,88 +966,395 @@ function PedidoEditar({ chave }) {
         );
     }
 
+    const bloqueado = Boolean(notaFiscalPedido(pedido));
+    const linhas = linhasDoPedido(pedido);
+    const contato = clienteDoPedido(pedido, clientes);
+    const rotaCliente = contato?.id ? rotaContato(contato) : "";
+    const listaPreco = contato?.listaPreco || "Padrão";
+    const pctComissao = Number(pedido.vendedores?.[0]?.pct ?? pedido.poolPct ?? PCT_COMISSAO_PADRAO);
+    const somaQtd = linhas.reduce((acc, item) => acc + item.qtd, 0);
+    const peso = linhas.reduce((acc, item) => acc + item.peso * item.qtd, 0);
+    const totalProdutos = linhas.reduce((acc, item) => acc + item.total, 0) || Number(pedido.valor || 0);
+    const impostos = linhas.reduce((acc, item) => ({
+        ipi: acc.ipi + item.ipi,
+        icms: acc.icms + item.icms,
+        pis: acc.pis + item.pis,
+        cofins: acc.cofins + item.cofins
+    }), { ipi: 0, icms: 0, pis: 0, cofins: 0 });
+    const quando = dataHoraPedido(pedido.data);
+    const pagamento = formaPagamentoPedido(pedido) || (pedido.contasLancadas ? "Recebido" : "Aguardando recebimento");
+    const natureza = pedido.naturezaOperacao || (pedido.cfop ? `CFOP ${pedido.cfop}` : "—");
+    const canal = form.origem || pedido.origem;
+    const intermediador = canal && !["Loja", "PDV", "Olist"].includes(canal) ? canal : "Sem intermediador";
+    const formaRecebimento = formaPagamentoPedido(pedido) || "Não definida";
+    const condicaoPagamento = String(contato?.condicaoPagamento || "").trim();
+    const diasCondicao = /^\d+$/.test(condicaoPagamento) ? Number(condicaoPagamento) : null;
+    const dataParcela = (() => {
+        if (!pedido.data) {
+            return null;
+        }
+        const base = new Date(pedido.data);
+        if (Number.isNaN(base.getTime()) || diasCondicao == null) {
+            return base;
+        }
+        const data = new Date(base.getTime());
+        data.setDate(data.getDate() + diasCondicao);
+        return data;
+    })();
+    const deposito = pedido.deposito || DEPOSITOS.find((item) => item.codigo === "AL")?.nome || "—";
+    const enviarExpedicao = pedido.expedicao && pedido.expedicao !== "PENDENTE" ? "Sim" : "Não";
+    const pagamentosIntegrados = Array.isArray(pedido.pagamentosIntegrados) ? pedido.pagamentosIntegrados : [];
+
     return (
-        <div className="os-page pv-page">
-            <nav className="dash-crumb">
-                <Link to="/index">início</Link>
-                <span>›</span>
-                <span>vendas</span>
-                <span>›</span>
-                <Link to={`${ROTAS.PEDIDO_VENDA}#list`}>pedidos</Link>
-                <span>›</span>
-                <span>{pedido.numero}</span>
-            </nav>
-            <div className="fer-head">
+        <div className="os-page pv-page pv-ficha">
+            <header className="pv-ficha-topo">
+                <div className="pv-ficha-volta">
+                    <Link to={`${ROTAS.PEDIDO_VENDA}#list`}>‹ voltar</Link>
+                    <nav className="pv2-crumb" aria-label="Trilha">
+                        <Link to="/index">início</Link>
+                        <span>›</span>
+                        <Link to="/dashboard#/vendas">vendas</Link>
+                        <span>›</span>
+                        <Link to={`${ROTAS.PEDIDO_VENDA}#list`} aria-current="page">pedidos de venda</Link>
+                    </nav>
+                </div>
+                <div className="pv-ficha-acoes">
+                    {!bloqueado ? (
+                        <button type="button" className="pv2-incluir" disabled={trabalhando} onClick={salvar}>salvar</button>
+                    ) : null}
+                    <button type="button" className="pv2-acao" onClick={copiarLink}>
+                        <Share2 size={15} /> compartilhar
+                    </button>
+                    <div className="ctt-drop">
+                        <button type="button" className={`pv2-mais${menu ? " is-on" : ""}`} aria-expanded={menu} onClick={() => setMenu((atual) => !atual)}>
+                            mais ações <MoreHorizontal size={16} />
+                        </button>
+                        {menu ? (
+                            <div className="ctt-menu pv-topo-mais pv-ficha-menu">
+                                <button type="button" onClick={editarAlgunsDados}><Pencil size={15} /> editar alguns dados</button>
+                                <button type="button" disabled={trabalhando} onClick={gerarOs}><ClipboardList size={15} /> gerar ordem de serviço</button>
+                                <button type="button" disabled={trabalhando} onClick={emitirCobranca}><CreditCard size={15} /> emitir cobrança</button>
+                                <button type="button" disabled={trabalhando} onClick={() => (pedido.contasLancadas
+                                    ? mudarFlag({ contasLancadas: false }, `Contas estornadas em ${pedido.numero}.`)
+                                    : (setMenu(false), setAviso("Este pedido não tem contas lançadas.")))}><Undo2 size={15} /> estornar contas</button>
+                                <button type="button" disabled={trabalhando} onClick={() => (pedido.estoqueLancado
+                                    ? mudarFlag({ estoqueLancado: false }, `Estoque estornado em ${pedido.numero}.`)
+                                    : (setMenu(false), setAviso("Este pedido não tem estoque lançado.")))}><Warehouse size={15} /> estornar estoque</button>
+                                <button type="button" onClick={() => navigate(ROTAS.ORDENS_COMPRA)}><Package size={15} /> gerar ordem de compra</button>
+                                <hr />
+                                <button type="button" onClick={copiarLink}><Share2 size={15} /> compartilhar</button>
+                                <button type="button" disabled={trabalhando} onClick={clonarVenda}><Copy size={15} /> clonar venda</button>
+                                <button type="button" onClick={() => navigate(`${ROTAS.DEVOLUCOES}?pedido=${pedido.id}`)}><Undo2 size={15} /> devolver produtos</button>
+                                <button type="button" disabled={trabalhando} onClick={excluirVenda}><Trash2 size={15} /> excluir venda</button>
+                                <hr />
+                                <button type="button" onClick={() => { window.print(); setMenu(false); }}><Tag size={15} /> imprimir etiqueta com um clique</button>
+                                <button type="button" onClick={() => { window.print(); setMenu(false); }}><Printer size={15} /> imprimir</button>
+                                <button type="button" onClick={() => { window.print(); setMenu(false); }}><FileText size={15} /> salvar em PDF</button>
+                                <button type="button" onClick={() => { setMenu(false); setAviso(notaFiscalPedido(pedido) ? "Abra a nota para imprimir o DANFE." : "Este pedido não tem nota fiscal para o DANFE."); if (notaFiscalPedido(pedido)) navigate(ROTAS.NOTAS_FISCAIS); }}><FileText size={15} /> imprimir DANFE</button>
+                                <button type="button" onClick={() => { setMenu(false); setAviso("Não há carnê lançado neste pedido."); }}><FileText size={15} /> imprimir carnê</button>
+                                <hr />
+                                <button type="button" onClick={() => { window.print(); setMenu(false); }}><Printer size={15} /> imprimir pedido para produção</button>
+                                <button type="button" onClick={() => navigate(rotaOrdemDoPedido(pedido))}><Factory size={15} /> gerar ordem de produção</button>
+                                <button type="button" onClick={() => { setMenu(false); setAviso("A cotação de frete não está disponível neste pedido."); }}><Package size={15} /> cotar fretes</button>
+                                <button type="button" disabled={trabalhando} onClick={enviarSeparacao}><Package size={15} /> enviar para separação</button>
+                                <button type="button" disabled={trabalhando} onClick={mandarExpedicao}><Package size={15} /> enviar para expedição</button>
+                                <button type="button" onClick={() => { setMenu(false); setAviso(pedido.rastreio ? `O envio do rastreio por e-mail não está disponível. Código: ${pedido.rastreio}` : "Este pedido não tem código de rastreio."); }}><Mail size={15} /> enviar código de rastreio por e-mail</button>
+                                <button type="button" onClick={() => navigate(ROTAS.MULTI_EMPRESAS)}><Store size={15} /> enviar pedido para empresas</button>
+                            </div>
+                        ) : null}
+                    </div>
+                </div>
+            </header>
+
+            <h1>Pedido de Venda</h1>
+            <div className="pv-ficha-selos">
+                <em className={origemEcommerce(pedido.origem) ? "is-on" : ""} title="E-commerce">E</em>
+                <em className={pedido.contasLancadas ? "is-on" : ""} title="Contas a receber">C</em>
+                <em className={bloqueado ? "is-on" : ""} title="Nota fiscal">N</em>
+                <em className={pedido.estoqueLancado ? "is-on" : ""} title="Estoque">S</em>
+                <span className="pv-ficha-status" style={{ background: corSituacaoPedido(pedido) }}>{rotuloStatusPedido(pedido.status)}</span>
+                <em className={pedido.contasLancadas ? "is-on" : ""} title={pagamento}>$</em>
+            </div>
+            {bloqueado ? (
+                <p className="pv-ficha-trava"><Info size={16} /> Edição desabilitada. Não é possível editar pedidos de venda que possuem nota fiscal gerada.</p>
+            ) : null}
+            {aviso ? <p className="pv2-aviso">{aviso}</p> : null}
+
+            <section className="pv-ficha-dados">
                 <div>
-                    <h2>Pedido {pedido.numero}</h2>
-                    <p className="prd-sub">{pedido.cliente || "Sem cliente"} · {rotuloStatusPedido(pedido.status)}</p>
-                    {aviso ? <p className="prd-aviso">{aviso}</p> : null}
+                    <span>Natureza da operação</span>
+                    <strong>{natureza}</strong>
                 </div>
-                <div className="os-topo-acoes">
-                    <Link className="os-ghost" to={`${ROTAS.PEDIDO_VENDA}#list`}>voltar à lista</Link>
-                    <button type="button" className="prd-btn prd-btn-primary" disabled={trabalhando} onClick={salvar}>salvar</button>
+                <div>
+                    <span>Número</span>
+                    <strong>{pedido.numero}</strong>
                 </div>
+                <div>
+                    <span>Cliente</span>
+                    {bloqueado ? <strong>{pedido.cliente}</strong> : (
+                        <select value={form.clienteId || ""} onChange={(e) => {
+                            const c = clientes.find((item) => String(item.id) === e.target.value);
+                            setForm((a) => ({ ...a, clienteId: e.target.value, cliente: c?.nome || a.cliente }));
+                        }}>
+                            <option value="">{form.cliente || "Selecione o cliente"}</option>
+                            {clientes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                        </select>
+                    )}
+                    <p>
+                        <button type="button" className={fichaCliente ? "is-on" : ""} aria-expanded={fichaCliente} onClick={() => setFichaCliente((atual) => !atual)}>dados do cliente</button>
+                        <button type="button" className={ultimas ? "is-on" : ""} aria-expanded={ultimas} onClick={() => setUltimas(true)}>ver últimas vendas</button>
+                    </p>
+                </div>
+                <div>
+                    <span>Vendedor</span>
+                    {bloqueado ? <strong>{pedido.vendedor || "—"}</strong> : (
+                        <input value={form.vendedor} onChange={(e) => setForm((a) => ({ ...a, vendedor: e.target.value }))} />
+                    )}
+                </div>
+                <div>
+                    <span>Lista de preço</span>
+                    <strong>{listaPreco}</strong>
+                </div>
+                {!bloqueado ? (
+                    <div>
+                        <span>Situação</span>
+                        <select value={form.status} onChange={(e) => setForm((a) => ({ ...a, status: e.target.value }))}>
+                            {STATUS_PEDIDO_VENDA.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                        </select>
+                    </div>
+                ) : null}
+            </section>
+
+            {fichaCliente ? <FichaClientePedido contato={contato} rota={rotaCliente} /> : null}
+            <UltimasVendasPedido pedido={pedido} aberto={ultimas} onFechar={() => setUltimas(false)} />
+
+            <div className="pv-ficha-abas" role="tablist">
+                {[
+                    ["itens", "Itens de produtos ou serviços"],
+                    ["comissoes", "Comissões"],
+                    ["impostos", "Impostos"]
+                ].map(([id, nome]) => (
+                    <button key={id} type="button" role="tab" aria-selected={aba === id} className={aba === id ? "is-on" : ""} onClick={() => setAba(id)}>{nome}</button>
+                ))}
             </div>
-            <div className="pv-modal" style={{ position: "static", maxWidth: 640, margin: "0 0 24px" }}>
-                <label>
-                    Cliente
-                    <select value={form.clienteId || ""} onChange={(e) => {
-                        const c = clientes.find((item) => String(item.id) === e.target.value);
-                        setForm((a) => ({ ...a, clienteId: e.target.value, cliente: c?.nome || "" }));
-                    }}
-                    >
-                        <option value="">{form.cliente || "Selecione o cliente"}</option>
-                        {clientes.map((c) => (
-                            <option key={c.id} value={c.id}>{c.nome}</option>
-                        ))}
-                    </select>
-                </label>
-                <label>
-                    Origem
-                    <select value={form.origem} onChange={(e) => setForm((a) => ({ ...a, origem: e.target.value }))}>
-                        {ORIGENS_PEDIDO.map((origem) => (
-                            <option key={origem} value={origem}>{origem}</option>
-                        ))}
-                    </select>
-                </label>
-                <label>
-                    Situação
-                    <select value={form.status} onChange={(e) => setForm((a) => ({ ...a, status: e.target.value }))}>
-                        {STATUS_PEDIDO_VENDA.map((s) => (
-                            <option key={s.id} value={s.id}>{s.label}</option>
-                        ))}
-                    </select>
-                </label>
-                <label>
-                    Vendedor
-                    <input value={form.vendedor} onChange={(e) => setForm((a) => ({ ...a, vendedor: e.target.value }))} />
-                </label>
-                <label>
-                    Total
-                    <input type="number" step="0.01" value={form.valor} onChange={(e) => setForm((a) => ({ ...a, valor: e.target.value }))} />
-                </label>
-            </div>
-            <h3>Itens</h3>
-            <table className="fer-table os-table">
-                <thead>
-                    <tr>
-                        <th>SKU</th>
-                        <th>Descrição</th>
-                        <th className="is-num">Qtd</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {(pedido.itens || []).length === 0 ? (
-                        <tr><td colSpan={3} className="ctt-vazio">Nenhum item neste pedido.</td></tr>
-                    ) : (pedido.itens || []).map((item, i) => (
-                        <tr key={item.sku || i}>
-                            <td>{item.sku || "—"}</td>
-                            <td>{item.descricao || "—"}</td>
-                            <td className="is-num">{item.quantidade || 1}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+
+            {aba === "itens" ? (
+                <div className="pv-ficha-tabela">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nº</th>
+                                <th>Descrição</th>
+                                <th>Código (SKU)</th>
+                                <th className="is-num">Qtde</th>
+                                <th>UN</th>
+                                <th className="is-num">Preço lista</th>
+                                <th className="is-num">% Desc</th>
+                                <th className="is-num">Preço un</th>
+                                <th className="is-num">Preço total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {linhas.length === 0 ? (
+                                <tr><td colSpan={9}>Nenhum item neste pedido.</td></tr>
+                            ) : linhas.map((item) => (
+                                <tr key={`${item.sku}-${item.n}`}>
+                                    <td>{item.n}</td>
+                                    <td>{item.descricao}</td>
+                                    <td>{item.sku}</td>
+                                    <td className="is-num">{numQtd(item.qtd)}</td>
+                                    <td>{item.un}</td>
+                                    <td className="is-num">{moedaPedido(item.lista)}</td>
+                                    <td className="is-num">{item.desc.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                    <td className="is-num">{moedaPedido(item.precoUn)}</td>
+                                    <td className="is-num">{moedaPedido(item.total)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : null}
+
+            {aba === "comissoes" ? (
+                <div className="pv-ficha-tabela">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nº</th>
+                                <th>Descrição</th>
+                                <th>Código (SKU)</th>
+                                <th className="is-num">Base</th>
+                                <th className="is-num">Valor desconto</th>
+                                <th className="is-num">%</th>
+                                <th className="is-num">Valor comissão</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {linhas.length === 0 ? (
+                                <tr><td colSpan={7}>Nenhum item para comissão.</td></tr>
+                            ) : linhas.map((item) => {
+                                const desconto = item.lista * item.qtd * (item.desc / 100);
+                                return (
+                                    <tr key={`c-${item.sku}-${item.n}`}>
+                                        <td>{item.n}</td>
+                                        <td>{item.descricao}</td>
+                                        <td>{item.sku}</td>
+                                        <td className="is-num">{moedaPedido(item.total)}</td>
+                                        <td className="is-num">{desconto.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 6 })}</td>
+                                        <td className="is-num">{Number(pctComissao).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                        <td className="is-num">{moedaPedido(item.total * pctComissao / 100)}</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            ) : null}
+
+            {aba === "impostos" ? (
+                <div className="pv-ficha-tabela">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nº</th>
+                                <th>Descrição</th>
+                                <th>Código (SKU)</th>
+                                <th className="is-num">ICMS R$</th>
+                                <th className="is-num">ICMS ST R$</th>
+                                <th className="is-num">PIS R$</th>
+                                <th className="is-num">COFINS R$</th>
+                                <th className="is-num">IPI R$</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {linhas.length === 0 ? (
+                                <tr><td colSpan={8}>Nenhum item para imposto.</td></tr>
+                            ) : linhas.map((item) => (
+                                <tr key={`i-${item.sku}-${item.n}`}>
+                                    <td>{item.n}</td>
+                                    <td>{item.descricao}</td>
+                                    <td>{item.sku}</td>
+                                    <td className="is-num">{moedaPedido(item.icms)}</td>
+                                    <td className="is-num">{moedaPedido(item.icmsSt)}</td>
+                                    <td className="is-num">{moedaPedido(item.pis)}</td>
+                                    <td className="is-num">{moedaPedido(item.cofins)}</td>
+                                    <td className="is-num">{moedaPedido(item.ipi)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : null}
+
+            {aba === "itens" ? (
+                <>
+                    <section className="pv-ficha-totais">
+                        <h2>Totais</h2>
+                        <div>
+                            <span>Nº de itens<strong>{linhas.length}</strong></span>
+                            <span>Soma das qtdes<strong>{numQtd(somaQtd)}</strong></span>
+                            <span>Peso bruto<strong>{numPeso(peso)}</strong></span>
+                            <span>Peso líquido<strong>{numPeso(peso)}</strong></span>
+                            <span>Total produtos<strong>{moedaPedido(totalProdutos)}</strong></span>
+                            <span>Valor IPI<strong>{moedaPedido(impostos.ipi)}</strong></span>
+                            <span>Valor ICMS ST + FCP ST<strong>{moedaPedido(0)}</strong></span>
+                            <span>Valor ICMS + FCP<strong>{moedaPedido(impostos.icms)}</strong></span>
+                            <span>Valor PIS<strong>{moedaPedido(impostos.pis)}</strong></span>
+                            <span>Valor COFINS<strong>{moedaPedido(impostos.cofins)}</strong></span>
+                            <span>Difal não contribuinte<strong>{moedaPedido(0)}</strong></span>
+                            <span>Total da venda<strong>{moedaPedido(pedido.valor || totalProdutos)}</strong></span>
+                        </div>
+                    </section>
+                    <section className="pv-ficha-detalhe">
+                        <h2>Detalhes da venda</h2>
+                        <p>Cadastrado em {quando.cheio || "—"}{pedido.status === "FATURADO" && quando.cheio ? ` · Faturado em ${quando.cheio}` : ""}</p>
+                        <div>
+                            <span>Data da venda<strong>{dataPedidoBr(pedido.data)}</strong></span>
+                            <span>Intermediador<strong>{intermediador}</strong></span>
+                            <span>Desconto<strong>{moedaPedido(pedido.desconto || 0)}</strong></span>
+                            <span>Frete pago pelo cliente<strong>{moedaPedido(pedido.freteCliente || 0)}</strong></span>
+                            <span>Frete pago pela empresa<strong>{moedaPedido(pedido.freteEmpresa || 0)}</strong></span>
+                            <span>Despesas<strong>{moedaPedido(pedido.despesas || 0)}</strong></span>
+                        </div>
+                    </section>
+                    <div className="pv-ficha-abas" role="tablist">
+                        <button type="button" className={abaPag === "pagamento" ? "is-on" : ""} onClick={() => setAbaPag("pagamento")}>Pagamento</button>
+                        <button type="button" className={abaPag === "integrado" ? "is-on" : ""} onClick={() => setAbaPag("integrado")}>Pagamento integrado</button>
+                    </div>
+                    <section className="pv-ficha-pag">
+                        {abaPag === "pagamento" ? (
+                            <>
+                                <h2>Pagamento</h2>
+                                <div className="pv-ficha-pag-meta">
+                                    <span>Forma de recebimento<strong>{formaRecebimento}</strong></span>
+                                    <span>Categoria<strong>Receita</strong></span>
+                                    <span>Condição de pagamento<strong>{condicaoPagamento || "—"}</strong></span>
+                                </div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Dias</th>
+                                            <th>Data</th>
+                                            <th className="is-num">Valor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>{diasCondicao == null ? "—" : diasCondicao}</td>
+                                            <td>{dataParcela ? dataPedidoBr(dataParcela) : "—"}</td>
+                                            <td className="is-num">{moedaPedido(pedido.valor || totalProdutos)}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </>
+                        ) : (
+                            <>
+                                <h2>Pagamento integrado</h2>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Meio de pagamento</th>
+                                            <th className="is-num">Valor</th>
+                                            <th>CNPJ do intermediador</th>
+                                            <th>Código de autenticação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {pagamentosIntegrados.length === 0 ? (
+                                            <tr><td colSpan={5}>Nenhum pagamento integrado neste pedido.</td></tr>
+                                        ) : pagamentosIntegrados.map((item, indice) => (
+                                            <tr key={item.codigo || indice}>
+                                                <td>{indice + 1}</td>
+                                                <td>{item.meio || item.forma || "—"}</td>
+                                                <td className="is-num">{moedaPedido(item.valor)}</td>
+                                                <td>{item.cnpj || "—"}</td>
+                                                <td>{item.autenticacao || item.codigo || "—"}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </>
+                        )}
+                    </section>
+                    <section className="pv-ficha-extra">
+                        <h2>Transportador / Volumes</h2>
+                        <div>
+                            <span>Forma de envio<strong>{pedido.formaEnvio || "Não definida"}</strong></span>
+                            <span>Enviar para expedição<strong>{enviarExpedicao}</strong></span>
+                        </div>
+                    </section>
+                    <section className="pv-ficha-extra">
+                        <h2>Dados adicionais</h2>
+                        <span>Depósito<strong>{deposito}</strong></span>
+                        <span>Observações<strong>{pedido.observacoes || "—"}</strong></span>
+                        <span>Observações internas<strong>{pedido.observacoesInternas || "—"}</strong></span>
+                        {primeiraVenda ? <em>1ª venda</em> : null}
+                    </section>
+                </>
+            ) : null}
         </div>
     );
 }
@@ -738,7 +1394,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
     const [marcados, setMarcados] = useState([]);
     const [aviso, setAviso] = useState("");
     const [trabalhando, setTrabalhando] = useState(false);
-    const [novoAberto, setNovoAberto] = useState(false);
+    const novoAberto = hash === "#add" || hash === "#/add";
     const [filtros, setFiltros] = useState(filtrosVazios);
     const [rascunho, setRascunho] = useState(filtrosVazios);
     const [periodo, setPeriodo] = useState(periodoPadrao);
@@ -764,6 +1420,23 @@ export function ListaPedidos({ vista = "pedidos" }) {
     };
     const [form, setForm] = useState(formVazio);
     const contatoUrl = params.get("contato");
+    const skuUrl = params.get("sku");
+    const querNovo = params.get("novo") === "1";
+
+    function abrirIncluir() {
+        setAberto(null);
+        navigate({ pathname, search, hash: "add" });
+    }
+
+    function fecharIncluir() {
+        const next = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+        next.delete("novo");
+        navigate({
+            pathname,
+            search: next.toString() ? `?${next.toString()}` : "",
+            hash: "list"
+        }, { replace: true });
+    }
     const [clientes, setClientes] = useState([]);
     const [produtos, setProdutos] = useState([]);
     const [naturezas, setNaturezas] = useState([]);
@@ -827,7 +1500,9 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 return;
             }
             setBusca(contato.nome || "");
-            setNovoAberto(true);
+            if (querNovo && hash !== "#add" && hash !== "#/add") {
+                navigate({ pathname, search, hash: "add" }, { replace: true });
+            }
             const sugestao = sugerirNatureza(contato, naturezas);
             const vendedorContato = contato.vendedor
                 ? [linhaVendedor({ funcId: contato.vendedorId || contato.vendedor, nome: contato.vendedor })]
@@ -846,7 +1521,14 @@ export function ListaPedidos({ vista = "pedidos" }) {
         return () => {
             vivo = false;
         };
-    }, [contatoUrl, naturezas]);
+    }, [contatoUrl, naturezas, querNovo, hash, pathname, search, navigate]);
+
+    useEffect(() => {
+        if (!skuUrl) {
+            return;
+        }
+        setForm((atual) => (atual.sku ? atual : { ...atual, sku: skuUrl }));
+    }, [skuUrl]);
 
     useEffect(() => {
         function fechar(ev) {
@@ -1237,9 +1919,17 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 poolPct: form.poolPct
             });
             setForm(formVazio);
-            setNovoAberto(false);
             await carregar();
-            escolherAba("estoque-nao");
+            setAba("estoque-nao");
+            setMarcados([]);
+            const next = new URLSearchParams(params);
+            next.delete("novo");
+            next.set("filtro", "estoque-nao");
+            navigate({
+                pathname,
+                search: `?${next.toString()}`,
+                hash: "list"
+            }, { replace: true });
             setAviso("Pedido incluído com estoque ainda não lançado.");
         } finally {
             setTrabalhando(false);
@@ -1261,40 +1951,6 @@ export function ListaPedidos({ vista = "pedidos" }) {
     const vendedores = [...new Set(lista.map((p) => p.vendedor).filter(Boolean))];
     const marcadores = [...new Set(lista.flatMap((p) => String(p.marcadores || "").split(/[,;]/).map((t) => t.trim()).filter(Boolean)))];
     const cidades = [...new Set(lista.map((p) => cidadePedido(p, clientes)).filter(Boolean))];
-    const kpis = useMemo(() => {
-        const noPeriodo = (pedido, ref) => !olist || passaPeriodo(pedido, ref);
-        const atual = lista.filter((pedido) => noPeriodo(pedido, periodo));
-        const anteriorRef = periodo.modo === "mes"
-            ? (() => {
-                const data = new Date(periodo.ano, periodo.mes - 1, 1);
-                return { ...periodo, mes: data.getMonth(), ano: data.getFullYear() };
-            })()
-            : null;
-        const anterior = anteriorRef ? lista.filter((pedido) => passaPeriodo(pedido, anteriorRef)) : [];
-        const vivos = (arr) => arr.filter((pedido) => String(pedido.status || "").toUpperCase() !== "CANCELADO");
-        const soma = (arr) => vivos(arr).reduce((acc, pedido) => acc + Number(pedido.valor || 0), 0);
-        const qtd = (arr) => vivos(arr).length;
-        const fatAtual = soma(atual);
-        const qtdAtual = qtd(atual);
-        const fatAnterior = soma(anterior);
-        const qtdAnterior = qtd(anterior);
-        const ticketAtual = qtdAtual ? fatAtual / qtdAtual : 0;
-        const ticketAnterior = qtdAnterior ? fatAnterior / qtdAnterior : 0;
-        return {
-            total: atual.length,
-            totalVar: anteriorRef ? variacaoPct(atual.length, anterior.length) : null,
-            faturamento: fatAtual,
-            fatVar: anteriorRef ? variacaoPct(fatAtual, fatAnterior) : null,
-            ticket: ticketAtual,
-            ticketVar: anteriorRef ? variacaoPct(ticketAtual, ticketAnterior) : null,
-            abertos: atual.filter((pedido) => passaAbaPedido(marcarIncompleto(pedido, clientes), "em-aberto")).length,
-            faturados: atual.filter((pedido) => passaAbaPedido(pedido, "faturado")).length,
-            cancelados: atual.filter((pedido) => String(pedido.status || "").toUpperCase() === "CANCELADO").length,
-            serieQtd: seriePedidos(vivos(atual), "qtd"),
-            serieValor: seriePedidos(vivos(atual), "valor"),
-            serieCancel: seriePedidos(atual.filter((pedido) => String(pedido.status || "").toUpperCase() === "CANCELADO"), "qtd")
-        };
-    }, [lista, periodo, olist, clientes]);
     const chips = ORDEM_CHIPS.map((id) => meta.abas.find((item) => item.id === id)).filter(Boolean);
     const inicioPagina = filtrados.length ? (paginaAtual - 1) * porPagina + 1 : 0;
     const fimPagina = Math.min(paginaAtual * porPagina, filtrados.length);
@@ -1304,8 +1960,8 @@ export function ListaPedidos({ vista = "pedidos" }) {
             <div className="ctt-menu is-row pv-menu-olist">
                 <p className="pv-menu-tit">Nº {pedido.numero} · {pedido.cliente}</p>
                 <button type="button" onClick={() => navigate(rotaEditarPedido(pedido))}>editar alguns dados</button>
-                <button type="button" onClick={() => navigate("/nota-fiscal")}>gerar nota fiscal</button>
-                <button type="button" onClick={() => navigate("/nfce")}>gerar NFC-e</button>
+                <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS)}>gerar nota fiscal</button>
+                <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS_CONSUMIDOR)}>gerar NFC-e</button>
                 <button type="button" onClick={() => navigate(ROTAS.NFS)}>gerar nota de serviço</button>
                 <button type="button" disabled={trabalhando} onClick={() => gerarOsPedido(pedido)}>gerar ordem de serviço</button>
                 {pedido.contasLancadas ? (
@@ -1366,13 +2022,13 @@ export function ListaPedidos({ vista = "pedidos" }) {
     if (olist) {
         const mesAtivo = periodo.modo === "mes";
         return (
-            <div className="os-page pv-page pv2" ref={raiz}>
+            <div className="os-page pv-page pv2 has-pager" ref={raiz}>
                 <nav className="pv2-crumb">
                     <Link to="/index">Início</Link>
                     <span>›</span>
                     <Link to="/dashboard#/vendas">Vendas</Link>
                     <span>›</span>
-                    <strong>Pedidos de venda</strong>
+                    <Link to="/vendas#list" aria-current="page">Pedidos de venda</Link>
                 </nav>
 
                 <header className="pv2-head">
@@ -1383,38 +2039,49 @@ export function ListaPedidos({ vista = "pedidos" }) {
                     </div>
                     <div className="pv2-tools">
                         <div className="pv2-actions">
-                            <div className="ctt-drop pv2-split">
-                                <button type="button" className="ctt-btn-incluir" onClick={() => setNovoAberto(true)}>
-                                    <Plus size={16} />
-                                    Incluir pedido
-                                </button>
+                            <button type="button" className="pv2-acao" onClick={() => { setAberto(null); window.print(); }}>
+                                <Printer size={15} /> imprimir
+                            </button>
+                            <button type="button" className="pv2-acao" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                                <Download size={15} /> receber do e-commerce
+                            </button>
+                            <button type="button" className="pv2-incluir" onClick={abrirIncluir}>
+                                incluir pedido
+                            </button>
+                            <div className="ctt-drop">
                                 <button
                                     type="button"
-                                    className={`ctt-btn-incluir-mais${aberto === "topo-mais" ? " is-on" : ""}`}
-                                    aria-label="Mais ações do pedido"
+                                    className={`pv2-mais${aberto === "topo-mais" ? " is-on" : ""}`}
+                                    aria-expanded={aberto === "topo-mais"}
                                     onClick={() => setAberto(aberto === "topo-mais" ? null : "topo-mais")}
                                 >
-                                    <ChevronDown size={16} />
+                                    mais ações
+                                    <MoreHorizontal size={16} />
                                 </button>
                                 {aberto === "topo-mais" ? (
                                     <div className="ctt-menu pv-topo-mais">
+                                        <button type="button" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                                            <Download size={15} /> receber pedidos do e-commerce
+                                        </button>
+                                        <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
+                                            <Upload size={15} /> importar pedidos do e-commerce
+                                        </button>
+                                        <button type="button" onClick={() => falar("A situação de envio continua a do pedido. A atualização automática depende da integração.")}>
+                                            <RefreshCw size={15} /> atualizar situação de envio dos pedidos
+                                        </button>
+                                        <button type="button" onClick={() => { navigate(ROTAS.MULTI_EMPRESAS); setAberto(null); }}>
+                                            <Store size={15} /> consultar pedidos multiempresa
+                                        </button>
+                                        <hr />
                                         <button type="button" onClick={() => { window.print(); setAberto(null); }}>
-                                            <Printer size={16} /> Imprimir
+                                            <Printer size={15} /> imprimir relatório
                                         </button>
-                                        <button type="button" onClick={() => exportarPlanilha("csv")}>
-                                            <FileSpreadsheet size={16} /> Exportar (.csv)
-                                        </button>
+                                        <hr />
                                         <button type="button" onClick={() => exportarPlanilha("xls")}>
-                                            <FileSpreadsheet size={16} /> Exportar (.xlsx)
+                                            <FileSpreadsheet size={15} /> exportar pedidos para planilha
                                         </button>
                                         <button type="button" disabled={importando} onClick={() => { planilhaRef.current?.click(); setAberto(null); }}>
-                                            <Upload size={16} /> {importando ? "Importando planilha…" : "Importar Planilha (.xls)"}
-                                        </button>
-                                        <button type="button" disabled={importando} onClick={() => { setImportadorMassa(true); setAberto(null); }}>
-                                            <FileSpreadsheet size={16} /> Importar Planilha em Massa (.xls)
-                                        </button>
-                                        <button type="button" onClick={() => { setAberto(null); navigate(ROTAS.PEDIDO_ECOMMERCE); }}>
-                                            <Download size={16} /> Receber do e-commerce
+                                            <FileSpreadsheet size={15} /> {importando ? "importando planilha…" : "importar pedidos de uma planilha"}
                                         </button>
                                     </div>
                                 ) : null}
@@ -1430,58 +2097,6 @@ export function ListaPedidos({ vista = "pedidos" }) {
                     hidden
                     onChange={(e) => importarExcel(e.target.files?.[0])}
                 />
-
-                <section className="pv2-kpis">
-                    <article>
-                        <div>
-                            <span>Total de pedidos</span>
-                            <strong>{kpis.total}</strong>
-                            <Tendencia valor={kpis.totalVar} />
-                        </div>
-                        <Spark valores={kpis.serieQtd} cor="#fb7185" />
-                        <i className="is-rosa"><ShoppingCart size={16} /></i>
-                    </article>
-                    <article>
-                        <div>
-                            <span>Faturamento (mês)</span>
-                            <strong>{moedaPedido(kpis.faturamento)}</strong>
-                            <Tendencia valor={kpis.fatVar} />
-                        </div>
-                        <Spark valores={kpis.serieValor} cor="#22c55e" />
-                        <i className="is-verde"><DollarSign size={16} /></i>
-                    </article>
-                    <article>
-                        <div>
-                            <span>Ticket médio</span>
-                            <strong>{moedaPedido(kpis.ticket)}</strong>
-                            <Tendencia valor={kpis.ticketVar} />
-                        </div>
-                        <Spark valores={kpis.serieValor} cor="#a78bfa" />
-                        <i className="is-roxo"><BarChart3 size={16} /></i>
-                    </article>
-                    <article className="is-compact is-link" onClick={() => escolherAba("em-aberto")}>
-                        <div>
-                            <span>Pedidos em aberto</span>
-                            <strong>{kpis.abertos}</strong>
-                        </div>
-                        <i className="is-amarelo"><Clock size={16} /></i>
-                    </article>
-                    <article className="is-compact is-link" onClick={() => escolherAba("faturado")}>
-                        <div>
-                            <span>Pedidos faturados</span>
-                            <strong>{kpis.faturados}</strong>
-                        </div>
-                        <i className="is-verde"><CircleCheck size={16} /></i>
-                    </article>
-                    <article className="is-link" onClick={() => escolherAba("cancelado")}>
-                        <div>
-                            <span>Cancelados</span>
-                            <strong>{kpis.cancelados}</strong>
-                        </div>
-                        <Spark valores={kpis.serieCancel} cor="#fb7185" />
-                        <i className="is-vermelho"><CircleX size={16} /></i>
-                    </article>
-                </section>
 
                 <div className="pv2-barra">
                 <div className="pv2-busca">
@@ -1904,12 +2519,12 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                             {visivel("numero") ? <td className="pv2-c-numero"><Link className="pv2-num" to={rotaEditarPedido(pedido)}>{textoCelula(pedido.numero)}</Link></td> : null}
                                             {visivel("ecommerce") ? (
                                                 <td className="pv2-c-ecommerce" title={ecommerce || undefined}>
-                                                    {ecommerce ? <Link to={ROTAS.PEDIDO_ECOMMERCE}>{ecommerce}</Link> : "—"}
+                                                    {ecommerce || "—"}
                                                 </td>
                                             ) : null}
                                             {visivel("nf") ? (
                                                 <td className="pv2-c-nf" title={nf || undefined}>
-                                                    {nf ? <Link to="/nota-fiscal">{nf}</Link> : "—"}
+                                                    {nf ? <Link to={ROTAS.NOTAS_FISCAIS}>{nf}</Link> : "—"}
                                                 </td>
                                             ) : null}
                                             {visivel("data") ? <td className="pv2-c-data" title={quando.cheio || undefined}>{quando.curto || "—"}</td> : null}
@@ -1972,7 +2587,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                             {visivel("integracoes") ? (
                                                 <td className="pv2-c-integracoes">
                                                     <span className="os-int" title="E = e-commerce · C = contas a receber">
-                                                        <Link to={ROTAS.PEDIDO_ECOMMERCE} title="Pedidos do e-commerce"><em className={origemEcommerce(pedido.origem) ? "is-on pv-int-e" : "pv-int-e"}>E</em></Link>
+                                                        <em className={origemEcommerce(pedido.origem) ? "is-on pv-int-e" : "pv-int-e"} title="E-commerce">E</em>
                                                         <Link to={ROTAS.CONTAS_RECEBER} title="Contas a receber"><em className={pedido.contasLancadas ? "is-on" : ""}>C</em></Link>
                                                     </span>
                                                 </td>
@@ -2000,7 +2615,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                         <X size={14} />
                                     </button>
                                 </span>
-                                <button type="button" className="ctt-lote-primario" onClick={() => navigate("/nota-fiscal")}>
+                                <button type="button" className="ctt-lote-primario" onClick={() => navigate(ROTAS.NOTAS_FISCAIS)}>
                                     <FileText size={15} /> gerar notas fiscais
                                 </button>
                                 <button type="button" className="ctt-lote-sec" disabled={trabalhando} onClick={() => aplicarFlagsSelecionados({ separacao: "SEPARANDO" }, "Pedidos enviados para separação.")}>
@@ -2016,7 +2631,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                 </button>
                                 {aberto === "bulk-mais" ? (
                                     <div className="ctt-menu ctt-menu-up">
-                                        <button type="button" onClick={() => navigate("/nota-fiscal")}><FileText size={15} /> gerar notas fiscais</button>
+                                        <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS)}><FileText size={15} /> gerar notas fiscais</button>
                                         <button type="button" onClick={() => window.print()}><Printer size={15} /> imprimir pedidos</button>
                                         <button type="button" disabled={trabalhando} onClick={lancarSelecionados}><Warehouse size={15} /> lançar estoque</button>
                                         <button type="button" disabled={trabalhando} onClick={() => aplicarFlagsSelecionados({ contasLancadas: true }, "Contas lançadas.")}><Check size={15} /> lançar contas</button>
@@ -2057,7 +2672,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 </section>
 
                 {novoAberto ? (
-                    <div className="pv-modal-bg" onClick={() => setNovoAberto(false)}>
+                    <div className="pv-modal-bg" onClick={fecharIncluir}>
                         <div className="pv-modal" onClick={(e) => e.stopPropagation()}>
                             <h3>Incluir pedido</h3>
                             <label>
@@ -2073,7 +2688,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                     if (!escolhido) {
                                         return null;
                                     }
-                                    const extras = [escolhido.condicaoPagamento, escolhido.listaPreco].filter(Boolean);
+                                    const extras = [escolhido.condicaoPagamento, escolhido.condicaoCompra, escolhido.listaPreco].filter(Boolean);
                                     return extras.length ? <small>Cadastro: {extras.join(" · ")}</small> : null;
                                 })()}
                             </label>
@@ -2107,7 +2722,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                             </label>
                             <div className="ctt-menu-acoes">
                                 <button type="button" className="pv2-cta" disabled={trabalhando} onClick={criarPedido}>salvar</button>
-                                <button type="button" className="pv2-ghost" onClick={() => setNovoAberto(false)}>cancelar</button>
+                                <button type="button" className="pv2-ghost" onClick={fecharIncluir}>cancelar</button>
                             </div>
                         </div>
                     </div>
@@ -2162,7 +2777,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                         </>
                     ) : null}
                     {vista === "pedidos" ? (
-                        <button type="button" className="prd-btn prd-btn-primary" onClick={() => setNovoAberto(true)}>
+                        <button type="button" className="prd-btn prd-btn-primary" onClick={abrirIncluir}>
                             incluir pedido
                         </button>
                     ) : null}
@@ -2746,7 +3361,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
             ) : null}
 
             {novoAberto ? (
-                <div className="pv-modal-bg" onClick={() => setNovoAberto(false)}>
+                <div className="pv-modal-bg" onClick={fecharIncluir}>
                     <div className="pv-modal" onClick={(e) => e.stopPropagation()}>
                         <h3>Incluir pedido</h3>
                         <label>
@@ -2762,7 +3377,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                 if (!escolhido) {
                                     return null;
                                 }
-                                const extras = [escolhido.condicaoPagamento, escolhido.listaPreco].filter(Boolean);
+                                const extras = [escolhido.condicaoPagamento, escolhido.condicaoCompra, escolhido.listaPreco].filter(Boolean);
                                 return extras.length ? <small>Cadastro: {extras.join(" · ")}</small> : null;
                             })()}
                         </label>
@@ -2809,7 +3424,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                         </label>
                         <div className="ctt-menu-acoes">
                             <button type="button" className="prd-btn prd-btn-primary" disabled={trabalhando} onClick={criarPedido}>salvar</button>
-                            <button type="button" className="prd-btn" onClick={() => setNovoAberto(false)}>cancelar</button>
+                            <button type="button" className="prd-btn" onClick={fecharIncluir}>cancelar</button>
                         </div>
                     </div>
                 </div>

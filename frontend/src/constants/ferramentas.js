@@ -100,7 +100,27 @@ export const IMPORTADORES = {
     contatos: { titulo: "Importador de Contatos", colunas: ["ID", "Nome", "Tipo", "CPF/CNPJ", "E-mail", "Telefone", "Cidade", "UF"] },
     "contatos-clientes": { titulo: "Importador de Contatos dos clientes", colunas: ["ID cliente", "Nome", "Cargo", "E-mail", "Telefone"] },
     produtos: { titulo: "Importador de Produtos", colunas: ["SKU", "Descrição", "Unidade", "Preço", "NCM", "GTIN", "Estoque"] },
-    kits: { titulo: "Importador de Kits e Produtos Fabricados", colunas: ["SKU kit", "Descrição", "SKU componente", "Quantidade"] },
+    kits: {
+        titulo: "Importador de Kits e Produtos Fabricados",
+        colunas: [
+            "ID kit/fabricado",
+            "SKU kit/fabricado",
+            "Descrição kit/fabricado",
+            "ID componente",
+            "SKU componente",
+            "Descrição componente",
+            "Quantidade componente"
+        ],
+        exemplo: [[
+            "922529378",
+            "EE81BM",
+            "Kit de etiquetas",
+            "918672477",
+            "96308",
+            "Papel fotográfico adesivo",
+            "3"
+        ]]
+    },
     precos: { titulo: "Importador de Preços dos produtos", colunas: ["SKU", "Lista", "Preço", "Preço promocional"] },
     estoque: { titulo: "Importador de Estoque", colunas: ["SKU", "Depósito", "Saldo", "Reservado"] },
     compras: { titulo: "Importador de Ordens de Compra", colunas: ["Número", "Fornecedor", "Data", "SKU", "Quantidade", "Valor"] },

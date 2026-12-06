@@ -581,7 +581,7 @@ export default function DevolucoesVenda() {
                         <Link to={ROTAS.CONTAS_RECEBER}>contas a receber</Link>
                         <Link to={ROTAS.CONTAS_PAGAR}>contas a pagar</Link>
                         <Link to={ROTAS.COMISSOES}>comissões</Link>
-                        <Link to="/nota-fiscal">nota fiscal</Link>
+                        <Link to={ROTAS.NOTAS_FISCAIS}>nota fiscal</Link>
                         <Link to={`${ROTAS.DASHBOARD}#/vendas`}>dashboard de vendas</Link>
                     </p>
                     {aviso ? <p className="prd-aviso">{aviso}</p> : null}
@@ -865,7 +865,7 @@ function Formulario({
                     <li><strong>Estoque</strong> {destino === "DESCARTE" ? "não recebe estas unidades." : "recebe uma entrada ligada a esta devolução."}</li>
                     <li><strong>Financeiro</strong> {rotuloReembolso(reembolso).toLowerCase()}.</li>
                     <li><strong>Comissão</strong> abate a parte do vendedor sobre {moedaPedido(total)}.</li>
-                    <li><strong>Fiscal</strong> CFOP {cfop} · devolução de venda {cfop === "1202" ? "interna" : "interestadual"}. A nota sai em <Link to="/nota-fiscal">nota fiscal</Link>.</li>
+                    <li><strong>Fiscal</strong> CFOP {cfop} · devolução de venda {cfop === "1202" ? "interna" : "interestadual"}. A nota sai em <Link to={ROTAS.NOTAS_FISCAIS}>nota fiscal</Link>.</li>
                 </ul>
                 <div className="dev-acoes">
                     {situacao === "CONCLUIDA" ? (

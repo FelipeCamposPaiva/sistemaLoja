@@ -368,7 +368,7 @@ export function pedidoDaApi(raw) {
         uf: detalhes.uf,
         cidade: detalhes.cidade,
         pagamento: detalhes.pagamento,
-        formaPagamento: detalhes.formaPagamento,
+        formaPagamento: detalhes.formaPagamento || raw?.formaPagamento || "",
         formaEnvio: detalhes.formaEnvio,
         volumes: detalhes.volumes || "",
         notaFiscal: detalhes.notaFiscal,

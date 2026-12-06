@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +34,29 @@ public class DashboardSuprimentosController {
 
     @PostMapping("/pedidos-compra")
     public PedidosCompraGeradosDTO gerarPedidos(@RequestBody(required = false) Map<String, Object> corpo) {
-        return service.gerarPedidos(idsDe(corpo));
+        return service.gerarPedidos(idsDe(corpo), quantidadesDe(corpo));
+    }
+
+    private Map<Long, BigDecimal> quantidadesDe(Map<String, Object> corpo) {
+        Map<Long, BigDecimal> mapa = new HashMap<>();
+        if (corpo == null || !(corpo.get("quantidades") instanceof Map<?, ?> bruto)) {
+            return mapa;
+        }
+        for (Map.Entry<?, ?> entrada : bruto.entrySet()) {
+            try {
+                long id = Long.parseLong(String.valueOf(entrada.getKey()).replaceAll("\\.0$", ""));
+                if (id <= 0 || entrada.getValue() == null) {
+                    continue;
+                }
+                BigDecimal qtd = new BigDecimal(String.valueOf(entrada.getValue()));
+                if (qtd.compareTo(BigDecimal.ZERO) > 0) {
+                    mapa.put(id, qtd);
+                }
+            } catch (Exception ignored) {
+                /* quantidade inválida */
+            }
+        }
+        return mapa;
     }
 
     private List<Long> idsDe(Map<String, Object> corpo) {

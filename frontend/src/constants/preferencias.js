@@ -19,6 +19,7 @@ export const PREFERENCIAS = {
         { nome: "Configurações do envio de documentos", rota: "/parametros_envio_doc_geral" },
         { nome: "Configurações das etiquetas", rota: "/configuracoes_etiquetas#list" },
         { nome: "Configurações da agenda", rota: "/configuracoes_agenda" },
+        { nome: "Apagar todos os dados cadastrados", rota: "/preferencias_apagar_dados", selo: "irreversível", seloTom: "alerta" },
         { tipo: "secao", nome: "Outras configurações" },
         { nome: "Interface do usuário", rota: "/interface_usuario" },
         { nome: "Central de notificações", rota: "/configuracoes_notificacoes" },
@@ -39,7 +40,7 @@ export const PREFERENCIAS = {
         { nome: "Configurações das tags", rota: "/produto_categorias" },
         { nome: "Tipos de contato", rota: "/contatos" },
         { nome: "Linhas de produto", rota: "/produto_categorias" },
-        { nome: "Listas de preços", rota: "/promocoes" }
+        { nome: "Listas de preços", rota: "/relatorio_produtos_lista_precos?reajustar_precos=1" }
     ],
     suprimentos: [
         { nome: "Depósitos de estoque", rota: "/localizacoes" },
@@ -50,7 +51,9 @@ export const PREFERENCIAS = {
         { nome: "Configurações de ordens de compra", rota: "/pedidos_compra" },
         { nome: "Configurações dos marcadores nas ordens de produção", rota: "/ordens_producao" },
         { nome: "Configurações de ordens de produção", rota: "/ordens_producao" },
-        { nome: "Configurações de conferência de compra", rota: "/conferencia-compra" }
+        { nome: "Configurações de conferência de compra", rota: "/conferencia-compra" },
+        { tipo: "secao", nome: "FCI" },
+        { nome: "Vincular FCI na nota fiscal automaticamente", controle: "fci-nota" }
     ],
     vendas: [
         { nome: "Configurações do PDV", rota: "/pdv" },

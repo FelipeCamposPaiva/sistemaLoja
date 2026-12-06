@@ -18,7 +18,7 @@ const PADRAO = {
     aniversario: false
 };
 
-function ler() {
+export function lerConfigAgenda() {
     try {
         const bruto = JSON.parse(localStorage.getItem(CHAVE) || "null");
         if (bruto && typeof bruto === "object") {
@@ -42,7 +42,7 @@ const OPCOES = [
 
 export default function AgendaConfig() {
     const navigate = useNavigate();
-    const [form, setForm] = useState(ler);
+    const [form, setForm] = useState(lerConfigAgenda);
     const [aviso, setAviso] = useState("");
 
     function voltar() {

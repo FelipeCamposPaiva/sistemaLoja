@@ -1,0 +1,148 @@
+.nfs-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.nfs-topo .dash-crumb {
+    margin: 0;
+}
+
+.nfs-acoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nfs-acao {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.nfs-acao:hover,
+.nfs-acao.is-on {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nfs-page button.nfe-num {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.nfs-page .os-mes-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+}
+
+.nfs-page .os-mes-nav button {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.nfs-page h2 {
+    margin: 0 0 14px;
+    font-size: 26px;
+    font-weight: 650;
+}
+
+.nfs-erro {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.nfs-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #eab308;
+    display: inline-block;
+}
+
+.nfs-cli {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nfs-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 36px;
+    margin-top: 16px;
+    text-align: right;
+}
+
+.nfs-foot small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.nfs-foot strong {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.nfs-page .nfe-drawer label + label {
+    margin-top: 10px;
+}
+
+.nfs-page .nfe-drawer select {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+.nfs-page .fer-search input {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: 0;
+}
+
+.nfs-page .nfe-tag {
+    background: #f4e7ee;
+    color: #3f3f46;
+}
+
+.nfs-page .nfs-cli,
+.nfs-page .nfs-cli a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nfs-page .nfe-tabs {
+    align-items: center;
+}
+
+.nfs-page .ctt-cols {
+    margin-left: auto;
+}

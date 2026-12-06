@@ -1,5 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { buscarClientePorChave } from "../services/clientes.service";
+import { rotaContato } from "../constants/rotas";
 
 import PublicRoute from "./guard/PublicRoute";
 import PrivateRoute from "./guard/PrivateRoute";
@@ -16,8 +18,9 @@ const Agenda = lazy(() => import("../pages/inicio/Agenda"));
 const Integracoes = lazy(() => import("../pages/inicio/Integracoes"));
 const IntegracaoEditar = lazy(() => import("../pages/inicio/IntegracaoEditar"));
 const ClientesFornecedores = lazy(() => import("../pages/cadastros/ClientesFornecedores"));
-const ContatoForm = lazy(() => import("../pages/cadastros/ContatoForm"));
 const Produtos = lazy(() => import("../pages/cadastros/Produtos"));
+const ProblemasFiscais = lazy(() => import("../pages/cadastros/ProblemasFiscais"));
+const PrecosAnuncio = lazy(() => import("../pages/cadastros/PrecosAnuncio"));
 const Categorias = lazy(() => import("../pages/cadastros/Categorias"));
 const Marcas = lazy(() => import("../pages/cadastros/Marcas"));
 const Vendedores = lazy(() => import("../pages/cadastros/Vendedores"));
@@ -26,6 +29,7 @@ const MovelForm = lazy(() => import("../pages/cadastros/MovelForm"));
 const Maquinas = lazy(() => import("../pages/cadastros/Maquinas"));
 const MaquinaPublica = lazy(() => import("../pages/cadastros/MaquinaPublica"));
 const Embalagens = lazy(() => import("../pages/cadastros/Embalagens"));
+const ServicosCadastro = lazy(() => import("../pages/cadastros/Servicos"));
 const Ferramentas = lazy(() => import("../pages/inicio/Ferramentas"));
 const FerramentaLista = lazy(() => import("../pages/ferramentas/FerramentaLista"));
 const Sintegra = lazy(() => import("../pages/ferramentas/Sintegra"));
@@ -44,6 +48,7 @@ const Comissoes = lazy(() => import("../pages/painelfuncionario/Comissoes"));
 const RhHub = lazy(() => import("../pages/painelfuncionario/RhHub"));
 const RhCadastro = lazy(() => import("../pages/painelfuncionario/RhCadastro"));
 const RhMovimento = lazy(() => import("../pages/painelfuncionario/RhMovimento"));
+const RhSolicitacao = lazy(() => import("../pages/painelfuncionario/RhSolicitacao"));
 const PainelProducao = lazy(() => import("../pages/servicos/PainelProducao/Producao"));
 const ProducaoGrafica = lazy(() => import("../pages/servicos/ProducaoGrafica.jsx"));
 const OrdensProducao = lazy(() => import("../pages/servicos/OrdensProducao.jsx"));
@@ -52,6 +57,7 @@ const Orcamentos = lazy(() => import("../pages/servicos/OS/Orcamentos"));
 const ExportadorOS = lazy(() => import("../pages/servicos/OS/ExportadorOS"));
 const RelatorioTecnicos = lazy(() => import("../pages/servicos/OS/RelatorioTecnicos"));
 const RelatorioGrupo = lazy(() => import("../pages/shared/RelatorioGrupo"));
+const RelatoriosCadastros = lazy(() => import("../pages/cadastros/RelatoriosCadastros"));
 const NfsOs = lazy(() => import("../pages/servicos/OS/NfsOs"));
 const RelatoriosServicos = lazy(() => import("../pages/servicos/RelatoriosServicos"));
 const Tecnicos = lazy(() => import("../pages/cadastros/Tecnicos"));
@@ -59,12 +65,14 @@ const NotasEntrada = lazy(() => import("../pages/suprimentos/NotasEntrada"));
 const NotaEntradaForm = lazy(() => import("../pages/suprimentos/NotaEntradaForm"));
 const ControleEstoque = lazy(() => import("../pages/suprimentos/ControleEstoque"));
 const AuditoriaEstoque = lazy(() => import("../pages/suprimentos/AuditoriaEstoque"));
-const DashboardSuprimentos = lazy(() => import("../pages/suprimentos/DashboardSuprimentos"));
+const NecessidadesCompra = lazy(() => import("../pages/suprimentos/NecessidadesCompra"));
+const GiroEstoque = lazy(() => import("../pages/suprimentos/GiroEstoque"));
+const FCI = lazy(() => import("../pages/suprimentos/FCI"));
+const ServicosTomados = lazy(() => import("../pages/suprimentos/ServicosTomados"));
 const OrdensCompra = lazy(() => import("../pages/suprimentos/OrdensCompra"));
 const Inventario = lazy(() => import("../pages/suprimentos/Inventario"));
 const Localizacoes = lazy(() => import("../pages/cadastros/Localizacoes"));
 const Crm = lazy(() => import("../pages/ecommerce/Crm"));
-const PedidoEcommerce = lazy(() => import("../pages/ecommerce/PedidoEcommerce"));
 const LojaAdmin = lazy(() => import("../pages/ecommerce/LojaAdmin"));
 const LojaPainel = lazy(() => import("../pages/ecommerce/LojaPainel"));
 const LojaLayout = lazy(() => import("../pages/loja/LojaLayout"));
@@ -76,9 +84,12 @@ const LojaCheckout = lazy(() => import("../pages/loja/LojaCheckout"));
 const LojaConta = lazy(() => import("../pages/loja/LojaConta"));
 const LojaPagina = lazy(() => import("../pages/loja/LojaPagina"));
 const LojaDesejos = lazy(() => import("../pages/loja/LojaDesejos"));
+const LojaFale = lazy(() => import("../pages/loja/LojaFale"));
 const PDV = lazy(() => import("../pages/vendas/PDV"));
 const Promocoes = lazy(() => import("../pages/vendas/Promocoes"));
 const PedidoVenda = lazy(() => import("../pages/vendas/PedidoVenda"));
+const NotaFiscal = lazy(() => import("../pages/vendas/NotaFiscal"));
+const NotasFiscaisConsumidor = lazy(() => import("../pages/vendas/NotasFiscaisConsumidor"));
 const Separacao = lazy(() => import("../pages/vendas/Separacao"));
 const Expedicao = lazy(() => import("../pages/vendas/Expedicao"));
 const DevolucoesVenda = lazy(() => import("../pages/vendas/DevolucoesVenda"));
@@ -87,7 +98,7 @@ const ContasPagar = lazy(() => import("../pages/financas/ContasPagar"));
 const Balancete = lazy(() => import("../pages/financas/Balancete"));
 const CobrancaBancaria = lazy(() => import("../pages/financas/CobrancaBancaria"));
 const BalancoPatrimonial = lazy(() => import("../pages/financas/BalancoPatrimonial"));
-const MinhaConta = lazy(() => import("../pages/inicio/MinhaConta"));
+const DadosConta = lazy(() => import("../pages/inicio/DadosConta"));
 const Configuracoes = lazy(() => import("../pages/configuracoes/Configuracoes"));
 const Empresa = lazy(() => import("../pages/configuracoes/Empresa"));
 const DadosUsuario = lazy(() => import("../pages/configuracoes/DadosUsuario"));
@@ -96,6 +107,7 @@ const ServidorEmail = lazy(() => import("../pages/configuracoes/ServidorEmail"))
 const EnvioDocumentos = lazy(() => import("../pages/configuracoes/EnvioDocumentos"));
 const EtiquetasConfig = lazy(() => import("../pages/configuracoes/EtiquetasConfig"));
 const AgendaConfig = lazy(() => import("../pages/configuracoes/AgendaConfig"));
+const ApagarDados = lazy(() => import("../pages/configuracoes/ApagarDados"));
 const InterfaceUsuario = lazy(() => import("../pages/configuracoes/InterfaceUsuario"));
 const NotificacoesConfig = lazy(() => import("../pages/configuracoes/NotificacoesConfig"));
 const PrintNodeConfig = lazy(() => import("../pages/configuracoes/PrintNodeConfig"));
@@ -113,7 +125,28 @@ const Modulo = lazy(() => import("../pages/shared/Modulo"));
 
 function ContatoRedirect() {
     const { id } = useParams();
-    return <Navigate to={`/contatos/${id}`} replace />;
+    const [destino, setDestino] = useState("");
+    useEffect(() => {
+        let vivo = true;
+        buscarClientePorChave(id)
+            .then((contato) => {
+                if (vivo) {
+                    setDestino(rotaContato(contato));
+                }
+            })
+            .catch(() => {
+                if (vivo) {
+                    setDestino(`/contatos#/edit/${encodeURIComponent(id)}`);
+                }
+            });
+        return () => {
+            vivo = false;
+        };
+    }, [id]);
+    if (!destino) {
+        return null;
+    }
+    return <Navigate to={destino} replace />;
 }
 
 function OsRedirect() {
@@ -142,6 +175,23 @@ function RedirectPreferencias() {
 function RedirectPedidosCompra() {
     const { search } = useLocation();
     return <Navigate to={{ pathname: "/pedidos_compra", search, hash: "list" }} replace />;
+}
+
+function RedirectReajustePrecos() {
+    const { search } = useLocation();
+    const params = new URLSearchParams(search);
+    params.set("reajustar_precos", "1");
+    return <Navigate to={{ pathname: "/relatorio_produtos_lista_precos", search: `?${params.toString()}` }} replace />;
+}
+
+function RelatorioListaPrecos() {
+    const { search } = useLocation();
+    const params = new URLSearchParams(search);
+    if (params.get("reajustar_precos") !== "1") {
+        params.set("reajustar_precos", "1");
+        return <Navigate to={{ pathname: "/relatorio_produtos_lista_precos", search: `?${params.toString()}` }} replace />;
+    }
+    return <Promocoes />;
 }
 
 function RedirectPreservando({ para, hashPadrao = "" }) {
@@ -177,7 +227,7 @@ const rotasMenu = [
         MENU.flatMap((grupo) =>
             grupo.itens
                 .map((item) => item.rota)
-                .filter((rota) => rota && !String(rota).startsWith("/relatorio/") && !["/", "/index", "/dashboard", "/detalhes_versao", "/home_agenda", "/integracoes", "/integracoes", "/integracoes/nova", "/ferramentas", "/ferramentas_geral", "/contatos", "/contatos#/", "/dashboard#/vendas", "/dashboard#/financas", "/dashboard#/estoque", "/dashboard#/expedicao", "/dashboard-financeiro", "/dados_conta", "/clientes", "/produtos", "/produtos#list", "/produto_categorias", "/categorias-produtos", "/marcas", "/marcas#list", "/vendedores", "/vendedores#list", "/moveis", "/maquinas", "/embalagens", "/embalagens#list", "/localizacoes", "/ponto", "/ponto/registros", "/ponto/espelho", "/ponto/ajustes", "/ponto/relatorios", "/funcionarios", "/ferias", "/rescisoes", "/informes", "/rh-avisos", "/holerite", "/guias", "/rh-documentos", "/comissoes", "/painel-producao", "/ordens_producao", "/producao", "/rh", "/crm", "/loja", "/loja-admin", "/pedido-ecommerce", "/notas-entrada", "/notas_entrada", "/notas_entrada#list", "/conferencia-compra", "/entrada_de_mercadorias", "/servicos-tomados", "/servicos_tomados", "/servicos_tomados#/", "/pdv", "/promocoes", "/produtos/reajuste", "/pedido-venda", "/vendas", "/vendas#list", "/separacao", "/expedicao", "/expedicao/dashboard", "/devolucoes", "/contas-receber", "/contas-pagar", "/balancete", "/balanco-patrimonial", "/cobranca-bancaria", "/minha-conta", "/configuracoes", "/preferencias_geral", "/configuracoes/juros-multa", "/auditoria", "/estoque", "/estoque/auditoria", "/estoque/dashboard", "/ordens-compra", "/pedidos_compra", "/pedidos_compra#list", "/necessidades-compra", "/giro-estoque", "/inventario", "/orcamentos", "/orcamentos#list", "/orcamentos_servicos", "/orcamentos_servicos#list", "/ordem_servicos", "/ordem_servicos#list", "/ordem_servicos/relatorio-tecnicos", "/ordem_producao", "/ordem_producao#list", "/painel_ordem_servicos", "/notas_servicos", "/notas_servicos#list", "/relatorios_servicos", "/relatorios_servicos#list", "/tecnicos", "/nfs", "/os", "/os/nova", "/nova-os"].includes(rota))
+                .filter((rota) => rota && !String(rota).startsWith("/relatorio/") && !["/", "/index", "/dashboard", "/detalhes_versao", "/home_agenda", "/integracoes", "/integracoes", "/integracoes/nova", "/ferramentas", "/ferramentas_geral", "/contatos", "/contatos#/", "/dashboard#/vendas", "/dashboard#/financas", "/dashboard#/estoque", "/dashboard#/expedicao", "/dashboard-financeiro", "/dados_conta", "/dados_usuario", "/clientes", "/produtos", "/produtos#list", "/produto_categorias", "/categorias-produtos", "/marcas", "/marcas#list", "/vendedores", "/vendedores#list", "/moveis", "/maquinas", "/embalagens", "/embalagens#list", "/servicos", "/servicos#list", "/localizacoes", "/ponto", "/ponto/registros", "/ponto/espelho", "/ponto/ajustes", "/ponto/relatorios", "/funcionarios", "/ferias", "/rescisoes", "/informes", "/rh-avisos", "/holerite", "/guias", "/rh-documentos", "/comissoes", "/painel-producao", "/ordens_producao", "/producao", "/rh", "/crm", "/loja", "/loja-admin", "/notas-entrada", "/notas_entrada", "/notas_entrada#list", "/conferencia-compra", "/entrada_de_mercadorias", "/servicos-tomados", "/servicos_tomados", "/servicos_tomados#/", "/pdv", "/promocoes", "/relatorio_produtos_lista_precos?reajustar_precos=1", "/pedido-venda", "/vendas", "/vendas#list", "/notas_fiscais", "/notas_fiscais#list", "/notas_fiscais_consumidor", "/notas_fiscais_consumidor#list", "/separacao", "/expedicao", "/expedicao/dashboard", "/devolucoes", "/contas-receber", "/contas-pagar", "/balancete", "/balanco-patrimonial", "/cobranca-bancaria", "/minha-conta", "/configuracoes", "/preferencias_geral", "/configuracoes/juros-multa", "/auditoria", "/estoque", "/estoque/auditoria", "/estoque/dashboard", "/ordens-compra", "/pedidos_compra", "/pedidos_compra#list", "/relatorio_necessidade_compra", "/giro-estoque", "/giro_estoque", "/fci", "/fci#list", "/inventario", "/orcamentos", "/orcamentos#list", "/orcamentos_servicos", "/orcamentos_servicos#list", "/ordem_servicos", "/ordem_servicos#list", "/ordem_servicos/relatorio-tecnicos", "/ordem_producao", "/ordem_producao#list", "/painel_ordem_servicos", "/notas_servicos", "/notas_servicos#list", "/relatorios_servicos", "/relatorios_servicos#list", "/tecnicos", "/tecnicos#list", "/nfs", "/os", "/os/nova", "/nova-os"].includes(rota))
         )
     )
 ];
@@ -197,6 +247,7 @@ export default function AppRoutes() {
                     <Route path="/checkout" element={<LojaCheckout />} />
                     <Route path="/conta" element={<LojaConta />} />
                     <Route path="/desejos" element={<LojaDesejos />} />
+                    <Route path="/fale" element={<LojaFale />} />
                     <Route path="/p/:slug" element={<LojaPagina />} />
                 </Route>
 
@@ -220,7 +271,7 @@ export default function AppRoutes() {
                         <Route path="/integracoes/:id" element={<IntegracaoEditar />} />
                         <Route path="/contatos" element={<ClientesFornecedores />} />
                         <Route path="/contatos/novo" element={<Navigate to="/contatos#/add" replace />} />
-                        <Route path="/contatos/:id" element={<ContatoForm />} />
+                        <Route path="/contatos/:id" element={<ContatoRedirect />} />
                         <Route path="/produtos" element={<HashList><Produtos /></HashList>} />
                         <Route path="/produto_categorias" element={<Categorias />} />
                         <Route path="/categorias-produtos" element={<Navigate to="/produto_categorias" replace />} />
@@ -231,6 +282,7 @@ export default function AppRoutes() {
                         <Route path="/moveis/:id" element={<MovelForm />} />
                         <Route path="/maquinas" element={<Maquinas />} />
                         <Route path="/embalagens" element={<HashList><Embalagens /></HashList>} />
+                        <Route path="/servicos" element={<HashList><ServicosCadastro /></HashList>} />
                         <Route path="/clientes" element={<Navigate to="/contatos#/" replace />} />
                         <Route path="/clientes/novo" element={<Navigate to="/contatos#/add" replace />} />
                         <Route path="/clientes/:id" element={<ContatoRedirect />} />
@@ -251,6 +303,7 @@ export default function AppRoutes() {
                         <Route path="/comissoes" element={<Comissoes />} />
                         <Route path="/comissoes/:id" element={<Comissoes />} />
                         <Route path="/rh" element={<RhHub />} />
+                        <Route path="/rh/solicitacao" element={<RhSolicitacao />} />
                         <Route path="/rh/cadastro/:tipo" element={<RhCadastro />} />
                         <Route path="/rh/:acao" element={<RhMovimento />} />
                         <Route path="/painel_ordem_servicos" element={<PainelProducao />} />
@@ -263,6 +316,8 @@ export default function AppRoutes() {
                         <Route path="/ordem_servicos/exportar" element={<ExportadorOS />} />
                         <Route path="/ordem_servicos/relatorio-tecnicos" element={<RelatorioTecnicos />} />
                         <Route path="/relatorios_servicos" element={<HashList><RelatoriosServicos /></HashList>} />
+                        <Route path="/relatorio/cadastros" element={<RelatoriosCadastros />} />
+                        <Route path="/relatorio/cadastros/:codigo" element={<RelatoriosCadastros />} />
                         <Route path="/relatorio/:grupo" element={<RelatorioGrupo />} />
                         <Route path="/tecnicos" element={<Tecnicos />} />
                         <Route path="/notas_servicos" element={<HashList><NfsOs /></HashList>} />
@@ -284,31 +339,43 @@ export default function AppRoutes() {
                         <Route path="/notas-entrada/:id" element={<RedirectNotasEntradaId />} />
                         <Route path="/entrada_de_mercadorias" element={<Modulo />} />
                         <Route path="/conferencia-compra" element={<Navigate to="/entrada_de_mercadorias" replace />} />
-                        <Route path="/servicos_tomados" element={<HashList hash="/"><Modulo /></HashList>} />
+                        <Route path="/servicos_tomados" element={<HashList hash="/"><ServicosTomados /></HashList>} />
                         <Route path="/servicos-tomados" element={<Navigate to="/servicos_tomados#/" replace />} />
                         <Route path="/estoque" element={<ControleEstoque />} />
                         <Route path="/estoque/auditoria" element={<AuditoriaEstoque />} />
                         <Route path="/estoque/dashboard" element={<Navigate to="/dashboard#/estoque" replace />} />
                         <Route path="/pedidos_compra" element={<HashList><OrdensCompra /></HashList>} />
                         <Route path="/ordens-compra" element={<RedirectPedidosCompra />} />
-                        <Route path="/necessidades-compra" element={<DashboardSuprimentos secao="reposicao" />} />
-                        <Route path="/giro-estoque" element={<Navigate to="/dashboard#/estoque" replace />} />
+                        <Route path="/relatorio_necessidade_compra" element={<NecessidadesCompra />} />
+                        <Route path="/necessidades-compra" element={<Navigate to="/relatorio_necessidade_compra" replace />} />
+                        <Route path="/giro_estoque" element={<GiroEstoque />} />
+                        <Route path="/giro-estoque" element={<Navigate to="/giro_estoque" replace />} />
+                        <Route path="/fci" element={<HashList><FCI /></HashList>} />
                         <Route path="/inventario" element={<Inventario />} />
                         <Route path="/localizacoes" element={<Localizacoes />} />
                         <Route path="/crm" element={<Crm />} />
-                        <Route path="/pedido-ecommerce" element={<PedidoEcommerce />} />
+                        <Route path="/perguntas-ecommerce" element={<Navigate to="/crm?aba=perguntas" replace />} />
+                        <Route path="/pedido-ecommerce" element={<RedirectVendas />} />
                         <Route path="/loja-admin" element={<LojaPainel />} />
-                        <Route path="/loja-admin/pedidos" element={<PedidoEcommerce />} />
+                        <Route path="/loja-admin/pedidos" element={<RedirectVendas />} />
                         <Route path="/loja-admin/pedido-novo" element={<PedidoVenda />} />
                         <Route path="/loja-admin/produtos" element={<Produtos />} />
                         <Route path="/loja-admin/produto-novo" element={<Produtos />} />
-                        <Route path="/loja-admin/promocoes" element={<Promocoes />} />
+                        <Route path="/loja-admin/promocoes" element={<RedirectReajustePrecos />} />
                         <Route path="/loja-admin/nfe" element={<NfsOs />} />
                         <Route path="/loja-admin/:secao" element={<LojaAdmin />} />
                         <Route path="/pdv" element={<PDV />} />
-                        <Route path="/promocoes" element={<Promocoes />} />
-                        <Route path="/produtos/reajuste" element={<Promocoes />} />
+                        <Route path="/promocoes" element={<RedirectReajustePrecos />} />
+                        <Route path="/relatorio_produtos_lista_precos" element={<RelatorioListaPrecos />} />
+                        <Route path="/relatorio_produtos_problemas_fiscais" element={<ProblemasFiscais />} />
+                        <Route path="/precos_anuncio" element={<PrecosAnuncio />} />
+                        <Route path="/relatorios_produtos_problemas_fiscais" element={<ProblemasFiscais />} />
+                        <Route path="/produtos/reajuste" element={<RedirectReajustePrecos />} />
                         <Route path="/vendas" element={<PedidoVenda />} />
+                        <Route path="/notas_fiscais" element={<HashList><NotaFiscal /></HashList>} />
+                        <Route path="/nota-fiscal" element={<Navigate to="/notas_fiscais#list" replace />} />
+                        <Route path="/nfce" element={<Navigate to="/notas_fiscais_consumidor#list" replace />} />
+                        <Route path="/notas_fiscais_consumidor" element={<HashList><NotasFiscaisConsumidor /></HashList>} />
                         <Route path="/pedido-venda" element={<RedirectVendas />} />
                         <Route path="/pedidos" element={<RedirectVendas />} />
                         <Route path="/separacao" element={<Separacao />} />
@@ -321,7 +388,7 @@ export default function AppRoutes() {
                         <Route path="/balancete" element={<Balancete />} />
                         <Route path="/cobranca-bancaria" element={<CobrancaBancaria />} />
                         <Route path="/balanco-patrimonial" element={<BalancoPatrimonial />} />
-                        <Route path="/dados_conta" element={<MinhaConta />} />
+                        <Route path="/dados_conta" element={<DadosConta />} />
                         <Route path="/minha-conta" element={<Navigate to="/dados_conta" replace />} />
                         <Route path="/empresa" element={<Empresa />} />
                         <Route path="/dados_usuario" element={<DadosUsuario />} />
@@ -330,6 +397,7 @@ export default function AppRoutes() {
                         <Route path="/parametros_envio_doc_geral" element={<EnvioDocumentos />} />
                         <Route path="/configuracoes_etiquetas" element={<HashList><EtiquetasConfig /></HashList>} />
                         <Route path="/configuracoes_agenda" element={<AgendaConfig />} />
+                        <Route path="/preferencias_apagar_dados" element={<ApagarDados />} />
                         <Route path="/interface_usuario" element={<InterfaceUsuario />} />
                         <Route path="/configuracoes_notificacoes" element={<NotificacoesConfig />} />
                         <Route path="/configuracoes_print_node" element={<PrintNodeConfig />} />
@@ -361,7 +429,7 @@ export default function AppRoutes() {
                         <Route path="/ferramentas/sincronizacoes-multiempresa" element={<SincronizacoesMultiempresa />} />
                         <Route path="/ferramentas/:pagina" element={<FerramentaLista />} />
                         {rotasMenu.map((rota) => {
-                            const path = String(rota).split("#")[0];
+                            const path = String(rota).split("#")[0].split("?")[0];
                             const hash = String(rota).split("#")[1];
                             return (
                                 <Route

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Bell, Building2, ChevronDown, GripVertical, LifeBuoy, LogOut, Network, Pin, RotateCcw, Settings, Store, User } from "lucide-react";
+import { Bell, Building2, ChevronDown, ChevronLeft, ChevronRight, GripVertical, LifeBuoy, LogOut, Network, Pin, RotateCcw, Settings, Store, User } from "lucide-react";
 
 import MENU, { itensComRelatorioNoFim, itensPlanos } from "../constants/menu";
 import { AVISOS, gravarAvisosLidos, lerAvisosLidos } from "../constants/avisos";
 import { CONTA_PREFS_EVT, corDe, lerConta, temaEscuroAtivo } from "../constants/conta";
 import { definirUnidade, empresasDaConta, unidadeAtual, unidadePronta, UNIDADE_EVT } from "../constants/empresas";
 import ROTAS from "../constants/rotas";
+import { sincronizarDadosApagados } from "../constants/dadosApagados";
 import useAuth from "../hooks/useAuth.jsx";
 import logo from "../assets/logo/logo.svg";
 import ChatGptWidget from "../components/ChatGptWidget";
@@ -20,6 +21,15 @@ import "../styles/theme/pager.css";
 
 const MENU_FIXO_KEY = "erp-menu-fixo";
 const MENU_ORDEM_KEY = "erp-menu-ordem";
+const SUBMENU_MIN_KEY = "erp-submenu-min";
+
+function lerSubmenuMin() {
+    try {
+        return localStorage.getItem(SUBMENU_MIN_KEY) === "1";
+    } catch {
+        return false;
+    }
+}
 
 function lerOrdemMenu() {
     try {
@@ -75,7 +85,7 @@ function rotaAtiva(pathname, rota, hash = "") {
     if (!rota) {
         return false;
     }
-    const caminho = String(rota).split("#")[0] || rota;
+    const caminho = String(rota).split("#")[0].split("?")[0] || rota;
     const ancora = ancoraRota(rota);
     if (caminho === "/" || caminho === "/index") {
         return pathname === "/" || pathname === "/index";
@@ -204,7 +214,6 @@ function FlyoutLoja({ itens, pathname, hash }) {
                                             }
                                         >
                                             {filho.nome}
-                                            <em className="flyout-beta">BETA</em>
                                         </NavLink>
                                     ))}
                                 </div>
@@ -223,7 +232,6 @@ function FlyoutLoja({ itens, pathname, hash }) {
                     >
                         {Icon ? <Icon size={16} strokeWidth={1.7} /> : null}
                         {item.nome}
-                        {item.externo ? null : <em className="flyout-beta">BETA</em>}
                     </NavLink>
                 );
             })}
@@ -248,10 +256,23 @@ export default function AppLayout() {
     const [painel, setPainel] = useState(null);
     const [menuOrdem, setMenuOrdem] = useState(lerOrdemMenu);
     const [arraste, setArraste] = useState("");
+    const [submenuMin, setSubmenuMin] = useState(lerSubmenuMin);
     const arrasteRef = useRef("");
     const [lidos, setLidos] = useState(lerAvisosLidos);
     const [contaTick, setContaTick] = useState(0);
     const shellRef = useRef(null);
+
+    useEffect(() => {
+        let vivo = true;
+        sincronizarDadosApagados().then((limpou) => {
+            if (vivo && limpou) {
+                window.location.reload();
+            }
+        });
+        return () => {
+            vivo = false;
+        };
+    }, []);
 
     useEffect(() => {
         setGrupoId(grupoDaRota(pathname, hash).id);
@@ -330,9 +351,25 @@ export default function AppLayout() {
         navigate(unidadePronta(id) ? ROTAS.INDICE : ROTAS.SISTEMA);
     }
 
-    function abrirGrupo(id) {
-        setGrupoId(id);
+    function definirSubmenuMin(valor) {
+        setSubmenuMin(valor);
+        try {
+            localStorage.setItem(SUBMENU_MIN_KEY, valor ? "1" : "0");
+        } catch {
+            /* ignore */
+        }
+    }
+
+    function abrirGrupo(id, opcoes = {}) {
         setPainel(null);
+        if (opcoes.alternar !== false && id === grupoAtivo.id && !submenuMin) {
+            definirSubmenuMin(true);
+            return;
+        }
+        setGrupoId(id);
+        if (submenuMin) {
+            definirSubmenuMin(false);
+        }
         if (id === "loja-virtual" && !pathname.startsWith("/loja-admin")) {
             navigate("/loja-admin");
         }
@@ -464,7 +501,19 @@ export default function AppLayout() {
                     </div>
                 </nav>
 
-                {(fixo || grupoAtivo || flyoutConta || flyoutAvisos) && (
+                {submenuMin && !flyoutConta && !flyoutAvisos ? (
+                    <button
+                        type="button"
+                        className="flyout-expand"
+                        title="Mostrar menu"
+                        aria-label="Mostrar menu"
+                        onClick={() => definirSubmenuMin(false)}
+                    >
+                        <ChevronRight size={16} />
+                    </button>
+                ) : null}
+
+                {(!submenuMin || flyoutConta || flyoutAvisos) && (
                     <aside className="flyout">
                         {flyoutAvisos ? (
                             <>
@@ -527,11 +576,11 @@ export default function AppLayout() {
                                         Gerenciar Multiempresa
                                     </button>
                                     <p className="flyout-sec">Conta</p>
-                                    <button type="button" className="flyout-link" onClick={() => navigate(ROTAS.MINHA_CONTA)}>
+                                    <button type="button" className="flyout-link" onClick={() => navigate(ROTAS.DADOS_USUARIO)}>
                                         <User size={16} strokeWidth={1.7} />
                                         Dados do usuário
                                     </button>
-                                    <button type="button" className="flyout-link" onClick={() => abrirGrupo("configuracoes")}>
+                                    <button type="button" className="flyout-link" onClick={() => abrirGrupo("configuracoes", { alternar: false })}>
                                         <Settings size={16} strokeWidth={1.7} />
                                         Configurações
                                     </button>
@@ -557,18 +606,18 @@ export default function AppLayout() {
                             <>
                                 <header className="flyout-head">
                                     <strong>{grupoAtivo.titulo}</strong>
-                                    {podeReordenar ? (
-                                        <span className="flyout-head-acoes">
-                                            {!menuOrdem.travada && ordemCustom ? (
-                                                <button
-                                                    type="button"
-                                                    className="flyout-pin"
-                                                    title="Restaurar ordem padrão"
-                                                    onClick={restaurarOrdem}
-                                                >
-                                                    <RotateCcw size={14} />
-                                                </button>
-                                            ) : null}
+                                    <span className="flyout-head-acoes">
+                                        {podeReordenar && !menuOrdem.travada && ordemCustom ? (
+                                            <button
+                                                type="button"
+                                                className="flyout-pin"
+                                                title="Restaurar ordem padrão"
+                                                onClick={restaurarOrdem}
+                                            >
+                                                <RotateCcw size={14} />
+                                            </button>
+                                        ) : null}
+                                        {podeReordenar ? (
                                             <button
                                                 type="button"
                                                 className={`flyout-pin${menuOrdem.travada ? " is-on" : ""}`}
@@ -578,8 +627,17 @@ export default function AppLayout() {
                                             >
                                                 <Pin size={14} />
                                             </button>
-                                        </span>
-                                    ) : null}
+                                        ) : null}
+                                        <button
+                                            type="button"
+                                            className="flyout-pin"
+                                            title="Minimizar menu"
+                                            aria-label="Minimizar menu"
+                                            onClick={() => definirSubmenuMin(true)}
+                                        >
+                                            <ChevronLeft size={16} />
+                                        </button>
+                                    </span>
                                 </header>
                                 {grupoAtivo.id === "loja-virtual" ? (
                                     <FlyoutLoja itens={grupoAtivo.itens} pathname={pathname} hash={hash} />
@@ -628,7 +686,7 @@ export default function AppLayout() {
                                                     >
                                                         {Icon ? <Icon size={16} strokeWidth={1.7} /> : null}
                                                         <span className="flyout-nome">{item.nome}</span>
-                                                        <em className="flyout-beta">BETA</em>
+                                                        {["/contatos", "/marcas", "/produto_categorias", "/vendedores", "/tecnicos", "/embalagens", "/localizacoes"].some((rota) => String(item.rota || "").startsWith(rota)) ? <em className="flyout-beta">NEW</em> : null}
                                                     </NavLink>
                                                 </div>
                                             );

@@ -52,7 +52,23 @@ public class JurosMultaService {
 
     @Transactional
     public List<ContaReceber> listarAtualizadas() {
-        List<ContaReceber> lista = contaRepository.findAll();
+        return atualizar(contaRepository.findAll());
+    }
+
+    @Transactional
+    public List<ContaReceber> listarAtualizadasDoCliente(Long clienteId) {
+        return listarAtualizadasDoCliente(clienteId, null);
+    }
+
+    public List<ContaReceber> listarAtualizadasDoCliente(Long clienteId, String nome) {
+        String busca = nome == null ? "" : nome.trim().replace("%", "").replace("_", "");
+        if (clienteId == null && busca.isEmpty()) {
+            return List.of();
+        }
+        return atualizar(contaRepository.buscarDoContato(clienteId == null ? 0L : clienteId, busca));
+    }
+
+    private List<ContaReceber> atualizar(List<ContaReceber> lista) {
         FinanceiroParametros parametros = parametros();
         LocalDate hoje = LocalDate.now();
         for (ContaReceber conta : lista) {

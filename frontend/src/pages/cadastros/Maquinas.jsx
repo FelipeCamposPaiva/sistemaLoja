@@ -6,6 +6,7 @@ import {
     ChevronLeft,
     ChevronRight,
     CirclePlay,
+    Download,
     Filter,
     MoreVertical,
     PenLine,
@@ -44,10 +45,10 @@ const HIST_KEY = "erp-maquinas-kpi-hist";
 const OS_EQUIP_KEY = "erp-os-equipamento";
 
 const CARDS = [
-    { id: "todos", label: "Total de Máquinas", icon: Printer, tom: "azul", cor: "#ff2f92" },
-    { id: "operacao", label: "Em Operação", icon: CirclePlay, tom: "verde", cor: "#16a34a" },
-    { id: "manutencao", label: "Em Manutenção", icon: Wrench, tom: "amarelo", cor: "#d97706" },
-    { id: "inativa", label: "Inativas", icon: Ban, tom: "vermelho", cor: "#e11d48" }
+    { id: "todos", label: "Total de Máquinas", icon: Printer, tom: "azul", cor: "#ff2f92", fundo: "#ffe4f2" },
+    { id: "operacao", label: "Em Operação", icon: CirclePlay, tom: "verde", cor: "#16a34a", fundo: "#e5f8ec" },
+    { id: "manutencao", label: "Em Manutenção", icon: Wrench, tom: "amarelo", cor: "#d97706", fundo: "#fff3d6" },
+    { id: "inativa", label: "Inativas", icon: Ban, tom: "vermelho", cor: "#e11d48", fundo: "#ffe4e6" }
 ];
 
 function dataBr(valor) {
@@ -62,7 +63,10 @@ function dataBr(valor) {
 }
 
 function horasBr(valor) {
-    return `${Number(valor || 0).toLocaleString("pt-BR")}h`;
+    if (valor == null || valor === "") {
+        return "—";
+    }
+    return `${Number(valor).toLocaleString("pt-BR")}h`;
 }
 
 function moeda(valor) {
@@ -431,58 +435,62 @@ export default function Maquinas() {
     }
 
     return (
-        <div className="prd-page mq-page has-pager" ref={raiz}>
+        <div className="ctt-page ctt-loja mq-page" ref={raiz}>
             <nav className="dash-crumb" aria-label="Trilha">
                 <Link to={ROTAS.INDICE}>Início</Link>
                 <span>›</span>
-                <span>Cadastros</span>
+                <Link to={ROTAS.MAQUINAS}>Cadastros</Link>
                 <span>›</span>
-                <span>Máquinas</span>
+                <Link to={ROTAS.MAQUINAS} aria-current="page">Máquinas</Link>
             </nav>
 
-            <div className="mq-head">
-                <div className="mq-titulo">
-                    <span className="mq-titulo-ico" aria-hidden>
-                        <Printer size={20} />
-                    </span>
-                    <div>
-                        <h2>Máquinas</h2>
-                        <p className="prd-sub">Gerencie as máquinas, equipamentos e ferramentas da sua produção.</p>
-                    </div>
+            <div className="ctt-hero">
+                <div>
+                    <h2>Máquinas</h2>
+                    <p className="ctt-sub">
+                        {carregando
+                            ? "Carregando máquinas do servidor..."
+                            : "Gerencie as máquinas, equipamentos e ferramentas da sua produção."}
+                    </p>
+                    {aviso ? <p className="ctt-sub ctt-ok">{aviso}</p> : null}
                 </div>
-                <div className="mq-acoes">
-                    <button type="button" className="mq-btn mq-btn-primary" onClick={() => setModal({})}>
-                        <Plus size={16} />
-                        Incluir máquina
-                    </button>
+                <div className="ctt-acoes">
                     <div className="ctt-drop">
+                        <button type="button" className="ctt-btn-incluir" onClick={() => setModal({})}>
+                            <Plus size={16} />
+                            Incluir máquina
+                        </button>
                         <button
                             type="button"
-                            className={`mq-btn${aberto === "mais" ? " is-on" : ""}`}
+                            className={`ctt-btn-incluir-mais${aberto === "mais" ? " is-on" : ""}`}
+                            aria-label="Mais ações"
                             onClick={() => setAberto(aberto === "mais" ? null : "mais")}
                         >
-                            Mais ações
-                            <ChevronDown size={14} />
+                            <ChevronDown size={16} />
                         </button>
                         {aberto === "mais" ? (
-                            <div className="ctt-menu">
+                            <div className="ctt-menu ctt-menu-mais">
                                 <button type="button" onClick={() => { exportarCsv(visiveis); setAberto(null); }}>
-                                    exportar máquinas para planilha
+                                    <Download size={15} />
+                                    Exportar máquinas para planilha
                                 </button>
                                 <button type="button" onClick={() => { window.print(); setAberto(null); }}>
-                                    imprimir
+                                    <Printer size={15} />
+                                    Imprimir
                                 </button>
+                                <hr />
                                 <button type="button" onClick={() => navigate(ROTAS.PAINEL_PRODUCAO)}>
-                                    abrir painel de produção
+                                    Abrir painel de produção
                                 </button>
                                 <button type="button" onClick={() => abrirOs(null, false)}>
-                                    abrir ordens de serviço
+                                    Abrir ordens de serviço
                                 </button>
                                 <button type="button" onClick={() => navigate(ROTAS.BALANCO_PATRIMONIAL)}>
-                                    abrir patrimônio
+                                    Abrir patrimônio
                                 </button>
+                                <hr />
                                 <button type="button" disabled={!marcados.length} onClick={excluirLote}>
-                                    excluir selecionadas
+                                    Excluir selecionadas
                                 </button>
                             </div>
                         ) : null}
@@ -490,50 +498,33 @@ export default function Maquinas() {
                 </div>
             </div>
 
-            {aviso ? <p className="mq-aviso">{aviso}</p> : null}
-
-            <div className="mq-cards">
-                {CARDS.map((c) => {
-                    const Icone = c.icon;
-                    const variacao = textoVar(c.id, vars[c.id]);
-                    return (
-                        <button
-                            key={c.id}
-                            type="button"
-                            className={`mq-card is-${c.tom}${card === c.id ? " is-active" : ""}`}
-                            onClick={() => setCard(c.id)}
-                        >
-                            <span className="mq-card-ico" aria-hidden>
-                                <Icone size={18} />
-                            </span>
-                            <span>
-                                <span className="mq-kpi-txt">
-                                    {c.label}
-                                    <strong>{contagens[c.id]}</strong>
-                                    <em className={`mq-var is-${variacao.tom}`}>{variacao.texto}</em>
-                                </span>
-                                <Spark valores={serieDe(c.id)} cor={c.cor} />
-                            </span>
-                        </button>
-                    );
-                })}
-            </div>
-
-            <div className="fer-filtros prd-filtros">
-                <label className="fer-search">
-                    <Search size={15} />
+            <div className="ctt-toolbar">
+                <div className="ctt-busca-linha">
+                <label className="fer-search ctt-busca">
                     <input
                         value={busca}
                         onChange={(e) => setBusca(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Escape") {
+                                setBusca("");
+                            }
+                        }}
                         placeholder="Pesquise por nome, modelo, marca ou localização..."
+                        aria-label="Pesquisar máquinas"
+                        autoComplete="off"
+                        spellCheck={false}
                     />
-                    <button type="button" className="prd-limpar" onClick={() => setBusca("")} aria-label="Limpar busca">
-                        <X size={14} />
-                    </button>
+                    {busca ? (
+                        <button type="button" className="ctt-busca-limpar" onClick={() => setBusca("")} aria-label="Limpar busca">
+                            <X size={14} />
+                        </button>
+                    ) : null}
+                    <Search size={16} />
                 </label>
+                <div className="ctt-chips">
 
                 <div className="ctt-drop">
-                    <button type="button" className={`fer-chip${tipo ? " is-active" : ""}`} onClick={() => setAberto(aberto === "tipo" ? null : "tipo")}>
+                    <button type="button" className={`ctt-chip${tipo ? " is-on" : ""}`} onClick={() => setAberto(aberto === "tipo" ? null : "tipo")}>
                         {tipo || "Tipo de máquina"}
                         <ChevronDown size={14} />
                     </button>
@@ -557,7 +548,7 @@ export default function Maquinas() {
                 </div>
 
                 <div className="ctt-drop">
-                    <button type="button" className={`fer-chip${status ? " is-active" : ""}`} onClick={() => setAberto(aberto === "status" ? null : "status")}>
+                    <button type="button" className={`ctt-chip${status ? " is-on" : ""}`} onClick={() => setAberto(aberto === "status" ? null : "status")}>
                         {status ? rotuloStatus(status) : "Status"}
                         <ChevronDown size={14} />
                     </button>
@@ -576,7 +567,7 @@ export default function Maquinas() {
                 </div>
 
                 <div className="ctt-drop">
-                    <button type="button" className={`fer-chip${local ? " is-active" : ""}`} onClick={() => setAberto(aberto === "local" ? null : "local")}>
+                    <button type="button" className={`ctt-chip${local ? " is-on" : ""}`} onClick={() => setAberto(aberto === "local" ? null : "local")}>
                         {local || "Localização"}
                         <ChevronDown size={14} />
                     </button>
@@ -597,7 +588,7 @@ export default function Maquinas() {
                 <div className="ctt-drop">
                     <button
                         type="button"
-                        className={`fer-chip${marca ? " is-active" : ""}`}
+                        className="ctt-filtros-btn"
                         onClick={() => {
                             setRascunho({ marca });
                             setAberto(aberto === "filtros" ? null : "filtros");
@@ -630,14 +621,43 @@ export default function Maquinas() {
                     ) : null}
                 </div>
 
-                <button type="button" className="idx-text" onClick={limparFiltros} disabled={!temFiltro}>
-                    Limpar filtros
-                </button>
+                {temFiltro ? (
+                    <button type="button" className="ctt-limpar" onClick={limparFiltros}>
+                        <Ban size={14} />
+                        limpar filtros
+                    </button>
+                ) : null}
+                </div>
+                </div>
             </div>
 
-            <div className="mq-painel">
-                <div className="prd-scroll">
-                    <table className="fer-table prd-table mq-table">
+            <div className="ctt-tabs-linha">
+                <div className="ctt-tabs">
+                    {CARDS.map((c) => {
+                        const Icone = c.icon;
+                        return (
+                            <button
+                                key={c.id}
+                                type="button"
+                                className={`ctt-card${card === c.id ? " is-active" : ""}`}
+                                style={{ "--card": c.cor, "--card-bg": c.fundo }}
+                                onClick={() => setCard(c.id)}
+                            >
+                                <span className="ctt-card-ico" aria-hidden>
+                                    <Icone size={18} />
+                                </span>
+                                <span className="ctt-card-txt">
+                                    <strong>{carregando && !lista.length ? "…" : contagens[c.id]}</strong>
+                                    <span>{c.label}</span>
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            <div className="erp-table-scroll">
+                    <table className="fer-table ctt-table">
                         <thead>
                             <tr>
                                 <th className="ctt-check">
@@ -666,7 +686,7 @@ export default function Maquinas() {
                                     ["horasUso", "Horas de Uso"]
                                 ].map(([id, label]) => (
                                     <th key={id} className={id === "horasUso" ? "is-num" : ""}>
-                                        <button type="button" onClick={() => ordenar(id)}>
+                                        <button type="button" className="ctt-th" onClick={() => ordenar(id)}>
                                             {label}
                                             <span className={ordem === id ? "is-on" : ""}>{ordem === id && dir === "desc" ? "▾" : "▴"}</span>
                                         </button>
@@ -687,7 +707,7 @@ export default function Maquinas() {
                                     </td>
                                 </tr>
                             ) : fatia.map((m) => (
-                                <tr key={m.id} className={marcados.includes(m.id) ? "is-sel" : ""}>
+                                <tr key={m.id} className={`ctt-linha${marcados.includes(m.id) ? " is-sel" : ""}`}>
                                     <td className="ctt-check">
                                         <input
                                             type="checkbox"
@@ -696,7 +716,7 @@ export default function Maquinas() {
                                         />
                                     </td>
                                     <td>
-                                        <button type="button" className="prd-nome" onClick={() => setModal(m)}>
+                                        <button type="button" className="ctt-nome" onClick={() => setModal(m)}>
                                             <span className="mq-foto" aria-hidden>
                                                 {m.fotoCapa ? <img src={m.fotoCapa} alt="" /> : <Printer size={18} />}
                                             </span>
@@ -726,62 +746,57 @@ export default function Maquinas() {
                                     </td>
                                     <td className="is-num">{horasBr(m.horasUso)}</td>
                                     <td>
-                                        <div className="prd-acoes">
-                                            <button type="button" className="mq-ico" title="Editar" onClick={() => setModal(m)}>
+                                        <div className="ctt-row-menu">
+                                            <button type="button" title="Editar" onClick={() => setModal(m)}>
                                                 <PenLine size={15} />
                                             </button>
-                                            <div className="ctt-row-menu">
-                                                <button type="button" className="mq-ico" title="Mais" onClick={() => setMenuLinha(menuLinha === m.id ? null : m.id)}>
-                                                    <MoreVertical size={15} />
-                                                </button>
-                                                {menuLinha === m.id ? (
-                                                    <div className="ctt-menu is-row is-right">
-                                                        <button type="button" onClick={() => { setModal(m); setMenuLinha(null); }}>
-                                                            editar
-                                                        </button>
-                                                        <button type="button" onClick={() => abrirOs(m, true)}>
-                                                            nova ordem de serviço
-                                                        </button>
-                                                        <button type="button" onClick={() => abrirOs(m, false)}>
-                                                            ver ordens desta máquina
-                                                        </button>
-                                                        <button type="button" onClick={() => excluir(m)}>
-                                                            excluir
-                                                        </button>
-                                                    </div>
-                                                ) : null}
-                                            </div>
+                                            <button type="button" title="Mais" onClick={() => setMenuLinha(menuLinha === m.id ? null : m.id)}>
+                                                <MoreVertical size={15} />
+                                            </button>
+                                            {menuLinha === m.id ? (
+                                                <div className="ctt-menu is-row is-right">
+                                                    <button type="button" onClick={() => { setModal(m); setMenuLinha(null); }}>
+                                                        editar
+                                                    </button>
+                                                    <button type="button" onClick={() => abrirOs(m, true)}>
+                                                        nova ordem de serviço
+                                                    </button>
+                                                    <button type="button" onClick={() => abrirOs(m, false)}>
+                                                        ver ordens desta máquina
+                                                    </button>
+                                                    <button type="button" onClick={() => excluir(m)}>
+                                                        excluir
+                                                    </button>
+                                                </div>
+                                            ) : null}
                                         </div>
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                </div>
+            </div>
 
-                {visiveis.length > 0 ? (
-                    <div className="prd-foot">
-                        <span>
-                            Mostrando {inicio + 1} a {Math.min(inicio + porPagina, visiveis.length)} de {visiveis.length} máquinas
-                        </span>
-                        <div className="prd-foot-nav">
-                            <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina((p) => Math.max(1, p - 1))} aria-label="Página anterior">
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button type="button" className="is-active">{paginaAtual}</button>
-                            <button type="button" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina((p) => Math.min(totalPaginas, p + 1))} aria-label="Próxima página">
-                                <ChevronRight size={16} />
-                            </button>
-                        </div>
-                        <label className="erp-pager-size">
-                            <select value={porPagina} onChange={(e) => setPorPagina(Number(e.target.value))} aria-label="Itens por página">
-                                {TAMANHOS.map((n) => (
-                                    <option key={n} value={n}>{n} por página</option>
-                                ))}
-                            </select>
-                        </label>
-                    </div>
-                ) : null}
+            <div className="ctt-foot">
+                <p>
+                    Mostrando {visiveis.length ? inicio + 1 : 0} a {Math.min(inicio + porPagina, visiveis.length)} de {visiveis.length} máquinas
+                </p>
+                <nav className="ctt-pag" aria-label="Páginas">
+                    <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Anterior">
+                        <ChevronLeft size={16} />
+                    </button>
+                    <button type="button" className="is-active">{String(paginaAtual).padStart(2, "0")}</button>
+                    <button type="button" disabled={paginaAtual >= totalPaginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima">
+                        <ChevronRight size={16} />
+                    </button>
+                </nav>
+                <label className="erp-pager-size">
+                    <select value={porPagina} onChange={(e) => setPorPagina(Number(e.target.value))} aria-label="Itens por página">
+                        {TAMANHOS.map((n) => (
+                            <option key={n} value={n}>{n} por página</option>
+                        ))}
+                    </select>
+                </label>
             </div>
 
             {modal ? (

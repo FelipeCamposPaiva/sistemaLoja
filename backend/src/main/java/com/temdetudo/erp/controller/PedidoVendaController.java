@@ -3,6 +3,7 @@ package com.temdetudo.erp.controller;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.temdetudo.erp.dto.NaturezaSugeridaDTO;
+import com.temdetudo.erp.dto.PedidoResumoContato;
 import com.temdetudo.erp.entity.Cliente;
 import com.temdetudo.erp.entity.EstoqueMovimentacao;
 import com.temdetudo.erp.entity.PedidoVenda;
@@ -21,7 +22,9 @@ import org.springframework.web.bind.annotation.*;
 import javax.sql.DataSource;
 
 import java.math.BigDecimal;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -84,6 +87,62 @@ public class PedidoVendaController {
         }
     }
 
+    @GetMapping("/resumo-contato")
+    public List<PedidoResumoContato> resumirContato(
+            @RequestParam Integer clienteId,
+            @RequestParam(required = false) String clienteNome
+    ) {
+        String nome = clienteNome == null ? "" : clienteNome.trim();
+        return repository.resumirDoCliente(clienteId, nome).stream().map(this::resumoDe).toList();
+    }
+
+    private PedidoResumoContato resumoDe(Object[] linha) {
+        String forma = linha[7] == null ? "" : String.valueOf(linha[7]).trim();
+        if (forma.equalsIgnoreCase("null")) {
+            forma = "";
+        }
+        return new PedidoResumoContato(
+                comoInt(linha[0]),
+                linha[1] == null ? "" : String.valueOf(linha[1]),
+                comoInt(linha[2]),
+                linha[3] == null ? "" : String.valueOf(linha[3]),
+                comoData(linha[4]),
+                comoDecimal(linha[5]),
+                linha[6] == null ? "" : String.valueOf(linha[6]),
+                forma
+        );
+    }
+
+    private static Integer comoInt(Object valor) {
+        if (valor instanceof Number numero) {
+            return numero.intValue();
+        }
+        return null;
+    }
+
+    private static BigDecimal comoDecimal(Object valor) {
+        if (valor instanceof BigDecimal decimal) {
+            return decimal;
+        }
+        if (valor instanceof Number numero) {
+            return BigDecimal.valueOf(numero.doubleValue());
+        }
+        return null;
+    }
+
+    private static LocalDateTime comoData(Object valor) {
+        if (valor instanceof LocalDateTime data) {
+            return data;
+        }
+        if (valor instanceof Timestamp marca) {
+            return marca.toLocalDateTime();
+        }
+        if (valor instanceof java.util.Date data) {
+            return LocalDateTime.ofInstant(data.toInstant(), ZoneId.systemDefault());
+        }
+        return null;
+    }
+
     @GetMapping
     public List<PedidoVenda> listar(
             @RequestParam(required = false) Boolean estoqueLancado,
@@ -101,6 +160,21 @@ public class PedidoVendaController {
                     .toList();
         }
         return lista;
+    }
+
+    @GetMapping("/por-numero")
+    public List<PedidoVenda> porNumero(@RequestParam(defaultValue = "") String numeros) {
+        List<String> lista = new ArrayList<>();
+        for (String parte : numeros.split(",")) {
+            String numero = parte.trim();
+            if (!numero.isEmpty() && !lista.contains(numero) && lista.size() < 40) {
+                lista.add(numero);
+            }
+        }
+        if (lista.isEmpty()) {
+            return List.of();
+        }
+        return repository.findByNumeroIn(lista);
     }
 
     @GetMapping("/{id}")

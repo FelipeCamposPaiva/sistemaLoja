@@ -4,12 +4,19 @@
 
 .mrc-acoes-cancelar {
     min-height: 42px;
-    padding: 0 16px;
-    border: 1px solid #f3cfe0;
+    padding: 0 18px;
+    border: 1px solid #eadfe4;
     border-radius: 12px;
     background: #fff;
+    color: #3d2a33;
     cursor: pointer;
     font: inherit;
+    font-weight: 600;
+}
+
+.mrc-acoes-cancelar:hover {
+    border-color: #f3c1d6;
+    color: #ff2f92;
 }
 
 .mrc-kpis {
@@ -106,18 +113,28 @@
     cursor: pointer;
 }
 
-.mrc-tabela tbody tr.mrc-linha:hover td {
-    background: #fff7fb;
+.mrc-page .ctt-table td.ctt-nome-cell {
+    display: table-cell;
+    vertical-align: middle;
 }
 
-.mrc-tabela tbody tr.mrc-linha.is-sel td {
+.mrc-page .ctt-nome-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+}
+
+.mrc-page .ctt-table tr.is-sel td {
+    box-shadow: none;
     background: #fff0f7;
 }
 
-.mrc-tabela tbody tr.mrc-linha.is-sel:hover td {
+.mrc-page .ctt-table tr.is-sel:hover td {
     background: #ffe8f4;
 }
 
+.mrc-page button.ctt-nome,
 .mrc-nome {
     display: inline-flex;
     align-items: center;
@@ -127,12 +144,35 @@
     padding: 0;
     font: inherit;
     font-weight: 700;
-    color: inherit;
     text-align: left;
+    cursor: pointer;
+}
+
+.mrc-page button.ctt-nome img,
+.mrc-page button.ctt-nome i,
+.mrc-nome img,
+.mrc-nome i {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #fff5fa;
+    border: 1px solid #f3cfe0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff2f92;
+    font-style: normal;
+    font-weight: 800;
+    flex-shrink: 0;
 }
 
 .mrc-qtd {
+    border: 0;
+    background: transparent;
+    padding: 0;
     color: #ff2f92;
+    font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
@@ -215,6 +255,12 @@
     padding: 16px;
 }
 
+.mrc-modal-bg {
+    z-index: 80;
+    background: rgba(48, 24, 36, 0.46);
+    backdrop-filter: blur(3px);
+}
+
 .pv-modal {
     display: grid;
     gap: 10px;
@@ -248,55 +294,61 @@
     padding: 0 10px;
 }
 
-.mrc-nome img,
-.mrc-nome i {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    object-fit: contain;
-    background: #fff5fa;
-    border: 1px solid #f3cfe0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #ff2f92;
-    flex-shrink: 0;
-}
-
 .mrc-modal {
     display: grid;
-    gap: 12px;
-    width: min(520px, 94vw);
+    gap: 14px;
+    width: min(500px, 94vw);
     max-height: 92vh;
     overflow: auto;
-    background: #fff;
-    border-radius: 20px;
-    padding: 22px 22px 18px;
-    box-shadow: 0 24px 60px rgba(190, 24, 93, 0.18);
+    background:
+        radial-gradient(380px 150px at 86% -20px, rgba(255, 176, 214, 0.55), transparent 72%),
+        linear-gradient(180deg, #fff7fb 0px, #fff 128px);
+    border-radius: 28px;
+    padding: 18px 22px 20px;
+    box-shadow: 0 28px 70px rgba(80, 16, 48, 0.28);
 }
 
 .mrc-modal-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #fce7f3;
+    gap: 10px;
+    padding-bottom: 2px;
 }
 
-.mrc-modal-head > div {
-    flex: 1;
-}
-
-.mrc-voltar {
-    border: 0;
-    background: transparent;
-    color: #9a7384;
-    cursor: pointer;
-    width: 32px;
-    height: 32px;
+.mrc-modal-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
+    background: #ff3d9a;
+    color: #fff;
+    box-shadow: 0 8px 16px rgba(255, 47, 146, 0.28);
+}
+
+.mrc-voltar,
+.mrc-modal-x {
+    border: 0;
+    background: transparent;
+    color: #8d7380;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.mrc-modal-x {
+    margin-left: auto;
+}
+
+.mrc-voltar:hover,
+.mrc-modal-x:hover {
+    background: #fff0f6;
+    color: #ff2f92;
 }
 
 .mrc-logo-edit {
@@ -306,18 +358,45 @@
 }
 
 .mrc-logo-mini {
-    width: 72px;
-    height: 72px;
-    border: 1px dashed #f3cfe0;
-    border-radius: 14px;
+    width: 86px;
+    height: 86px;
+    border: 1px solid #f4d4e4;
+    border-radius: 16px;
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #fff7fb;
+    background: #fff;
     cursor: pointer;
     color: #ff2f92;
     font-weight: 800;
-    font-size: 22px;
+    font-size: 28px;
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.08);
+}
+
+.mrc-logo-mini:not(:has(img)) {
+    border-style: dashed;
+    background: #fff7fb;
+}
+
+.mrc-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #f7c1dc;
+    border-radius: 999px;
+    background: #fff;
+    color: #ff2f92;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.mrc-logo-btn:hover {
+    background: #fff5fa;
+    border-color: #ff2f92;
 }
 
 .mrc-logo-mini.is-off {
@@ -331,30 +410,55 @@
     background: #fff;
 }
 
-.mrc-campo textarea,
-.mrc-campo select {
-    width: 100%;
-    border: 1px solid #f3cfe0;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font: inherit;
-    color: #2b1b24;
-    background: #fff;
-}
-
-.mrc-campo select {
-    min-height: 44px;
-}
-
 .mrc-vinculos {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    background: #fff7fb;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 12px 12px 14px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #ffe4f2, #fff1f8);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mrc-vinculos:hover {
+    filter: brightness(0.98);
+}
+
+.mrc-vinculos-ico {
+    width: 36px;
+    height: 36px;
     border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #ffd0ea;
+    color: #ff2f92;
+}
+
+.mrc-vinculos strong {
+    flex: 1;
+    color: #2b1b24;
+    font-size: 15px;
+}
+
+.mrc-vinculos-qtd {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: #ff2f92;
     font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(190, 24, 93, 0.08);
+    white-space: nowrap;
 }
 
 .mrc-hist {
@@ -382,10 +486,9 @@
 
 .mrc-modal-head h3 {
     margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 20px;
+    flex: 1;
+    font-size: 18px;
+    font-weight: 700;
     color: #2b1b24;
 }
 
@@ -395,21 +498,12 @@
     font-size: 13px;
 }
 
-.mrc-modal-x {
-    border: 0;
-    background: transparent;
-    color: #9a7384;
-    cursor: pointer;
-    width: 32px;
-    height: 32px;
-}
-
 .mrc-campo {
     display: grid;
     gap: 6px;
-    font-size: 13px;
-    color: #5c4550;
-    font-weight: 600;
+    font-size: 14px;
+    color: #2b1b24;
+    font-weight: 700;
 }
 
 .mrc-logo {
@@ -461,24 +555,76 @@
 .mrc-campo > span {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    border: 1px solid #f3cfe0;
+    gap: 10px;
+    min-height: 46px;
+    border: 1px solid #f0d5e2;
     border-radius: 12px;
     padding: 0 12px;
-    color: #9a7384;
+    color: #ff2f92;
     background: #fff;
 }
 
-.mrc-campo input {
+.mrc-campo > span:focus-within {
+    border-color: #ff2f92;
+    box-shadow: 0 0 0 3px rgba(255, 47, 146, 0.12);
+}
+
+.mrc-campo > span > svg {
+    flex-shrink: 0;
+}
+
+.mrc-campo > span.mrc-area {
+    align-items: flex-start;
+    padding: 12px;
+}
+
+.mrc-campo > span.mrc-area > svg {
+    margin-top: 2px;
+}
+
+.mrc-campo input,
+.mrc-campo textarea,
+.mrc-campo select {
     flex: 1;
+    width: 100%;
     border: 0;
     outline: none;
     min-height: 42px;
+    padding: 0;
     font: inherit;
-    font-weight: 400;
+    font-weight: 500;
     color: #2b1b24;
     background: transparent;
+    resize: vertical;
+}
+
+.mrc-campo textarea {
+    min-height: 72px;
+    font-weight: 400;
+}
+
+.mrc-campo select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.mrc-campo select:disabled,
+.mrc-campo input:disabled,
+.mrc-campo textarea:disabled {
+    color: #6d5a64;
+    cursor: default;
+}
+
+.mrc-select-seta {
+    color: #9a7384;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.mrc-campo input::placeholder,
+.mrc-campo textarea::placeholder {
+    color: #c4adba;
+    font-weight: 400;
 }
 
 .mrc-status {
@@ -529,9 +675,35 @@
 
 .mrc-modal-foot {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
+    align-items: center;
     gap: 10px;
-    margin-top: 6px;
+    margin-top: 2px;
+}
+
+.mrc-salvar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff2f92;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(255, 47, 146, 0.24);
+}
+
+.mrc-salvar:hover {
+    background: #f01d86;
+}
+
+.mrc-salvar:disabled {
+    opacity: 0.65;
+    cursor: wait;
 }
 
 .mrc-importar {

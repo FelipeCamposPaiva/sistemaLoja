@@ -1,248 +1,36 @@
-.vend-page .ctt-hero h2 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #ff2f92;
+.vend-page.ctt-loja .ctt-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.vend-page .ctt-btn-incluir {
-    border-radius: 12px;
+.vend-page .ctt-filtros-corpo {
+    align-items: stretch;
 }
 
-.vend-filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin: 4px 0 14px;
+.vend-page .ctt-filtros-card:last-child .ctt-filtros-acoes {
+    margin-top: auto;
 }
 
-.vend-busca {
-    position: relative;
-    flex: 1;
-    min-width: 240px;
-    display: flex;
-    align-items: center;
-    border: 1px solid #f3cfe0;
-    border-radius: 12px;
-    background: #fff;
-    min-height: 44px;
-    padding: 0 12px;
-    color: #9ca3af;
-}
-
-.vend-busca input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    color: var(--text);
-    padding: 0 28px 0 8px;
-}
-
-.vend-limpar {
-    position: absolute;
-    right: 8px;
-    border: 0;
-    background: transparent;
-    color: #9ca3af;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-}
-
-.vend-mais {
+.vend-page button.ctt-nome {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid #f3cfe0;
-    border-radius: 12px;
-    background: #fff;
-    color: #6b7280;
-    font: inherit;
-    cursor: pointer;
-}
-
-.vend-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-}
-
-.vend-chips button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid #f3cfe0;
-    background: #fff;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font: inherit;
-    font-size: 13px;
-    color: #6b7280;
-    cursor: pointer;
-}
-
-.vend-chips button strong {
-    color: #111827;
-}
-
-.vend-chips button.is-on {
-    border-color: #ff2f92;
-    color: #ff2f92;
-    background: #fff5f9;
-}
-
-.vend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #d1d5db;
-}
-
-.vend-dot.is-todos { background: #ec4899; }
-.vend-dot.is-ativos { background: #22c55e; }
-.vend-dot.is-inativos { background: #9ca3af; }
-.vend-dot.is-excluidos { background: #ef4444; }
-
-.vend-tabela {
-    background: #fff;
-    border: 1px solid #f3cfe0;
-    border-radius: 16px;
-    overflow: auto;
-}
-
-.vend-ord {
+    gap: 10px;
     border: 0;
     background: transparent;
-    font: inherit;
-    font-weight: 700;
-    color: inherit;
-    cursor: pointer;
     padding: 0;
-}
-
-.vend-nome {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    font-weight: 700;
-    color: #374151;
     cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
     text-align: left;
 }
 
-.vend-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+.vend-page button.ctt-nome:hover {
+    color: var(--accent);
 }
 
-.vend-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: #4b5563;
-}
-
-.vend-status::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.vend-status.is-ativo { color: #16a34a; }
-.vend-status.is-inativo { color: #9ca3af; }
-.vend-status.is-pendente { color: #2563eb; }
-.vend-status.is-excluido { color: #dc2626; }
-
-.vend-acoes {
-    display: inline-flex;
-    gap: 4px;
-}
-
-.vend-acoes button {
-    border: 0;
-    background: transparent;
-    color: #9ca3af;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-}
-
-.vend-acoes button:hover {
-    background: #fff5f9;
-    color: #ff2f92;
-}
-
-.vend-rodape {
-    color: #9ca3af;
-    font-size: 13px;
-}
-
-.vend-pagina {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.vend-pagina select,
-.vend-pagina button {
-    min-height: 32px;
-    border: 1px solid #f3cfe0;
-    background: #fff;
-    border-radius: 8px;
-    font: inherit;
-    color: #6b7280;
-    cursor: pointer;
-}
-
-.vend-pagina button {
-    width: 32px;
-    padding: 0;
-}
-
-.vend-pagina button.is-on {
-    background: #ff2f92;
-    border-color: #ff2f92;
-    color: #fff;
-}
-
-.vend-promo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 8px;
-    max-width: 280px;
-    padding: 10px 12px;
-    background: #fff;
-    border: 1px solid #f9c2dc;
-    border-radius: 16px;
-    color: #be185d;
-    font-size: 13px;
-}
-
-.vend-promo p {
-    margin: 0;
+.vend-page .ctt-sit.is-pend {
+    background: #fff3d6;
+    color: #b45309;
 }
 
 .vend-form {
@@ -302,22 +90,804 @@
     box-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
 }
 
-.vend-page .loc-pop label {
-    display: grid;
-    gap: 4px;
-    padding: 6px 8px;
-    font-size: 12px;
-    color: #6b7280;
-}
-
-.vend-page .loc-pop select {
-    min-height: 32px;
-    border: 1px solid #f3cfe0;
-    border-radius: 8px;
+@media (max-width: 1100px) {
+    .vend-page.ctt-loja .ctt-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 720px) {
     .vend-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vend-form-page .nct-card h3 {
+    margin-bottom: 12px;
+}
+
+.vend-form-page .vend-vinculo {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.vend-form-page .vend-vinculo a {
+    margin-left: 6px;
+    color: #be185d;
+    font-weight: 600;
+}
+
+.vend-form-page .vend-salvo {
+    margin: 4px 0 0;
+    color: #15803d;
+    font-size: 13px;
+}
+
+.nct .ctt-grid label.vend-flag,
+.vend-flag-bloco {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    align-self: end;
+    min-height: 42px;
+    color: #3d2a34;
+    font-size: 14px;
+}
+
+.vend-flag-bloco {
+    margin-top: 16px;
+    align-self: auto;
+}
+
+.vend-form-page .vend-flag input,
+.vend-form-page .vend-checks input,
+.vend-form-page .vend-radios input {
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    accent-color: #ff2f92;
+    flex: 0 0 auto;
+}
+
+.vend-checks,
+.vend-radios {
+    display: grid;
+    gap: 10px;
+}
+
+.vend-checks label,
+.vend-radios label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #3d2a34;
+    font-size: 14px;
+}
+
+.vend-ajuda,
+.vend-sec-nota {
+    margin: 0;
+    color: #9a7384;
+    font-size: 12px;
+}
+
+.vend-ajuda {
+    margin: -4px 0 4px 24px;
+}
+
+.vend-sec-nota {
+    margin-bottom: 8px;
+}
+
+.vend-rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vend-rotulo svg,
+.vend-senha-nota svg {
+    color: #9a7384;
+    flex: none;
+}
+
+.vend-empresa-dep {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.vend-senha-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.vend-perfil {
+    display: grid;
+    gap: 6px;
+    max-width: 420px;
+    margin-top: 14px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.vend-perfil-drop {
+    position: relative;
+}
+
+.vend-perfil-drop > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #f3cfe0;
+    border-radius: 12px;
+    background: #fff;
+    color: #3d2a34;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.vend-perfil-drop > button.is-on,
+.vend-perfil-drop > button:hover {
+    border-color: #ff2f92;
+}
+
+.vend-perfil-drop > button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vend-perfil-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #f3cfe0;
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(61, 42, 52, 0.14);
+}
+
+.vend-perfil-menu label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #3d2a34;
+    font-size: 14px;
+}
+
+.vend-perfil-menu input {
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    margin: 0;
+    accent-color: #ff2f92;
+}
+
+.vend-perfil select,
+.vend-usuario input,
+.vend-aliquota input {
+    min-height: 42px;
+    border: 1px solid #f3cfe0;
+    border-radius: 12px;
+    padding: 0 12px;
+    font: inherit;
+    color: #3d2a34;
+    background: #fff;
+}
+
+.vend-usuario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+    gap: 8px;
+}
+
+.vend-usuario input:disabled {
+    color: #9a7384;
+}
+
+.vend-aliquota {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 180px;
+}
+
+.vend-aliquota input {
+    width: 100%;
+    text-align: right;
+}
+
+.vend-aliquota span {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.vend-form-page .nct-footer .nct-save {
+    order: 0;
+}
+
+.vend-form-page.is-view {
+    padding-bottom: 32px;
+}
+
+.vend-view {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 28px;
+    margin: 0;
+}
+
+.vend-view > div.is-largo {
+    grid-column: 1 / -1;
+}
+
+.vend-view dt {
+    margin: 0;
+    color: #9a7384;
+    font-size: 13px;
+}
+
+.vend-view dd {
+    margin: 6px 0 0;
+    color: #3d2a34;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vend-view-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #3d2a34;
+    font-weight: 600;
+}
+
+.vend-view-ok svg {
+    color: #16a34a;
+}
+
+.vend-view-obs {
+    margin: 0;
+    color: #3d2a34;
+    white-space: pre-wrap;
+}
+
+.vend-form-page .pv-modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(43, 27, 36, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.vend-form-page .pv-modal {
+    display: grid;
+    gap: 12px;
+    width: min(440px, 94vw);
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
+}
+
+.vend-form-page .pv-modal h3 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+}
+
+.vend-form-page .pv-modal label {
+    display: grid;
+    gap: 4px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.vend-form-page .pv-modal input {
+    min-height: 40px;
+    border: 1px solid #f3cfe0;
+    border-radius: 10px;
+    padding: 0 10px;
+    font: inherit;
+    color: #3d2a34;
+}
+
+@media (max-width: 800px) {
+    .vend-view {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.vend-page .vend-titulo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.vend-page .vend-titulo-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #ffe4f0;
+    color: #e11d78;
+    flex: none;
+}
+
+.vend-page .ctt-busca-linha > .vend-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.vend-page .ctt-filtros-btn {
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff2f92;
+    color: #fff;
+    font-weight: 700;
+}
+
+.vend-page .ctt-filtros-btn:hover,
+.vend-page .ctt-filtros-btn.is-on {
+    background: #e0187d;
+    color: #fff;
+}
+
+.vend-page .vend-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #f3d0e0;
+    border-radius: 12px;
+    background: #fff;
+    color: #5c4450;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vend-page .vend-tool.is-on,
+.vend-page .vend-tool:hover {
+    border-color: #f9a8d4;
+    color: #be185d;
+}
+
+.vend-page .vend-tool-ico {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+}
+
+.vend-page .vend-menu-colunas {
+    min-width: 180px;
+    background: #fff;
+    color: #3d2a34;
+    padding: 8px;
+}
+
+.vend-page .vend-menu-colunas label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vend-page .vend-menu-colunas label:hover {
+    background: #fff1f7;
+}
+
+.vend-page .vend-cols-filtro {
+    display: grid;
+    gap: 4px;
+}
+
+.vend-page .vend-cols-filtro label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #3d2a34;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vend-page .vend-cols-filtro input {
+    width: auto;
+    flex: none;
+}
+
+.vend-page .vend-cols-filtro label:hover {
+    background: #fff1f7;
+}
+
+.vend-page.ctt-loja .ctt-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.vend-page.ctt-loja .ctt-tabs button.ctt-card {
+    border: 1px solid transparent;
+    box-shadow: 0 8px 24px rgba(80, 30, 55, 0.06);
+}
+
+.vend-page.ctt-loja .ctt-tabs button.ctt-card::before,
+.vend-page.ctt-loja .ctt-tabs button.ctt-card::after {
+    display: none;
+}
+
+.vend-page.ctt-loja .ctt-tabs button.ctt-card .ctt-card-ico {
+    border-radius: 12px;
+}
+
+.vend-page.ctt-loja .ctt-tabs button.ctt-card strong {
+    color: #1f1b24;
+    font-size: 28px;
+}
+
+.vend-page.ctt-loja .ctt-tabs button.ctt-card.is-active {
+    border-color: #f472b6;
+    box-shadow: 0 0 0 1px #f472b6, 0 8px 24px rgba(244, 114, 182, 0.12);
+    background: #fff;
+}
+
+.vend-page .vend-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 340px;
+    padding: 48px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #f6d7e6;
+    border-radius: 18px;
+}
+
+.vend-page .vend-vazio-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 6px;
+    border-radius: 16px;
+    background: #f4e8ff;
+    color: #9333ea;
+}
+
+.vend-page .vend-vazio h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #2b1b24;
+}
+
+.vend-page .vend-vazio p {
+    margin: 0 0 8px;
+    max-width: 420px;
+    color: #8d7b84;
+    font-size: 14px;
+}
+
+.vend-page .vend-vazio-voltar {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff2f92;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vend-page .vend-vazio-voltar:hover {
+    background: #e0187d;
+}
+
+.vend-page .vend-table .ctt-th {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #8d7b84;
+    font-weight: 600;
+}
+
+.vend-page .vend-table tbody td {
+    vertical-align: middle;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.vend-page .vend-pessoa-cell {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.vend-page .vend-pessoa-cell .vend-acoes-menu {
+    left: 0;
+    right: auto;
+}
+
+.vend-page .vend-pessoa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.vend-page .vend-pessoa strong {
+    display: block;
+    font-weight: 700;
+    color: #1f1b24;
+}
+
+.vend-page .vend-pessoa small {
+    display: block;
+    margin-top: 2px;
+    color: #9a8490;
+    font-size: 12px;
+}
+
+.vend-page .vend-pessoa:hover strong {
+    color: #be185d;
+}
+
+.vend-page .vend-pessoa .ctt-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+.vend-page .vend-contato .ctt-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 280px;
+}
+
+.vend-page .vend-contato .ctt-mail svg {
+    color: #ff2f92;
+    flex: none;
+}
+
+.vend-page .vend-cidade {
+    color: #4b3b44;
+    white-space: nowrap;
+}
+
+.vend-page .vend-sit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.vend-page .vend-sit i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.vend-page .vend-sit.is-on {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.vend-page .vend-sit.is-pend {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.vend-page .vend-sit.is-off {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.vend-page .vend-acoes {
+    width: 48px;
+    text-align: right;
+}
+
+.vend-page .vend-acoes .ctt-row-menu {
+    justify-content: flex-end;
+}
+
+.vend-page .erp-table-scroll,
+.tec-page .erp-table-scroll {
+    overflow: visible;
+}
+
+.vend-acoes-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    width: min(360px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid #f9a8d4;
+    border-radius: 18px;
+    background:
+        radial-gradient(120px 70px at 100% 0%, rgba(251, 207, 232, 0.55), transparent 70%),
+        #fff;
+    box-shadow: 0 18px 40px rgba(190, 24, 93, 0.14);
+    display: grid;
+    gap: 8px;
+}
+
+.vend-acoes-menu.is-cima {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+.tec-page .ctt-nome-cell .vend-acoes-menu {
+    left: 0;
+    right: auto;
+}
+
+.vend-acoes-cab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 4px 8px;
+}
+
+.vend-acoes-cab .ctt-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 15px;
+}
+
+.vend-acoes-cab > span:last-child {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding-left: 12px;
+    border-left: 1px solid #f3d0e0;
+}
+
+.vend-acoes-cab strong {
+    color: #6b2154;
+    font-size: 16px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vend-acoes-cab small {
+    color: #9a8490;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.vend-acoes-menu a,
+.vend-acoes-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #6b2154;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.vend-acoes-menu a svg:last-child:not(:first-child),
+.vend-acoes-menu button svg:last-child:not(:first-child) {
+    margin-left: auto;
+    color: #db2777;
+}
+
+.vend-acoes-menu .is-comissao {
+    background: #fde8f3;
+}
+
+.vend-acoes-menu .is-comissao svg {
+    color: #db2777;
+}
+
+.vend-acoes-menu .is-excluir {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.vend-acoes-menu .is-excluir svg {
+    color: #e11d48;
+}
+
+.vend-acoes-menu .is-senha svg:first-child {
+    color: #db2777;
+}
+
+.vend-acoes-menu a:hover,
+.vend-acoes-menu button:hover {
+    filter: brightness(0.98);
+}
+
+.vend-page .vend-por-pagina {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #8d7b84;
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    .vend-page .ctt-busca-linha {
+        flex-wrap: wrap;
+    }
+
+    .vend-page.ctt-loja .ctt-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .vend-usuario {
         grid-template-columns: 1fr;
     }
 }

@@ -157,8 +157,125 @@ function ArtePersonalizados() {
     );
 }
 
+function ArtePapelariaFofa() {
+    return (
+        <svg viewBox="0 0 150 120" aria-hidden="true">
+            <g transform="rotate(-16 40 70)">
+                <rect x="18" y="28" width="12" height="62" rx="5" fill="#fb7185" />
+                <rect x="20" y="22" width="8" height="12" rx="3" fill="#fecdd3" />
+                <polygon points="18,90 30,90 24,108" fill="#fda4af" />
+            </g>
+            <g transform="rotate(10 58 68)">
+                <rect x="46" y="24" width="12" height="66" rx="5" fill="#38bdf8" />
+                <rect x="48" y="18" width="8" height="12" rx="3" fill="#bae6fd" />
+                <polygon points="46,90 58,90 52,108" fill="#7dd3fc" />
+            </g>
+            <rect x="52" y="22" width="78" height="84" rx="12" fill="#fff" />
+            <path d="M52 38h78" stroke="#fbcfe8" strokeWidth="8" />
+            <circle cx="66" cy="34" r="3.2" fill="#f9a8d4" />
+            <circle cx="78" cy="34" r="3.2" fill="#f9a8d4" />
+            <circle cx="90" cy="34" r="3.2" fill="#f9a8d4" />
+            <circle cx="78" cy="68" r="8" fill="#111827" />
+            <circle cx="108" cy="68" r="8" fill="#111827" />
+            <circle cx="80" cy="66" r="2.2" fill="#fff" />
+            <circle cx="110" cy="66" r="2.2" fill="#fff" />
+            <path d="M88 84c6 8 14 8 20 0" fill="none" stroke="#fb7185" strokeWidth="3" strokeLinecap="round" />
+            <path d="M118 18l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#fde68a" />
+        </svg>
+    );
+}
+
+function ArtePlotagem() {
+    return (
+        <svg viewBox="0 0 150 120" aria-hidden="true">
+            <ellipse cx="34" cy="62" rx="18" ry="36" fill="#f59e0b" />
+            <ellipse cx="34" cy="62" rx="8" ry="28" fill="#fffbeb" />
+            <path d="M34 26h62c10 0 20 10 20 20v32c0 10-10 20-20 20H34V26z" fill="#fffbeb" />
+            <ellipse cx="116" cy="62" rx="16" ry="36" fill="#fbbf24" />
+            <ellipse cx="116" cy="62" rx="7" ry="28" fill="#fde68a" />
+            <g fill="none" stroke="#60a5fa" strokeWidth="1.6">
+                <path d="M48 44h52M48 58h52M48 72h40" />
+                <path d="M62 36v52M80 36v52" />
+            </g>
+        </svg>
+    );
+}
+
+function ArtePolaroid() {
+    return (
+        <svg viewBox="0 0 150 120" aria-hidden="true">
+            <g transform="rotate(-14 58 64)">
+                <rect x="28" y="28" width="58" height="68" rx="4" fill="#fff" />
+                <rect x="34" y="34" width="46" height="40" fill="#fb923c" />
+                <circle cx="70" cy="52" r="8" fill="#fde68a" />
+                <path d="M34 70l14-12 10 8 8-6 14 10v4H34z" fill="#7c3aed" />
+            </g>
+            <g transform="rotate(10 96 62)">
+                <rect x="68" y="24" width="58" height="68" rx="4" fill="#fff" />
+                <rect x="74" y="30" width="46" height="40" fill="#38bdf8" />
+                <circle cx="108" cy="46" r="7" fill="#fde68a" />
+                <path d="M74 66l16-14 12 10 8-8 10 12v4H74z" fill="#0ea5e9" />
+            </g>
+        </svg>
+    );
+}
+
+function ArteAdesivos() {
+    return (
+        <svg viewBox="0 0 150 120" aria-hidden="true">
+            <path d="M78 16c16 0 28 12 28 26 0 24-28 40-40 52-12-12-40-28-40-52 0-14 12-26 28-26 7 0 14 4 16 9 2-5 9-9 16-9z" fill="#fff" />
+            <path d="M78 28c10 0 18 8 18 16 0 16-18 26-26 34-8-8-26-18-26-34 0-8 8-16 18-16 4 0 8 2 10 5 2-3 6-5 10-5z" fill="#fb7185" />
+            <path d="M102 72c12 2 28 14 30 28-18 2-32-8-36-20 1-4 3-8 6-8z" fill="#e2e8f0" />
+            <path d="M108 84c10 8 16 18 14 26" fill="none" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+export function ArteMugFoguete() {
+    return (
+        <svg className="lj-mug" viewBox="0 0 220 280" aria-hidden="true">
+            <ellipse cx="108" cy="250" rx="62" ry="10" fill="#e7a0c8" opacity="0.45" />
+            <path d="M46 78c-28 8-36 48-22 74 10 18 28 22 40 12" fill="none" stroke="#f9a8d4" strokeWidth="16" strokeLinecap="round" />
+            <path d="M62 46h96c8 0 14 8 14 16v132c0 28-26 48-62 48s-62-20-62-48V62c0-8 6-16 14-16z" fill="#fff" />
+            <path d="M78 70c8 40 8 90 2 140" fill="none" stroke="#fce7f3" strokeWidth="10" strokeLinecap="round" />
+            <ellipse cx="110" cy="52" rx="48" ry="12" fill="#f3e8ff" />
+            <ellipse cx="110" cy="48" rx="36" ry="8" fill="#fff" />
+            <path d="M110 78l16 28h-10l6 22-22-26h10z" fill="#fb7185" />
+            <circle cx="110" cy="92" r="7" fill="#fde68a" />
+            <path d="M96 118l8 10 16-18" fill="none" stroke="#7c3aed" strokeWidth="3" strokeLinecap="round" />
+            <text x="110" y="168" textAnchor="middle" fill="#7c3aed" fontFamily="Anek Latin, sans-serif" fontSize="13" fontWeight="700">Rumo ao</text>
+            <text x="110" y="190" textAnchor="middle" fill="#e11d48" fontFamily="Anek Latin, sans-serif" fontSize="16" fontWeight="800">SUCESSO!</text>
+            <text x="110" y="210" textAnchor="middle" fill="#9d174d" fontFamily="Anek Latin, sans-serif" fontSize="10">Você vai ainda mais longe!</text>
+        </svg>
+    );
+}
+
+export function ArteMugPreguica() {
+    return (
+        <svg className="lj-mug" viewBox="0 0 220 280" aria-hidden="true">
+            <ellipse cx="112" cy="250" rx="62" ry="10" fill="#e7a0c8" opacity="0.45" />
+            <path d="M168 86c26 10 32 46 18 70-10 16-28 20-38 10" fill="none" stroke="#fbcfe8" strokeWidth="16" strokeLinecap="round" />
+            <path d="M58 46h96c8 0 14 8 14 16v132c0 28-26 48-62 48s-62-20-62-48V62c0-8 6-16 14-16z" fill="#fff7fb" />
+            <ellipse cx="106" cy="52" rx="48" ry="12" fill="#fce7f3" />
+            <ellipse cx="106" cy="48" rx="36" ry="8" fill="#fff" />
+            <path d="M70 118c20-28 62-28 78 4" fill="none" stroke="#86efac" strokeWidth="5" strokeLinecap="round" />
+            <ellipse cx="108" cy="132" rx="28" ry="16" fill="#d6b48a" />
+            <circle cx="96" cy="124" r="4" fill="#44403c" />
+            <circle cx="118" cy="124" r="4" fill="#44403c" />
+            <path d="M100 136c4 4 10 4 14 0" fill="none" stroke="#44403c" strokeWidth="2" strokeLinecap="round" />
+            <text x="106" y="176" textAnchor="middle" fill="#7c3aed" fontFamily="Anek Latin, sans-serif" fontSize="13" fontWeight="700">Descansa</text>
+            <text x="106" y="194" textAnchor="middle" fill="#7c3aed" fontFamily="Anek Latin, sans-serif" fontSize="13" fontWeight="700">um pouco.</text>
+            <text x="106" y="216" textAnchor="middle" fill="#e11d48" fontFamily="Anek Latin, sans-serif" fontSize="14" fontWeight="800">Você merece!</text>
+        </svg>
+    );
+}
+
 const ARTES = {
     papelaria: ArtePapelaria,
+    "papelaria-fofa": ArtePapelariaFofa,
+    plotagem: ArtePlotagem,
+    polaroid: ArtePolaroid,
+    adesivos: ArteAdesivos,
     presentes: ArtePresentes,
     organizacao: ArteOrganizacao,
     personalizado: ArtePersonalizados,

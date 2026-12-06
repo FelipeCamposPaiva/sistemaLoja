@@ -8,12 +8,20 @@ import com.temdetudo.erp.dto.NaturezaSugeridaDTO;
 
 import jakarta.annotation.PostConstruct;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import javax.sql.DataSource;
 
 import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -54,13 +62,14 @@ public class ClienteController {
     }
 
     @PostMapping("/importar")
-    public Map<String, Integer> importar(@RequestBody List<Cliente> itens) {
+    public Map<String, Object> importar(@RequestBody List<Cliente> itens) {
         int novos = 0;
         int atualizados = 0;
         int erros = 0;
+        List<Map<String, String>> falhas = new ArrayList<>();
 
         if (itens == null) {
-            return resumo(0, 0, 0);
+            return resumo(0, 0, 0, falhas);
         }
 
         for (Cliente recebido : itens) {
@@ -86,15 +95,34 @@ public class ClienteController {
                 atualizados++;
             } catch (Exception ex) {
                 erros++;
+                if (falhas.size() < 40) {
+                    falhas.add(falhaImportacao(recebido, ex));
+                }
             }
         }
 
-        return resumo(novos, atualizados, erros);
+        return resumo(novos, atualizados, erros, falhas);
+    }
+
+    @GetMapping("/por-tiny/{tinyId}")
+    public Cliente porTiny(@PathVariable Integer tinyId) {
+        return repository.findFirstByTinyId(tinyId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cadastro não encontrado."));
     }
 
     @GetMapping("/{id}")
     public Cliente buscar(@PathVariable Long id) {
-        return repository.findById(id).orElseThrow();
+        var porCodigo = repository.findById(id);
+        if (porCodigo.isPresent()) {
+            return porCodigo.get();
+        }
+        if (id != null && id > 0 && id <= Integer.MAX_VALUE) {
+            var porPlanilha = repository.findFirstByTinyId(id.intValue());
+            if (porPlanilha.isPresent()) {
+                return porPlanilha.get();
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cadastro não encontrado.");
     }
 
     @GetMapping("/{id}/natureza-operacao")
@@ -126,6 +154,57 @@ public class ClienteController {
         return salvo;
     }
 
+    @PostMapping("/unificar")
+    public Map<String, Integer> unificar(@RequestBody Map<String, Object> corpo) {
+        long principal = numero(corpo.get("principalId"));
+        List<Long> ids = listaIds(corpo.get("ids"));
+        ids.removeIf(id -> id == principal);
+        if (ids.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Selecione ao menos dois cadastros.");
+        }
+        Cliente fica = repository.findById(principal)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cadastro não encontrado."));
+        try (Connection conexao = dataSource.getConnection()) {
+            boolean automatico = conexao.getAutoCommit();
+            conexao.setAutoCommit(false);
+            try {
+                for (Long id : ids) {
+                    moverVinculos(conexao, id, principal, fica.getNome());
+                    try (PreparedStatement apagar = conexao.prepareStatement("DELETE FROM clientes WHERE id = ?")) {
+                        apagar.setLong(1, id);
+                        apagar.executeUpdate();
+                    }
+                }
+                conexao.commit();
+                for (Long id : ids) {
+                    try {
+                        auditoria.registrarExclusao("CLIENTE", id, "Unificado em " + fica.getNome(), null);
+                    } catch (RuntimeException ignorado) {
+                        // o cadastro já foi unificado; a auditoria não desfaz a operação
+                    }
+                }
+            } catch (ResponseStatusException ex) {
+                conexao.rollback();
+                throw ex;
+            } catch (Exception ex) {
+                conexao.rollback();
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Não foi possível unificar porque ainda há vínculos que não puderam ser transferidos."
+                );
+            } finally {
+                conexao.setAutoCommit(automatico);
+            }
+        } catch (ResponseStatusException ex) {
+            throw ex;
+        } catch (SQLException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não foi possível unificar os cadastros.");
+        }
+        Map<String, Integer> saida = new HashMap<>();
+        saida.put("unificados", ids.size());
+        return saida;
+    }
+
     @DeleteMapping("/{id}")
     public void excluir(@PathVariable Long id) {
         Cliente anterior = repository.findById(id).orElse(null);
@@ -135,13 +214,150 @@ public class ClienteController {
         }
     }
 
-    private Map<String, Integer> resumo(int novos, int atualizados, int erros) {
-        Map<String, Integer> saida = new HashMap<>();
+    private Map<String, Object> resumo(int novos, int atualizados, int erros, List<Map<String, String>> falhas) {
+        Map<String, Object> saida = new LinkedHashMap<>();
         saida.put("novos", novos);
         saida.put("atualizados", atualizados);
         saida.put("total", novos + atualizados);
         saida.put("erros", erros);
+        saida.put("falhas", falhas);
         return saida;
+    }
+
+    private Map<String, String> falhaImportacao(Cliente recebido, Exception ex) {
+        Map<String, String> falha = new LinkedHashMap<>();
+        falha.put("nome", recebido.getNome() == null ? "" : recebido.getNome());
+        falha.put("documento", recebido.getCpfCnpj() == null ? "" : recebido.getCpfCnpj());
+        falha.put("tinyId", recebido.getTinyId() == null ? "" : String.valueOf(recebido.getTinyId()));
+        falha.put("motivo", motivoImportacao(recebido, ex));
+        return falha;
+    }
+
+    private String motivoImportacao(Cliente recebido, Exception ex) {
+        if (ex instanceof IllegalArgumentException && ex.getMessage() != null && !ex.getMessage().isBlank()) {
+            return ex.getMessage();
+        }
+        String bruto = textoExcecao(ex).toLowerCase();
+        String doc = recebido.getCpfCnpj() == null ? "" : recebido.getCpfCnpj().trim();
+        if (bruto.contains("cpf_cnpj") || bruto.contains("uk_clientes_cpf")) {
+            String outro = nomeDoDocumento(doc);
+            if (!doc.isEmpty() && !outro.isEmpty()) {
+                return "CPF/CNPJ " + doc + " já está cadastrado para " + outro + ".";
+            }
+            if (!doc.isEmpty()) {
+                return "CPF/CNPJ " + doc + " já está cadastrado em outro contato.";
+            }
+            return "CPF/CNPJ já está cadastrado em outro contato.";
+        }
+        if (bruto.contains("data too long") || bruto.contains("too long")) {
+            return "Algum campo passou do tamanho aceito pelo cadastro.";
+        }
+        return "Não foi possível gravar este contato.";
+    }
+
+    private String nomeDoDocumento(String documento) {
+        if (documento == null || documento.isBlank()) {
+            return "";
+        }
+        try {
+            Cliente outro = repository.findFirstByCpfCnpj(documento).orElse(null);
+            if (outro == null) {
+                String digitos = documento.replaceAll("\\D", "");
+                if (digitos.length() >= 11) {
+                    outro = repository.findByDocumentoDigitos(digitos).orElse(null);
+                }
+            }
+            if (outro == null || outro.getNome() == null || outro.getNome().isBlank()) {
+                return "";
+            }
+            return outro.getNome().trim();
+        } catch (Exception ex) {
+            return "";
+        }
+    }
+
+    private String textoExcecao(Throwable ex) {
+        StringBuilder texto = new StringBuilder();
+        Throwable atual = ex;
+        int limite = 0;
+        while (atual != null && limite < 6) {
+            if (atual.getMessage() != null) {
+                texto.append(' ').append(atual.getMessage());
+            }
+            atual = atual.getCause() == atual ? null : atual.getCause();
+            limite++;
+        }
+        return texto.toString();
+    }
+
+    private void moverVinculos(Connection conexao, long de, long para, String nome) throws SQLException {
+        String consulta = """
+                SELECT TABLE_NAME, COLUMN_NAME
+                FROM information_schema.KEY_COLUMN_USAGE
+                WHERE TABLE_SCHEMA = DATABASE()
+                  AND REFERENCED_TABLE_NAME = 'clientes'
+                  AND REFERENCED_COLUMN_NAME = 'id'
+                """;
+        try (PreparedStatement ps = conexao.prepareStatement(consulta); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String tabela = rs.getString("TABLE_NAME");
+                String coluna = rs.getString("COLUMN_NAME");
+                if (!identificador(tabela) || !identificador(coluna)) {
+                    continue;
+                }
+                if (temColuna(conexao, tabela, "cliente_nome")) {
+                    try (PreparedStatement upd = conexao.prepareStatement(
+                            "UPDATE " + tabela + " SET " + coluna + " = ?, cliente_nome = ? WHERE " + coluna + " = ?"
+                    )) {
+                        upd.setLong(1, para);
+                        upd.setString(2, nome);
+                        upd.setLong(3, de);
+                        upd.executeUpdate();
+                    }
+                } else {
+                    try (PreparedStatement upd = conexao.prepareStatement(
+                            "UPDATE " + tabela + " SET " + coluna + " = ? WHERE " + coluna + " = ?"
+                    )) {
+                        upd.setLong(1, para);
+                        upd.setLong(2, de);
+                        upd.executeUpdate();
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean temColuna(Connection conexao, String tabela, String coluna) throws SQLException {
+        try (PreparedStatement ps = conexao.prepareStatement(
+                "SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?"
+        )) {
+            ps.setString(1, tabela);
+            ps.setString(2, coluna);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    private boolean identificador(String nome) {
+        return nome != null && nome.matches("[A-Za-z0-9_]+");
+    }
+
+    private long numero(Object valor) {
+        if (valor instanceof Number n) {
+            return n.longValue();
+        }
+        return Long.parseLong(String.valueOf(valor));
+    }
+
+    private List<Long> listaIds(Object valor) {
+        List<Long> ids = new ArrayList<>();
+        if (valor instanceof List<?> lista) {
+            for (Object item : lista) {
+                ids.add(numero(item));
+            }
+        }
+        return ids;
     }
 
     private String emBranco(String valor) {

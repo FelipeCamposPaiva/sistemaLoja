@@ -1,82 +1,233 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
-    ArrowUpDown,
-    BookOpen,
-    Box,
-    CheckCircle2,
+    Check,
     ChevronDown,
+    ChevronLeft,
     ChevronRight,
-    Eye,
+    Download,
     Folder,
-    Gamepad2,
-    Gift,
-    Info,
-    LayoutGrid,
-    Monitor,
-    MoreVertical,
-    Package,
+    FolderOpen,
     Pencil,
-    PenLine,
     Plus,
     Search,
-    Sparkles,
+    Tags,
+    Trash2,
     Upload,
-    Wrench,
-    XCircle
+    X
 } from "lucide-react";
 
+import { capitalizarNome } from "../../constants/mascarasContato";
 import ROTAS from "../../constants/rotas";
 import {
+    baixarModeloCategorias,
     caminhoDa,
-    ehRaiz,
+    exportarCategoriasCsv,
     filhosDe,
     gravarCategorias,
-    importarLinhas,
+    importarPlanilhaCategorias,
     lerCategorias,
-    mapaContagem,
-    novaCategoria,
-    produtoNaCategoria,
-    resumoCategorias
+    novaCategoria
 } from "../../constants/categoriasProdutos";
-import { garantirCatalogoLoja, produtosLoja } from "../../constants/catalogoLoja";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
 import "../../styles/pages/categorias.css";
 
-const ICONES = {
-    folder: Folder,
-    book: BookOpen,
-    pen: PenLine,
-    pencil: Pencil,
-    gift: Gift,
-    box: Box,
-    game: Gamepad2,
-    spark: Sparkles,
-    monitor: Monitor,
-    wrench: Wrench
-};
+const TAMANHOS = [10, 20, 50];
+const ATRIBUTOS_COMUNS = ["Cor", "Tamanho", "Material", "Público", "Voltagem", "Modelo", "Capacidade"];
+const CAMPOS_EQUIVALENTES = [
+    { id: "", nome: "Nenhum" },
+    { id: "gtin", nome: "GTIN" },
+    { id: "sku", nome: "Código (SKU)" },
+    { id: "marca", nome: "Marca" },
+    { id: "unidade", nome: "Unidade" },
+    { id: "fornecedor", nome: "Fornecedor" },
+    { id: "pesoBruto", nome: "Peso Bruto" },
+    { id: "pesoLiquido", nome: "Peso Líquido" },
+    { id: "alturaEmbalagem", nome: "Altura Embalagem" },
+    { id: "larguraEmbalagem", nome: "Largura Embalagem" },
+    { id: "comprimentoEmbalagem", nome: "Comprimento Embalagem" }
+];
+const ATRIBUTO_VAZIO = { nome: "", valor: "", campo: "" };
 
-function IconeCat({ id, size = 16 }) {
-    const Icon = ICONES[id] || Folder;
-    return <Icon size={size} />;
+function atributoPronto(origem) {
+    return {
+        nome: String(origem?.nome || "").trim(),
+        valor: String(origem?.valor || "").trim(),
+        campo: String(origem?.campo || "")
+    };
 }
 
-function fmt(n) {
-    return Number(n || 0).toLocaleString("pt-BR");
+function idsDaArvore(lista, id) {
+    const ids = new Set([String(id)]);
+    function walk(pai) {
+        filhosDe(lista, pai).forEach((filho) => {
+            ids.add(String(filho.id));
+            walk(filho.id);
+        });
+    }
+    walk(id);
+    return ids;
+}
+
+function idsComFilhos(lista, raizId) {
+    const ids = new Set();
+    function walk(id) {
+        const filhos = filhosDe(lista, id);
+        if (filhos.length) {
+            ids.add(String(id));
+            filhos.forEach((filho) => walk(filho.id));
+        }
+    }
+    walk(raizId);
+    return ids;
+}
+
+function nomeCategoria(valor) {
+    return capitalizarNome(String(valor || "").trim());
+}
+
+function aoDigitarNome(evento, definir) {
+    const campo = evento.target;
+    const posicao = campo.selectionStart;
+    const formatado = capitalizarNome(campo.value);
+    definir(formatado);
+    requestAnimationFrame(() => {
+        const ponto = Math.min(formatado.length, posicao ?? formatado.length);
+        try {
+            campo.setSelectionRange(ponto, ponto);
+        } catch {
+            /* campo pode ter sido recriado */
+        }
+    });
+}
+
+function grupoRaiz(lista, id) {
+    const porId = new Map(lista.map((item) => [String(item.id), item]));
+    let atual = porId.get(String(id));
+    const visto = new Set();
+    while (atual?.paiId && !visto.has(atual.id)) {
+        visto.add(atual.id);
+        atual = porId.get(String(atual.paiId));
+    }
+    return atual;
+}
+
+function ArvoreNo({
+    cat,
+    profundidade,
+    lista,
+    abertas,
+    editando,
+    onToggle,
+    onAdd,
+    onEdit,
+    onRemove,
+    onCommit,
+    onCancelNome
+}) {
+    const filhos = filhosDe(lista, cat.id);
+    const aberta = abertas.has(String(cat.id));
+    return (
+        <>
+            <div className={`cat-no${filhos.length ? " is-pai" : ""}`} style={{ paddingLeft: 8 + profundidade * 28 }}>
+                {filhos.length ? (
+                    <button
+                        type="button"
+                        className="cat-exp"
+                        onClick={() => onToggle(cat.id)}
+                        aria-label={aberta ? "Recolher" : "Expandir"}
+                    >
+                        {aberta ? <FolderOpen size={16} /> : <Folder size={16} />}
+                    </button>
+                ) : null}
+                {editando === cat.id ? (
+                    <input
+                        className="cat-no-input"
+                        autoFocus
+                        defaultValue={cat.nome}
+                        aria-label="Nome da categoria"
+                        onChange={(e) => aoDigitarNome(e, (formatado) => {
+                            e.target.value = formatado;
+                        })}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                e.preventDefault();
+                                onCommit(cat.id, e.currentTarget.value);
+                            }
+                            if (e.key === "Escape") {
+                                e.preventDefault();
+                                onCancelNome();
+                            }
+                        }}
+                        onBlur={(e) => onCommit(cat.id, e.currentTarget.value)}
+                    />
+                ) : (
+                    <span className="cat-no-nome">{cat.nome || "Sem nome"}</span>
+                )}
+                <span className="cat-no-acoes">
+                    <button type="button" className={profundidade === 0 ? "is-add is-raiz" : "is-add"} title="Nova subcategoria" onClick={() => onAdd(cat.id)}>
+                        <Plus size={15} />
+                    </button>
+                    <button type="button" title="Editar" onClick={() => onEdit(cat)}>
+                        <Pencil size={15} />
+                    </button>
+                    <button type="button" title="Excluir" onClick={() => onRemove(cat.id)}>
+                        <Trash2 size={15} />
+                    </button>
+                </span>
+            </div>
+            {aberta
+                ? filhos.map((filho) => (
+                    <ArvoreNo
+                        key={filho.id}
+                        cat={filho}
+                        profundidade={profundidade + 1}
+                        lista={lista}
+                        abertas={abertas}
+                        editando={editando}
+                        onToggle={onToggle}
+                        onAdd={onAdd}
+                        onEdit={onEdit}
+                        onRemove={onRemove}
+                        onCommit={onCommit}
+                        onCancelNome={onCancelNome}
+                    />
+                ))
+                : null}
+        </>
+    );
 }
 
 export default function Categorias() {
+    const navigate = useNavigate();
+    const { hash, pathname, search } = useLocation();
     const [params] = useSearchParams();
-    const arquivoRef = useRef(null);
-    const fotoRef = useRef(null);
     const [lista, setLista] = useState(lerCategorias);
-    const [produtos, setProdutos] = useState(() => produtosLoja());
-    const [abertas, setAbertas] = useState(() => new Set(["50070", "cadernos", "canetas"]));
-    const [selId, setSelId] = useState("50070");
-    const [form, setForm] = useState(() => lerCategorias().find((c) => c.id === "50070") || novaCategoria());
     const [busca, setBusca] = useState(() => params.get("q") || "");
+    const [pagina, setPagina] = useState(1);
+    const [porPagina, setPorPagina] = useState(20);
+    const [marcados, setMarcados] = useState([]);
+    const [aviso, setAviso] = useState("");
+    const [menuIo, setMenuIo] = useState("");
+    const arquivoRef = useRef(null);
+    const [painelAtributos, setPainelAtributos] = useState(false);
+    const [rascunho, setRascunho] = useState(null);
+    const [abertas, setAbertas] = useState(() => new Set());
+    const [editando, setEditando] = useState("");
+    const [nomeAnterior, setNomeAnterior] = useState("");
+    const [descGrupo, setDescGrupo] = useState("");
+    const [textoCat, setTextoCat] = useState("");
+    const [catAtributoId, setCatAtributoId] = useState("");
+    const [listaCatAberta, setListaCatAberta] = useState(false);
+    const [estender, setEstender] = useState(false);
+    const [atributos, setAtributos] = useState([]);
+    const [rascunhoAtributo, setRascunhoAtributo] = useState(ATRIBUTO_VAZIO);
+    const pularBlur = useRef(false);
+
+    const editId = hash.startsWith("#edit/") ? decodeURIComponent(hash.slice("#edit/".length)) : "";
+    const painelGrupo = !editId && hash === "#add";
 
     useEffect(() => {
         const q = params.get("q");
@@ -84,131 +235,102 @@ export default function Categorias() {
             setBusca(q);
         }
     }, [params]);
-    const [filtroPai, setFiltroPai] = useState("todas");
-    const [filtroStatus, setFiltroStatus] = useState("todos");
-    const [aba, setAba] = useState("info");
-    const [aviso, setAviso] = useState("");
-    const [menuAberto, setMenuAberto] = useState(false);
 
     useEffect(() => {
-        garantirCatalogoLoja().then(() => setProdutos(produtosLoja())).catch(() => setProdutos(produtosLoja()));
-    }, []);
-
-    const resumo = useMemo(() => resumoCategorias(lista, produtos), [lista, produtos]);
-    const counts = resumo.counts;
-    const raizes = useMemo(() => filhosDe(lista, null), [lista]);
-    const selecionada = lista.find((c) => c.id === selId) || null;
-    const alvoId = form.id || selId;
-    const subSel = alvoId ? filhosDe(lista, alvoId) : [];
-    const prodsSel = useMemo(() => {
-        const alvo = lista.find((c) => c.id === (form.id || selId));
-        if (!alvo) {
-            return [];
+        if (!editId) {
+            setRascunho(null);
+            setEditando("");
+            return;
         }
-        const idsFilhos = new Set(subSel.map((s) => s.id));
-        return produtos.filter((p) => {
-            if (idsFilhos.size) {
-                return subSel.some((s) => {
-                    const netos = filhosDe(lista, s.id);
-                    if (netos.length) {
-                        return netos.some((n) => produtoNaCategoria(p, n));
-                    }
-                    return produtoNaCategoria(p, s);
-                });
-            }
-            return produtoNaCategoria(p, alvo);
-        }).slice(0, 40);
-    }, [lista, produtos, form.id, selId, subSel]);
+        const atual = lerCategorias();
+        setLista(atual);
+        setRascunho(atual.map((item) => ({ ...item, atributos: [...(item.atributos || [])] })));
+        setAbertas(idsComFilhos(atual, editId));
+        setEditando("");
+        setAviso("");
+    }, [editId]);
 
-    function patchForm(parte) {
-        setForm((atual) => ({ ...atual, ...parte }));
+    const raizes = useMemo(() => {
+        return filhosDe(lista, null).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+    }, [lista]);
+
+    const filtradas = useMemo(() => {
+        const termo = busca.trim().toLowerCase();
+        if (!termo) {
+            return raizes;
+        }
+        return raizes.filter((raiz) => {
+            if (raiz.nome.toLowerCase().includes(termo)) {
+                return true;
+            }
+            const ids = idsDaArvore(lista, raiz.id);
+            return lista.some((item) => ids.has(String(item.id)) && item.nome.toLowerCase().includes(termo));
+        });
+    }, [raizes, busca, lista]);
+
+    const paginas = Math.max(1, Math.ceil(filtradas.length / porPagina));
+    const paginaAtual = Math.min(pagina, paginas);
+    const inicio = (paginaAtual - 1) * porPagina;
+    const visiveis = filtradas.slice(inicio, inicio + porPagina);
+    const todosVisiveis = visiveis.length > 0 && visiveis.every((item) => marcados.includes(item.id));
+
+    const opcoesCategoria = useMemo(() => {
+        return lista
+            .map((item) => ({
+                id: item.id,
+                rotulo: caminhoDa(lista, item.id).join(" › ")
+            }))
+            .sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt"));
+    }, [lista]);
+
+    const opcoesFiltradas = useMemo(() => {
+        const termo = textoCat.trim().toLowerCase();
+        if (!termo || (catAtributoId && textoCat === caminhoDa(lista, catAtributoId).join(" › "))) {
+            return opcoesCategoria;
+        }
+        return opcoesCategoria.filter((item) => item.rotulo.toLowerCase().includes(termo));
+    }, [opcoesCategoria, textoCat, catAtributoId, lista]);
+
+    const arvore = rascunho || lista;
+    const raizEdicao = editId ? arvore.find((item) => String(item.id) === String(editId) && !item.paiId) : null;
+    const grupoExiste = editId ? lista.some((item) => String(item.id) === String(editId) && !item.paiId) : false;
+
+    function ir(hashDestino) {
+        navigate({ pathname, search, hash: hashDestino || "" });
     }
 
     function gravar(proxima, msg) {
-        setLista(proxima);
-        gravarCategorias(proxima);
+        const salva = proxima.map((item) => ({ ...item, nome: nomeCategoria(item.nome) }));
+        setLista(salva);
+        gravarCategorias(salva);
         if (msg) {
             setAviso(msg);
         }
     }
 
-    function selecionar(cat) {
-        setSelId(cat.id);
-        setForm({ ...cat });
-        setAba("info");
-        setMenuAberto(false);
-        setAviso("");
-    }
-
-    function abrirNova(paiId = null) {
-        const irmaos = filhosDe(lista, paiId);
-        setSelId("");
-        setForm(novaCategoria(paiId, irmaos.length + 1));
-        setAba("info");
-        setMenuAberto(false);
-        setAviso("");
-        if (paiId) {
-            setAbertas((atual) => new Set([...atual, paiId]));
-        }
-    }
-
-    function salvar() {
-        const nome = form.nome.trim();
-        if (!nome) {
-            setAviso("Informe o nome da categoria.");
+    function excluirMarcados() {
+        if (!marcados.length) {
             return;
         }
-        if (form.id) {
-            gravar(lista.map((c) => (c.id === form.id ? { ...form, nome } : c)), "Categoria salva.");
+        const texto = marcados.length === 1
+            ? "Excluir esta categoria e as subcategorias dela?"
+            : `Excluir ${marcados.length} categorias e as subcategorias delas?`;
+        if (!window.confirm(texto)) {
             return;
         }
-        const id = `cat-${Date.now()}`;
-        const nova = { ...form, id, nome, grupo: form.grupo || nome };
-        gravar([nova, ...lista], "Categoria criada.");
-        setSelId(id);
-        setForm(nova);
+        const ids = new Set();
+        marcados.forEach((id) => idsDaArvore(lista, id).forEach((item) => ids.add(String(item))));
+        gravar(lista.filter((item) => !ids.has(String(item.id))));
+        setMarcados([]);
     }
 
-    function cancelar() {
-        if (form.id) {
-            const atual = lista.find((c) => c.id === form.id);
-            setForm(atual ? { ...atual } : novaCategoria());
-        } else if (selecionada) {
-            selecionar(selecionada);
-        } else {
-            const primeira = raizes[0];
-            if (primeira) {
-                selecionar(primeira);
-            }
-        }
-        setAviso("");
-    }
-
-    function excluir() {
-        if (!form.id) {
-            return;
-        }
-        const netos = lista.filter((c) => c.paiId === form.id);
-        if (netos.length && !window.confirm("Esta categoria tem subcategorias. Excluir mesmo assim?")) {
-            return;
-        }
-        const ids = new Set([form.id, ...netos.map((n) => n.id)]);
-        const proxima = lista.filter((c) => !ids.has(c.id));
-        gravar(proxima, "Categoria excluída.");
-        const prox = proxima.find(ehRaiz) || proxima[0];
-        if (prox) {
-            selecionar(prox);
-        } else {
-            setSelId("");
-            setForm(novaCategoria());
-        }
-        setMenuAberto(false);
-    }
-
-    function ordenar() {
-        const ordenadas = [...raizes].sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
-        const mapa = new Map(ordenadas.map((c, i) => [c.id, i + 1]));
-        gravar(lista.map((c) => (mapa.has(c.id) ? { ...c, ordem: mapa.get(c.id) } : c)), "Categorias ordenadas A–Z.");
+    function exportarLista() {
+        const raizes = marcados.length
+            ? filtradas.filter((item) => marcados.includes(item.id))
+            : filtradas;
+        const total = exportarCategoriasCsv(lista, raizes);
+        setAviso(`${total} categorias exportadas.`);
+        setMenuIo("");
     }
 
     function importarArquivo(arquivo) {
@@ -217,125 +339,388 @@ export default function Categorias() {
         }
         const leitor = new FileReader();
         leitor.onload = () => {
-            gravar(importarLinhas(String(leitor.result || ""), lista), "Categorias importadas.");
+            const { lista: nova, incluidas } = importarPlanilhaCategorias(String(leitor.result || ""), lista);
+            if (!incluidas) {
+                setAviso("Nenhuma categoria nova na planilha.");
+            } else {
+                gravar(nova, `${incluidas} categorias importadas.`);
+            }
+            setMenuIo("");
         };
-        leitor.readAsText(arquivo);
+        leitor.readAsText(arquivo, "utf-8");
     }
 
-    function toggleAberto(id, e) {
-        e.stopPropagation();
+    function toggleMarca(id) {
+        setMarcados((atual) => (atual.includes(id) ? atual.filter((item) => item !== id) : [...atual, id]));
+    }
+
+    function togglePagina() {
+        if (todosVisiveis) {
+            const ids = new Set(visiveis.map((item) => item.id));
+            setMarcados((atual) => atual.filter((id) => !ids.has(id)));
+            return;
+        }
+        setMarcados((atual) => [...new Set([...atual, ...visiveis.map((item) => item.id)])]);
+    }
+
+    function abrirAtributos() {
+        if (hash) {
+            navigate({ pathname, search, hash: "" }, { replace: true });
+        }
+        const unico = marcados.length === 1 ? lista.find((item) => item.id === marcados[0]) : null;
+        if (unico) {
+            escolherCategoria(unico.id);
+        } else {
+            setCatAtributoId("");
+            setTextoCat("");
+            setEstender(false);
+            setAtributos([]);
+        }
+        setRascunhoAtributo(ATRIBUTO_VAZIO);
+        setListaCatAberta(false);
+        setPainelAtributos(true);
+        setAviso("");
+    }
+
+    function fecharAtributos() {
+        setPainelAtributos(false);
+        setListaCatAberta(false);
+    }
+
+    function escolherCategoria(id) {
+        const item = lista.find((cat) => String(cat.id) === String(id));
+        if (!item) {
+            return;
+        }
+        setCatAtributoId(item.id);
+        setTextoCat(caminhoDa(lista, item.id).join(" › "));
+        setEstender(item.estenderFilhas === true);
+        setAtributos((item.atributos || []).map((atributo) => ({ ...atributo })));
+        setListaCatAberta(false);
+    }
+
+    function limparCategoria() {
+        setCatAtributoId("");
+        setTextoCat("");
+        setEstender(false);
+        setAtributos([]);
+        setListaCatAberta(true);
+    }
+
+    function incluirAtributo(forcarNovo) {
+        const pronto = atributoPronto(rascunhoAtributo);
+        if (!pronto.nome) {
+            if (forcarNovo) {
+                setAviso("Informe o nome do atributo.");
+            }
+            return false;
+        }
+        setAtributos((atual) => {
+            const indice = atual.findIndex((item) => item.nome.toLowerCase() === pronto.nome.toLowerCase());
+            if (indice >= 0) {
+                return atual.map((item, i) => (i === indice ? pronto : item));
+            }
+            return [...atual, pronto];
+        });
+        setRascunhoAtributo(ATRIBUTO_VAZIO);
+        setAviso("");
+        return true;
+    }
+
+    function editarAtributo(indice) {
+        const item = atributos[indice];
+        if (!item) {
+            return;
+        }
+        const pronto = atributoPronto(rascunhoAtributo);
+        setAtributos((atual) => {
+            const resto = atual.filter((_, i) => i !== indice);
+            if (pronto.nome) {
+                resto.push(pronto);
+            }
+            return resto;
+        });
+        setRascunhoAtributo({ nome: item.nome || "", valor: item.valor || "", campo: item.campo || "" });
+        setAviso("");
+    }
+
+    function aplicarAtributos() {
+        if (!catAtributoId) {
+            setAviso("Selecione a categoria.");
+            return;
+        }
+        const extra = rascunhoAtributo.nome.trim()
+            ? [atributoPronto(rascunhoAtributo)]
+            : [];
+        const itens = [...atributos, ...extra].filter((item) => item.nome);
+        const porNome = new Map();
+        itens.forEach((item) => porNome.set(item.nome.toLowerCase(), item));
+        const finais = [...porNome.values()];
+        let proxima = lista.map((item) => (
+            String(item.id) === String(catAtributoId)
+                ? { ...item, atributos: finais, estenderFilhas: estender }
+                : item
+        ));
+        if (estender) {
+            const ids = idsDaArvore(lista, catAtributoId);
+            ids.delete(String(catAtributoId));
+            proxima = proxima.map((item) => {
+                if (!ids.has(String(item.id))) {
+                    return item;
+                }
+                const mapa = new Map((item.atributos || []).map((atributo) => [atributo.nome.toLowerCase(), atributo]));
+                finais.forEach((atributo) => mapa.set(atributo.nome.toLowerCase(), atributo));
+                return { ...item, atributos: [...mapa.values()] };
+            });
+        }
+        gravar(proxima, "Atributos aplicados.");
+        fecharAtributos();
+    }
+
+    function salvarGrupo() {
+        const nome = nomeCategoria(descGrupo);
+        if (!nome) {
+            setAviso("Informe a descrição do grupo.");
+            return;
+        }
+        const repetido = raizes.some((item) => item.nome.toLowerCase() === nome.toLowerCase());
+        if (repetido) {
+            setAviso("Já existe um grupo com essa descrição.");
+            return;
+        }
+        const id = `cat-${Date.now()}`;
+        const nova = {
+            ...novaCategoria(null, raizes.length + 1),
+            id,
+            nome,
+            grupo: nome
+        };
+        gravar([nova, ...lista], "");
+        setDescGrupo("");
+        setAviso("");
+        ir(`edit/${id}`);
+    }
+
+    function nomeEmEdicao() {
+        if (!editando || !rascunho) {
+            return rascunho;
+        }
+        const campo = document.querySelector(".cat-no-input");
+        const nome = nomeCategoria(campo ? campo.value : nomeAnterior);
+        if (!nome) {
+            return null;
+        }
+        return rascunho.map((item) => (item.id === editando ? { ...item, nome } : item));
+    }
+
+    function salvarArvore() {
+        const base = nomeEmEdicao();
+        if (!base) {
+            setAviso("Informe o nome da categoria.");
+            return;
+        }
+        if (!base.some((item) => String(item.id) === String(editId))) {
+            gravar(base, "Grupo excluído.");
+            ir("");
+            return;
+        }
+        const ids = idsDaArvore(base, editId);
+        const incompleta = base.some((item) => ids.has(String(item.id)) && !String(item.nome || "").trim());
+        if (incompleta) {
+            setAviso("Informe o nome de todas as categorias.");
+            return;
+        }
+        gravar(base, "Categorias salvas.");
+        ir("");
+    }
+
+    function adicionarFilho(paiId) {
+        const id = `cat-${Date.now()}`;
+        setNomeAnterior("");
+        setEditando(id);
+        setAbertas((abertasAtuais) => new Set([...abertasAtuais, String(paiId)]));
+        setAviso("");
+        setRascunho((atual) => {
+            const base = atual || [];
+            const pai = base.find((item) => item.id === paiId);
+            const raiz = grupoRaiz(base, paiId);
+            const irmaos = filhosDe(base, paiId);
+            const nova = {
+                ...novaCategoria(paiId, irmaos.length + 1),
+                id,
+                nome: "",
+                grupo: raiz?.grupo || pai?.grupo || pai?.nome || ""
+            };
+            return [...base, nova];
+        });
+    }
+
+    function iniciarEdicao(cat) {
+        setNomeAnterior(cat.nome || "");
+        setEditando(cat.id);
+    }
+
+    function confirmarNome(id, valor) {
+        if (pularBlur.current) {
+            pularBlur.current = false;
+            return;
+        }
+        const nome = nomeCategoria(valor);
+        setEditando((atual) => (atual === id ? "" : atual));
+        setRascunho((atual) => {
+            if (!atual) {
+                return atual;
+            }
+            const item = atual.find((cat) => cat.id === id);
+            if (!item) {
+                return atual;
+            }
+            if (!nome) {
+                if (!nomeAnterior.trim()) {
+                    const ids = idsDaArvore(atual, id);
+                    return atual.filter((cat) => !ids.has(String(cat.id)));
+                }
+                return atual.map((cat) => (cat.id === id ? { ...cat, nome: nomeAnterior } : cat));
+            }
+            return atual.map((cat) => (cat.id === id ? { ...cat, nome } : cat));
+        });
+    }
+
+    function cancelarNome() {
+        if (!editando) {
+            return;
+        }
+        pularBlur.current = true;
+        const id = editando;
+        setEditando("");
+        setRascunho((atual) => {
+            if (!atual) {
+                return atual;
+            }
+            if (!nomeAnterior.trim()) {
+                const ids = idsDaArvore(atual, id);
+                return atual.filter((cat) => !ids.has(String(cat.id)));
+            }
+            return atual.map((cat) => (cat.id === id ? { ...cat, nome: nomeAnterior } : cat));
+        });
+    }
+
+    function excluirNo(id) {
+        if (!rascunho) {
+            return;
+        }
+        const item = rascunho.find((cat) => cat.id === id);
+        if (!item) {
+            return;
+        }
+        const filhos = filhosDe(rascunho, id);
+        const ehRaiz = String(id) === String(editId);
+        if (item.nome && (ehRaiz || filhos.length)) {
+            const texto = ehRaiz
+                ? (filhos.length ? "Excluir este grupo e todas as subcategorias?" : "Excluir este grupo de categorias?")
+                : "Esta categoria tem subcategorias. Excluir mesmo assim?";
+            if (!window.confirm(texto)) {
+                return;
+            }
+        }
+        const ids = idsDaArvore(rascunho, id);
+        setEditando((edit) => (ids.has(String(edit)) ? "" : edit));
+        setRascunho((atual) => (atual || []).filter((cat) => !ids.has(String(cat.id))));
+    }
+
+    function toggleAberto(id) {
         setAbertas((atual) => {
             const prox = new Set(atual);
-            if (prox.has(id)) {
-                prox.delete(id);
+            const chave = String(id);
+            if (prox.has(chave)) {
+                prox.delete(chave);
             } else {
-                prox.add(id);
+                prox.add(chave);
             }
             return prox;
         });
     }
 
-    function visivel(cat) {
-        const texto = busca.trim().toLowerCase();
-        if (texto && !cat.nome.toLowerCase().includes(texto)) {
-            return false;
-        }
-        if (filtroStatus === "ativas" && cat.ativo === false) {
-            return false;
-        }
-        if (filtroStatus === "inativas" && cat.ativo !== false) {
-            return false;
-        }
-        if (filtroPai !== "todas") {
-            const caminho = caminhoDa(lista, cat.id).map((n) => n.toUpperCase());
-            const pai = lista.find((c) => c.id === filtroPai);
-            if (!pai || !caminho.includes(pai.nome.toUpperCase())) {
-                return false;
-            }
-        }
-        return true;
-    }
+    const rotuloArvores = filtradas.length === 1
+        ? "1 árvore de categorias"
+        : `${filtradas.length} árvores de categorias`;
 
-    function linhasDe(paiId, profundidade) {
-        return filhosDe(lista, paiId).flatMap((cat) => {
-            const kids = filhosDe(lista, cat.id);
-            const mostra = visivel(cat) || kids.some((k) => visivel(k) || filhosDe(lista, k.id).some(visivel));
-            if (!mostra) {
-                return [];
-            }
-            const aberta = abertas.has(cat.id);
-            const Icon = ICONES[cat.icone] || Folder;
-            return [
-                <tr
-                    key={cat.id}
-                    className={`${selId === cat.id ? "is-on" : ""} ${cat.ativo === false ? "is-off" : ""}`}
-                    onClick={() => selecionar(cat)}
-                >
-                    <td>
-                        <div className="cat-nome" style={{ paddingLeft: profundidade * 18 }}>
-                            {kids.length ? (
-                                <button type="button" className="cat-exp" onClick={(e) => toggleAberto(cat.id, e)} aria-label={aberta ? "Recolher" : "Expandir"}>
-                                    {aberta ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                                </button>
-                            ) : (
-                                <span className="cat-exp" />
-                            )}
-                            <span className="cat-fold" style={{ background: cat.cor }}>
-                                <Icon size={14} />
-                            </span>
-                            <b>{cat.nome}</b>
-                        </div>
-                    </td>
-                    <td>{fmt(counts[cat.id] || 0)}</td>
-                    <td>
-                        <span className={`cat-badge ${cat.ativo === false ? "is-no" : "is-ok"}`}>
-                            {cat.ativo === false ? "Inativa" : "Ativa"}
-                        </span>
-                    </td>
-                    <td>
-                        <div className="cat-row-acoes">
-                            <button type="button" title="Ver" onClick={(e) => { e.stopPropagation(); selecionar(cat); }}>
-                                <Eye size={14} />
-                            </button>
-                            <button type="button" title="Nova subcategoria" onClick={(e) => { e.stopPropagation(); abrirNova(cat.id); }}>
-                                <Plus size={14} />
-                            </button>
-                            <button type="button" title="Editar" onClick={(e) => { e.stopPropagation(); selecionar(cat); }}>
-                                <Pencil size={14} />
-                            </button>
-                        </div>
-                    </td>
-                </tr>,
-                ...(aberta ? linhasDe(cat.id, profundidade + 1) : [])
-            ];
-        });
-    }
+    if (editId) {
+        return (
+            <div className="cat-page cat-arvore-page">
+                <div className="cat-crumb-linha">
+                    <button type="button" className="cat-voltar" onClick={() => ir("")}>
+                        <ChevronLeft size={16} />
+                        voltar
+                    </button>
+                    <nav className="dash-crumb" aria-label="Trilha">
+                        <Link to={ROTAS.INDICE}>Início</Link>
+                        <span>›</span>
+                        <Link to="/contatos#/">Cadastros</Link>
+                        <span>›</span>
+                        <Link to="/produto_categorias">Categorias dos produtos</Link>
+                    </nav>
+                </div>
 
-    const IconForm = ICONES[form.icone] || Folder;
-    const pais = lista.filter((c) => c.id && c.id !== form.id);
+                <h2 className="cat-arvore-titulo">Categorias</h2>
+                {aviso ? <p className="cat-aviso">{aviso}</p> : null}
+
+                {raizEdicao ? (
+                    <div className="cat-arvore">
+                        <ArvoreNo
+                            cat={raizEdicao}
+                            profundidade={0}
+                            lista={arvore}
+                            abertas={abertas}
+                            editando={editando}
+                            onToggle={toggleAberto}
+                            onAdd={adicionarFilho}
+                            onEdit={iniciarEdicao}
+                            onRemove={excluirNo}
+                            onCommit={confirmarNome}
+                            onCancelNome={cancelarNome}
+                        />
+                    </div>
+                ) : (
+                    <p className="cat-vazio">
+                        {grupoExiste ? "Este grupo será excluído ao salvar." : "Grupo de categorias não encontrado."}
+                    </p>
+                )}
+
+                <div className="cat-arvore-foot">
+                    <button type="button" className="cat-btn-pri" onClick={salvarArvore} disabled={!grupoExiste && !raizEdicao}>salvar</button>
+                    <button type="button" className="cat-link" onClick={() => ir("")}>cancelar</button>
+                </div>
+            </div>
+        );
+    }
 
     return (
-        <div className="cat-page">
+        <div className="cat-page has-pager">
             <nav className="dash-crumb" aria-label="Trilha">
-                <Link to={ROTAS.INDICE}>início</Link>
+                <Link to={ROTAS.INDICE}>Início</Link>
                 <span>›</span>
-                <span>cadastros</span>
+                <Link to="/contatos#/">Cadastros</Link>
                 <span>›</span>
-                <span>categorias dos produtos</span>
+                <Link to="/produto_categorias" aria-current="page">Categorias dos produtos</Link>
             </nav>
 
-            <div className="cat-head">
-                <div>
+            <div className="cat-topo">
+                <div className="cat-topo-esq">
                     <h2>Categorias dos produtos</h2>
-                    <p>Organize seus produtos em categorias e subcategorias para facilitar a gestão e a pesquisa.</p>
+                    <label className="cat-busca">
+                        <input
+                            value={busca}
+                            onChange={(e) => {
+                                setBusca(e.target.value);
+                                setPagina(1);
+                            }}
+                            placeholder="Pesquise por descrição"
+                        />
+                        <Search size={16} />
+                    </label>
                 </div>
                 <div className="cat-acoes">
-                    <button type="button" className="cat-btn" onClick={ordenar}>
-                        <ArrowUpDown size={15} /> Ordenar
-                    </button>
-                    <button type="button" className="cat-btn" onClick={() => arquivoRef.current?.click()}>
-                        <Upload size={15} /> Importar
-                    </button>
                     <input
                         ref={arquivoRef}
                         type="file"
@@ -346,258 +731,314 @@ export default function Categorias() {
                             e.target.value = "";
                         }}
                     />
-                    <button type="button" className="cat-btn-pri" onClick={() => abrirNova(null)}>
-                        <Plus size={16} /> Nova categoria
-                    </button>
-                </div>
-            </div>
-
-            {aviso ? <p className="cat-aviso">{aviso}</p> : null}
-
-            <div className="cat-kpis">
-                <article className="cat-kpi is-rosa">
-                    <i><Folder size={18} /></i>
-                    <div>
-                        <strong>{fmt(resumo.total)}</strong>
-                        <span>Categorias no total</span>
-                    </div>
-                </article>
-                <article className="cat-kpi is-lilas">
-                    <i><LayoutGrid size={18} /></i>
-                    <div>
-                        <strong>{fmt(resumo.subcategorias)}</strong>
-                        <span>Subcategorias</span>
-                    </div>
-                </article>
-                <article className="cat-kpi is-azul">
-                    <i><Package size={18} /></i>
-                    <div>
-                        <strong>{fmt(resumo.vinculados)}</strong>
-                        <span>Produtos vinculados</span>
-                    </div>
-                </article>
-                <article className="cat-kpi is-verde">
-                    <i><CheckCircle2 size={18} /></i>
-                    <div>
-                        <strong>{fmt(resumo.ativas)}</strong>
-                        <span>Categorias ativas</span>
-                    </div>
-                </article>
-                <article className="cat-kpi is-vermelho">
-                    <i><XCircle size={18} /></i>
-                    <div>
-                        <strong>{fmt(resumo.inativas)}</strong>
-                        <span>Categorias inativas</span>
-                    </div>
-                </article>
-            </div>
-
-            <div className="cat-body">
-                <section className="cat-card">
-                    <div className="cat-filtros">
-                        <label>
-                            <Search size={15} />
-                            <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Pesquisar categoria..." />
-                        </label>
-                        <select value={filtroPai} onChange={(e) => setFiltroPai(e.target.value)} aria-label="Filtrar categoria">
-                            <option value="todas">Todas as categorias</option>
-                            {raizes.map((c) => (
-                                <option key={c.id} value={c.id}>{c.nome}</option>
-                            ))}
-                        </select>
-                        <select value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} aria-label="Filtrar status">
-                            <option value="todos">Status</option>
-                            <option value="ativas">Ativas</option>
-                            <option value="inativas">Inativas</option>
-                        </select>
-                    </div>
-                    <table className="cat-tree">
-                        <thead>
-                            <tr>
-                                <th>Categoria</th>
-                                <th>Produtos</th>
-                                <th>Status</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {linhasDe(null, 0)}
-                        </tbody>
-                    </table>
-                    {!raizes.length ? <p className="cat-vazio">Nenhuma categoria ainda. Clique em Nova categoria.</p> : null}
-                </section>
-
-                <aside className="cat-card cat-edit">
-                    <div className="cat-edit-top">
-                        <div style={{ display: "flex", alignItems: "flex-start" }}>
-                            <span className="cat-edit-ico" style={{ background: form.cor || "#f59e0b" }}>
-                                <IconForm size={22} />
-                            </span>
-                            <div>
-                                <h3>{form.nome || "Nova categoria"}</h3>
-                                <p>
-                                    {form.ativo === false ? "Categoria inativa" : "Categoria ativa"}
-                                    {form.paiId ? ` · ${caminhoDa(lista, form.paiId).join(" › ")}` : ""}
-                                </p>
-                            </div>
-                        </div>
-                        {form.id ? (
-                            <div style={{ position: "relative" }}>
-                                <button type="button" className="cat-btn" onClick={() => setMenuAberto((v) => !v)} aria-label="Mais ações">
-                                    <MoreVertical size={16} />
+                    <div className="cat-drop cat-incluir">
+                        <button type="button" className="cat-btn-incluir" onClick={() => { setDescGrupo(""); setAviso(""); setMenuIo(""); ir("add"); }}>
+                            <Plus size={16} />
+                            Incluir grupo de categorias
+                        </button>
+                        <button
+                            type="button"
+                            className={`cat-btn-incluir-mais${menuIo === "mais" ? " is-on" : ""}`}
+                            aria-label="Mais ações de categorias"
+                            aria-expanded={menuIo === "mais"}
+                            onClick={() => setMenuIo(menuIo === "mais" ? "" : "mais")}
+                        >
+                            <ChevronDown size={16} />
+                        </button>
+                        {menuIo === "mais" ? (
+                            <div className="cat-menu cat-menu-mais">
+                                <button type="button" onClick={() => { arquivoRef.current?.click(); setMenuIo(""); }}>
+                                    <Upload size={15} />
+                                    importar planilha
                                 </button>
-                                {menuAberto ? (
-                                    <button type="button" className="cat-ghost" style={{ position: "absolute", right: 0, top: 40, zIndex: 2 }} onClick={excluir}>
-                                        Excluir
-                                    </button>
-                                ) : null}
+                                <button type="button" onClick={() => { baixarModeloCategorias(); setMenuIo(""); }}>
+                                    <Download size={15} />
+                                    baixar modelo
+                                </button>
+                                <button type="button" onClick={exportarLista}>
+                                    <Download size={15} />
+                                    exportar categorias para planilha
+                                </button>
+                                <button type="button" onClick={() => { setMenuIo(""); abrirAtributos(); }}>
+                                    <Tags size={15} />
+                                    informar atributos
+                                </button>
+                                <hr />
+                                <button type="button" disabled={!marcados.length} onClick={() => { setMenuIo(""); excluirMarcados(); }}>
+                                    <Trash2 size={15} />
+                                    excluir selecionadas
+                                </button>
                             </div>
                         ) : null}
                     </div>
-
-                    <div className="cat-tabs">
-                        <button type="button" className={aba === "info" ? "is-on" : ""} onClick={() => setAba("info")}>
-                            <Info size={13} /> Informações
-                        </button>
-                        <button type="button" className={aba === "subs" ? "is-on" : ""} onClick={() => setAba("subs")}>
-                            Subcategorias ({subSel.length})
-                        </button>
-                        <button type="button" className={aba === "prods" ? "is-on" : ""} onClick={() => setAba("prods")}>
-                            Produtos ({fmt(counts[form.id] || 0)})
-                        </button>
-                        <button type="button" className={aba === "seo" ? "is-on" : ""} onClick={() => setAba("seo")}>
-                            SEO e Integrações
-                        </button>
-                    </div>
-
-                    {aba === "info" ? (
-                        <>
-                            <label className="cat-campo">
-                                <span className="cat-switch-row">
-                                    Nome da categoria
-                                    <button
-                                        type="button"
-                                        className={`cat-switch ${form.ativo !== false ? "is-on" : ""}`}
-                                        onClick={() => patchForm({ ativo: form.ativo === false })}
-                                        aria-label="Categoria ativa"
-                                    >
-                                        <i />
-                                    </button>
-                                </span>
-                                <input value={form.nome} onChange={(e) => patchForm({ nome: e.target.value })} placeholder="PAPELARIA" />
-                            </label>
-                            <div className="cat-grid2">
-                                <label className="cat-campo">
-                                    <span>Categoria pai</span>
-                                    <select value={form.paiId || ""} onChange={(e) => patchForm({ paiId: e.target.value || null })}>
-                                        <option value="">Nenhuma (categoria principal)</option>
-                                        {pais.map((c) => (
-                                            <option key={c.id} value={c.id}>{c.nome}</option>
-                                        ))}
-                                    </select>
-                                </label>
-                                <label className="cat-campo">
-                                    <span>Ordem</span>
-                                    <input type="number" min={1} value={form.ordem} onChange={(e) => patchForm({ ordem: Number(e.target.value) || 1 })} />
-                                </label>
-                            </div>
-                            <label className="cat-campo">
-                                <span>Descrição</span>
-                                <textarea
-                                    maxLength={500}
-                                    value={form.descricao}
-                                    onChange={(e) => patchForm({ descricao: e.target.value })}
-                                    placeholder="Materiais de papelaria e escritório em geral."
-                                />
-                                <em>{(form.descricao || "").length}/500</em>
-                            </label>
-                            <div className="cat-campo">
-                                <span>Imagem da categoria</span>
-                                <div className="cat-imgs">
-                                    {Object.keys(ICONES).map((id) => (
-                                        <button
-                                            key={id}
-                                            type="button"
-                                            className={form.icone === id && !form.imagem ? "is-on" : ""}
-                                            style={{ background: form.cor || "#f59e0b" }}
-                                            onClick={() => patchForm({ icone: id, imagem: "" })}
-                                            title={id}
-                                        >
-                                            <IconeCat id={id} />
-                                        </button>
-                                    ))}
-                                    <label className={form.imagem ? "is-on" : ""} style={{ background: "#fce7f3", color: "var(--accent)" }}>
-                                        {form.imagem ? <img src={form.imagem} alt="" /> : <Plus size={16} />}
-                                        <input
-                                            ref={fotoRef}
-                                            type="file"
-                                            accept="image/png,image/jpeg,image/webp"
-                                            onChange={(e) => {
-                                                const file = e.target.files?.[0];
-                                                if (!file) {
-                                                    return;
-                                                }
-                                                const leitor = new FileReader();
-                                                leitor.onload = () => patchForm({ imagem: String(leitor.result || "") });
-                                                leitor.readAsDataURL(file);
-                                            }}
-                                        />
-                                    </label>
-                                </div>
-                            </div>
-                        </>
-                    ) : null}
-
-                    {aba === "subs" ? (
-                        <div className="cat-lista">
-                            {subSel.length ? subSel.map((s) => (
-                                <article key={s.id}>
-                                    <button type="button" className="cat-btn" onClick={() => selecionar(s)}>{s.nome}</button>
-                                    <span>{fmt(counts[s.id] || 0)}</span>
-                                </article>
-                            )) : <p className="cat-vazio">Nenhuma subcategoria.</p>}
-                            {form.id ? (
-                                <button type="button" className="cat-btn" onClick={() => abrirNova(form.id)}>
-                                    <Plus size={14} /> Nova subcategoria
-                                </button>
-                            ) : null}
-                        </div>
-                    ) : null}
-
-                    {aba === "prods" ? (
-                        <div className="cat-lista">
-                            {prodsSel.length ? prodsSel.map((p) => (
-                                <Link key={p.id} to={`/produtos?q=${encodeURIComponent(p.nome)}`}>
-                                    <span>{p.nome}</span>
-                                    <b>{Number(p.preco || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</b>
-                                </Link>
-                            )) : <p className="cat-vazio">Nenhum produto vinculado a esta categoria.</p>}
-                        </div>
-                    ) : null}
-
-                    {aba === "seo" ? (
-                        <>
-                            <label className="cat-campo">
-                                <span>Título SEO</span>
-                                <input value={form.seoTitulo} onChange={(e) => patchForm({ seoTitulo: e.target.value })} placeholder={form.nome} />
-                            </label>
-                            <label className="cat-campo">
-                                <span>Descrição SEO</span>
-                                <textarea value={form.seoDescricao} onChange={(e) => patchForm({ seoDescricao: e.target.value })} />
-                            </label>
-                            <label className="cat-campo">
-                                <span>Grupo no catálogo</span>
-                                <input value={form.grupo} onChange={(e) => patchForm({ grupo: e.target.value })} />
-                            </label>
-                        </>
-                    ) : null}
-
-                    <div className="cat-foot">
-                        <button type="button" className="cat-ghost" onClick={cancelar}>Cancelar</button>
-                        <button type="button" className="cat-save" onClick={salvar}>Salvar categoria</button>
-                    </div>
-                </aside>
+                </div>
             </div>
+
+            {aviso && !painelAtributos && !painelGrupo ? <p className="cat-aviso">{aviso}</p> : null}
+
+            <div className="erp-table-scroll">
+                <table className="cat-tabela">
+                    <thead>
+                        <tr>
+                            <th className="cat-check">
+                                <input
+                                    type="checkbox"
+                                    checked={todosVisiveis}
+                                    onChange={togglePagina}
+                                    aria-label="Selecionar grupos desta página"
+                                />
+                            </th>
+                            <th>Descrição</th>
+                            <th>Árvore</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {visiveis.length === 0 ? (
+                            <tr>
+                                <td colSpan={3} className="cat-vazio">Nenhum grupo de categorias.</td>
+                            </tr>
+                        ) : visiveis.map((grupo) => {
+                            const temFilhos = filhosDe(lista, grupo.id).length > 0;
+                            return (
+                                <tr key={grupo.id} className={marcados.includes(grupo.id) ? "is-sel" : ""}>
+                                    <td className="cat-check">
+                                        <input
+                                            type="checkbox"
+                                            checked={marcados.includes(grupo.id)}
+                                            onChange={() => toggleMarca(grupo.id)}
+                                            aria-label={`Selecionar ${grupo.nome}`}
+                                        />
+                                    </td>
+                                    <td>
+                                        <button type="button" className="cat-desc" onClick={() => ir(`edit/${grupo.id}`)}>
+                                            {grupo.nome}
+                                        </button>
+                                    </td>
+                                    <td>
+                                        {temFilhos ? (
+                                            <button type="button" className="cat-arvore-link" onClick={() => ir(`edit/${grupo.id}`)}>
+                                                Possui subcategorias
+                                            </button>
+                                        ) : null}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+
+            <div className="loc-pagina cat-lista-foot">
+                <div className="cat-lista-foot-esq">
+                    <span className="cat-pagina-badge">{paginaAtual}</span>
+                    {marcados.length ? (
+                        <button type="button" className="cat-btn-pri cat-excluir" onClick={excluirMarcados}>
+                            <Trash2 size={14} /> excluir categorias
+                        </button>
+                    ) : null}
+                </div>
+                <nav className="erp-pager-nav" aria-label="Páginas">
+                    <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Anterior">
+                        <ChevronLeft size={14} />
+                    </button>
+                    <button type="button" className="is-on">{paginaAtual}</button>
+                    <button type="button" disabled={paginaAtual >= paginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima">
+                        <ChevronRight size={14} />
+                    </button>
+                </nav>
+                <div className="cat-lista-foot-dir">
+                    <span>{rotuloArvores}</span>
+                    <label className="erp-pager-size">
+                        <select
+                            value={porPagina}
+                            onChange={(e) => {
+                                setPorPagina(Number(e.target.value));
+                                setPagina(1);
+                            }}
+                            aria-label="Itens por página"
+                        >
+                            {TAMANHOS.map((tamanho) => (
+                                <option key={tamanho} value={tamanho}>{tamanho}</option>
+                            ))}
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            {painelAtributos ? (
+                <>
+                    <button type="button" className="cat-velo" aria-label="Fechar painel" onClick={fecharAtributos} />
+                    <aside className="cat-drawer" aria-label="Informar atributos para categoria">
+                        <header>
+                            <h3>Informar atributos para categoria</h3>
+                            <button type="button" className="cat-fechar" onClick={fecharAtributos}>
+                                fechar <X size={16} />
+                            </button>
+                        </header>
+                        <label className="cat-campo">
+                            <span>Categoria</span>
+                            <div className="cat-lookup">
+                                <input
+                                    value={textoCat}
+                                    aria-label="Categoria"
+                                    placeholder=""
+                                    onChange={(e) => {
+                                        setTextoCat(e.target.value);
+                                        setCatAtributoId("");
+                                        setListaCatAberta(true);
+                                    }}
+                                    onFocus={() => setListaCatAberta(true)}
+                                    onBlur={() => setListaCatAberta(false)}
+                                />
+                                {textoCat ? (
+                                    <button type="button" aria-label="Limpar categoria" onClick={limparCategoria}>
+                                        <X size={14} />
+                                    </button>
+                                ) : null}
+                                <Search size={16} />
+                                {listaCatAberta ? (
+                                    <ul className="cat-lookup-lista">
+                                        {opcoesFiltradas.length ? opcoesFiltradas.map((opcao) => (
+                                            <li key={opcao.id}>
+                                                <button
+                                                    type="button"
+                                                    onMouseDown={(e) => e.preventDefault()}
+                                                    onClick={() => escolherCategoria(opcao.id)}
+                                                >
+                                                    {opcao.rotulo}
+                                                </button>
+                                            </li>
+                                        )) : <li className="cat-lookup-vazio">Nenhuma categoria encontrada.</li>}
+                                    </ul>
+                                ) : null}
+                            </div>
+                        </label>
+                        <label className="cat-check-linha">
+                            <input type="checkbox" checked={estender} onChange={(e) => setEstender(e.target.checked)} />
+                            Estender atributos para categorias filhas
+                        </label>
+                        <div className="cat-attr-head">
+                            <span>Atributo</span>
+                            <span>Valor</span>
+                        </div>
+                        {atributos.map((item, indice) => (
+                            <div className="cat-attr-row" key={`${item.nome}-${indice}`}>
+                                <button type="button" className="cat-attr-nome" onClick={() => editarAtributo(indice)}>
+                                    {item.nome}
+                                    {item.campo ? <small>{CAMPOS_EQUIVALENTES.find((campo) => campo.id === item.campo)?.nome}</small> : null}
+                                </button>
+                                <span className="cat-attr-valor">{item.valor || "—"}</span>
+                                <button
+                                    type="button"
+                                    title="Remover"
+                                    onClick={() => setAtributos((atual) => atual.filter((_, i) => i !== indice))}
+                                >
+                                    <X size={14} />
+                                </button>
+                            </div>
+                        ))}
+                        <div className="cat-attr-row">
+                            <input
+                                value={rascunhoAtributo.nome}
+                                list="cat-atributos"
+                                placeholder="Pesquise pelo nome do atributo"
+                                aria-label="Atributo"
+                                onChange={(e) => setRascunhoAtributo((atual) => ({ ...atual, nome: e.target.value }))}
+                            />
+                            <input
+                                value={rascunhoAtributo.valor}
+                                placeholder="Valor"
+                                aria-label="Valor do atributo"
+                                onChange={(e) => setRascunhoAtributo((atual) => ({ ...atual, valor: e.target.value }))}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        incluirAtributo(true);
+                                    }
+                                }}
+                            />
+                            <div className="cat-attr-acoes">
+                                <button type="button" className="cat-attr-salvar" onClick={() => incluirAtributo(true)}>
+                                    salvar <Check size={14} />
+                                </button>
+                                <button
+                                    type="button"
+                                    title="Limpar atributo"
+                                    aria-label="Limpar atributo"
+                                    onClick={() => setRascunhoAtributo(ATRIBUTO_VAZIO)}
+                                >
+                                    <X size={14} />
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" className="cat-add-link" onClick={() => incluirAtributo(true)}>
+                            <Plus size={14} /> adicionar atributo
+                        </button>
+                        <label className="cat-campo">
+                            <span>Nome</span>
+                            <input
+                                value={rascunhoAtributo.nome}
+                                aria-label="Nome do atributo"
+                                onChange={(e) => setRascunhoAtributo((atual) => ({ ...atual, nome: e.target.value }))}
+                            />
+                        </label>
+                        <label className="cat-campo">
+                            <span>Campo equivalente no produto</span>
+                            <select
+                                value={rascunhoAtributo.campo}
+                                aria-label="Campo equivalente no produto"
+                                onChange={(e) => setRascunhoAtributo((atual) => ({ ...atual, campo: e.target.value }))}
+                            >
+                                {CAMPOS_EQUIVALENTES.map((campo) => (
+                                    <option key={campo.id || "nenhum"} value={campo.id}>{campo.nome}</option>
+                                ))}
+                            </select>
+                        </label>
+                        {aviso ? <p className="cat-aviso">{aviso}</p> : null}
+                        <div className="cat-drawer-foot">
+                            <button type="button" className="cat-btn-pri" onClick={aplicarAtributos}>salvar</button>
+                            <button type="button" className="cat-link" onClick={fecharAtributos}>cancelar</button>
+                        </div>
+                        <datalist id="cat-atributos">
+                            {ATRIBUTOS_COMUNS.map((item) => <option key={item} value={item} />)}
+                        </datalist>
+                    </aside>
+                </>
+            ) : null}
+
+            {painelGrupo ? (
+                <>
+                    <button type="button" className="cat-velo" aria-label="Fechar painel" onClick={() => { setAviso(""); ir(""); }} />
+                    <aside className="cat-drawer" aria-label="Grupo de categorias">
+                        <header>
+                            <h3>Grupo de categorias</h3>
+                            <button type="button" className="cat-fechar" onClick={() => { setAviso(""); ir(""); }}>
+                                fechar <X size={16} />
+                            </button>
+                        </header>
+                        <label className="cat-campo">
+                            <span>Descrição do grupo</span>
+                            <input
+                                value={descGrupo}
+                                autoFocus
+                                onChange={(e) => aoDigitarNome(e, setDescGrupo)}
+                                onBlur={(e) => setDescGrupo(capitalizarNome(e.target.value))}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        salvarGrupo();
+                                    }
+                                }}
+                            />
+                        </label>
+                        {aviso ? <p className="cat-aviso">{aviso}</p> : null}
+                        <div className="cat-drawer-foot">
+                            <button type="button" className="cat-btn-pri" onClick={salvarGrupo}>salvar</button>
+                            <button type="button" className="cat-link" onClick={() => { setAviso(""); ir(""); }}>cancelar</button>
+                        </div>
+                    </aside>
+                </>
+            ) : null}
         </div>
     );
 }

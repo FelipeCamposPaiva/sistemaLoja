@@ -4,29 +4,39 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import AvisoErro, { LimiteErro } from "./components/AvisoErro.jsx";
+import { sincronizarDadosApagados } from "./constants/dadosApagados";
+import { instalarEspelhoBanco, marcarEspelhoMontado, puxarEspelhoBanco } from "./services/espelhoBanco";
 
 import "./styles/global.css";
 
-ReactDOM.createRoot(
+function montar() {
+    marcarEspelhoMontado();
+    ReactDOM.createRoot(
 
-    document.getElementById("root")
+        document.getElementById("root")
 
-).render(
+    ).render(
 
-    <React.StrictMode>
+        <React.StrictMode>
 
-        <BrowserRouter>
+            <BrowserRouter>
 
-            <AvisoErro />
+                <AvisoErro />
 
-            <LimiteErro>
+                <LimiteErro>
 
-                <App />
+                    <App />
 
-            </LimiteErro>
+                </LimiteErro>
 
-        </BrowserRouter>
+            </BrowserRouter>
 
-    </React.StrictMode>
+        </React.StrictMode>
 
-);
+    );
+}
+
+instalarEspelhoBanco();
+sincronizarDadosApagados()
+    .then(() => puxarEspelhoBanco())
+    .finally(montar);

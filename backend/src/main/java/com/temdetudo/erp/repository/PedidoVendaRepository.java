@@ -2,9 +2,12 @@ package com.temdetudo.erp.repository;
 
 import com.temdetudo.erp.entity.PedidoVenda;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,5 +16,22 @@ public interface PedidoVendaRepository extends JpaRepository<PedidoVenda, Intege
 
     Optional<PedidoVenda> findFirstByNumero(String numero);
 
+    List<PedidoVenda> findByNumeroIn(Collection<String> numeros);
+
     List<PedidoVenda> findByDataPedidoGreaterThanEqual(LocalDateTime inicio);
+
+    @Query(value = """
+            SELECT p.id,
+                   p.numero,
+                   p.cliente_id,
+                   p.cliente_nome,
+                   p.data_pedido,
+                   p.valor_total,
+                   p.status,
+                   JSON_UNQUOTE(JSON_EXTRACT(p.detalhes, '$.formaPagamento'))
+            FROM pedidos_venda p
+            WHERE p.cliente_id = :clienteId
+               OR (:nome <> '' AND LOWER(p.cliente_nome) = LOWER(:nome))
+            """, nativeQuery = true)
+    List<Object[]> resumirDoCliente(@Param("clienteId") Integer clienteId, @Param("nome") String nome);
 }

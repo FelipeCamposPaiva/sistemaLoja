@@ -89,7 +89,7 @@ export default function LojaPainel() {
                         <strong>{aprovados.length || daLoja.length}</strong>
                         <span>Pedidos da loja</span>
                     </div>
-                    <Link to="/loja-admin/pedidos">ver pedidos</Link>
+                    <Link to="/vendas#list">ver pedidos</Link>
                 </article>
                 <article className="lja-kpi is-alert">
                     <XCircle size={22} />
@@ -97,7 +97,7 @@ export default function LojaPainel() {
                         <strong>{cancelados.length}</strong>
                         <span>Pedidos cancelados</span>
                     </div>
-                    <Link to="/loja-admin/pedidos">abrir lista</Link>
+                    <Link to="/vendas#list">abrir lista</Link>
                 </article>
                 <article className="lja-kpi">
                     <Store size={22} />
@@ -126,7 +126,7 @@ export default function LojaPainel() {
                         <strong>{daLoja.length}</strong>
                         <span>Pedidos originados na vitrine</span>
                     </div>
-                    <Link to="/loja-admin/pedidos">histórico</Link>
+                    <Link to="/vendas#list">histórico</Link>
                 </article>
                 <article className="lja-kpi">
                     <Users size={22} />

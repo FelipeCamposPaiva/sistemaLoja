@@ -13,6 +13,9 @@ public class Produto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "origem_id")
+    private Long origemId;
+
     private String sku;
 
     @Column(name = "codigo_barras")
@@ -97,6 +100,14 @@ public class Produto {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getOrigemId() {
+        return origemId;
+    }
+
+    public void setOrigemId(Long origemId) {
+        this.origemId = origemId;
     }
 
     public String getSku() {

@@ -1,12 +1,27 @@
+import { UNIDADES } from "../constants/empresas";
 import api from "./api";
 
 export const DEPOSITOS = [
-    { id: 1, codigo: "AL", nome: "Água Limpa", tipo: "LOJA" },
-    { id: 2, codigo: "STG", nome: "Santo Agostinho", tipo: "LOJA" },
-    { id: 3, codigo: "EST", nome: "Estoque", tipo: "DEPOSITO" },
-    { id: 4, codigo: "DEP", nome: "Depósito", tipo: "DEPOSITO" },
-    { id: 5, codigo: "TRANS", nome: "Em transferência", tipo: "DEPOSITO" }
+    { id: 1, codigo: "AL", nome: "Água Limpa", tipo: "LOJA", empresaId: "agua-limpa" },
+    { id: 2, codigo: "STG", nome: "Santo Agostinho", tipo: "LOJA", empresaId: "santo-agostinho" },
+    { id: 3, codigo: "EST", nome: "Estoque", tipo: "DEPOSITO", empresaId: "grafica" },
+    { id: 4, codigo: "DEP", nome: "Depósito", tipo: "DEPOSITO", empresaId: "deposito" },
+    { id: 5, codigo: "TRANS", nome: "Em transferência", tipo: "DEPOSITO", empresaId: "" }
 ];
+
+export function depositosDaEmpresa(empresaId) {
+    const id = String(empresaId || "");
+    return DEPOSITOS.filter((item) => item.empresaId === id);
+}
+
+export function empresaDoDeposito(nome) {
+    const alvo = String(nome || "").trim().toLocaleLowerCase("pt-BR");
+    const deposito = DEPOSITOS.find((item) => item.nome.toLocaleLowerCase("pt-BR") === alvo);
+    if (!deposito?.empresaId) {
+        return null;
+    }
+    return UNIDADES.find((unidade) => unidade.id === deposito.empresaId) || null;
+}
 
 const KEY = "erp-estoque-depositos-v1";
 

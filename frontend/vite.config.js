@@ -103,7 +103,7 @@ export default defineConfig({
     host: true,
     port: 5173,
     strictPort: true,
-    allowedHosts: [".trycloudflare.com"],
+    allowedHosts: true,
     proxy: {
       "/api": {
         target: `http://127.0.0.1:${BACKEND_PORT}`,
@@ -119,7 +119,7 @@ export default defineConfig({
     host: true,
     port: 4173,
     strictPort: true,
-    allowedHosts: [".trycloudflare.com"],
+    allowedHosts: true,
     proxy: {
       "/api": {
         target: `http://127.0.0.1:${BACKEND_PORT}`,

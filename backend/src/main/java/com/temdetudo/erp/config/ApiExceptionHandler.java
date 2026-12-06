@@ -9,6 +9,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -58,6 +59,8 @@ public class ApiExceptionHandler {
         String mensagem;
         if (texto.contains("duplicate") || texto.contains("uk_clientes_cpf_cnpj")) {
             mensagem = "Já existe um contato com este CPF ou CNPJ.";
+        } else if (texto.contains("foreign key") || texto.contains("cannot delete or update a parent")) {
+            mensagem = "Este cadastro está ligado a orçamentos ou outros registros e não pode ser excluído.";
         } else if (texto.contains("unknown column")) {
             mensagem = "O banco ainda não tem uma coluna usada neste cadastro.";
         } else if (texto.contains("data too long") || texto.contains("too long")) {
@@ -68,5 +71,14 @@ public class ApiExceptionHandler {
             mensagem = bruto.length() > 240 ? bruto.substring(0, 240) : bruto;
         }
         return ResponseEntity.badRequest().body(Map.of("mensagem", mensagem));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> status(ResponseStatusException ex) {
+        String mensagem = ex.getReason();
+        if (mensagem == null || mensagem.isBlank()) {
+            mensagem = "Não foi possível concluir a operação.";
+        }
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("mensagem", mensagem));
     }
 }

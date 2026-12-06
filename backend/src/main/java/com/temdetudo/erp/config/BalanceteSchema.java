@@ -34,14 +34,16 @@ public class BalanceteSchema {
                       UNIQUE KEY uk_cat_fin_codigo (codigo)
                     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
                     """);
-            inserir(stmt, "3.01", "Receita operacional bruta", "RECEITA", "Receitas", 10);
-            inserir(stmt, "3.02", "Receita financeira", "RECEITA", "Receitas", 20);
-            inserir(stmt, "3.03", "Outras receitas", "RECEITA", "Receitas", 30);
-            inserir(stmt, "4.01", "Custo das mercadorias e serviços", "DESPESA", "Custos", 40);
-            inserir(stmt, "4.02", "Despesas operacionais", "DESPESA", "Despesas", 50);
-            inserir(stmt, "4.03", "Despesas administrativas", "DESPESA", "Despesas", 60);
-            inserir(stmt, "4.04", "Despesas financeiras", "DESPESA", "Despesas", 70);
-            inserir(stmt, "4.05", "Impostos e taxas", "DESPESA", "Despesas", 80);
+            if (!DadosApagados.marcado(conexao)) {
+                inserir(stmt, "3.01", "Receita operacional bruta", "RECEITA", "Receitas", 10);
+                inserir(stmt, "3.02", "Receita financeira", "RECEITA", "Receitas", 20);
+                inserir(stmt, "3.03", "Outras receitas", "RECEITA", "Receitas", 30);
+                inserir(stmt, "4.01", "Custo das mercadorias e serviços", "DESPESA", "Custos", 40);
+                inserir(stmt, "4.02", "Despesas operacionais", "DESPESA", "Despesas", 50);
+                inserir(stmt, "4.03", "Despesas administrativas", "DESPESA", "Despesas", 60);
+                inserir(stmt, "4.04", "Despesas financeiras", "DESPESA", "Despesas", 70);
+                inserir(stmt, "4.05", "Impostos e taxas", "DESPESA", "Despesas", 80);
+            }
             adicionar(conexao, stmt, "contas_pagar", "categoria",
                     "ALTER TABLE contas_pagar ADD COLUMN categoria VARCHAR(80) NULL");
             adicionar(conexao, stmt, "contas_receber", "categoria",

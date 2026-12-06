@@ -20,12 +20,13 @@ export function urlMidia(url) {
     if (/^(https?:|blob:|data:)/i.test(url)) {
         return url;
     }
-    if (import.meta.env.DEV) {
-        return url.startsWith("/") ? url : `/${url}`;
+    const caminho = url.startsWith("/") ? url : `/${url}`;
+    const base = import.meta.env.VITE_API_URL;
+    if (!base) {
+        return caminho;
     }
-    const base = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
     const origem = String(base).replace(/\/api\/?$/, "");
-    return `${origem}${url.startsWith("/") ? url : `/${url}`}`;
+    return `${origem}${caminho}`;
 }
 
 export function canaisMidiaAtivos() {

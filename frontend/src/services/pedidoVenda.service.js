@@ -1,5 +1,6 @@
 import api, { resource } from "./api";
-import { pedidoDaApi, pedidoParaApi, pedidosSemente } from "../constants/pedidosVenda";
+import { dadosForamApagados } from "../constants/dadosApagados";
+import { notaFiscalPedido, pedidoDaApi, pedidoParaApi, pedidosSemente } from "../constants/pedidosVenda";
 import { listarClientes } from "./clientes.service";
 
 const pedidos = resource("/pedidos-venda");
@@ -74,6 +75,96 @@ function lembrarLista(lista) {
     }
 }
 
+let cacheVendas = null;
+let cargaVendas = null;
+
+export async function buscarPedidosPorNumero(numeros) {
+    const lista = [...new Set((numeros || [])
+        .map((numero) => String(numero || "").replace(/^#/, "").trim())
+        .filter(Boolean))];
+    if (!lista.length) {
+        return [];
+    }
+    try {
+        const { data } = await api.get("/pedidos-venda/por-numero", {
+            params: { numeros: lista.join(",") }
+        });
+        if (Array.isArray(data)) {
+            return data.map(pedidoDaApi);
+        }
+    } catch {
+        /* o servidor ainda responde pela rota antiga */
+    }
+    if (!cacheVendas) {
+        cargaVendas = cargaVendas || listarPedidosVenda().then((dados) => {
+            cacheVendas = dados;
+            return dados;
+        });
+        await cargaVendas;
+    }
+    const pedidos = new Set(lista);
+    return (cacheVendas || []).filter((pedido) => pedidos.has(String(pedido.numero)));
+}
+
+export async function listarPedidosDoContato(clienteId, nome) {
+    const { data } = await api.get("/pedidos-venda/resumo-contato", {
+        params: {
+            clienteId,
+            clienteNome: nome || undefined
+        }
+    });
+    return Array.isArray(data) ? data.map(pedidoDaApi) : [];
+}
+
+function marcoPedido(pedido) {
+    const data = new Date(pedido?.data || 0);
+    return Number.isNaN(data.getTime()) ? 0 : data.getTime();
+}
+
+export async function carregarPainelVendasContato(clienteId, nome) {
+    const resumos = await listarPedidosDoContato(clienteId, nome);
+    const ordenados = [...resumos].sort((a, b) => marcoPedido(b) - marcoPedido(a));
+    const numeros = ordenados.slice(0, 40).map((pedido) => pedido.numero).filter(Boolean);
+    let detalhes = [];
+    if (numeros.length) {
+        try {
+            const { data } = await api.get("/pedidos-venda/por-numero", {
+                params: { numeros: numeros.join(",") }
+            });
+            detalhes = Array.isArray(data) ? data.map(pedidoDaApi) : [];
+        } catch {
+            detalhes = [];
+        }
+    }
+    const porNumero = new Map(detalhes.map((pedido) => [String(pedido.numero), pedido]));
+    const vendas = ordenados.slice(0, 10).map((resumo) => porNumero.get(String(resumo.numero)) || resumo);
+    const notas = detalhes
+        .filter((pedido) => notaFiscalPedido(pedido))
+        .sort((a, b) => marcoPedido(b) - marcoPedido(a))
+        .slice(0, 10);
+    const produtos = [];
+    [...detalhes].sort((a, b) => marcoPedido(b) - marcoPedido(a)).forEach((pedido) => {
+        (pedido.itens || []).forEach((item) => {
+            if (produtos.length >= 80) {
+                return;
+            }
+            const descricao = String(item?.descricao || item?.nome || item?.sku || "").trim();
+            if (!descricao) {
+                return;
+            }
+            produtos.push({
+                descricao,
+                valor: Number(item.valorUnitario ?? item.preco ?? item.valor ?? 0),
+                quantidade: Number(item.quantidade ?? item.qtd ?? 0),
+                data: pedido.data,
+                tipo: "Venda",
+                numero: pedido.numero
+            });
+        });
+    });
+    return { vendas, notas, produtos, produtosLimitados: produtos.length >= 80 };
+}
+
 export async function listarPedidosVenda() {
     try {
         const dados = await pedidos.list();
@@ -92,7 +183,7 @@ export async function listarPedidosVenda() {
         } catch {
             jaSemeou = false;
         }
-        if (jaSemeou) {
+        if (jaSemeou || dadosForamApagados()) {
             return [];
         }
         const semente = [];
@@ -117,6 +208,9 @@ export async function listarPedidosVenda() {
             return gravarLocal(fallback);
         }
     } catch {
+        if (dadosForamApagados()) {
+            return lerLocal() || [];
+        }
         return lerLocal() || gravarLocal(pedidosSemente().map((p, i) => ({ ...p, id: i + 1 })));
     }
 }
@@ -145,6 +239,11 @@ export async function atualizarPedidoVenda(id, pedido) {
         gravarLocal((lerLocal() || []).map((p) => (String(p.id) === String(id) ? salvo : p)));
         return salvo;
     }
+}
+
+export async function excluirPedidoVenda(id) {
+    await api.delete(`/pedidos-venda/${id}`);
+    gravarLocal((lerLocal() || []).filter((pedido) => String(pedido.id) !== String(id)));
 }
 
 export async function lancarEstoquePedido(id) {

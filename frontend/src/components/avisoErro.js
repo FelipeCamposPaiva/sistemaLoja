@@ -28,9 +28,15 @@ export function motivoErro(erro) {
         return String(data.mensagem);
     }
     if (data?.message && data.message !== "No message available") {
+        if (data.message === "Forbidden" || data.status === 401 || data.status === 403) {
+            return "Sua sessão expirou. Entre de novo.";
+        }
         return String(data.message);
     }
     if (typeof data?.error === "string" && data.error !== "No message available") {
+        if (data.error === "Forbidden" || data.status === 401 || data.status === 403) {
+            return "Sua sessão expirou. Entre de novo.";
+        }
         return data.status ? `${data.status} ${data.error}` : String(data.error);
     }
     if (erro.code === "ECONNABORTED") {
@@ -44,8 +50,8 @@ export function motivoErro(erro) {
         if (status === 400 || status === 409 || status === 422) {
             return "Os dados enviados não puderam ser aceitos.";
         }
-        if (status === 403) {
-            return "Sem permissão para esta operação.";
+        if (status === 401 || status === 403) {
+            return "Sua sessão expirou. Entre de novo.";
         }
         if (status === 404) {
             return "Não foi possível encontrar o que foi pedido.";

@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 export const NOTAS_ENTRADA_KEY = "erp-notas-entrada-v1";
 export const XML_TERCEIROS_KEY = "erp-nfe-terceiros-v1";
 export const CONTINGENCIA_KEY = "erp-nfe-contingencia";
@@ -114,6 +116,9 @@ export function notaVazia() {
 }
 
 export function lerNotas() {
+    if (sementeBloqueada(NOTAS_ENTRADA_KEY)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(NOTAS_ENTRADA_KEY);
         if (bruto) {
@@ -133,6 +138,9 @@ export function gravarNotas(lista) {
 }
 
 export function lerXmlTerceiros() {
+    if (sementeBloqueada(XML_TERCEIROS_KEY)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(XML_TERCEIROS_KEY);
         if (bruto) {
@@ -300,8 +308,10 @@ function linhasXmlNota(texto, emitente) {
         const nome = tagXml(prod, "xProd");
         const ncm = tagXml(prod, "NCM");
         const ean = tagXml(prod, "cEAN");
+        const eanTrib = tagXml(prod, "cEANTrib");
         const cProd = (tagXml(prod, "cProd") || "").replace(/^0+/, "") || tagXml(prod, "cProd");
         const qtd = numeroXml(tagXml(prod, "qCom"));
+        const qTrib = numeroXml(tagXml(prod, "qTrib"));
         const vUn = numeroXml(tagXml(prod, "vUnCom"));
         const vProd = numeroXml(tagXml(prod, "vProd"));
         const vItem = numeroXml(tagXml(bloco, "vItem")) || vProd;
@@ -310,9 +320,12 @@ function linhasXmlNota(texto, emitente) {
             nItem: Number(tagXml(bloco, "nItem") || i + 1),
             sku: cProd,
             gtin: ean && !/^SEM\s*GTIN$/i.test(ean) ? ean.replace(/\D/g, "") : "",
+            gtinTributavel: eanTrib && !/^SEM\s*GTIN$/i.test(eanTrib) ? eanTrib.replace(/\D/g, "") : "",
             codigoFornecedor: cProd,
             nome,
             unidade: tagXml(prod, "uCom") || "UN",
+            uTrib: tagXml(prod, "uTrib") || "",
+            qTrib,
             ncm,
             cest: tagXml(prod, "CEST"),
             cfop: tagXml(prod, "CFOP"),
@@ -350,11 +363,230 @@ export function agregarItensNfe(linhas) {
         }
         const total = atual.custo * atual.qtd + item.custo * item.qtd;
         atual.qtd += item.qtd;
+        atual.qTrib = Number(atual.qTrib || 0) + Number(item.qTrib || 0);
         atual.estoque = atual.qtd;
         atual.total = Number(atual.total || 0) + Number(item.total || 0);
         atual.custo = atual.qtd ? Math.round((total / atual.qtd) * 100) / 100 : 0;
     });
     return [...mapa.values()];
+}
+
+const UNIDADES_VOLUME = new Set([
+    "CX", "CXA", "FD", "PCT", "SC", "RL", "CJ", "DZ", "CT", "KIT",
+    "BD", "GL", "TB", "FARDO", "PACOTE", "CAIXA", "PAR"
+]);
+
+function chaveNota(valor) {
+    const texto = String(valor || "").trim();
+    if (!texto || /^SEM\s*GTIN$/i.test(texto)) {
+        return "";
+    }
+    const digitos = texto.replace(/\D/g, "");
+    const soNumero = digitos && !/[a-z]/i.test(texto);
+    if (soNumero && digitos.length >= 8) {
+        return digitos;
+    }
+    if (soNumero) {
+        return digitos.replace(/^0+/, "") || "0";
+    }
+    return texto.toLocaleLowerCase("pt-BR");
+}
+
+function numeroSolto(valor) {
+    const bruto = String(valor ?? "").trim();
+    if (!bruto) {
+        return 0;
+    }
+    if (bruto.includes(",") && bruto.includes(".")) {
+        return Number(bruto.replace(/\./g, "").replace(",", ".")) || 0;
+    }
+    if (bruto.includes(",")) {
+        return Number(bruto.replace(",", ".")) || 0;
+    }
+    return Number(bruto) || 0;
+}
+
+function textoFator(fator) {
+    const n = Math.round(Number(fator) * 10000) / 10000;
+    if (Number.isInteger(n)) {
+        return String(n);
+    }
+    return String(n).replace(".", ",");
+}
+
+function nomeChave(valor) {
+    return String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function listaFornecedores(produto) {
+    const ficha = produto?.ficha || {};
+    if (Array.isArray(ficha.fornecedores) && ficha.fornecedores.length) {
+        return ficha.fornecedores
+            .map((item) => ({ nome: String(item?.nome || "").trim(), codigo: String(item?.codigo || "").trim() }))
+            .filter((item) => item.nome);
+    }
+    const nome = String(ficha.fornecedor || "").trim();
+    const codigo = String(ficha.codigoFornecedor || produto?.codigoFornecedor || "").trim();
+    return nome ? [{ nome, codigo }] : [];
+}
+
+function fornecedoresDaNota(produto, item) {
+    const nome = String(item?.fornecedor || "").trim();
+    if (!nome) {
+        return null;
+    }
+    const codigo = String(item.codigoFornecedor || "").trim();
+    const lista = listaFornecedores(produto);
+    const chave = nomeChave(nome);
+    const indice = lista.findIndex((entrada) => nomeChave(entrada.nome) === chave);
+    if (indice >= 0) {
+        if (codigo && !lista[indice].codigo) {
+            return lista.map((entrada, i) => (i === indice ? { ...entrada, codigo } : entrada));
+        }
+        return null;
+    }
+    return [...lista, { nome, codigo }];
+}
+
+function fichaDaNota(produto, item, extra) {
+    const ficha = { ...(extra || {}) };
+    const fornecedores = fornecedoresDaNota(produto, item);
+    if (fornecedores) {
+        ficha.fornecedores = fornecedores;
+        if (!listaFornecedores(produto).length) {
+            ficha.fornecedor = fornecedores[0].nome;
+            ficha.codigoFornecedor = fornecedores[0].codigo || "";
+        }
+    }
+    return Object.keys(ficha).length ? ficha : undefined;
+}
+
+function casaChaves(campos, chaves) {
+    return campos.some((valor) => chaves.includes(chaveNota(valor)));
+}
+
+function fatorDaFicha(produto) {
+    const caixa = numeroSolto(produto?.ficha?.unidadesCaixa);
+    if (caixa > 1) {
+        return caixa;
+    }
+    const conversao = numeroSolto(produto?.ficha?.fatorConversao);
+    return conversao > 1 ? conversao : 0;
+}
+
+export function acharProdutoNota(item, produtos) {
+    const lista = produtos || [];
+    const gtins = [item.gtin, item.gtinTributavel].map(chaveNota).filter(Boolean);
+    if (gtins.length) {
+        const porGtin = lista.find((produto) => casaChaves([
+            produto.gtin,
+            produto.codigoBarras,
+            produto.ficha?.gtinTributavel
+        ], gtins));
+        if (porGtin) {
+            return porGtin;
+        }
+    }
+    const codigo = chaveNota(item.codigoFornecedor);
+    const fornecedor = nomeChave(item.fornecedor);
+    if (fornecedor && codigo) {
+        const peloPar = lista.find((produto) => listaFornecedores(produto).some((entrada) => (
+            nomeChave(entrada.nome) === fornecedor && chaveNota(entrada.codigo) === codigo
+        )));
+        if (peloPar) {
+            return peloPar;
+        }
+    }
+    const chaves = [item.sku, item.codigoBarras, item.codigoFornecedor].map(chaveNota).filter(Boolean);
+    if (!chaves.length) {
+        return null;
+    }
+    const porSku = lista.find((produto) => casaChaves([produto.sku, produto.codigoBarras], chaves));
+    if (porSku) {
+        return porSku;
+    }
+    return lista.find((produto) => casaChaves([
+        produto.codigoFornecedor,
+        produto.ficha?.codigoFornecedor,
+        ...(produto.ficha?.fornecedores || []).map((entrada) => entrada.codigo)
+    ], chaves)) || null;
+}
+
+export function produtoDaNota(item) {
+    return {
+        origemNota: true,
+        sku: item.sku || item.gtin || "",
+        gtin: item.gtin || "",
+        gtinTributavel: item.gtinTributavel || "",
+        codigoBarras: item.gtin || "",
+        codigoFornecedor: item.codigoFornecedor || item.sku || "",
+        nome: item.nome,
+        unidade: item.unidade || "UN",
+        uTrib: item.uTrib || "",
+        qTrib: Number(item.qTrib || 0),
+        qtd: Number(item.qtd || 0),
+        ncm: item.ncm || "",
+        cest: item.cest || "",
+        categoria: item.categoria || item.grupo || "",
+        custo: Number(item.custo || item.preco || 0),
+        estoque: Number(item.estoque ?? item.qtd ?? 0),
+        preco: Number(item.preco || item.custo || 0),
+        fornecedor: item.fornecedor || "",
+        ativo: true
+    };
+}
+
+export function tratarCompraNota(item, produto) {
+    const qtdNota = Number(item.qtd ?? item.estoque ?? 0) || 0;
+    const unidadeNota = String(item.unidade || "UN").trim().toUpperCase();
+    const unidadeProduto = String(produto?.unidade || "").trim().toUpperCase();
+    const unidadeDestino = unidadeProduto || String(item.uTrib || "UN").trim().toUpperCase() || "UN";
+    let fator = fatorDaFicha(produto);
+    const qTrib = Number(item.qTrib || 0);
+    const fatorXml = qtdNota > 0 && qTrib > qtdNota ? qTrib / qtdNota : 0;
+    const aprendeu = !(fator > 1) && fatorXml > 1;
+    if (aprendeu) {
+        fator = fatorXml;
+    }
+    const volume = UNIDADES_VOLUME.has(unidadeNota) || unidadeNota !== unidadeDestino;
+    const convertido = fator > 1 && qtdNota > 0 && volume && unidadeNota !== unidadeDestino;
+    const base = produto
+        ? {
+            ...item,
+            sku: produto.sku || item.sku,
+            gtin: produto.gtin || item.gtin || "",
+            codigoBarras: produto.gtin || produto.codigoBarras || item.codigoBarras || item.gtin || ""
+        }
+        : { ...item };
+    if (!convertido) {
+        const ficha = fichaDaNota(produto, item);
+        return ficha ? { ...base, ficha } : base;
+    }
+    const qtd = Math.round(qtdNota * fator * 10000) / 10000;
+    const custoCaixa = Number(item.custo || item.preco || 0);
+    const custo = Math.round((custoCaixa / fator) * 10000) / 10000;
+    const precoNota = Number(item.preco || 0);
+    return {
+        ...base,
+        nome: produto?.nome || item.nome,
+        unidade: unidadeDestino,
+        ncm: produto?.ncm || item.ncm,
+        cest: produto?.cest || item.cest,
+        categoria: produto?.categoria || item.categoria,
+        custo,
+        custoCompra: custo,
+        estoque: qtd,
+        qtd,
+        preco: produto ? Number(produto.preco || 0) : Math.round((precoNota / fator) * 100) / 100,
+        ficha: fichaDaNota(produto, item, aprendeu ? { unidadesCaixa: textoFator(fator) } : null),
+        convertido: true,
+        fator
+    };
 }
 
 export function parseXmlNota(texto, nomeArquivo) {

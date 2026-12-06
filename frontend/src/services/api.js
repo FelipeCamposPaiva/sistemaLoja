@@ -2,9 +2,7 @@ import axios from "axios";
 
 import { avisarErroSeAcao, avisarSucessoSeAcao } from "../components/avisoErro";
 
-export const API_URL =
-    import.meta.env.VITE_API_URL ||
-    (import.meta.env.DEV ? "/api" : "http://localhost:8080/api");
+export const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 const api = axios.create({
     baseURL: API_URL,
@@ -50,7 +48,18 @@ function encerrarSessao() {
     }
 }
 
+function rotaDeEntrada(url) {
+    return /\/auth\/(login|verificar-2fa|recuperar|redefinir)(\?|$)/.test(String(url || ""));
+}
+
 api.interceptors.request.use((config) => {
+    if (rotaDeEntrada(config.url)) {
+        config.headers?.delete?.("Authorization");
+        if (config.headers) {
+            delete config.headers.Authorization;
+        }
+        return config;
+    }
     const token = tokenAtual();
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;

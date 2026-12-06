@@ -1,3 +1,9 @@
+body:has(.erp-shell),
+#root:has(.erp-shell) {
+    height: 100vh;
+    overflow: hidden;
+}
+
 .erp-shell {
     --bg: #fff3f7;
     --panel: #ffffff;
@@ -25,7 +31,10 @@
     min-height: 0;
     flex-shrink: 0;
     align-self: stretch;
-    height: 100%;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 40;
 }
 
 .rail {
@@ -405,8 +414,8 @@
     font-weight: 800;
     letter-spacing: 0.06em;
     line-height: 1.35;
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #dcfce7;
+    color: #15803d;
     border-radius: 999px;
     padding: 2px 7px;
     flex-shrink: 0;
@@ -436,6 +445,25 @@
 
 .flyout-link.is-active,
 .flyout-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.flyout-expand {
+    width: 22px;
+    min-width: 22px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.flyout-expand:hover {
     background: var(--accent-soft);
     color: var(--accent);
 }
@@ -1172,9 +1200,14 @@
     color: #ff2f92;
 }
 
-.erp-shell.is-loja .flyout {
+.erp-shell.is-loja .flyout,
+.erp-shell.is-loja .flyout-expand {
     background: #fff;
     border-right-color: #f8d5e4;
+}
+
+.erp-shell.is-loja .flyout-expand {
+    color: #ff2f92;
 }
 
 .erp-shell.is-loja .flyout-head strong {

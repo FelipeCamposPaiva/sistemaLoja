@@ -125,7 +125,17 @@ public class NaturezaOperacaoService {
             return "fisica";
         }
         if (temTexto(cliente.getTipoPessoa())) {
-            return cliente.getTipoPessoa().trim().toLowerCase(Locale.ROOT);
+            String chave = cliente.getTipoPessoa().trim().toLowerCase(Locale.ROOT)
+                    .replace('í', 'i').replace('á', 'a').replace('é', 'e')
+                    .replace('ó', 'o').replace('ú', 'u').replace('ã', 'a')
+                    .replace('õ', 'o').replace('ç', 'c');
+            if (chave.contains("jurid") || chave.equals("pj") || chave.equals("j")) {
+                return "juridica";
+            }
+            if (chave.contains("fisic") || chave.equals("pf") || chave.equals("f")) {
+                return "fisica";
+            }
+            return chave;
         }
         String doc = soDigitos(cliente.getCpfCnpj());
         return doc.length() > 11 ? "juridica" : "fisica";

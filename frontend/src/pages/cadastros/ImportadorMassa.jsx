@@ -3,6 +3,7 @@ import {
     AlertCircle,
     ArrowUp,
     Check,
+    ChevronDown,
     Download,
     File,
     FileSpreadsheet,
@@ -14,7 +15,7 @@ import {
     X
 } from "lucide-react";
 
-import { agregarItensNfe, parseXmlNota } from "../../constants/notasEntrada";
+import { agregarItensNfe, parseXmlNota, produtoDaNota } from "../../constants/notasEntrada";
 import { importarProdutosLote } from "../../services/produto.service";
 import { lerPlanilhaProdutos, mesclarLeituras } from "../../services/produtoImport.service";
 
@@ -39,19 +40,7 @@ function chaveArquivo(arquivo) {
 }
 
 function itensDoXml(parsed) {
-    return agregarItensNfe(parsed.itens || []).map((item) => ({
-        sku: item.sku || item.gtin || "",
-        codigoBarras: item.gtin || "",
-        nome: item.nome,
-        unidade: item.unidade || "UN",
-        ncm: item.ncm || "",
-        cest: item.cest || "",
-        categoria: item.categoria || item.grupo || "",
-        custo: Number(item.custo || item.preco || 0),
-        estoque: Number(item.estoque ?? item.qtd ?? 0),
-        preco: Number(item.preco || item.custo || 0),
-        ativo: true
-    })).filter((p) => p.nome);
+    return agregarItensNfe(parsed.itens || []).map(produtoDaNota).filter((p) => p.nome);
 }
 
 function ordenarEntradas(lista) {
@@ -74,6 +63,34 @@ function textoNumero(valor) {
         return "—";
     }
     return Number(valor).toLocaleString("pt-BR");
+}
+
+function somenteDigitos(valor) {
+    return String(valor || "").replace(/\D/g, "");
+}
+
+function acharOrigem(falha, itens) {
+    const doc = somenteDigitos(falha?.documento);
+    const nome = String(falha?.nome || "").trim().toLowerCase();
+    const tiny = Number(falha?.tinyId);
+    return (itens || []).find((item) => {
+        if (doc && somenteDigitos(item?.cpfCnpj) === doc) {
+            return true;
+        }
+        if (Number.isInteger(tiny) && tiny > 0 && Number(item?.tinyId) === tiny) {
+            return true;
+        }
+        return Boolean(nome) && String(item?.nome || "").trim().toLowerCase() === nome;
+    });
+}
+
+function tituloErros(quantidade, rotulo) {
+    const n = Number(quantidade || 0).toLocaleString("pt-BR");
+    if (rotulo === "contatos") {
+        return quantidade === 1 ? "1 contato com erro" : `${n} contatos com erro`;
+    }
+    const singular = String(rotulo || "item").replace(/s$/i, "");
+    return quantidade === 1 ? `1 ${singular} com erro` : `${n} ${rotulo} com erro`;
 }
 
 export default function ImportadorMassa({
@@ -100,6 +117,8 @@ export default function ImportadorMassa({
 }) {
     const inputRef = useRef(null);
     const entradasRef = useRef([]);
+    const errosRef = useRef(null);
+    const itensRef = useRef([]);
     const classificarRef = useRef(classificar);
     classificarRef.current = classificar;
     const [entradas, setEntradas] = useState([]);
@@ -109,6 +128,7 @@ export default function ImportadorMassa({
     const [resultado, setResultado] = useState(null);
     const [previsao, setPrevisao] = useState(null);
     const [detalhes, setDetalhes] = useState(false);
+    const [chaveAberta, setChaveAberta] = useState("");
 
     const formatos = formatosTexto || (permitirXml ? ".xls, .xlsx, .csv, .xml" : ".xls, .xlsx, .csv");
     const dicasVisiveis = dicas || [
@@ -142,20 +162,46 @@ export default function ImportadorMassa({
         return mesclar(leituras);
     }, [entradas, mesclar]);
 
+    const itensPreview = mesclado.itens || [];
+    itensRef.current = itensPreview;
+
     const errosLista = useMemo(() => entradas.flatMap((entrada) => (
         (entrada.erros || []).map((erro) => ({
             arquivo: entrada.arquivo.name,
             linha: erro.linha,
-            motivo: erro.motivo
+            motivo: erro.motivo,
+            nome: erro.nome || "",
+            documento: erro.documento || "",
+            pista: erro.pista || ""
         }))
     )), [entradas]);
+
+    const errosPainel = useMemo(() => {
+        const gravacao = (Array.isArray(resultado?.falhas) ? resultado.falhas : []).map((falha) => {
+            const origem = acharOrigem(falha, mesclado.itens || []);
+            return {
+                arquivo: origem?.arquivo || "",
+                linha: origem?.linha ?? "—",
+                motivo: falha.motivo || "Não foi possível gravar.",
+                nome: falha.nome || origem?.nome || "",
+                documento: falha.documento || origem?.cpfCnpj || "",
+                pista: ""
+            };
+        });
+        return [...errosLista, ...gravacao];
+    }, [errosLista, resultado, mesclado]);
+
+    const chaveErros = `${errosPainel.map((erro) => `${erro.linha}:${erro.nome}:${erro.motivo}`).join("|")}|${resultado?.erros || 0}`;
+    if (chaveErros !== chaveAberta) {
+        setChaveAberta(chaveErros);
+        if (errosPainel.length || Number(resultado?.erros || 0) > 0) {
+            setDetalhes(true);
+        }
+    }
 
     const assinatura = entradas.map((entrada) => (
         `${entrada.chave}:${entrada.status}:${entrada.itens?.length || 0}`
     )).join("|");
-    const itensPreview = mesclado.itens || [];
-    const itensRef = useRef(itensPreview);
-    itensRef.current = itensPreview;
     entradasRef.current = entradas;
 
     useEffect(() => {
@@ -193,6 +239,18 @@ export default function ImportadorMassa({
 
     const lendo = entradas.some((entrada) => entrada.status === "lendo");
     const errosContagem = errosLista.length + Number(resultado?.erros || 0);
+    const errosSemDetalhe = Math.max(0, errosContagem - errosPainel.length);
+    const avisoPainel = errosPainel.length === 1 && errosSemDetalhe === 0
+        ? `${errosPainel[0].nome ? `${errosPainel[0].nome}. ` : ""}${errosPainel[0].motivo}`
+        : aviso;
+
+    function abrirErros() {
+        if (!errosContagem) {
+            return;
+        }
+        setDetalhes(true);
+        requestAnimationFrame(() => errosRef.current?.scrollIntoView({ block: "nearest" }));
+    }
     const processados = resultado
         ? Number(resultado.novos || 0) + Number(resultado.atualizados || 0)
         : itensPreview.length;
@@ -339,14 +397,16 @@ export default function ImportadorMassa({
                     novos: lote.novos,
                     atualizados: lote.atualizados,
                     erros: lote.erros,
-                    total: lote.total
+                    total: lote.total,
+                    falhas: lote.falhas || []
                 });
             });
             const falhas = gravacao.erros ? `, ${gravacao.erros} com erro` : "";
             const origem = mesclado.origem === "pedidos"
                 ? `${itensPreview.length} produtos únicos dos pedidos`
                 : `${gravacao.total} ${rotuloItem}`;
-            const mensagem = `${entradas.length} arquivo(s): ${origem} gravados (${gravacao.novos} novos, ${gravacao.atualizados} atualizados${falhas}).`;
+            const caixas = gravacao.convertidos ? `, ${gravacao.convertidos} convertidos pelas unidades por caixa` : "";
+            const mensagem = `${entradas.length} arquivo(s): ${origem} gravados (${gravacao.novos} novos, ${gravacao.atualizados} atualizados${caixas}${falhas}).`;
             setResultado(gravacao);
             setProgresso({
                 etapa: "ok",
@@ -538,7 +598,19 @@ export default function ImportadorMassa({
                                         <span>{rotuloItem === "contatos" ? "Contatos atualizados" : "Atualizados"}</span>
                                     </div>
                                 </article>
-                                <article className="is-vermelho">
+                                <article
+                                    className={`is-vermelho${errosContagem ? " is-clicavel" : ""}`}
+                                    onClick={abrirErros}
+                                    onKeyDown={(evento) => {
+                                        if (errosContagem && (evento.key === "Enter" || evento.key === " ")) {
+                                            evento.preventDefault();
+                                            abrirErros();
+                                        }
+                                    }}
+                                    role={errosContagem ? "button" : undefined}
+                                    tabIndex={errosContagem ? 0 : undefined}
+                                    aria-label={errosContagem ? tituloErros(errosContagem, rotuloItem) : undefined}
+                                >
                                     <AlertCircle size={18} />
                                     <div>
                                         <strong>{textoNumero(errosContagem)}</strong>
@@ -548,24 +620,58 @@ export default function ImportadorMassa({
                             </div>
 
                             {errosContagem > 0 ? (
-                                <div className="prd-massa-alerta">
-                                    <AlertCircle size={16} />
-                                    <p>{aviso}</p>
-                                    <button type="button" onClick={() => setDetalhes((atual) => !atual)}>
-                                        Ver detalhes dos erros
-                                        <span aria-hidden="true">{detalhes ? " ▾" : " ›"}</span>
-                                    </button>
-                                </div>
-                            ) : null}
-                            {detalhes && errosLista.length ? (
-                                <ul className="prd-massa-erros">
-                                    {errosLista.map((erro, indice) => (
-                                        <li key={`${erro.arquivo}-${erro.linha}-${indice}`}>
-                                            <strong>{erro.arquivo}</strong>
-                                            <span>{erro.linha === "—" ? erro.motivo : `Linha ${erro.linha}: ${erro.motivo}`}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <section
+                                    className={`prd-massa-alerta${detalhes ? " is-aberto" : ""}`}
+                                    ref={errosRef}
+                                    role="alert"
+                                >
+                                    <div className="prd-massa-alerta-topo">
+                                        <AlertCircle size={18} />
+                                        <div>
+                                            <strong>{tituloErros(errosContagem, rotuloItem)}</strong>
+                                            <p>{avisoPainel}</p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            aria-expanded={detalhes}
+                                            onClick={() => setDetalhes((atual) => !atual)}
+                                        >
+                                            {detalhes ? "Ocultar detalhes" : "Ver detalhes"}
+                                            <ChevronDown size={16} className={detalhes ? "is-aberto" : ""} />
+                                        </button>
+                                    </div>
+                                    {detalhes ? (
+                                        <ul className="prd-massa-erros">
+                                            {errosPainel.map((erro, indice) => {
+                                                const meta = [erro.arquivo, erro.documento, erro.pista].filter(Boolean).join(" · ");
+                                                const onde = erro.linha === "—" || erro.linha == null ? "Gravação" : `Linha ${erro.linha}`;
+                                                return (
+                                                    <li key={`${erro.arquivo}-${erro.linha}-${erro.nome}-${indice}`}>
+                                                        <span>{onde}</span>
+                                                        <div>
+                                                            <strong>{erro.nome || erro.motivo}</strong>
+                                                            {erro.nome ? <p>{erro.motivo}</p> : null}
+                                                            {meta ? <small>{meta}</small> : null}
+                                                        </div>
+                                                    </li>
+                                                );
+                                            })}
+                                            {errosSemDetalhe > 0 ? (
+                                                <li>
+                                                    <span>Gravação</span>
+                                                    <div>
+                                                        <strong>
+                                                            {errosSemDetalhe === 1
+                                                                ? "Mais 1 registro falhou sem detalhe"
+                                                                : `Mais ${errosSemDetalhe.toLocaleString("pt-BR")} registros falharam sem detalhe`}
+                                                        </strong>
+                                                        <p>O servidor não informou o contato nem o motivo.</p>
+                                                    </div>
+                                                </li>
+                                            ) : null}
+                                        </ul>
+                                    ) : null}
+                                </section>
                             ) : null}
                         </>
                     ) : null}

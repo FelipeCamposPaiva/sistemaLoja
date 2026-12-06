@@ -54,7 +54,10 @@ export default function AvisoErro() {
         let espera = 0;
         function ler() {
             document.querySelectorAll("[class*='erro'], [class*='error'], [class*='aviso'], [class*='-ok']").forEach((el) => {
-                if (el.closest(".erp-erro-pilha, .flyout-avisos, .flyout-list, .err-page, .lj-erro, .login-error, .recover-error")) {
+                if (el.closest(".erp-erro-pilha, .flyout-avisos, .flyout-list, .err-page, .lj-erro, .login-error, .recover-error, table, .prd-est, .ctt-sit, .ctt-lote, .prd-foot")) {
+                    return;
+                }
+                if (el.tagName === "A" || el.tagName === "BUTTON" || el.tagName === "INPUT") {
                     return;
                 }
                 if (el.querySelector("[class*='erro'], [class*='error'], [class*='aviso'], [class*='-ok']")) {
@@ -65,7 +68,7 @@ export default function AvisoErro() {
                     return;
                 }
                 const texto = String(el.innerText || "").replace(/\s+/g, " ").trim();
-                if (texto.length < 4 || texto.length > 280) {
+                if (texto.length < 4 || texto.length > 280 || !/[a-zà-ú]{3,}/i.test(texto)) {
                     return;
                 }
                 const tipo = tipoDoAviso(texto, String(el.className || ""));

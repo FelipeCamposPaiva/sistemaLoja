@@ -1,3 +1,4 @@
+import { acharProdutoNota, tratarCompraNota } from "../constants/notasEntrada";
 import api, { resource } from "./api";
 import { gravarMetaKit, lerMetaKit } from "./kitComposicao";
 import { parseMidia } from "./produtoMidia.service";
@@ -8,6 +9,7 @@ export function produtoDaApi(raw) {
     const meta = lerMetaKit(raw?.observacoes);
     return {
         id: raw?.id,
+        origemId: raw?.origemId ? String(raw.origemId) : "",
         sku: raw?.sku || "",
         gtin: raw?.codigoBarras || raw?.gtin || "",
         codigoBarras: raw?.codigoBarras || raw?.gtin || "",
@@ -21,16 +23,21 @@ export function produtoDaApi(raw) {
         descontoPercentual: Number(raw?.descontoPercentual || 0),
         custo: Number(raw?.custo || 0),
         custoCompra: Number(raw?.custoCompra || 0),
+        custoMedio: Number(raw?.custoMedio || 0),
         estoque: Number(raw?.estoque || 0),
         estoqueMinimo: Number(raw?.estoqueMinimo || 0),
         estoqueMaximo: Number(raw?.estoqueMaximo || 0),
+        peso: Number(raw?.peso || 0),
         ativo: raw?.ativo !== false,
         fornecedor: raw?.fornecedorId ? String(raw.fornecedorId) : (raw?.fornecedor || ""),
-        codigoFornecedor: raw?.codigoFornecedor || "",
+        codigoFornecedor: raw?.codigoFornecedor || meta.ficha?.codigoFornecedor || "",
         marca: raw?.marca || "",
         marcaId: raw?.marcaId || "",
         ncm: raw?.ncm || "",
+        cest: raw?.cest || "",
         localizacao: raw?.localizacao || "",
+        localId: raw?.localId ?? null,
+        ficha: meta.ficha || {},
         imagem: raw?.imagem || parseMidia(raw).fotos[0]?.url || "",
         fotos: parseMidia(raw).fotos,
         videos: parseMidia(raw).videos,
@@ -38,7 +45,9 @@ export function produtoDaApi(raw) {
         produtoProducao: Boolean(raw?.produtoProducao),
         consomeEstoque: raw?.consomeEstoque !== false,
         observacoes: meta.texto,
+        criadoEm: raw?.criadoEm || "",
         tipoCadastro: meta.tipo || raw?.tipoCadastro || "",
+        tags: meta.tags || [],
         componentes: meta.componentes,
         atalho: false
     };
@@ -52,8 +61,42 @@ function texto(valor, max) {
     return max && s.length > max ? s.slice(0, max) : s;
 }
 
+function midiaDe(produto) {
+    const fotos = [];
+    const incluir = (url) => {
+        const endereco = String(url || "").trim();
+        if (endereco && !fotos.some((foto) => foto.url === endereco)) {
+            fotos.push({ url: endereco });
+        }
+    };
+    incluir(produto.imagem);
+    (produto.fotos || []).forEach((foto) => incluir(typeof foto === "string" ? foto : foto?.url));
+    if (!fotos.length) {
+        return undefined;
+    }
+    return JSON.stringify({ fotos, videos: Array.isArray(produto.videos) ? produto.videos : [] });
+}
+
+function idOrigemDe(valor) {
+    const digitos = String(valor || "").replace(/\D/g, "");
+    if (!digitos) {
+        return null;
+    }
+    const numero = Number(digitos);
+    return Number.isSafeInteger(numero) ? numero : null;
+}
+
+export function idRotaProduto(produto) {
+    const origem = String(produto?.origemId || produto?.idPlanilha || "").trim();
+    if (origem) {
+        return origem;
+    }
+    return produto?.id ? String(produto.id) : "";
+}
+
 function paraApi(produto) {
     return {
+        origemId: idOrigemDe(produto.origemId || produto.idPlanilha),
         sku: texto(produto.sku, 50),
         codigoBarras: texto(produto.codigoBarras || produto.gtin, 50),
         nome: texto(produto.nome, 255) || "",
@@ -61,6 +104,7 @@ function paraApi(produto) {
         unidade: texto(produto.unidade, 10) || "UN",
         custo: Number(produto.custo || 0),
         custoCompra: Number(produto.custoCompra || produto.custo || 0),
+        custoMedio: Number(produto.custoMedio || 0),
         preco: Number(produto.preco || 0),
         precoAtacado: Number(produto.precoAtacado || 0),
         precoPromocional: Number(produto.precoPromocional || 0) || null,
@@ -72,12 +116,22 @@ function paraApi(produto) {
         localizacao: texto(produto.localizacao, 255),
         ncm: texto(produto.ncm, 20),
         cest: texto(produto.cest, 20),
+        marcaId: produto.marcaId ? Number(produto.marcaId) : null,
+        fornecedorId: produto.fornecedorId ? Number(produto.fornecedorId) : null,
         produtoProducao: Boolean(produto.produtoProducao) || produto.tipoCadastro === "fabricado" || produto.tipo === "fabricado",
         consomeEstoque: produto.consomeEstoque !== false,
         ativo: produto.ativo !== false,
+        imagem: texto(produto.imagem, 500),
+        midia: midiaDe(produto),
         observacoes: gravarMetaKit(produto.observacoes, {
             tipo: produto.tipoCadastro || (produto.tipo && produto.tipo !== "todos" && produto.tipo !== "contem" ? produto.tipo : ""),
-            componentes: produto.componentes
+            componentes: produto.componentes,
+            tags: produto.tags,
+            ficha: {
+                ...(produto.ficha || {}),
+                marca: produto.ficha?.marca || produto.marca || "",
+                fornecedor: produto.ficha?.fornecedor || ""
+            }
         })
     };
 }
@@ -110,8 +164,8 @@ export async function salvarProduto(produto) {
     return produtoDaApi(await produtos.create(paraApi(produto)));
 }
 
-export async function atualizarProduto(id, produto) {
-    return produtoDaApi(await produtos.update(id, { ...paraApi(produto), id }));
+export async function atualizarProduto(id, produto, config) {
+    return produtoDaApi(await produtos.update(id, { ...paraApi(produto), id }, config));
 }
 
 export async function excluirProduto(id) {
@@ -181,10 +235,50 @@ async function enviarLote(payload) {
     }
 }
 
+function comCadastroExistente(item, existe) {
+    if (!existe) {
+        return item;
+    }
+    return {
+        ...item,
+        componentes: item.componentes?.length ? item.componentes : existe.componentes,
+        tags: item.tags?.length ? item.tags : existe.tags,
+        tipoCadastro: item.tipoCadastro || existe.tipoCadastro,
+        ficha: { ...(existe.ficha || {}), ...(item.ficha || {}) },
+        marcaId: item.marcaId || existe.marcaId,
+        fornecedorId: item.fornecedorId || existe.fornecedorId,
+        imagem: item.imagem || existe.imagem,
+        fotos: item.fotos?.length ? item.fotos : existe.fotos,
+        videos: item.videos?.length ? item.videos : existe.videos
+    };
+}
+
 export async function importarProdutosLote(lista, onProgress) {
-    const payload = (Array.isArray(lista) ? lista : []).map(paraApi).filter((p) => p.nome);
+    const atuais = await listarProdutos().catch(() => []);
+    const porSku = new Map();
+    const porOrigem = new Map();
+    atuais.forEach((produto) => {
+        const sku = String(produto.sku || "").trim().toLowerCase();
+        if (sku && !porSku.has(sku)) {
+            porSku.set(sku, produto);
+        }
+        const origem = String(produto.origemId || "").replace(/\D/g, "");
+        if (origem && !porOrigem.has(origem)) {
+            porOrigem.set(origem, produto);
+        }
+    });
+    const preparados = (Array.isArray(lista) ? lista : []).map((item) => (
+        item?.origemNota ? tratarCompraNota(item, acharProdutoNota(item, atuais)) : item
+    ));
+    const convertidos = preparados.filter((item) => item.convertido).length;
+    const payload = preparados.map((item) => {
+        const sku = String(item.sku || "").trim().toLowerCase();
+        const origem = String(item.origemId || "").replace(/\D/g, "");
+        const existe = (origem && porOrigem.get(origem)) || (sku ? porSku.get(sku) : null);
+        return paraApi(comCadastroExistente(item, existe));
+    }).filter((p) => p.nome);
     if (!payload.length) {
-        return { novos: 0, atualizados: 0, total: 0, erros: 0 };
+        return { novos: 0, atualizados: 0, total: 0, erros: 0, convertidos: 0 };
     }
     const totais = { novos: 0, atualizados: 0, total: 0, erros: 0 };
     const partes = [];
@@ -203,7 +297,7 @@ export async function importarProdutosLote(lista, onProgress) {
             ...totais
         });
     }
-    return totais;
+    return { ...totais, convertidos };
 }
 
 export { produtos };

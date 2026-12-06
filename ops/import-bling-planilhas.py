@@ -44,6 +44,21 @@ def texto(valor) -> str:
     return str(valor).strip()
 
 
+_PALAVRA = re.compile(r"[^\W\d_](?:[^\W\d_]|['’\-])*", re.UNICODE)
+
+
+def capitalizar_nome(valor) -> str:
+    bruto = texto(valor)
+    if not bruto:
+        return ""
+
+    def troca(parte):
+        palavra = parte.group(0).lower()
+        return palavra[:1].upper() + palavra[1:]
+
+    return _PALAVRA.sub(troca, bruto)
+
+
 def money(valor) -> float:
     if isinstance(valor, (int, float)):
         numero = float(valor)
@@ -209,17 +224,112 @@ def tipos_contato(valor) -> str:
 
 def tipo_pessoa(valor) -> str:
     token = chave(valor)
-    if token in ("j", "juridica", "pessoajuridica"):
-        return "juridica"
-    return "fisica"
+    if token in ("j", "juridica", "pessoajuridica", "pj"):
+        return "PJ"
+    if "estrangeir" in token and "jurid" in token:
+        return "PJE"
+    if "estrangeir" in token and "brasil" in token:
+        return "PF no Brasil"
+    if "estrangeir" in token:
+        return "PFE"
+    if token in ("fisica", "pessoafisica", "pf", "f"):
+        return "PF"
+    return "PF"
+
+
+def estado_civil(valor) -> str:
+    token = chave(valor)
+    mapa = {
+        "solteiro": "Solteiro(a)",
+        "solteira": "Solteiro(a)",
+        "casado": "Casado(a)",
+        "casada": "Casado(a)",
+        "divorciado": "Divorciado(a)",
+        "divorciada": "Divorciado(a)",
+        "viuvo": "Viúvo(a)",
+        "viuva": "Viúvo(a)",
+        "uniaoestavel": "União estável",
+    }
+    return mapa.get(token, texto(valor))
+
+
+def sexo_de(valor) -> str:
+    token = chave(valor)
+    if token in ("f", "feminino", "fem"):
+        return "Feminino"
+    if token in ("m", "masculino", "masc"):
+        return "Masculino"
+    if token in ("outro", "outros"):
+        return "Outro"
+    return texto(valor)
+
+
+def dados_pessoais(linha: dict, pessoa: str, atual=None) -> str:
+    base = {}
+    if atual:
+        try:
+            carregado = json.loads(atual)
+            if isinstance(carregado, dict):
+                base = carregado
+        except (TypeError, ValueError, json.JSONDecodeError):
+            base = {}
+    fiscal = texto(pick(linha, "ierg"))
+    novo = {
+        "rg": fiscal if pessoa == "PF" else "",
+        "bairro": texto(pick(linha, "bairro")),
+        "numero": texto(pick(linha, "numero")),
+        "complemento": texto(pick(linha, "complemento")),
+        "telefone": texto(pick(linha, "fone")),
+        "telefone2": texto(pick(linha, "fax")),
+        "celular": texto(pick(linha, "celular")),
+        "website": texto(pick(linha, "website", "site")),
+        "emailNfe": texto(pick(linha, "emailparaenviodenotasfiscais", "emailnfe")),
+        "estadoCivil": estado_civil(pick(linha, "estadocivil")),
+        "profissao": texto(pick(linha, "profissao")),
+        "sexo": sexo_de(pick(linha, "sexo")),
+        "nascimento": data_sql(pick(linha, "datanascimento")) or "",
+        "naturalidade": texto(pick(linha, "naturalidade")),
+        "nomePai": texto(pick(linha, "nomepai")),
+        "cpfPai": texto(pick(linha, "cpfpai")),
+        "nomeMae": texto(pick(linha, "nomemae")),
+        "cpfMae": texto(pick(linha, "cpfmae")),
+    }
+    for campo, valor in novo.items():
+        if valor not in ("", None):
+            base[campo] = valor
+    return json.dumps(base, ensure_ascii=False)
+
+
+def regime_de(valor):
+    token = chave(valor)
+    mapa = {
+        "": None,
+        "naoinformado": None,
+        "simplesnacional": "SIMPLES",
+        "simples": "SIMPLES",
+        "1": "SIMPLES",
+        "mei": "MEI",
+        "regimenormal": "REGIME_NORMAL",
+        "3": "REGIME_NORMAL",
+        "lucropresumido": "LUCRO_PRESUMIDO",
+        "lucroreal": "LUCRO_REAL",
+        "isento": "ISENTO",
+    }
+    if token in mapa:
+        return mapa[token]
+    return clip(valor, 30)
 
 
 def contribuinte(valor) -> str:
-    token = texto(valor)
-    if token in ("1", "1.0"):
+    token = chave(valor)
+    if token in ("1", "10", "contribuinte", "contribuinteicms"):
         return "1"
-    if token in ("2", "2.0"):
+    if token in ("2", "20", "isento", "contribuinteisento"):
         return "2"
+    if token in ("0", "00", "naoinformado"):
+        return "0"
+    if token in ("9", "90", "naocontribuinte"):
+        return "9"
     return "9"
 
 
@@ -335,10 +445,12 @@ def status_financeiro(situacao, valor, pago, receber: bool) -> str:
 def importar_contatos(cur) -> dict:
     print("Contatos", flush=True)
     linhas = ler_grupo("contatos")
-    cur.execute("SELECT id, tiny_id, cpf_cnpj FROM clientes")
+    cur.execute("SELECT id, tiny_id, cpf_cnpj, dados_pessoais FROM clientes")
     por_tiny = {}
     por_doc = {}
-    for ident, tiny, documento in cur.fetchall():
+    dados_atuais = {}
+    for ident, tiny, documento, pessoais in cur.fetchall():
+        dados_atuais[ident] = pessoais
         if tiny:
             por_tiny[int(tiny)] = ident
         doc = texto(documento).lower()
@@ -353,7 +465,7 @@ def importar_contatos(cur) -> dict:
     vistos = set()
     reservados = set()
     for linha in linhas:
-        nome = clip(pick(linha, "nome"), 150)
+        nome = clip(capitalizar_nome(pick(linha, "nome")), 150)
         if not nome:
             continue
         tiny = inteiro(pick(linha, "id"))
@@ -376,14 +488,7 @@ def importar_contatos(cur) -> dict:
                 documento = None
             else:
                 reservados.add(doc_digitos)
-        endereco = ", ".join(
-            parte for parte in (
-                texto(pick(linha, "endereco")),
-                f"nº {texto(pick(linha, 'numero'))}" if texto(pick(linha, "numero")) else "",
-                texto(pick(linha, "complemento")),
-                texto(pick(linha, "bairro")),
-            ) if parte
-        )
+        endereco = texto(pick(linha, "endereco")) or None
         fone = clip(pick(linha, "celular") or pick(linha, "fone"), 20)
         obs = "\n".join(parte for parte in (texto(pick(linha, "observacoes")), texto(pick(linha, "observacoesdocontato"))) if parte)
         pessoa = tipo_pessoa(pick(linha, "tipopessoa"))
@@ -395,7 +500,7 @@ def importar_contatos(cur) -> dict:
             clip(pick(linha, "email"), 150),
             endereco or None,
             tipos_contato(pick(linha, "tiposdecontatos")),
-            clip(pick(linha, "fantasia"), 255),
+            clip(capitalizar_nome(pick(linha, "fantasia")), 255),
             clip(pick(linha, "cidade"), 100),
             uf(pick(linha, "estado")),
             cep(pick(linha, "cep")),
@@ -404,10 +509,11 @@ def importar_contatos(cur) -> dict:
             tiny,
             pessoa,
             contrib,
-            clip(pick(linha, "ierg"), 30),
+            None if pessoa == "PF" else clip(pick(linha, "ierg"), 30),
             clip(pick(linha, "vendedor"), 150),
             0 if contrib == "1" else 1,
-            clip(pick(linha, "codigoderegimetributario"), 30),
+            regime_de(pick(linha, "codigoderegimetributario")),
+            dados_pessoais(linha, pessoa, dados_atuais.get(existente)),
         )
         if existente:
             atualizar.append(registro + (existente,))
@@ -418,14 +524,14 @@ def importar_contatos(cur) -> dict:
         INSERT INTO clientes (
             nome, cpf_cnpj, telefone, email, endereco, tipo, nome_fantasia,
             cidade, estado, cep, observacoes, ativo, tiny_id, tipo_pessoa,
-            contribuinte, ie, vendedor, consumidor_final, regime_tributario, limite_credito
-        ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,0)
+            contribuinte, ie, vendedor, consumidor_final, regime_tributario, dados_pessoais, limite_credito
+        ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,0)
     """
     sql_upd = """
         UPDATE clientes SET
-            nome=%s, cpf_cnpj=COALESCE(%s, cpf_cnpj), telefone=%s, email=%s, endereco=%s, tipo=%s, nome_fantasia=%s,
+            nome=%s, cpf_cnpj=COALESCE(%s, cpf_cnpj), telefone=%s, email=%s, endereco=COALESCE(%s, endereco), tipo=%s, nome_fantasia=%s,
             cidade=%s, estado=%s, cep=%s, observacoes=%s, ativo=%s, tiny_id=%s, tipo_pessoa=%s,
-            contribuinte=%s, ie=%s, vendedor=%s, consumidor_final=%s, regime_tributario=%s
+            contribuinte=%s, ie=%s, vendedor=%s, consumidor_final=%s, regime_tributario=%s, dados_pessoais=%s
         WHERE id=%s
     """
     executar_lotes(cur, sql_novo, novos, "clientes novos")
@@ -452,7 +558,7 @@ def espelhar_contatos(cur, linhas):
     pendentes = []
     por_tiny = {}
     for linha in linhas:
-        nome = clip(pick(linha, "nome"), 150)
+        nome = clip(capitalizar_nome(pick(linha, "nome")), 150)
         if not nome:
             continue
         tiny = inteiro(pick(linha, "id"))
@@ -462,7 +568,7 @@ def espelhar_contatos(cur, linhas):
         registro = (
             tipo,
             nome,
-            clip(pick(linha, "fantasia"), 150),
+            clip(capitalizar_nome(pick(linha, "fantasia")), 150),
             documento,
             clip(pick(linha, "celular") or pick(linha, "fone"), 30),
             clip(pick(linha, "email"), 150),
@@ -683,7 +789,7 @@ def importar_pedidos(cur, por_tiny, skus) -> dict:
                     "numero": numero[:20],
                     "olist": texto(pick(linha, "id")),
                     "contato": texto(pick(linha, "idcontato")),
-                    "cliente": cliente,
+                    "cliente": capitalizar_nome(cliente),
                     "documento": texto(pick(linha, "cpfcnpj")),
                     "cidade": texto(pick(linha, "municipio")),
                     "uf": uf(pick(linha, "uf")) or "",
@@ -1160,5 +1266,20 @@ def main():
         conn.close()
 
 
+def main_contatos():
+    if not BASE.is_dir():
+        print(f"Pasta não encontrada: {BASE}")
+        sys.exit(1)
+    conn = conectar()
+    try:
+        with conn.cursor() as cur:
+            importar_contatos(cur)
+    finally:
+        conn.close()
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "contatos":
+        main_contatos()
+    else:
+        main()

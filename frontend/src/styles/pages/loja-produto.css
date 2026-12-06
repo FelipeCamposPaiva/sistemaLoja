@@ -1,0 +1,50 @@
+.lj-pg-galeria { display: grid; gap: 10px; }
+.lj-pg-palco { position: relative; width: 100%; overflow: hidden; border-radius: 16px; background: #f6f6f6; }
+.lj-pg-main, .lj-pg-par, .lj-pg-grid-item { border: 0; padding: 0; background: transparent; cursor: zoom-in; width: 100%; }
+.lj-pg-main img, .lj-pg-par img, .lj-pg-grid-item img { width: 100%; height: auto; display: block; transition: transform .35s ease; }
+.lj-pg-main:hover img { transform: scale(1.08); }
+.lj-pg-galeria.is-m2 .lj-pg-palco { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 920px; }
+.lj-pg-galeria.is-m2 img, .lj-pg-galeria.is-m3 img { max-height: 450px; object-fit: contain; margin: 0 auto; }
+.lj-pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lj-pg-seta { position: absolute; top: 50%; transform: translateY(-50%); border: 0; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #8632c1; }
+.lj-pg-seta.is-esq { left: 8px; }
+.lj-pg-seta.is-dir { right: 8px; }
+.lj-pg-thumbs { display: flex; gap: 8px; overflow: auto; }
+.lj-pg-thumbs button { border: 2px solid transparent; padding: 0; background: #fff; border-radius: 8px; }
+.lj-pg-thumbs button.is-on { border-color: #8632c1; }
+.lj-pg-thumbs img { width: auto; display: block; object-fit: cover; }
+.lj-pg-dots { display: none; justify-content: center; gap: 6px; }
+.lj-pg-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: #d8c4e4; padding: 0; }
+.lj-pg-dots button.is-on { background: #8632c1; }
+.lj-pg-foto { min-height: 280px; display: grid; place-items: center; font-size: 72px; border-radius: 16px; }
+.lj-pg-zoom { position: fixed; inset: 0; background: rgba(20, 10, 30, .72); z-index: 80; display: grid; place-items: center; padding: 24px; }
+.lj-pg-zoom img { max-width: min(920px, 100%); max-height: 86vh; }
+.lj-pg-zoom-x { position: absolute; top: 16px; right: 16px; border: 0; background: #fff; border-radius: 50%; width: 36px; height: 36px; }
+.lj-pg-share { display: flex; gap: 10px; margin-bottom: 8px; }
+.lj-pg-share a { color: #8632c1; font-size: 18px; }
+.lj-pg-curta { color: #5c4a66; margin: 4px 0 10px; }
+.lj-pg-vista { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.lj-pg-pix { background: #5ed979; color: #123; border-radius: 6px; font-size: 11px; padding: 2px 6px; }
+.lj-pg-prevenda, .lj-pg-frete, .lj-pg-vars { border: 1px solid #ecd6fc; border-radius: 12px; padding: 12px; margin: 10px 0; display: grid; gap: 6px; }
+.lj-pg-conta { color: #9e6d9a; }
+.lj-pg-opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.lj-pg-opcoes button { border: 1px solid #ecd6fc; background: #fff; border-radius: 8px; padding: 6px 10px; }
+.lj-pg-opcoes button.is-on { border-color: #8632c1; color: #8632c1; }
+.lj-pg-opcoes img { width: 36px; height: 36px; object-fit: cover; display: block; }
+.lj-pg-aviso { color: #c90076; margin: 0; }
+.lj-pg-frete { grid-template-columns: 1fr auto; align-items: end; }
+.lj-pg-frete ul, .lj-pg-pagos ul { grid-column: 1 / -1; margin: 0; padding-left: 18px; }
+.lj-pg-pagos button, .lj-pg-medidas, .lj-pg-mais { background: none; border: 0; color: #8632c1; text-decoration: underline; padding: 0; cursor: pointer; }
+.lj-pg-abas { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.lj-pg-abas button { border: 0; background: #ecd6fc; color: #8632c1; border-radius: 999px; padding: 6px 12px; }
+.lj-pg-abas button.is-on { background: #8632c1; color: #fff; }
+.lj-pg-flutua { position: sticky; bottom: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fff; border: 1px solid #ecd6fc; border-radius: 14px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(134, 50, 193, .12); }
+.lj-pg-flutua strong { display: block; }
+.lj-pg-flutua button { background: #f394bd; color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; }
+.lj-pg-tabela { background: #fff; border-radius: 16px; padding: 16px; max-width: 640px; width: 100%; display: grid; gap: 10px; }
+.lj-pg-tabela img { width: 100%; height: auto; }
+@media (max-width: 760px) {
+    .lj-pg-thumbs { display: none; }
+    .lj-pg-dots { display: flex; }
+    .lj-pg-galeria.is-m2 .lj-pg-palco, .lj-pg-grid { grid-template-columns: 1fr; }
+}

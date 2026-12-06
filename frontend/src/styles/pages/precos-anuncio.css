@@ -1,0 +1,348 @@
+.pan-page {
+    flex: 1;
+    min-height: 100%;
+    background: #2b2b2f;
+    color: #fff;
+    padding: 18px 22px 28px;
+}
+
+.pan-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pan-page .dash-crumb {
+    margin: 0;
+    color: #bdbdc2;
+    font-size: 13px;
+}
+
+.pan-page .dash-crumb a,
+.pan-page .dash-crumb span {
+    color: #bdbdc2;
+}
+
+.pan-acoes,
+.pan-mais,
+.pan-calc,
+.pan-mais-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pan-acoes {
+    position: relative;
+}
+
+.pan-calc,
+.pan-mais-btn {
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pan-calc {
+    background: #1d6fe8;
+    padding: 8px 14px;
+    font-weight: 650;
+}
+
+.pan-mais {
+    position: relative;
+}
+
+.pan-mais-btn {
+    background: transparent;
+    padding: 8px 4px;
+}
+
+.pan-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 3;
+    min-width: 240px;
+    padding: 6px;
+    border-radius: 10px;
+    background: #1c1c1e;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.pan-menu button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    padding: 8px 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pan-menu button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pan-page h1 {
+    margin: 16px 0 14px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.pan-ferramentas,
+.pan-filtros,
+.pan-calculadora {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.pan-busca {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+}
+
+.pan-busca input,
+.pan-chip select,
+.pan-filtros input,
+.pan-calculadora input {
+    height: 36px;
+    border: 1px solid #3d3d42;
+    border-radius: 8px;
+    background: #242428;
+    color: #fff;
+    font: inherit;
+}
+
+.pan-busca input {
+    width: 100%;
+    padding: 0 36px 0 12px;
+}
+
+.pan-busca svg {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #c8c8cc;
+}
+
+.pan-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.pan-chip select {
+    appearance: none;
+    padding: 0 28px 0 12px;
+    border-radius: 999px;
+}
+
+.pan-chip svg {
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+    color: #c8c8cc;
+}
+
+.pan-filtro {
+    border: 1px solid #3d3d42;
+    background: #242428;
+    color: #fff;
+    border-radius: 999px;
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pan-filtro.is-on {
+    border-color: #1d6fe8;
+}
+
+.pan-filtros,
+.pan-calculadora {
+    margin-top: 12px;
+}
+
+.pan-filtros label,
+.pan-calculadora label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #d0d0d4;
+}
+
+.pan-filtros input,
+.pan-calculadora input {
+    width: 160px;
+    padding: 0 10px;
+}
+
+.pan-calculadora p {
+    margin: 18px 0 0;
+    color: #d0d0d4;
+}
+
+.pan-calculadora strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+}
+
+.pan-abas {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    margin: 16px 0 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pan-abas button {
+    border: 0;
+    background: transparent;
+    color: #bdbdc2;
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 0 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pan-abas button.is-on {
+    color: #fff;
+    box-shadow: inset 0 -2px 0 #1d6fe8;
+}
+
+.pan-abas small {
+    color: #8d8d93;
+    font-size: 12px;
+}
+
+.pan-tabela {
+    overflow: auto;
+}
+
+.pan-tabela table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pan-tabela th,
+.pan-tabela td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pan-tabela th {
+    color: #bdbdc2;
+    font-weight: 650;
+    font-size: 12px;
+}
+
+.pan-tabela .is-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pan-check {
+    width: 36px;
+}
+
+.pan-foto {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #3a3a40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.pan-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pan-canal {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pan-vazio,
+.pan-aviso {
+    color: #d0d0d4;
+    padding: 18px 8px;
+}
+
+.pan-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.pan-paginas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pan-paginas button {
+    min-width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pan-paginas button.is-on {
+    background: #1d6fe8;
+}
+
+.pan-paginas button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.pan-rodape p {
+    margin: 0;
+    color: #bdbdc2;
+    display: flex;
+    gap: 14px;
+}
+
+.pan-rodape strong {
+    color: #fff;
+    margin-right: 4px;
+}

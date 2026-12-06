@@ -1,13 +1,12 @@
 @import "./empresa.css";
 
 .du-page {
-    max-width: 720px;
+    max-width: none;
     padding-bottom: 32px;
 }
 
-.du-page h2 {
-    margin: 0 0 18px;
-    font-size: 20px;
+.du-page .mc-head h2 {
+    margin: 0;
 }
 
 .du-ident {
@@ -66,7 +65,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 10px 0 8px 134px;
+    margin: 8px 0 0;
     position: relative;
 }
 

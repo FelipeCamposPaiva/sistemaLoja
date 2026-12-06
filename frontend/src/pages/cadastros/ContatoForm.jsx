@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
     Calendar,
     ChevronDown,
@@ -8,9 +8,24 @@ import {
     CircleDollarSign,
     Clock,
     CreditCard,
+    Briefcase,
+    CloudUpload,
+    Download,
+    Eye,
+    File,
     FileText,
+    FolderOpen,
+    History,
+    Image as ImageIcon,
     Info,
+    Link2,
+    Mail,
     MapPin,
+    Pencil,
+    Printer,
+    Receipt,
+    Share2,
+    UserPlus,
     MessageSquare,
     Paperclip,
     Percent,
@@ -19,7 +34,8 @@ import {
     Search,
     ShoppingCart,
     Tag,
-    TrendingUp,
+    Trash2,
+    Upload,
     UserRound,
     Users,
     Wallet,
@@ -29,8 +45,10 @@ import {
 import {
     CONDICOES_PAGAMENTO,
     CONTRIBUINTES,
+    DIAS_PAGAMENTO,
     contatoVazio,
     LISTAS_PRECO_CONTATO,
+    STATUS_CRM,
     documentoEstrangeiro,
     ehPessoaFisica,
     ESTADOS,
@@ -60,15 +78,18 @@ import { buscarCep } from "../../services/cep.service";
 import { consultarCnpjReceita, consultarCpfReceita } from "../../services/cnpj.service";
 import {
     atualizarCliente,
-    buscarCliente,
+    buscarClientePorChave,
     listarClientes,
     salvarCliente
 } from "../../services/clientes.service";
 import { listarVendedoresCadastro } from "../../constants/vendedoresCadastro";
-import ROTAS from "../../constants/rotas";
+import ROTAS, { rotaContato, rotaContatoEditar, rotaTornarTecnico, rotaTornarVendedor } from "../../constants/rotas";
 import HistoricoAuditoria from "../../components/HistoricoAuditoria";
+import { sugerirCondicaoCompra } from "../../constants/condicaoCompra";
+import { imprimirFichaCadastral } from "./fichaCadastral";
+import PainelFaturasContato from "./PainelFaturasContato";
 import PainelFinanceiroContato from "./PainelFinanceiroContato";
-import ResumoComplementarPf from "./ResumoComplementarPf";
+import PainelUltimasVendas from "./PainelUltimasVendas";
 import "../../styles/pages/auditoria.css";
 
 import "../../styles/layout/app-shell.css";
@@ -80,6 +101,7 @@ const ABAS = [
     { id: "gerais", nome: "Dados gerais", Icon: UserRound },
     { id: "comp", nome: "Dados complementares", Icon: FileText },
     { id: "financeiro", nome: "Financeiro", Icon: Wallet },
+    { id: "faturas", nome: "Faturas", Icon: Receipt },
     { id: "anexos", nome: "Anexos", Icon: Paperclip },
     { id: "obs", nome: "Observações", Icon: MessageSquare },
     { id: "historico", nome: "Histórico", Icon: Clock }
@@ -160,13 +182,280 @@ function rotuloTipoCapital(id) {
     return nome.charAt(0).toUpperCase() + nome.slice(1);
 }
 
-export default function ContatoForm() {
-    const { id } = useParams();
+function tomStatusCrm(valor) {
+    return STATUS_CRM.find((item) => item.id === valor) || null;
+}
+
+function SeletorLista({ id, value, onChange, opcoes, vazio = "Selecione", dicaVazio = "Sem forma padrão neste contato.", leitura = false }) {
+    const [aberto, setAberto] = useState(false);
+    const caixa = useRef(null);
+    const atual = opcoes.find((item) => item.id === value) || null;
+    const legado = value && !atual ? value : "";
+
+    useEffect(() => {
+        if (!aberto) {
+            return undefined;
+        }
+        function fechar(evento) {
+            if (caixa.current && !caixa.current.contains(evento.target)) {
+                setAberto(false);
+            }
+        }
+        function tecla(evento) {
+            if (evento.key === "Escape") {
+                setAberto(false);
+            }
+        }
+        document.addEventListener("mousedown", fechar);
+        document.addEventListener("keydown", tecla);
+        return () => {
+            document.removeEventListener("mousedown", fechar);
+            document.removeEventListener("keydown", tecla);
+        };
+    }, [aberto]);
+
+    if (leitura) {
+        const nome = atual?.nome || legado;
+        return (
+            <span id={id} className={nome ? "nct-leitura" : "nct-leitura is-vazio"}>
+                {atual?.cor ? <i className="nct-leitura-ponto" style={{ background: atual.cor }} /> : null}
+                {nome || "—"}
+            </span>
+        );
+    }
+
+    function escolher(proximo) {
+        onChange(proximo);
+        setAberto(false);
+    }
+
+    return (
+        <div className={`nct-crm${aberto ? " is-open" : ""}`} ref={caixa}>
+            <button
+                type="button"
+                id={id}
+                className="nct-crm-btn"
+                aria-haspopup="listbox"
+                aria-expanded={aberto}
+                onClick={() => setAberto((estado) => !estado)}
+            >
+                {atual ? (
+                    <span>{atual.cor ? <i style={{ background: atual.cor }} /> : null}{atual.nome}</span>
+                ) : (
+                    <span className="is-vazio">{legado || vazio}</span>
+                )}
+                <ChevronDown size={16} />
+            </button>
+            {aberto ? (
+                <ul className="nct-crm-lista" role="listbox">
+                    <li>
+                        <button type="button" className={value ? "" : "is-on"} onClick={() => escolher("")}>
+                            <span><strong>{vazio}</strong><small>{dicaVazio}</small></span>
+                        </button>
+                    </li>
+                    {legado ? (
+                        <li>
+                            <button type="button" className="is-on" onClick={() => escolher(legado)}>
+                                <span><strong>{legado}</strong><small>Valor já gravado neste contato.</small></span>
+                            </button>
+                        </li>
+                    ) : null}
+                    {opcoes.map((item) => (
+                        <li key={item.id}>
+                            <button
+                                type="button"
+                                role="option"
+                                aria-selected={value === item.id}
+                                className={value === item.id ? "is-on" : ""}
+                                onClick={() => escolher(item.id)}
+                            >
+                                {item.cor ? <i style={{ background: item.cor }} /> : null}
+                                <span>
+                                    <strong>{item.nome}</strong>
+                                    {item.detalhe ? <small>{item.detalhe}</small> : null}
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            ) : null}
+        </div>
+    );
+}
+
+function SeletorStatusCrm(props) {
+    return <SeletorLista {...props} opcoes={STATUS_CRM} />;
+}
+
+const PARCELAS_COMPRA = Array.from({ length: 12 }, (_, indice) => {
+    const vezes = indice + 1;
+    return {
+        id: `${vezes}x`,
+        nome: `${vezes}x`,
+        detalhe: vezes === 1 ? "À vista, sem parcelar." : `${vezes} parcelas.`
+    };
+});
+
+function partesCondicaoCompra(valor) {
+    const texto = String(valor || "").trim();
+    const comForma = texto.match(/^(.+?)\s*·\s*(\d+)\s*x$/i);
+    if (comForma) {
+        return { forma: comForma[1].trim(), parcelas: `${Number(comForma[2])}x` };
+    }
+    const soParcelas = texto.match(/^(\d+)\s*x$/i);
+    if (soParcelas) {
+        return { forma: "", parcelas: `${Number(soParcelas[1])}x` };
+    }
+    return { forma: texto, parcelas: "" };
+}
+
+function montarCondicaoCompra(forma, parcelas) {
+    if (forma && parcelas) {
+        return `${forma} · ${parcelas}`;
+    }
+    return forma || parcelas || "";
+}
+
+const FORMAS_COMPRA = [
+    { id: "Dinheiro", nome: "Dinheiro", detalhe: "À vista, em espécie.", cor: "#15803d" },
+    { id: "Crediário", nome: "Crediário", detalhe: "Compra na ficha, para pagar depois.", cor: "#c2410c" },
+    { id: "Cartão de crédito", nome: "Cartão de crédito", detalhe: "Crédito na maquineta.", cor: "#7c3aed" },
+    { id: "Cartão de débito", nome: "Cartão de débito", detalhe: "Débito na maquineta.", cor: "#2563eb" },
+    { id: "Pix", nome: "Pix", detalhe: "Transferência instantânea.", cor: "#0f766e" },
+    { id: "Múltiplas", nome: "Múltiplas", detalhe: "Mais de uma forma na mesma venda.", cor: "#9333ea" },
+    { id: "Link de pagamento", nome: "Link de pagamento", detalhe: "Cobrança enviada por link.", cor: "#be185d" }
+];
+
+function SeletorCondicaoCompra({ id, value, onChange, leitura = false }) {
+    const { forma, parcelas } = partesCondicaoCompra(value);
+    if (leitura) {
+        return <span id={id} className={value ? "nct-leitura" : "nct-leitura is-vazio"}>{value || "—"}</span>;
+    }
+    return (
+        <div className="nct-compra">
+            <SeletorLista
+                id={id}
+                value={forma}
+                onChange={(proxima) => onChange(montarCondicaoCompra(proxima, parcelas))}
+                opcoes={FORMAS_COMPRA}
+                vazio="Forma"
+                dicaVazio="Forma favorita nas compras da ficha."
+            />
+            <SeletorLista
+                value={parcelas}
+                onChange={(proxima) => onChange(montarCondicaoCompra(forma, proxima))}
+                opcoes={PARCELAS_COMPRA}
+                vazio="Parcelas"
+                dicaVazio="Quantidade de parcelas."
+            />
+        </div>
+    );
+}
+
+const LIMITE_ANEXO = 3 * 1024 * 1024;
+const LIMITE_ANEXOS = 8 * 1024 * 1024;
+
+function ehImagemAnexo(arquivo) {
+    const tipo = String(arquivo?.tipo || "");
+    const nome = String(arquivo?.nome || "");
+    return tipo.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/i.test(nome);
+}
+
+function categoriaAnexo(arquivo) {
+    return ehImagemAnexo(arquivo) ? "Imagem" : "Documento";
+}
+
+function conteudoAnexo(arquivo) {
+    return arquivo?.conteudo || arquivo?.dataUrl || arquivo?.url || "";
+}
+
+function ehPdfAnexo(arquivo) {
+    const tipo = String(arquivo?.tipo || "");
+    const nome = String(arquivo?.nome || "");
+    const href = conteudoAnexo(arquivo);
+    return tipo === "application/pdf" || /\.pdf$/i.test(nome) || /^data:application\/pdf/i.test(href);
+}
+
+function blobDeDataUrl(href, tipoFallback) {
+    const texto = String(href || "").trim();
+    const match = /^data:([^;,]+)?((?:;[^,]*)*)?,(.*)$/s.exec(texto);
+    if (!match) {
+        return null;
+    }
+    const mime = match[1] || tipoFallback || "application/octet-stream";
+    const base64 = /;base64/i.test(match[2] || "");
+    try {
+        const binario = base64 ? atob(match[3] || "") : decodeURIComponent(match[3] || "");
+        const bytes = new Uint8Array(binario.length);
+        for (let i = 0; i < binario.length; i += 1) {
+            bytes[i] = binario.charCodeAt(i) & 255;
+        }
+        return new Blob([bytes], { type: mime });
+    } catch {
+        return null;
+    }
+}
+
+function urlVisualAnexo(href, tipo) {
+    if (!href) {
+        return "";
+    }
+    if (href.startsWith("blob:") || /^https?:/i.test(href)) {
+        return href;
+    }
+    const blob = blobDeDataUrl(href, tipo);
+    return blob ? URL.createObjectURL(blob) : "";
+}
+
+function tamanhoAnexo(bytes) {
+    const n = Number(bytes) || 0;
+    if (n < 1024) {
+        return `${n} B`;
+    }
+    if (n < 1024 * 1024) {
+        return `${Math.max(1, Math.round(n / 1024))} KB`;
+    }
+    return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function dataAnexo(valor) {
+    if (!valor) {
+        return "—";
+    }
+    const data = new Date(valor);
+    if (Number.isNaN(data.getTime())) {
+        return "—";
+    }
+    return data.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function arquivoAceito(file) {
+    const nome = String(file?.name || "");
+    const tipo = String(file?.type || "");
+    return /\.(pdf|png|jpe?g|webp|gif|docx?)$/i.test(nome)
+        || tipo.startsWith("image/")
+        || tipo === "application/pdf"
+        || tipo === "application/msword"
+        || tipo === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+}
+
+export default function ContatoForm({ chave, visualizando = false }) {
+    const params = useParams();
+    const { hash, pathname } = useLocation();
+    const chaveUrl = decodeURIComponent(chave || params.id || String(hash || "").match(/^#\/?(?:edit|view)\/([^/?#]+)/)?.[1] || "");
     const navigate = useNavigate();
     const [form, setForm] = useState(() => contatoVazio());
     const [aba, setAba] = useState("gerais");
+    const [rascunhoObs, setRascunhoObs] = useState("");
     const [tiposAbertos, setTiposAbertos] = useState(false);
-    const [carregando, setCarregando] = useState(Boolean(id));
+    const [carregando, setCarregando] = useState(Boolean(chaveUrl));
+    const id = form.id ? String(form.id) : "";
     const [naoEncontrado, setNaoEncontrado] = useState(false);
     const [salvando, setSalvando] = useState(false);
     const [naturezas, setNaturezas] = useState([]);
@@ -179,7 +468,12 @@ export default function ContatoForm() {
     const [avisoCnpj, setAvisoCnpj] = useState("");
     const [avisoCep, setAvisoCep] = useState({ campo: "", texto: "" });
     const [avisoAnexo, setAvisoAnexo] = useState("");
+    const [filtroAnexo, setFiltroAnexo] = useState("todos");
+    const [arrastandoAnexo, setArrastandoAnexo] = useState(false);
+    const [anexoAberto, setAnexoAberto] = useState(null);
     const [erroPopup, setErroPopup] = useState("");
+    const [maisAberto, setMaisAberto] = useState(false);
+    const [ultimasAbertas, setUltimasAbertas] = useState(false);
     const [ultimaAtualizacao, setUltimaAtualizacao] = useState(null);
     const [logsAuditoria, setLogsAuditoria] = useState([]);
     const [buscandoCep, setBuscandoCep] = useState("");
@@ -187,6 +481,7 @@ export default function ContatoForm() {
     const docTicket = useRef(0);
     const arquivoRef = useRef(null);
     const fotoRef = useRef(null);
+    const paginaRef = useRef(null);
     const vendedores = useMemo(
         () => listarVendedoresCadastro()
             .filter((v) => !v.excluido && v.status !== "excluido")
@@ -195,19 +490,25 @@ export default function ContatoForm() {
     );
 
     useEffect(() => {
-        if (!id) {
+        if (!chaveUrl) {
             setForm({ ...contatoVazio(), dataCadastro: new Date().toISOString(), limiteCredito: "0,00" });
             setCobrancaDif(false);
             setCarregando(false);
-            return;
+            return undefined;
         }
         let vivo = true;
         setCarregando(true);
-        buscarCliente(id)
+        buscarClientePorChave(chaveUrl)
             .then((contato) => {
-                if (vivo) {
-                    const tipo = normalizarTipoPessoa(contato.tipoPessoa) || "PF";
-                    setForm({
+                if (!vivo) {
+                    return;
+                }
+                const desejada = visualizando ? rotaContato(contato) : rotaContatoEditar(contato);
+                if (contato.id && `${pathname}${hash || ""}` !== desejada) {
+                    navigate(desejada, { replace: true });
+                }
+                const tipo = normalizarTipoPessoa(contato.tipoPessoa) || "PF";
+                setForm({
                         ...contato,
                         tipoPessoa: tipo,
                         cpfCnpj: documentoEstrangeiro(tipo)
@@ -219,13 +520,17 @@ export default function ContatoForm() {
                         inscricaoMunicipal: formatarIm(contato.inscricaoMunicipal),
                         cep: formatarCep(contato.cep)
                     });
-                    setCobrancaDif(Boolean(contato.cobrancaDif));
-                }
+                setCobrancaDif(Boolean(contato.cobrancaDif));
             })
-            .catch(() => {
-                if (vivo) {
-                    setNaoEncontrado(true);
+            .catch((erro) => {
+                if (!vivo) {
+                    return;
                 }
+                const status = erro?.response?.status;
+                if (status === 401 || status === 403) {
+                    return;
+                }
+                setNaoEncontrado(true);
             })
             .finally(() => {
                 if (vivo) {
@@ -235,11 +540,46 @@ export default function ContatoForm() {
         return () => {
             vivo = false;
         };
-    }, [id]);
+    }, [chaveUrl, hash, navigate, pathname, visualizando]);
 
     useEffect(() => {
         listarNaturezasOperacao().then(setNaturezas).catch(() => setNaturezas([]));
     }, []);
+
+    useEffect(() => {
+        const raiz = paginaRef.current;
+        if (!raiz) {
+            return undefined;
+        }
+        raiz.querySelectorAll("input, select, textarea").forEach((campo) => {
+            const filtro = campo.closest(".nct-fin-periodo, .nct-fin .nct-card > header");
+            const travar = visualizando && !filtro && campo.type !== "hidden";
+            if (campo.tagName === "SELECT" || campo.type === "checkbox" || campo.type === "radio" || campo.type === "file" || campo.type === "date") {
+                campo.disabled = travar;
+            } else {
+                campo.readOnly = travar;
+            }
+            campo.tabIndex = travar ? -1 : 0;
+        });
+    }, [visualizando, aba, carregando, form]);
+
+    useEffect(() => {
+        if (!id || visualizando) {
+            return undefined;
+        }
+        let vivo = true;
+        sugerirCondicaoCompra(id, form.nome)
+            .then((texto) => {
+                if (!vivo || !texto) {
+                    return;
+                }
+                setForm((atual) => (atual.condicaoCompra ? atual : { ...atual, condicaoCompra: texto }));
+            })
+            .catch(() => {});
+        return () => {
+            vivo = false;
+        };
+    }, [id, form.nome, visualizando]);
 
     useEffect(() => {
         if (!erroPopup) {
@@ -248,6 +588,30 @@ export default function ContatoForm() {
         const timer = setTimeout(() => setErroPopup(""), 8000);
         return () => clearTimeout(timer);
     }, [erroPopup]);
+
+    useEffect(() => {
+        if (!maisAberto) {
+            return undefined;
+        }
+        function fechar(evento) {
+            const alvo = evento.target;
+            if (alvo instanceof Element && alvo.closest(".nct-mais")) {
+                return;
+            }
+            setMaisAberto(false);
+        }
+        function tecla(evento) {
+            if (evento.key === "Escape") {
+                setMaisAberto(false);
+            }
+        }
+        document.addEventListener("mousedown", fechar);
+        document.addEventListener("keydown", tecla);
+        return () => {
+            document.removeEventListener("mousedown", fechar);
+            document.removeEventListener("keydown", tecla);
+        };
+    }, [maisAberto]);
 
     function mostrarErro(texto) {
         const msg = String(texto || "").trim();
@@ -327,6 +691,25 @@ export default function ContatoForm() {
         };
     }, [form.ufCobranca]);
 
+    useEffect(() => {
+        if (!anexoAberto) {
+            return undefined;
+        }
+        const url = anexoAberto.revogar ? anexoAberto.conteudo : "";
+        function tecla(evento) {
+            if (evento.key === "Escape") {
+                setAnexoAberto(null);
+            }
+        }
+        document.addEventListener("keydown", tecla);
+        return () => {
+            document.removeEventListener("keydown", tecla);
+            if (url) {
+                URL.revokeObjectURL(url);
+            }
+        };
+    }, [anexoAberto]);
+
     if (naoEncontrado) {
         return (
             <div className="ctt-page">
@@ -344,7 +727,19 @@ export default function ContatoForm() {
         );
     }
 
+    async function preencherCondicaoCompra() {
+        const texto = await sugerirCondicaoCompra(id, form.nome).catch(() => "");
+        if (texto) {
+            setCampo("condicaoCompra", texto);
+            return;
+        }
+        mostrarErro("Este contato ainda não tem compras para sugerir a condição.");
+    }
+
     function setCampo(chave, valor) {
+        if (visualizando) {
+            return;
+        }
         setForm((atual) => {
             const next = { ...atual, [chave]: valor };
             if (chave === "tipoPessoa" || chave === "contribuinte") {
@@ -427,12 +822,10 @@ export default function ContatoForm() {
         }
         setSalvando(true);
         try {
-            if (id) {
-                await atualizarCliente(id, pronto);
-            } else {
-                await salvarCliente(pronto);
-            }
-            navigate("/contatos#/");
+            const salvo = form.id
+                ? await atualizarCliente(form.id, pronto)
+                : await salvarCliente(pronto);
+            navigate(rotaContato(salvo?.id ? salvo : pronto));
         } catch (erro) {
             mostrarErro(motivoErro(erro, "Não foi possível salvar o contato."));
         } finally {
@@ -459,9 +852,17 @@ export default function ContatoForm() {
         if (!arquivos.length) {
             return;
         }
-        const grandes = arquivos.filter((file) => file.size > 2 * 1024 * 1024).map((file) => file.name);
-        const aceitos = arquivos.filter((file) => file.size <= 2 * 1024 * 1024);
-        const avisoGrande = grandes.length ? `O arquivo não deve ultrapassar 2Mb: ${grandes.join(", ")}` : "";
+        const invalidos = arquivos.filter((file) => !arquivoAceito(file)).map((file) => file.name);
+        const grandes = arquivos.filter((file) => arquivoAceito(file) && file.size > LIMITE_ANEXO).map((file) => file.name);
+        const aceitos = arquivos.filter((file) => arquivoAceito(file) && file.size <= LIMITE_ANEXO);
+        const avisos = [];
+        if (invalidos.length) {
+            avisos.push(`Formato não aceito: ${invalidos.join(", ")}. Use PDF, JPG, PNG, WEBP ou DOCX.`);
+        }
+        if (grandes.length) {
+            avisos.push(`Cada arquivo pode ter até 3 MB: ${grandes.join(", ")}.`);
+        }
+        const avisoGrande = avisos.join(" ");
         setAvisoAnexo(avisoGrande);
         if (avisoGrande) {
             mostrarErro(avisoGrande);
@@ -472,17 +873,94 @@ export default function ContatoForm() {
         try {
             const novos = (await Promise.all(aceitos.map(lerArquivo))).map((arquivo, indice) => ({
                 ...arquivo,
-                id: `${arquivo.nome}-${arquivo.tam}-${Date.now()}-${indice}`
+                id: `${arquivo.nome}-${arquivo.tam}-${Date.now()}-${indice}`,
+                enviadoEm: new Date().toISOString(),
+                categoria: categoriaAnexo(arquivo)
             }));
+            let estourou = false;
             setForm((atual) => {
-                const ids = new Set((atual.anexos || []).map((item) => item.id));
-                const extras = novos.filter((item) => !ids.has(item.id));
+                const usado = (atual.anexos || []).reduce((soma, item) => soma + (Number(item.tam) || 0), 0);
+                const extras = [];
+                let total = usado;
+                novos.forEach((item) => {
+                    if (total + (Number(item.tam) || 0) > LIMITE_ANEXOS) {
+                        return;
+                    }
+                    total += Number(item.tam) || 0;
+                    extras.push(item);
+                });
+                estourou = extras.length < novos.length;
                 return { ...atual, anexos: [...(atual.anexos || []), ...extras] };
             });
+            if (estourou) {
+                const texto = "O contato já chegou no limite de 8 MB de anexos.";
+                setAvisoAnexo(texto);
+                mostrarErro(texto);
+            }
         } catch {
             setAvisoAnexo("Não foi possível ler o arquivo.");
             mostrarErro("Não foi possível ler o arquivo.");
         }
+    }
+
+    function removerAnexo(indice) {
+        if (visualizando) {
+            return;
+        }
+        setForm((atual) => ({
+            ...atual,
+            anexos: (atual.anexos || []).filter((_, i) => i !== indice)
+        }));
+    }
+
+    function baixarAnexo(arquivo) {
+        const href = conteudoAnexo(arquivo);
+        if (!href) {
+            mostrarErro("Este arquivo não tem conteúdo para baixar.");
+            return;
+        }
+        const url = urlVisualAnexo(href, arquivo?.tipo);
+        if (!url) {
+            mostrarErro("Não foi possível baixar este arquivo.");
+            return;
+        }
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = arquivo.nome || "anexo";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        if (url.startsWith("blob:")) {
+            window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+    }
+
+    function verAnexo(arquivo) {
+        const href = conteudoAnexo(arquivo);
+        if (!href) {
+            mostrarErro("Este arquivo não tem conteúdo para visualizar.");
+            return;
+        }
+        if (ehImagemAnexo(arquivo)) {
+            setAnexoAberto({ nome: arquivo.nome, conteudo: href, revogar: false, tipo: "imagem", arquivo });
+            return;
+        }
+        if (ehPdfAnexo(arquivo)) {
+            const url = urlVisualAnexo(href, arquivo?.tipo || "application/pdf");
+            if (!url) {
+                mostrarErro("Não foi possível abrir este PDF.");
+                return;
+            }
+            setAnexoAberto({
+                nome: arquivo.nome,
+                conteudo: url,
+                revogar: url.startsWith("blob:"),
+                tipo: "pdf",
+                arquivo
+            });
+            return;
+        }
+        setAnexoAberto({ nome: arquivo.nome, conteudo: "", revogar: false, tipo: "arquivo", arquivo });
     }
 
     function escolherFoto(file) {
@@ -521,10 +999,64 @@ export default function ContatoForm() {
         }));
     }
 
+    function alterarPessoa(indice, chave, valor) {
+        const next = [...(form.pessoasContato || [])];
+        next[indice] = { ...next[indice], [chave]: valor };
+        setCampo("pessoasContato", next);
+    }
+
+    function removerPessoa(indice) {
+        setCampo("pessoasContato", (form.pessoasContato || []).filter((_, i) => i !== indice));
+    }
+
+    function adicionarObservacao() {
+        const texto = rascunhoObs.trim().slice(0, 1000);
+        if (!texto) {
+            return;
+        }
+        let autor = "";
+        try {
+            const usuario = JSON.parse(localStorage.getItem("usuario") || "null");
+            autor = usuario?.nome || usuario?.usuario || "";
+        } catch {
+            autor = "";
+        }
+        setForm((atual) => {
+            const gravadas = Array.isArray(atual.historicoObservacoes) ? atual.historicoObservacoes : [];
+            const base = gravadas.length
+                ? gravadas
+                : (atual.observacoes ? [{ id: "legado", texto: atual.observacoes, criadoEm: atual.dataCadastro || "", autor: "" }] : []);
+            const historico = [{ id: String(Date.now()), texto, criadoEm: new Date().toISOString(), autor }, ...base];
+            return {
+                ...atual,
+                historicoObservacoes: historico,
+                observacoes: historico.map((item) => item.texto).join("\n\n")
+            };
+        });
+        setRascunhoObs("");
+    }
+
+    function removerObservacao(idItem) {
+        setForm((atual) => {
+            const origem = (atual.historicoObservacoes || []).length
+                ? atual.historicoObservacoes
+                : (atual.observacoes ? [{ id: "legado", texto: atual.observacoes, criadoEm: atual.dataCadastro || "", autor: "" }] : []);
+            const historico = origem.filter((item) => item.id !== idItem);
+            return {
+                ...atual,
+                historicoObservacoes: historico,
+                observacoes: historico.map((item) => item.texto).join("\n\n")
+            };
+        });
+    }
+
     const tipoPessoa = normalizarTipoPessoa(form.tipoPessoa) || "PF";
-    const ehFisica = ehPessoaFisica(tipoPessoa);
-    const ehCnpj = usaCnpj(tipoPessoa);
     const ehEstrangeiro = documentoEstrangeiro(tipoPessoa);
+    const digitosDoc = String(form.cpfCnpj || "").replace(/\D/g, "");
+    const fisicaPeloDocumento = !ehEstrangeiro && digitosDoc.length > 0 && digitosDoc.length <= 11;
+    const juridicaPeloDocumento = !ehEstrangeiro && digitosDoc.length > 11;
+    const ehFisica = juridicaPeloDocumento ? false : fisicaPeloDocumento ? true : ehPessoaFisica(tipoPessoa);
+    const ehCnpj = fisicaPeloDocumento ? false : juridicaPeloDocumento ? true : usaCnpj(tipoPessoa);
 
     async function completarCep(mascarado, cobranca) {
         const ticket = ++cepTicket.current;
@@ -654,7 +1186,7 @@ export default function ContatoForm() {
         : cidades;
 
     return (
-        <div className="ctt-page ctt-form-page nct">
+        <div ref={paginaRef} className={`ctt-page ctt-form-page nct${visualizando ? " is-view" : ""}`}>
             {erroPopup ? (
                 <div className="nct-erro" role="alert">
                     <div>
@@ -666,26 +1198,80 @@ export default function ContatoForm() {
                     </button>
                 </div>
             ) : null}
-            <nav className="nct-crumb" aria-label="Trilha">
-                <Link to={ROTAS.INDICE}>Início</Link>
-                <ChevronRight size={14} />
-                <span>Cadastros</span>
-                <ChevronRight size={14} />
-                <Link to="/contatos#/">Clientes e Fornecedores</Link>
-                <ChevronRight size={14} />
-                <span className="is-current">{novo ? "Novo contato" : titulo}</span>
-            </nav>
-
-            <button type="button" className="nct-voltar" onClick={() => navigate("/contatos#/")}>
-                <ChevronLeft size={16} />
-                Voltar
-            </button>
+            {ultimasAbertas && id ? (
+                <PainelUltimasVendas
+                    contatoId={id}
+                    nome={form.nome}
+                    onFechar={() => setUltimasAbertas(false)}
+                />
+            ) : null}
+            <div className="nct-topo">
+                <div className="nct-topo-esq">
+                    <button type="button" className="nct-voltar" onClick={() => navigate("/contatos#/")}>
+                        <ChevronLeft size={16} />
+                        Voltar
+                    </button>
+                    <nav className="nct-crumb" aria-label="Trilha">
+                        <Link to={ROTAS.INDICE}>Início</Link>
+                        <ChevronRight size={14} />
+                        <span>Cadastros</span>
+                        <ChevronRight size={14} />
+                        <Link to="/contatos#/">Clientes e Fornecedores</Link>
+                        <ChevronRight size={14} />
+                        <span className="is-current">{novo ? "Novo contato" : titulo}</span>
+                    </nav>
+                </div>
+                {id ? (
+                    <nav className="nct-acoes" aria-label="Ações do contato">
+                        <button type="button" className="nct-acao" onClick={() => setUltimasAbertas(true)}>
+                            <Info size={15} /> últimas vendas
+                        </button>
+                        <Link to={`/notas_fiscais?contato=${id}#list`}><FileText size={15} /> nota fiscal</Link>
+                        <Link to={`${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1#add`}><ShoppingCart size={15} /> pedido</Link>
+                        <Link to={`${ROTAS.ORCAMENTOS}?contatoNome=${encodeURIComponent(form.nome || "")}`}><Briefcase size={15} /> proposta</Link>
+                        <Link to={`${ROTAS.CRM}?contato=${id}`}><UserPlus size={15} /> CRM</Link>
+                        <button type="button" className="nct-editar" onClick={() => navigate(rotaContatoEditar(form))}>
+                            <Pencil size={15} />
+                            editar
+                        </button>
+                        <div className="nct-mais">
+                            <button type="button" className="nct-mais-btn" aria-expanded={maisAberto} onClick={() => setMaisAberto((aberto) => !aberto)}>
+                                mais ações
+                                <ChevronDown size={15} />
+                            </button>
+                            {maisAberto ? (
+                                <div className="nct-mais-menu" role="menu">
+                                    <div className="nct-mais-grupo">
+                                        <Link to={`${ROTAS.CRM}?contato=${id}`} onClick={() => setMaisAberto(false)}><UserPlus size={16} /> incluir assunto no CRM</Link>
+                                        <Link to={`${ROTAS.ORCAMENTOS}?contatoNome=${encodeURIComponent(form.nome || "")}`} onClick={() => setMaisAberto(false)}><Briefcase size={16} /> fazer uma proposta</Link>
+                                        <Link to={`${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1#add`} onClick={() => setMaisAberto(false)}><Mail size={16} /> criar um pedido de venda</Link>
+                                        <Link to={`/notas_fiscais?contato=${id}#list`} onClick={() => setMaisAberto(false)}><FileText size={16} /> cadastrar uma nota fiscal</Link>
+                                        <Link to={`${ROTAS.CONTAS_RECEBER}?contato=${id}`} onClick={() => setMaisAberto(false)}><History size={16} /> histórico de cashback</Link>
+                                    </div>
+                                    <div className="nct-mais-grupo">
+                                        <Link to={rotaTornarVendedor(form)} onClick={() => setMaisAberto(false)}><UserRound size={16} /> tornar vendedor</Link>
+                                        <Link to={rotaTornarTecnico(form)} onClick={() => setMaisAberto(false)}><Users size={16} /> tornar técnico</Link>
+                                        <Link to={`/contatos?vincular=${encodeURIComponent(form.tinyId || id)}#/`} onClick={() => setMaisAberto(false)}><Link2 size={16} /> vincular a outro registro</Link>
+                                        <button type="button" onClick={() => { setMaisAberto(false); if (!imprimirFichaCadastral(form)) mostrarErro("O navegador bloqueou a janela de impressão."); }}><Printer size={16} /> imprimir ficha cadastral</button>
+                                        <button type="button" onClick={() => { setMaisAberto(false); navigate(`/contatos?envio=${id}#/`); }}><Share2 size={16} /> enviar cadastro para outras empresas</button>
+                                    </div>
+                                    <div className="nct-mais-grupo">
+                                        <button type="button" onClick={() => { setMaisAberto(false); setUltimasAbertas(true); }}><Info size={16} /> consultar últimas vendas</button>
+                                        <Link to={`${ROTAS.NOTAS_ENTRADA}?contato=${id}`} onClick={() => setMaisAberto(false)}><Info size={16} /> consultar últimas compras</Link>
+                                        <Link to={`${ROTAS.ORDEM_SERVICO}?contato=${id}`} onClick={() => setMaisAberto(false)}><Info size={16} /> consultar últimos serviços</Link>
+                                    </div>
+                                </div>
+                            ) : null}
+                        </div>
+                    </nav>
+                ) : null}
+            </div>
 
             <header className="nct-head">
                 <div className="nct-title">
-                    <button type="button" className="nct-avatar" onClick={() => fotoRef.current?.click()} aria-label="Foto de perfil">
+                    <button type="button" className="nct-avatar" onClick={() => { if (!visualizando) fotoRef.current?.click(); }} aria-label="Foto de perfil">
                         {form.foto ? <img src={form.foto} alt="" /> : <UserRound size={22} />}
-                        <span className="nct-plus"><Plus size={12} /></span>
+                        {visualizando ? null : <span className="nct-plus"><Plus size={12} /></span>}
                     </button>
                     <input
                         ref={fotoRef}
@@ -700,42 +1286,15 @@ export default function ContatoForm() {
                     <div>
                         <h2>{titulo}</h2>
                         <p>
-                            {novo
-                                ? "Adicione um novo contato para cliente, fornecedor ou parceiro comercial da sua loja."
-                                : "Atualize os dados deste contato."}
+                            {visualizando
+                                ? "Somente visualização."
+                                : novo
+                                    ? "Adicione um novo contato para cliente, fornecedor ou parceiro comercial da sua loja."
+                                    : "Atualize os dados deste contato."}
                         </p>
                     </div>
                 </div>
-                <aside className="nct-banner">
-                    <span className="nct-banner-art" aria-hidden="true">
-                        <UserRound size={28} />
-                        <span><Plus size={14} /></span>
-                    </span>
-                    <div>
-                        <strong>Organize seus contatos</strong>
-                        <p>Mantenha os dados sempre atualizados para facilitar o relacionamento com seus clientes e fornecedores.</p>
-                    </div>
-                </aside>
             </header>
-
-            <nav className="nct-ligacoes" aria-label="Ligações do contato">
-                {id ? (
-                    <>
-                        <Link to={`${ROTAS.CRM}?contato=${id}`}>CRM</Link>
-                        <Link to={`${ROTAS.PDV}?contato=${id}`}>PDV</Link>
-                        <Link to={`${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1`}>Novo pedido</Link>
-                        <Link to={`${ROTAS.PEDIDO_VENDA}?contato=${id}`}>Últimas vendas</Link>
-                        <Link to={`${ROTAS.NOTAS_ENTRADA}?contato=${id}`}>Últimas compras</Link>
-                        <Link to={`${ROTAS.NFS}?contato=${id}`}>Notas de serviço</Link>
-                        <Link to={`${ROTAS.ORDEM_SERVICO}?contato=${id}#add`}>Nova ordem de serviço</Link>
-                        <Link to={`${ROTAS.ORDEM_SERVICO}?contato=${id}`}>Últimos serviços</Link>
-                        <Link to={`${ROTAS.CONTAS_RECEBER}?contato=${id}`}>Contas a receber</Link>
-                        <Link to={`/vendedores?contato=${id}#list`}>Tornar vendedor</Link>
-                    </>
-                ) : (
-                    <span>Pedido, PDV, contas e ordem de serviço ficam ligados a este contato depois de salvar.</span>
-                )}
-            </nav>
 
             <div className="nct-tabs" role="tablist">
                 {ABAS.map((item) => (
@@ -749,6 +1308,9 @@ export default function ContatoForm() {
                     >
                         <item.Icon size={16} />
                         {item.nome}
+                        {item.id === "anexos" && (form.anexos || []).length ? (
+                            <em className="nct-aba-qtd">{form.anexos.length}</em>
+                        ) : null}
                     </button>
                 ))}
             </div>
@@ -993,7 +1555,7 @@ export default function ContatoForm() {
                                         setCampo("municipio", "");
                                     }}
                                 >
-                                    <option value="">Selecione</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
                                     {ESTADOS.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
                                 </select>
                             </label>
@@ -1056,7 +1618,7 @@ export default function ContatoForm() {
                                                 setCampo("municipioCobranca", "");
                                             }}
                                         >
-                                            <option value="">Selecione</option>
+                                            <option value="">{visualizando ? "—" : "Selecione"}</option>
                                             {ESTADOS.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
                                         </select>
                                     </label>
@@ -1133,53 +1695,66 @@ export default function ContatoForm() {
                             </button>
                         </header>
                         {(form.pessoasContato || []).length ? (
-                            <table className="nct-pessoas">
-                                <thead>
-                                    <tr>
-                                        <th>Nome</th>
-                                        <th>Setor</th>
-                                        <th>Email</th>
-                                        <th>Telefone</th>
-                                        <th>Ramal</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {(form.pessoasContato || []).map((p, i) => (
-                                        <tr key={i}>
-                                            {["nome", "setor", "email", "telefone", "ramal"].map((k) => (
-                                                <td key={k}>
-                                                    <input
-                                                        value={p[k]}
-                                                        placeholder={k === "nome" ? "Nome" : k === "setor" ? "Setor" : k === "email" ? "Email" : k === "telefone" ? "Telefone" : "Ramal"}
-                                                        onChange={(e) => {
-                                                            const next = [...form.pessoasContato];
-                                                            next[i] = { ...next[i], [k]: e.target.value };
-                                                            setCampo("pessoasContato", next);
-                                                        }}
-                                                    />
-                                                </td>
-                                            ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        ) : (
-                            <p className="nct-vazio">
-                                <Users size={16} />
-                                Nenhum contato cadastrado.
-                            </p>
-                        )}
+                            <div className="nct-pessoas">
+                                <div className="nct-pessoas-cab">
+                                    <span>Nome</span>
+                                    <span>Setor</span>
+                                    <span>Email</span>
+                                    <span>Telefone</span>
+                                    <span>Ramal</span>
+                                    <span />
+                                </div>
+                                {(form.pessoasContato || []).map((p, i) => (
+                                    <div className="nct-pessoas-linha" key={i}>
+                                        <input
+                                            value={p.nome || ""}
+                                            placeholder="Nome"
+                                            aria-label="Nome"
+                                            onChange={(e) => alterarPessoa(i, "nome", e.target.value)}
+                                        />
+                                        <input
+                                            value={p.setor || ""}
+                                            placeholder="Setor"
+                                            aria-label="Setor"
+                                            onChange={(e) => alterarPessoa(i, "setor", e.target.value)}
+                                        />
+                                        <input
+                                            type="email"
+                                            value={p.email || ""}
+                                            placeholder="Email"
+                                            aria-label="Email"
+                                            onChange={(e) => alterarPessoa(i, "email", e.target.value)}
+                                        />
+                                        <input
+                                            value={p.telefone || ""}
+                                            placeholder="Telefone"
+                                            aria-label="Telefone"
+                                            inputMode="tel"
+                                            onChange={(e) => alterarPessoa(i, "telefone", e.target.value)}
+                                        />
+                                        <input
+                                            value={p.ramal || ""}
+                                            placeholder="Ramal"
+                                            aria-label="Ramal"
+                                            onChange={(e) => alterarPessoa(i, "ramal", e.target.value)}
+                                        />
+                                        <button type="button" className="nct-pessoa-remover" onClick={() => removerPessoa(i)} aria-label="Remover pessoa de contato">
+                                            <X size={14} />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        ) : null}
+                        <p className="nct-pessoas-dica">
+                            <span className="nct-pessoas-dica-ico"><Info size={14} /></span>
+                            <span><strong>Dica:</strong> Ao clicar em “+ Adicionar contato”, uma nova linha será incluída para o cadastro de outra pessoa de contato.</span>
+                        </p>
                     </section>
                 </>
             ) : null}
 
             {aba === "comp" && ehFisica ? (
                 <>
-                    <ResumoComplementarPf
-                        contatoId={id || form.id}
-                        nome={form.nome}
-                        limite={form.limiteCredito}
-                    />
                     <section className="nct-card">
                         <header className="nct-card-head">
                             <span className="nct-ico"><UserRound size={18} /></span>
@@ -1192,12 +1767,15 @@ export default function ContatoForm() {
                             <label className="span-4">
                                 Estado Civil
                                 <select value={form.estadoCivil || ""} onChange={(e) => setCampo("estadoCivil", e.target.value)}>
-                                    <option value="">Selecione</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
                                     <option>Solteiro(a)</option>
                                     <option>Casado(a)</option>
                                     <option>Divorciado(a)</option>
                                     <option>Viúvo(a)</option>
                                     <option>União estável</option>
+                                    {form.estadoCivil && !["Solteiro(a)", "Casado(a)", "Divorciado(a)", "Viúvo(a)", "União estável"].includes(form.estadoCivil) ? (
+                                        <option>{form.estadoCivil}</option>
+                                    ) : null}
                                 </select>
                             </label>
                             <label className="span-4">
@@ -1207,7 +1785,7 @@ export default function ContatoForm() {
                             <label className="span-4">
                                 Sexo
                                 <select value={form.sexo || ""} onChange={(e) => setCampo("sexo", e.target.value)}>
-                                    <option value="">Selecione</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
                                     <option>Feminino</option>
                                     <option>Masculino</option>
                                     <option>Outro</option>
@@ -1250,12 +1828,8 @@ export default function ContatoForm() {
                         <div className="ctt-grid">
                             <label className="span-3">
                                 Status no CRM
-                                <select value={form.statusCrm} onChange={(e) => setCampo("statusCrm", e.target.value)}>
-                                    <option>Cliente</option>
-                                    <option>Lead</option>
-                                    <option>Prospect</option>
-                                </select>
-                                <small>Estágio deste cliente na gestão do relacionamento com clientes (CRM).</small>
+                                <SeletorStatusCrm leitura={visualizando} value={form.statusCrm} onChange={(valor) => setCampo("statusCrm", valor)} />
+                                <small>Estágio deste contato no relacionamento: lead, prospect, cliente ou inativo.</small>
                             </label>
                             <label className="span-3">
                                 Vendedor
@@ -1270,7 +1844,7 @@ export default function ContatoForm() {
                                         }));
                                     }}
                                 >
-                                    <option value="">Selecione</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
                                     {form.vendedor && !vendedores.some((v) => String(v.id) === String(form.vendedorId)) ? (
                                         <option value={form.vendedorId || form.vendedor}>{form.vendedor}</option>
                                     ) : null}
@@ -1282,21 +1856,34 @@ export default function ContatoForm() {
                             </label>
                             <label className="span-3">
                                 Condição de pagamento
-                                <select value={form.condicaoPagamento || ""} onChange={(e) => setCampo("condicaoPagamento", e.target.value)}>
-                                    <option value="">Selecione</option>
-                                    {CONDICOES_PAGAMENTO.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-                                    {form.condicaoPagamento && !CONDICOES_PAGAMENTO.some((c) => c.id === form.condicaoPagamento) ? (
-                                        <option value={form.condicaoPagamento}>{form.condicaoPagamento}</option>
-                                    ) : null}
-                                </select>
-                                <small>Número de parcelas ou prazos padrão. Exemplo: 30 60, 3x ou 15 + 2x</small>
+                                <SeletorLista
+                                    leitura={visualizando}
+                                    value={form.condicaoPagamento || ""}
+                                    onChange={(valor) => setCampo("condicaoPagamento", valor)}
+                                    opcoes={CONDICOES_PAGAMENTO}
+                                />
+                                <small>Forma padrão deste contato, a mesma do PDV.</small>
                             </label>
+                            <div className="span-3 nct-campo">
+                                <span>Condição de compra</span>
+                                <SeletorCondicaoCompra
+                                    leitura={visualizando}
+                                    value={form.condicaoCompra || ""}
+                                    onChange={(valor) => setCampo("condicaoCompra", valor)}
+                                />
+                                <small>
+                                    Forma favorita e parcelas, pelas compras na ficha.
+                                    {visualizando ? null : (
+                                        <button type="button" className="nct-compra-atualizar" onClick={preencherCondicaoCompra}>atualizar</button>
+                                    )}
+                                </small>
+                            </div>
                             <label className="span-3">
                                 Dia do pagamento
                                 <select value={form.diaPagamento || ""} onChange={(e) => setCampo("diaPagamento", e.target.value)}>
-                                    <option value="">Selecione</option>
-                                    {Array.from({ length: 31 }, (_, i) => String(i + 1)).map((dia) => (
-                                        <option key={dia} value={dia}>{dia}</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
+                                    {DIAS_PAGAMENTO.map((dia) => (
+                                        <option key={dia.id} value={dia.id}>{dia.nome}</option>
                                     ))}
                                 </select>
                                 <small>Dia do mês em que o cliente costuma pagar</small>
@@ -1355,20 +1942,12 @@ export default function ContatoForm() {
                             <label>
                                 Lista de preço
                                 <select value={form.listaPreco} onChange={(e) => setCampo("listaPreco", e.target.value)}>
-                                    <option value="">Selecione</option>
+                                    <option value="">{visualizando ? "—" : "Selecione"}</option>
                                     {LISTAS_PRECO_CONTATO.map((lista) => <option key={lista.id} value={lista.id}>{lista.nome}</option>)}
                                 </select>
                                 <small>Lista de preços padrão para este cliente</small>
                             </label>
                         </section>
-                        <button type="button" className="nct-comp-atalho" onClick={() => setAba("financeiro")}>
-                            <span className="nct-ico"><TrendingUp size={18} /></span>
-                            <span>
-                                <strong>Histórico de compras</strong>
-                                <p>Acesse o histórico completo de compras e movimentações deste cliente.</p>
-                            </span>
-                            <ChevronRight className="seta" size={18} />
-                        </button>
                     </div>
                 </>
             ) : null}
@@ -1418,12 +1997,8 @@ export default function ContatoForm() {
                                 </label>
                                 <label className="span-6">
                                     Status no CRM
-                                    <select id="pj-crm" value={form.statusCrm} onChange={(e) => setCampo("statusCrm", e.target.value)}>
-                                        <option>Cliente</option>
-                                        <option>Lead</option>
-                                        <option>Prospect</option>
-                                    </select>
-                                    <small>Estágio deste cliente na gestão do relacionamento com clientes (CRM)</small>
+                                    <SeletorStatusCrm id="pj-crm" leitura={visualizando} value={form.statusCrm} onChange={(valor) => setCampo("statusCrm", valor)} />
+                                    <small>Estágio deste contato no relacionamento: lead, prospect, cliente ou inativo.</small>
                                 </label>
                                 <label className="span-6">
                                     Vendedor
@@ -1439,7 +2014,7 @@ export default function ContatoForm() {
                                             }));
                                         }}
                                     >
-                                        <option value="">Selecione</option>
+                                        <option value="">{visualizando ? "—" : "Selecione"}</option>
                                         {form.vendedor && !vendedores.some((v) => String(v.id) === String(form.vendedorId)) ? (
                                             <option value={form.vendedorId || form.vendedor}>{form.vendedor}</option>
                                         ) : null}
@@ -1451,15 +2026,30 @@ export default function ContatoForm() {
                                 </label>
                                 <label className="span-6">
                                     Condição de pagamento
-                                    <select id="pj-condicao" value={form.condicaoPagamento || ""} onChange={(e) => setCampo("condicaoPagamento", e.target.value)}>
-                                        <option value="">Selecione</option>
-                                        {CONDICOES_PAGAMENTO.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-                                        {form.condicaoPagamento && !CONDICOES_PAGAMENTO.some((c) => c.id === form.condicaoPagamento) ? (
-                                            <option value={form.condicaoPagamento}>{form.condicaoPagamento}</option>
-                                        ) : null}
-                                    </select>
-                                    <small>Número de parcelas ou prazos padrão. Exemplo: 30 60, 3x ou 15 + 2x</small>
+                                    <SeletorLista
+                                        id="pj-condicao"
+                                        leitura={visualizando}
+                                        value={form.condicaoPagamento || ""}
+                                        onChange={(valor) => setCampo("condicaoPagamento", valor)}
+                                        opcoes={CONDICOES_PAGAMENTO}
+                                    />
+                                    <small>Forma padrão deste contato, a mesma do PDV.</small>
                                 </label>
+                                <div className="span-6 nct-campo">
+                                    <span>Condição de compra</span>
+                                    <SeletorCondicaoCompra
+                                        id="pj-compra"
+                                        leitura={visualizando}
+                                        value={form.condicaoCompra || ""}
+                                        onChange={(valor) => setCampo("condicaoCompra", valor)}
+                                    />
+                                    <small>
+                                        Forma favorita e parcelas, pelas compras na ficha.
+                                        {visualizando ? null : (
+                                            <button type="button" className="nct-compra-atualizar" onClick={preencherCondicaoCompra}>atualizar</button>
+                                        )}
+                                    </small>
+                                </div>
                             </div>
                         </section>
                         <section className="nct-card">
@@ -1477,9 +2067,9 @@ export default function ContatoForm() {
                                         <Info size={14} title="Dia do mês em que o cliente costuma pagar." />
                                     </span>
                                     <select value={form.diaPagamento || ""} onChange={(e) => setCampo("diaPagamento", e.target.value)} title="Dia do mês em que o cliente costuma pagar">
-                                        <option value="">Selecione</option>
-                                        {Array.from({ length: 31 }, (_, i) => String(i + 1)).map((dia) => (
-                                            <option key={dia} value={dia}>{dia}</option>
+                                        <option value="">{visualizando ? "—" : "Selecione"}</option>
+                                        {DIAS_PAGAMENTO.map((dia) => (
+                                            <option key={dia.id} value={dia.id}>{dia.nome}</option>
                                         ))}
                                     </select>
                                     <small>Dia do mês em que o cliente costuma pagar</small>
@@ -1487,7 +2077,7 @@ export default function ContatoForm() {
                                 <label className="span-6">
                                     Lista de preço
                                     <select id="pj-lista" value={form.listaPreco} onChange={(e) => setCampo("listaPreco", e.target.value)}>
-                                        <option value="">Selecione</option>
+                                        <option value="">{visualizando ? "—" : "Selecione"}</option>
                                         {LISTAS_PRECO_CONTATO.map((lista) => <option key={lista.id} value={lista.id}>{lista.nome}</option>)}
                                     </select>
                                 </label>
@@ -1524,7 +2114,12 @@ export default function ContatoForm() {
                                     <button type="button" onClick={() => document.getElementById("pj-crm")?.focus()}>
                                         <span className="nct-ico is-rosa"><UserRound size={15} /></span>
                                         <span>Status no CRM</span>
-                                        <b className="is-crm">{form.statusCrm || "Selecione"}</b>
+                                        <b
+                                            className={form.statusCrm ? "is-crm" : "is-vazio"}
+                                            style={tomStatusCrm(form.statusCrm) ? { background: tomStatusCrm(form.statusCrm).fundo, color: tomStatusCrm(form.statusCrm).cor } : undefined}
+                                        >
+                                            {form.statusCrm || "Selecione"}
+                                        </b>
                                         <ChevronRight size={16} />
                                     </button>
                                 </li>
@@ -1540,7 +2135,22 @@ export default function ContatoForm() {
                                     <button type="button" onClick={() => document.getElementById("pj-condicao")?.focus()}>
                                         <span className="nct-ico is-azul"><CreditCard size={15} /></span>
                                         <span>Condição de pagamento</span>
-                                        <b className={form.condicaoPagamento ? "" : "is-vazio"}>{form.condicaoPagamento || "Selecione"}</b>
+                                        <b
+                                            className={form.condicaoPagamento ? "" : "is-vazio"}
+                                            style={CONDICOES_PAGAMENTO.find((item) => item.id === form.condicaoPagamento)
+                                                ? { color: CONDICOES_PAGAMENTO.find((item) => item.id === form.condicaoPagamento).cor }
+                                                : undefined}
+                                        >
+                                            {form.condicaoPagamento || "Selecione"}
+                                        </b>
+                                        <ChevronRight size={16} />
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" onClick={() => document.getElementById("pj-compra")?.focus()}>
+                                        <span className="nct-ico is-rosa"><ShoppingCart size={15} /></span>
+                                        <span>Condição de compra</span>
+                                        <b className={form.condicaoCompra ? "" : "is-vazio"}>{form.condicaoCompra || "Pelas compras"}</b>
                                         <ChevronRight size={16} />
                                     </button>
                                 </li>
@@ -1579,66 +2189,278 @@ export default function ContatoForm() {
                 </div>
             ) : null}
 
-            {aba === "financeiro" ? (
+            {id || form.id ? (
+                <div style={{ display: aba === "financeiro" ? "block" : "none" }}>
+                    <PainelFinanceiroContato
+                        contatoId={id || form.id}
+                        nome={form.nome}
+                        limite={form.limiteCredito}
+                        onLimite={(valor) => setCampo("limiteCredito", valor)}
+                    />
+                </div>
+            ) : aba === "financeiro" ? (
                 <PainelFinanceiroContato
-                    contatoId={id || form.id}
+                    contatoId=""
                     nome={form.nome}
                     limite={form.limiteCredito}
                     onLimite={(valor) => setCampo("limiteCredito", valor)}
                 />
             ) : null}
 
+            {aba === "faturas" ? (
+                <PainelFaturasContato
+                    contatoId={id || form.id}
+                    nome={form.nome}
+                    fechamento={form.fechamentoFatura || ""}
+                    onFechamento={(valor) => setCampo("fechamentoFatura", valor)}
+                />
+            ) : null}
+
             {aba === "anexos" ? (
-                <section className="nct-card">
-                    <div className="nct-anexos">
-                        <button type="button" className="idx-pill int-add" onClick={() => arquivoRef.current?.click()}>
-                            + procurar arquivo
-                        </button>
-                        <input
-                            ref={arquivoRef}
-                            type="file"
-                            multiple
-                            hidden
-                            onChange={(e) => {
-                                anexarArquivos(e.target.files);
-                                e.target.value = "";
-                            }}
-                        />
-                        <p>O tamanho do arquivo não deve ultrapassar 2Mb</p>
-                        {avisoAnexo ? <p className="nct-anexo-erro">{avisoAnexo}</p> : null}
-                        {(form.anexos || []).length ? (
-                            <ul>
-                                {(form.anexos || []).map((a, i) => (
-                                    <li key={`${a.nome}-${i}`} className="nct-anexo">
-                                        <span>
-                                            {a.conteudo ? (
-                                                <a href={a.conteudo} download={a.nome}>{a.nome}</a>
-                                            ) : a.nome}
-                                            <small>{a.tam ? ` · ${(a.tam / 1024).toFixed(0)} KB` : ""}</small>
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => setCampo("anexos", (form.anexos || []).filter((_, idx) => idx !== i))}
-                                        >
-                                            Remover
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <p className="nct-vazio">Nenhum arquivo anexado.</p>
+                <section className="nct-card nct-anexos-card">
+                    <header className="nct-card-head">
+                        <span className="nct-ico"><FolderOpen size={18} /></span>
+                        <div>
+                            <h3>Documentos e anexos</h3>
+                            <p>{visualizando ? "Arquivos vinculados a este contato." : "Arquivos vinculados a este contato. Salve o cadastro para gravar os envios."}</p>
+                        </div>
+                        {visualizando ? null : (
+                            <button type="button" className="nct-anexo-enviar" onClick={() => arquivoRef.current?.click()}>
+                                <Upload size={16} />
+                                Enviar arquivo
+                            </button>
                         )}
+                    </header>
+                    <input
+                        ref={arquivoRef}
+                        type="file"
+                        multiple
+                        hidden
+                        accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.doc,.docx,image/*,application/pdf"
+                        onChange={(e) => {
+                            anexarArquivos(e.target.files);
+                            e.target.value = "";
+                        }}
+                    />
+                    {visualizando ? (
+                        <p className="nct-anexo-nota">Para enviar ou remover arquivos, clique em Editar.</p>
+                    ) : (
+                        <button
+                            type="button"
+                            className={`nct-drop${arrastandoAnexo ? " is-on" : ""}`}
+                            onClick={() => arquivoRef.current?.click()}
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                setArrastandoAnexo(true);
+                            }}
+                            onDragLeave={() => setArrastandoAnexo(false)}
+                            onDrop={(e) => {
+                                e.preventDefault();
+                                setArrastandoAnexo(false);
+                                anexarArquivos(e.dataTransfer.files);
+                            }}
+                        >
+                            <CloudUpload size={36} />
+                            <strong>Arraste arquivos aqui ou clique para selecionar</strong>
+                            <span>PDF, JPG, PNG, WEBP ou DOCX · até 3 MB por arquivo</span>
+                        </button>
+                    )}
+                    {avisoAnexo ? <p className="nct-anexo-erro">{avisoAnexo}</p> : null}
+                    <div className="nct-anexo-barra">
+                        <strong>Arquivos anexados</strong>
+                        <div className="nct-anexo-filtros" role="tablist">
+                            {[
+                                ["todos", "Todos"],
+                                ["documento", "Documentos"],
+                                ["imagem", "Imagens"]
+                            ].map(([idFiltro, rotulo]) => {
+                                const qtd = (form.anexos || []).filter((item) => {
+                                    if (idFiltro === "imagem") return categoriaAnexo(item) === "Imagem";
+                                    if (idFiltro === "documento") return categoriaAnexo(item) !== "Imagem";
+                                    return true;
+                                }).length;
+                                return (
+                                    <button
+                                        key={idFiltro}
+                                        type="button"
+                                        className={filtroAnexo === idFiltro ? "is-on" : ""}
+                                        onClick={() => setFiltroAnexo(idFiltro)}
+                                    >
+                                        {idFiltro === "imagem" ? <ImageIcon size={14} /> : idFiltro === "documento" ? <File size={14} /> : null}
+                                        {rotulo}
+                                        <em>{qtd}</em>
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
+                    {(form.anexos || []).length ? (
+                        <div className="nct-anexo-tabela">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Arquivo</th>
+                                        <th>Categoria</th>
+                                        <th>Data de envio</th>
+                                        <th>Tamanho</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {(form.anexos || []).map((arquivo, indice) => ({ arquivo, indice }))
+                                        .filter(({ arquivo }) => {
+                                            if (filtroAnexo === "imagem") return categoriaAnexo(arquivo) === "Imagem";
+                                            if (filtroAnexo === "documento") return categoriaAnexo(arquivo) !== "Imagem";
+                                            return true;
+                                        })
+                                        .map(({ arquivo, indice }) => {
+                                            const imagem = ehImagemAnexo(arquivo);
+                                            const href = conteudoAnexo(arquivo);
+                                            return (
+                                                <tr key={arquivo.id || `${arquivo.nome}-${indice}`}>
+                                                    <td>
+                                                        <span className="nct-anexo-nome">
+                                                            {imagem && href ? <img src={href} alt="" /> : <File size={18} />}
+                                                            <span>{arquivo.nome || "Arquivo"}</span>
+                                                        </span>
+                                                    </td>
+                                                    <td>{arquivo.categoria || categoriaAnexo(arquivo)}</td>
+                                                    <td>{dataAnexo(arquivo.enviadoEm)}</td>
+                                                    <td>{arquivo.tam ? tamanhoAnexo(arquivo.tam) : "—"}</td>
+                                                    <td>
+                                                        <span className="nct-anexo-acoes">
+                                                            <button type="button" onClick={() => verAnexo(arquivo)} disabled={!href} aria-label={`Ver ${arquivo.nome}`}>
+                                                                <Eye size={15} />
+                                                            </button>
+                                                            <button type="button" onClick={() => baixarAnexo(arquivo)} disabled={!href} aria-label={`Baixar ${arquivo.nome}`}>
+                                                                <Download size={15} />
+                                                            </button>
+                                                            {visualizando ? null : (
+                                                                <button type="button" onClick={() => removerAnexo(indice)} aria-label={`Remover ${arquivo.nome}`}>
+                                                                    <Trash2 size={15} />
+                                                                </button>
+                                                            )}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                </tbody>
+                            </table>
+                            {(form.anexos || []).some((arquivo) => (
+                                filtroAnexo === "imagem" ? categoriaAnexo(arquivo) === "Imagem"
+                                    : filtroAnexo === "documento" ? categoriaAnexo(arquivo) !== "Imagem"
+                                        : true
+                            )) ? null : (
+                                <p className="nct-anexo-vazio">Nenhum arquivo nesta categoria.</p>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="nct-anexo-vazio">
+                            <FolderOpen size={36} />
+                            <strong>Nenhum arquivo anexado</strong>
+                            <p>Os documentos enviados ficam disponíveis aqui.</p>
+                        </div>
+                    )}
+                    {anexoAberto ? (
+                        <div className="nct-anexo-luz" role="dialog" aria-modal="true" aria-label={anexoAberto.nome || "Anexo"} onClick={() => setAnexoAberto(null)}>
+                            {anexoAberto.tipo === "pdf" ? (
+                                <div className="nct-anexo-folha" onClick={(evento) => evento.stopPropagation()}>
+                                    <header>
+                                        <strong>{anexoAberto.nome || "Documento"}</strong>
+                                        <button type="button" onClick={() => baixarAnexo(anexoAberto.arquivo)}>
+                                            <Download size={15} /> Baixar
+                                        </button>
+                                        <button type="button" onClick={() => setAnexoAberto(null)} aria-label="Fechar">
+                                            <X size={16} />
+                                        </button>
+                                    </header>
+                                    <iframe title={anexoAberto.nome || "Documento"} src={anexoAberto.conteudo} />
+                                </div>
+                            ) : anexoAberto.tipo === "arquivo" ? (
+                                <div className="nct-anexo-folha is-curta" onClick={(evento) => evento.stopPropagation()}>
+                                    <File size={28} />
+                                    <strong>{anexoAberto.nome || "Arquivo"}</strong>
+                                    <p>Este formato abre no programa do computador.</p>
+                                    <button type="button" onClick={() => baixarAnexo(anexoAberto.arquivo)}>
+                                        <Download size={15} /> Baixar arquivo
+                                    </button>
+                                </div>
+                            ) : (
+                                <img src={anexoAberto.conteudo} alt={anexoAberto.nome || ""} onClick={(evento) => evento.stopPropagation()} />
+                            )}
+                        </div>
+                    ) : null}
                 </section>
             ) : null}
 
             {aba === "obs" ? (
-                <section className="nct-card">
-                <label className="ctt-obs">
-                    Observações
-                    <textarea rows={10} value={form.observacoes} onChange={(e) => setCampo("observacoes", e.target.value)} />
-                </label>
-                </section>
+                <>
+                    <section className="nct-card">
+                        <header className="nct-card-head">
+                            <span className="nct-ico"><MessageSquare size={18} /></span>
+                            <div>
+                                <h3>Observações do contato</h3>
+                                <p>Registre informações importantes para consulta da equipe.</p>
+                            </div>
+                        </header>
+                        <div className="nct-obs">
+                            <textarea
+                                rows={5}
+                                maxLength={1000}
+                                value={rascunhoObs}
+                                placeholder="Digite uma observação sobre este cliente ou fornecedor..."
+                                onChange={(e) => setRascunhoObs(e.target.value.slice(0, 1000))}
+                            />
+                            <div className="nct-obs-rodape">
+                                <span>{rascunhoObs.length} / 1.000 caracteres</span>
+                                {visualizando ? null : (
+                                    <div>
+                                        <button type="button" className="nct-obs-limpar" onClick={() => setRascunhoObs("")} disabled={!rascunhoObs}>
+                                            <X size={14} /> Limpar
+                                        </button>
+                                        <button type="button" className="nct-obs-add" onClick={adicionarObservacao} disabled={!rascunhoObs.trim()}>
+                                            <Plus size={14} /> Adicionar observação
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                    <section className="nct-card">
+                        <header className="nct-card-head">
+                            <span className="nct-ico"><FileText size={18} /></span>
+                            <div>
+                                <h3>Histórico de observações</h3>
+                            </div>
+                        </header>
+                        {((form.historicoObservacoes || []).length || form.observacoes) ? (
+                            <ul className="nct-obs-lista">
+                                {((form.historicoObservacoes || []).length
+                                    ? form.historicoObservacoes
+                                    : [{ id: "legado", texto: form.observacoes, criadoEm: form.dataCadastro || "", autor: "" }]
+                                ).map((item) => (
+                                    <li key={item.id}>
+                                        <p>{item.texto}</p>
+                                        <small>
+                                            {item.criadoEm ? dataHoraCadastro(item.criadoEm) : "Sem data"}
+                                            {item.autor ? ` · ${item.autor}` : ""}
+                                        </small>
+                                        {visualizando ? null : (
+                                            <button type="button" onClick={() => removerObservacao(item.id)}>Remover</button>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <div className="nct-obs-vazio">
+                                <FileText size={42} />
+                                <strong>Nenhuma observação registrada</strong>
+                                <p>As observações adicionadas aparecerão aqui.</p>
+                            </div>
+                        )}
+                    </section>
+                </>
             ) : null}
 
             {aba === "historico" ? (
@@ -1647,15 +2469,17 @@ export default function ContatoForm() {
                 </section>
             ) : null}
 
-            <footer className="nct-footer">
-                <button type="button" className="nct-cancel" onClick={() => navigate("/contatos#/")}>
-                    <X size={14} />
-                    Cancelar
-                </button>
-                <button type="button" className="nct-save" onClick={salvar} disabled={salvando}>
-                    {salvando ? "Salvando..." : "Salvar contato"}
-                </button>
-            </footer>
+            {visualizando ? null : (
+                <footer className="nct-footer">
+                    <button type="button" className="nct-cancel" onClick={() => navigate(id ? rotaContato(form) : "/contatos#/")}>
+                        <X size={14} />
+                        Cancelar
+                    </button>
+                    <button type="button" className="nct-save" onClick={salvar} disabled={salvando}>
+                        {salvando ? "Salvando..." : "Salvar contato"}
+                    </button>
+                </footer>
+            )}
         </div>
     );
 }

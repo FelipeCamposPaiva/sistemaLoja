@@ -52,7 +52,7 @@ import { emPromocao, pctOff, precoVigente, rotuloOff, ouvirPrecos } from "../../
 import { osVazia } from "../../constants/ordensServico";
 import ROTAS from "../../constants/rotas";
 import { registrarVendaCaixa, salvarMovimento } from "../../services/caixa.service";
-import { listarClientes } from "../../services/clientes.service";
+import { buscarCliente, listarClientes } from "../../services/clientes.service";
 import { listarContasReceber, receberConta, salvarContaReceber } from "../../services/contaReceber.service";
 import { listarNaturezasOperacao } from "../../services/naturezaOperacao.service";
 import { salvarOS } from "../../services/os.service";
@@ -65,6 +65,27 @@ import { motivoErro, mostrarAlerta as publicarAlerta, mostrarErro as publicarErr
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/pdv.css";
+
+function mesmoContato(contato, chave) {
+    const texto = String(chave || "");
+    if (!texto) {
+        return false;
+    }
+    return String(contato?.id) === texto || String(contato?.tinyId || "") === texto;
+}
+
+function clienteInicial(params) {
+    const id = params.get("contato");
+    const nome = params.get("nome");
+    if (!id && !nome) {
+        return CONSUMIDOR_FINAL;
+    }
+    return {
+        ...CONSUMIDOR_FINAL,
+        id: Number(id) || 0,
+        nome: nome || CONSUMIDOR_FINAL.nome
+    };
+}
 
 const ICONE_FORMA = {
     dinheiro: Banknote,
@@ -174,7 +195,7 @@ export default function PDV() {
     const [itens, setItens] = useState([]);
     const [equipe, setEquipe] = useState([]);
     const [poolPct, setPoolPct] = useState(PCT_COMISSAO_PADRAO);
-    const [cliente, setCliente] = useState(CONSUMIDOR_FINAL);
+    const [cliente, setCliente] = useState(() => clienteInicial(params));
     const [painel, setPainel] = useState(null);
     const [caixaTab, setCaixaTab] = useState("dados");
     const [etapa, setEtapa] = useState("venda");
@@ -271,6 +292,13 @@ export default function PDV() {
 
     mostrarErroRef.current = mostrarErro;
 
+    function aplicarContato(contato) {
+        setCliente(contato);
+        if (contato.vendedor) {
+            setEquipe([linhaVendedor({ funcId: contato.vendedorId || contato.vendedor, nome: contato.vendedor })]);
+        }
+    }
+
     useEffect(() => {
         document.title = "ERP Tem de Tudo - PDV";
         const t = setInterval(() => setAgora(new Date()), 1000);
@@ -295,14 +323,21 @@ export default function PDV() {
                 const ativos = (lista || []).filter((c) => c.ativo !== false);
                 setClientes(ativos);
                 const contatoId = params.get("contato");
-                const contato = ativos.find((c) => String(c.id) === String(contatoId));
-                if (!contato) {
+                const contato = (lista || []).find((c) => mesmoContato(c, contatoId));
+                if (contato) {
+                    aplicarContato(contato);
                     return;
                 }
-                setCliente(contato);
-                if (contato.vendedor) {
-                    setEquipe([linhaVendedor({ funcId: contato.vendedorId || contato.vendedor, nome: contato.vendedor })]);
+                if (!contatoId) {
+                    return;
                 }
+                buscarCliente(contatoId)
+                    .then((achado) => {
+                        if (achado?.nome) {
+                            aplicarContato(achado);
+                        }
+                    })
+                    .catch(() => {});
             })
             .catch((erro) => {
                 setClientes(clientesPdv());
@@ -1320,7 +1355,10 @@ export default function PDV() {
                         <span>Atalhos da venda</span>
                         <button type="button" onClick={() => setPainel("clientes")}>
                             <UserRound size={16} />
-                            <em>Cliente<small>F10</small></em>
+                            <em>
+                                <b>{cliente?.id && cliente.nome !== CONSUMIDOR_FINAL.nome ? cliente.nome : "Cliente"}</b>
+                                <small>F10</small>
+                            </em>
                         </button>
                         <button type="button" onClick={() => setPainel("vendedores")}>
                             <UserRound size={16} />

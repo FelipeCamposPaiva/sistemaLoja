@@ -27,7 +27,8 @@ public final class PrepararBanco {
             "db/V20260915__bens_patrimoniais.sql",
             "db/V20260915__estoque_auditoria.sql",
             "db/V20260915__juros_multa.sql",
-            "db/V20260915__produto_midia.sql"
+            "db/V20260915__produto_midia.sql",
+            "db/V20261019__produto_origem_id.sql"
     };
 
     private PrepararBanco() {

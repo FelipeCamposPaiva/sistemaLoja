@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 
 import ROTAS from "../../constants/rotas";
@@ -43,9 +43,10 @@ function rotaDoLog(log) {
 }
 
 export default function Auditoria() {
+    const [params] = useSearchParams();
     const [lista, setLista] = useState([]);
-    const [entidade, setEntidade] = useState("");
-    const [busca, setBusca] = useState("");
+    const [entidade, setEntidade] = useState(() => params.get("entidade") || "");
+    const [busca, setBusca] = useState(() => params.get("q") || "");
     const [aviso, setAviso] = useState("");
 
     useEffect(() => {

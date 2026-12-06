@@ -38,7 +38,13 @@ public class ContaReceberController {
     private JurosMultaService jurosMulta;
 
     @GetMapping
-    public List<ContaReceber> listar() {
+    public List<ContaReceber> listar(
+            @RequestParam(required = false) Long clienteId,
+            @RequestParam(required = false) String clienteNome
+    ) {
+        if (clienteId != null || (clienteNome != null && !clienteNome.isBlank())) {
+            return jurosMulta.listarAtualizadasDoCliente(clienteId, clienteNome);
+        }
         return jurosMulta.listarAtualizadas();
     }
 

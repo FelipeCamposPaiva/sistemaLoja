@@ -19,13 +19,56 @@
 }
 
 .pv-topo-mais {
-    min-width: 280px;
+    min-width: 320px;
+    padding: 8px;
 }
 
 .pv-topo-mais button {
     display: flex;
     align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.pv2-acao,
+.pv2-mais,
+.pv2-incluir {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
+    min-height: 40px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pv2-acao,
+.pv2-mais {
+    padding: 0 14px;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    color: #3d2a34;
+}
+
+.pv2-acao:hover,
+.pv2-mais:hover,
+.pv2-mais.is-on {
+    border-color: #ff2f92;
+    color: #ff2f92;
+}
+
+.pv2-incluir {
+    padding: 0 18px;
+    border: 0;
+    background: #ff2f92;
+    color: #fff;
+    font-weight: 700;
+}
+
+.pv2-incluir:hover {
+    background: #e11d7a;
 }
 
 .pv-page .prd-sub {
@@ -274,9 +317,63 @@
     text-decoration: none;
 }
 
-.pv2-crumb strong {
+.pv2-crumb strong,
+.pv2-crumb a[aria-current="page"] {
     color: var(--accent);
     font-weight: 600;
+}
+
+.erp-shell .shell-content:has(.pv2.has-pager) {
+    display: flex;
+    flex-direction: column;
+}
+
+.os-page.pv2.has-pager {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.pv2.has-pager > :not(.pv2-card) {
+    flex-shrink: 0;
+}
+
+.pv2.has-pager > .pv2-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pv2.has-pager .pv2-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.pv2.has-pager .pv2-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+}
+
+.pv2.has-pager .ctt-lote,
+.pv2.has-pager .ctt-foot {
+    flex-shrink: 0;
+}
+
+.pv2.has-pager .ctt-foot {
+    position: static;
+    border-radius: 0 0 18px 18px;
+}
+
+.pv2.has-pager .erp-pager-size {
+    margin-right: 68px;
 }
 
 .pv2-head {
@@ -1182,5 +1279,478 @@
 
     .pv2-kpis strong {
         font-size: 18px;
+    }
+}
+
+.pv-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #3d2a34;
+}
+
+.pv-ficha-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.pv-ficha-volta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pv-ficha-volta > a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pv-ficha-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.pv-ficha-acoes .ctt-drop {
+    position: relative;
+}
+
+.pv-ficha-menu {
+    max-height: min(70vh, 560px);
+    overflow: auto;
+    z-index: 30;
+}
+
+.pv-ficha h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.pv-ficha-selos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pv-ficha-selos em {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f3e4ec;
+    color: #b9a3ae;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.pv-ficha-selos em.is-on {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pv-ficha-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pv-ficha-trava {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 14px;
+}
+
+.pv-ficha-dados,
+.pv-ficha-totais,
+.pv-ficha-detalhe,
+.pv-ficha-pag,
+.pv-ficha-extra,
+.pv-ficha-tabela {
+    background: #fff;
+    border: 1px solid #f3d5e4;
+    border-radius: 16px;
+}
+
+.pv-ficha-dados {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 18px 32px;
+    padding: 18px 20px;
+}
+
+.pv-ficha-dados span,
+.pv-ficha-totais span,
+.pv-ficha-detalhe span,
+.pv-ficha-pag span,
+.pv-ficha-extra span {
+    display: block;
+    color: #8a7380;
+    font-size: 12px;
+}
+
+.pv-ficha-dados strong,
+.pv-ficha-totais strong,
+.pv-ficha-detalhe strong,
+.pv-ficha-pag strong,
+.pv-ficha-extra strong {
+    display: block;
+    margin-top: 2px;
+    color: #2b1c25;
+    font-size: 15px;
+}
+
+.pv-ficha-dados select,
+.pv-ficha-dados input {
+    width: 100%;
+    margin-top: 4px;
+    min-height: 36px;
+    border: 1px solid #f0d0e0;
+    border-radius: 10px;
+    padding: 0 10px;
+    background: #fff;
+    color: #2b1c25;
+}
+
+.pv-ficha-dados p {
+    display: flex;
+    gap: 14px;
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.pv-ficha-dados p a,
+.pv-ficha-dados p button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pv-ficha-dados p button.is-on {
+    text-decoration: underline;
+}
+
+.pv-ficha-cliente {
+    background: #fff;
+    border: 1px solid #f3d5e4;
+    border-radius: 16px;
+    padding: 16px 20px 18px;
+}
+
+.pv-ficha-cliente h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+}
+
+.pv-ficha-cliente > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.pv-ficha-cliente span {
+    display: block;
+    color: #8a7380;
+    font-size: 12px;
+}
+
+.pv-ficha-cliente strong {
+    display: block;
+    margin-top: 2px;
+    color: #2b1c25;
+    font-size: 15px;
+}
+
+.pv-ficha-cliente .is-largo {
+    grid-column: 1 / -1;
+}
+
+.pv-ficha-cliente > a {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pv-ultimas {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(61, 42, 52, 0.28);
+}
+
+.pv-ultimas-painel {
+    display: flex;
+    flex-direction: column;
+    width: min(760px, 100%);
+    height: 100%;
+    background: #fff;
+    box-shadow: -16px 0 40px rgba(61, 42, 52, 0.16);
+}
+
+.pv-ultimas-painel header,
+.pv-ultimas-painel footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.pv-ultimas-painel header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.pv-ultimas-painel header button,
+.pv-ultimas-painel footer button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    border: 1px solid #f0d0e0;
+    border-radius: 10px;
+    background: #fff;
+    color: #3d2a34;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pv-ultimas-painel .pv-ficha-abas {
+    margin: 0 20px;
+}
+
+.pv-ultimas-sub {
+    margin: 14px 20px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pv-ultimas-busca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 20px 0;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #f0d0e0;
+    border-radius: 10px;
+    color: #8a7380;
+}
+
+.pv-ultimas-busca input {
+    flex: 1;
+    border: 0;
+    outline: none;
+    min-height: 36px;
+    color: #2b1c25;
+}
+
+.pv-ultimas-tabela {
+    flex: 1;
+    overflow: auto;
+    margin: 12px 20px;
+}
+
+.pv-ultimas-tabela table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pv-ultimas-tabela th,
+.pv-ultimas-tabela td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f6e4ed;
+    text-align: left;
+    vertical-align: top;
+}
+
+.pv-ultimas-tabela .is-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pv-ultimas-tabela a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pv-ultimas-tabela i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: #d6d3d1;
+}
+
+.pv-ultimas-tabela i.is-aberto {
+    background: #22c55e;
+}
+
+.pv-ficha-dados p span {
+    color: #c4b0ba;
+    font-size: 13px;
+}
+
+.pv-ficha-abas {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid #f3d5e4;
+}
+
+.pv-ficha-abas button {
+    border: 0;
+    background: transparent;
+    padding: 8px 2px 10px;
+    color: #8a7380;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pv-ficha-abas button.is-on {
+    color: #2b1c25;
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.pv-ficha-tabela {
+    overflow: auto;
+}
+
+.pv-ficha-tabela table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pv-ficha-tabela th {
+    text-align: left;
+    color: #8a7380;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f6e4ed;
+    white-space: nowrap;
+}
+
+.pv-ficha-tabela td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #fbf1f6;
+}
+
+.pv-ficha-tabela .is-num,
+.pv-ficha-totais .is-num {
+    text-align: right;
+}
+
+.pv-ficha-totais,
+.pv-ficha-detalhe,
+.pv-ficha-pag {
+    padding: 16px 20px 18px;
+}
+
+.pv-ficha-totais h2,
+.pv-ficha-detalhe h2,
+.pv-ficha-pag h2,
+.pv-ficha-extra h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.pv-ficha-pag-meta,
+.pv-ficha-extra > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin-bottom: 16px;
+}
+
+.pv-ficha-pag table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pv-ficha-pag th,
+.pv-ficha-pag td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f6e4ed;
+    text-align: left;
+}
+
+.pv-ficha-pag .is-num {
+    text-align: right;
+}
+
+.pv-ficha-extra > span + span {
+    margin-top: 12px;
+}
+
+.pv-ficha-extra em {
+    display: inline-flex;
+    margin-top: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    color: #9d174d;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pv-ficha-detalhe > p {
+    margin: -6px 0 12px;
+    color: #8a7380;
+    font-size: 12px;
+}
+
+.pv-ficha-totais > div,
+.pv-ficha-detalhe > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.pv-ficha-pag p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .pv-ficha-topo,
+    .pv-ficha-acoes {
+        flex-wrap: wrap;
+    }
+
+    .pv-ficha-dados,
+    .pv-ficha-totais > div,
+    .pv-ficha-detalhe > div,
+    .pv-ficha-cliente > div {
+        grid-template-columns: 1fr 1fr;
     }
 }

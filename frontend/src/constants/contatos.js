@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 export const CONTATOS_KEY = "erp-contatos-v2";
 
 export const TIPOS = [
@@ -18,16 +20,26 @@ export const TIPOS_PESSOA = [
 ];
 
 const TIPOS_PESSOA_LEGADO = {
+    f: "PF",
     fisica: "PF",
     pf: "PF",
+    "pessoa fisica": "PF",
+    "pf pessoa fisica": "PF",
+    j: "PJ",
     juridica: "PJ",
     pj: "PJ",
+    "pessoa juridica": "PJ",
+    "pj pessoa juridica": "PJ",
     estrangeiro: "PFE",
     pfe: "PFE",
+    "pessoa fisica estrangeira": "PFE",
     estrangeiro_br: "PF no Brasil",
     "pf no brasil": "PF no Brasil",
+    "pessoa fisica estrangeira no brasil": "PF no Brasil",
     pje: "PJE",
-    "pj no brasil": "PJ no Brasil"
+    "pessoa juridica estrangeira": "PJE",
+    "pj no brasil": "PJ no Brasil",
+    "pessoa juridica estrangeira no brasil": "PJ no Brasil"
 };
 
 export function normalizarTipoPessoa(valor) {
@@ -35,7 +47,37 @@ export function normalizarTipoPessoa(valor) {
     if (!texto) {
         return "";
     }
-    return TIPOS_PESSOA_LEGADO[texto.toLowerCase()] || texto;
+    const chave = texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    if (TIPOS_PESSOA_LEGADO[chave]) {
+        return TIPOS_PESSOA_LEGADO[chave];
+    }
+    const estrangeiro = chave.includes("estrangeir");
+    const juridica = chave.includes("jurid");
+    const noBrasil = chave.includes("brasil");
+    if (estrangeiro && juridica && noBrasil) {
+        return "PJ no Brasil";
+    }
+    if (estrangeiro && noBrasil) {
+        return "PF no Brasil";
+    }
+    if (estrangeiro && juridica) {
+        return "PJE";
+    }
+    if (estrangeiro) {
+        return "PFE";
+    }
+    if (juridica) {
+        return "PJ";
+    }
+    if (chave.includes("fisic")) {
+        return "PF";
+    }
+    return texto;
 }
 
 export function ehPessoaFisica(tipo) {
@@ -60,14 +102,29 @@ export const CONTRIBUINTES = [
     { id: "9", nome: "9 - Não Contribuinte, que pode ou não possuir Inscrição Estadual no Cadastro de Contribuintes do ICMS" }
 ];
 
+export const STATUS_CRM = [
+    { id: "Lead", nome: "Lead", detalhe: "Primeiro contato. Ainda não comprou.", cor: "#7c3aed", fundo: "#f3e8ff" },
+    { id: "Prospect", nome: "Prospect", detalhe: "Em negociação, com chance de compra.", cor: "#c2410c", fundo: "#ffedd5" },
+    { id: "Cliente", nome: "Cliente", detalhe: "Já compra com a loja.", cor: "#15803d", fundo: "#dcfce7" },
+    { id: "Inativo", nome: "Inativo", detalhe: "Sem movimento recente.", cor: "#64748b", fundo: "#f1f5f9" }
+];
+
+export const DIA_PAGAMENTO_UTIL = "5util";
+
+export const DIAS_PAGAMENTO = [
+    { id: DIA_PAGAMENTO_UTIL, nome: "5º dia útil" },
+    ...Array.from({ length: 31 }, (_, indice) => {
+        const dia = String(indice + 1);
+        return { id: dia, nome: dia };
+    })
+];
+
 export const CONDICOES_PAGAMENTO = [
-    { id: "À vista", nome: "À vista" },
-    { id: "30", nome: "30" },
-    { id: "30 60", nome: "30 60" },
-    { id: "30 60 90", nome: "30 60 90" },
-    { id: "3x", nome: "3x" },
-    { id: "15 + 2x", nome: "15 + 2x" },
-    { id: "Crediário", nome: "Crediário" }
+    { id: "Dinheiro", nome: "Dinheiro", detalhe: "À vista, em espécie.", cor: "#15803d" },
+    { id: "Cartão de crédito", nome: "Cartão de crédito", detalhe: "Crédito na maquineta.", cor: "#7c3aed" },
+    { id: "Cartão de débito", nome: "Cartão de débito", detalhe: "Débito na maquineta.", cor: "#2563eb" },
+    { id: "Pix", nome: "Pix", detalhe: "Transferência instantânea.", cor: "#0f766e" },
+    { id: "Link de pagamento", nome: "Link de pagamento", detalhe: "Cobrança enviada por link.", cor: "#be185d" }
 ];
 
 export const LISTAS_PRECO_CONTATO = [
@@ -124,6 +181,9 @@ function item(parcial) {
         statusCrm: "Cliente",
         vendedor: "",
         condicaoPagamento: "",
+        condicaoCompra: "",
+        fechamentoFatura: "",
+        historicoObservacoes: [],
         listaPreco: "",
         limiteCredito: "0,00",
         inscricaoSuframa: "",
@@ -206,6 +266,9 @@ export function contatoVazio() {
 }
 
 export function lerContatos() {
+    if (sementeBloqueada(CONTATOS_KEY)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(CONTATOS_KEY);
         if (bruto) {

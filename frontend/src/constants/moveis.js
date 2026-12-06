@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 export const MOVEIS_KEY = "erp-moveis-v1";
 
 export const TIPOS_MOVEL = ["Prateleira", "Nicho", "Organizador", "Balcão", "Gôndola"];
@@ -258,6 +260,9 @@ export function movelVazio() {
 }
 
 export function lerMoveis() {
+    if (sementeBloqueada(MOVEIS_KEY)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(MOVEIS_KEY);
         if (bruto) {
@@ -269,7 +274,9 @@ export function lerMoveis() {
     } catch {
         /* ignore */
     }
-    return MOVEIS_INICIAIS.map((m) => ({ ...m, tags: [...(m.tags || [])], galeria: [...(m.galeria || [])] }));
+    const seed = MOVEIS_INICIAIS.map((m) => ({ ...m, tags: [...(m.tags || [])], galeria: [...(m.galeria || [])] }));
+    gravarMoveis(seed);
+    return seed;
 }
 
 export function gravarMoveis(lista) {

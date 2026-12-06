@@ -1,3 +1,6 @@
+import { unidadeAtual } from "../constants/empresas";
+import { lerCacheSaldos } from "./estoqueLocais";
+
 const LOC_KEY = "erp-produto-loc-v1";
 export const SEM_PRATELEIRA = "SEM-PRATELEIRA";
 export const SEM_LOCAL_ROTULO = "Sem localização";
@@ -48,6 +51,120 @@ export function sugerirLocalizacao(produto) {
     return `${prefixo}-${corredor}-${letra}`;
 }
 
+const MAPA_PRATELEIRA_KEY = "erp-prateleira-por-deposito-v1";
+const DONO_PRATELEIRA_KEY = "erp-prateleira-dono-v1";
+
+function lerJsonLocal(chave) {
+    try {
+        const bruto = JSON.parse(localStorage.getItem(chave) || "{}");
+        return bruto && typeof bruto === "object" ? bruto : {};
+    } catch {
+        return {};
+    }
+}
+
+export function normPrateleira(nome) {
+    return String(nome || "").trim().toLocaleLowerCase("pt-BR");
+}
+
+export function depositoDoSaldo(produto) {
+    const cache = lerCacheSaldos()?.[String(produto?.id ?? "")];
+    if (!cache || typeof cache !== "object") {
+        return "";
+    }
+    let codigo = "";
+    let maior = 0;
+    for (const [chave, valor] of Object.entries(cache)) {
+        const qtd = Number(valor || 0);
+        if (qtd > maior) {
+            maior = qtd;
+            codigo = chave;
+        }
+    }
+    return codigo;
+}
+
+export function montarVinculoPrateleiras(produtos) {
+    const porProduto = {};
+    const donos = { ...lerJsonLocal(DONO_PRATELEIRA_KEY) };
+    const salvos = lerJsonLocal(MAPA_PRATELEIRA_KEY);
+    for (const [id, mapa] of Object.entries(salvos)) {
+        if (!mapa || typeof mapa !== "object") {
+            continue;
+        }
+        porProduto[id] = { ...mapa };
+        for (const [codigo, nome] of Object.entries(mapa)) {
+            const chave = normPrateleira(nome);
+            if (chave && !donos[chave]) {
+                donos[chave] = codigo;
+            }
+        }
+    }
+    for (const produto of produtos || []) {
+        const id = String(produto?.id ?? "");
+        const jaTem = porProduto[id] && Object.values(porProduto[id]).some((nome) => normPrateleira(nome));
+        if (!id || jaTem) {
+            continue;
+        }
+        const nome = localizacaoDe(produto);
+        if (!nome) {
+            continue;
+        }
+        const chave = normPrateleira(nome);
+        const codigo = depositoDoSaldo(produto) || "AL";
+        if (donos[chave] && donos[chave] !== codigo) {
+            continue;
+        }
+        donos[chave] = codigo;
+        porProduto[id] = { ...(porProduto[id] || {}), [codigo]: nome };
+    }
+    return { porProduto, donos };
+}
+
+export function prateleiraNoDeposito(produto, codigo, vinculo) {
+    const mapa = vinculo?.porProduto?.[String(produto?.id ?? "")] || {};
+    return String(mapa[codigo] || "").trim();
+}
+
+export function definirPrateleiraNoDeposito(produto, codigo, nome, vinculo) {
+    const porProduto = {};
+    const donos = { ...(vinculo?.donos || {}) };
+    for (const [id, mapa] of Object.entries(vinculo?.porProduto || {})) {
+        porProduto[id] = { ...mapa };
+    }
+    const id = String(produto?.id ?? "");
+    const atual = { ...(porProduto[id] || {}) };
+    const novo = String(nome || "").trim();
+    if (!novo) {
+        delete atual[codigo];
+        porProduto[id] = atual;
+        localStorage.setItem(MAPA_PRATELEIRA_KEY, JSON.stringify(porProduto));
+        localStorage.setItem(DONO_PRATELEIRA_KEY, JSON.stringify(donos));
+        return { ok: true, porProduto, mensagem: "Produto saiu da prateleira neste depósito." };
+    }
+    const chave = normPrateleira(novo);
+    const dono = donos[chave];
+    if (dono && dono !== codigo) {
+        return {
+            ok: false,
+            mensagem: `A prateleira ${novo} já pertence a outro depósito. Cada prateleira fica em um lugar só.`
+        };
+    }
+    const repetida = Object.entries(atual).find(([dep, valor]) => dep !== codigo && normPrateleira(valor) === chave);
+    if (repetida) {
+        return {
+            ok: false,
+            mensagem: `Este produto já usa a prateleira ${novo} em outro depósito. Escolha outra prateleira.`
+        };
+    }
+    atual[codigo] = novo;
+    porProduto[id] = atual;
+    donos[chave] = codigo;
+    localStorage.setItem(MAPA_PRATELEIRA_KEY, JSON.stringify(porProduto));
+    localStorage.setItem(DONO_PRATELEIRA_KEY, JSON.stringify(donos));
+    return { ok: true, porProduto, mensagem: `Produto gravado em ${novo}, somente neste depósito.` };
+}
+
 export function localizacaoDe(produto) {
     const manual = lerLocaisProduto()[String(produto?.id || "")];
     if (manual === SEM_PRATELEIRA) {
@@ -85,6 +202,26 @@ export function partesLocalizacao(texto) {
         .filter(Boolean);
 }
 
+function casaTermo(parte, q) {
+    if (parte === q) {
+        return true;
+    }
+    let from = 0;
+    while (from < parte.length) {
+        const indice = parte.indexOf(q, from);
+        if (indice < 0) {
+            return false;
+        }
+        const antes = indice === 0 || /[^a-z0-9à-ÿ]/i.test(parte[indice - 1]);
+        const depois = indice + q.length >= parte.length || /[^a-z0-9à-ÿ]/i.test(parte[indice + q.length]);
+        if (antes && depois) {
+            return true;
+        }
+        from = indice + 1;
+    }
+    return false;
+}
+
 export function produtoNaLocalizacao(produto, termo) {
     const q = String(termo || "").trim().toLowerCase();
     if (!q) {
@@ -97,14 +234,68 @@ export function produtoNaLocalizacao(produto, termo) {
     if (!bruto) {
         return false;
     }
-    if (bruto.toLowerCase().includes(q)) {
-        return true;
-    }
-    return partesLocalizacao(bruto).some((parte) => parte.toLowerCase().includes(q));
+    return partesLocalizacao(bruto).some((parte) => casaTermo(parte.toLowerCase(), q));
 }
 
 export function quantidadeEstoque(produto) {
     return Number(produto?.estoqueDisponivel ?? produto?.estoque ?? 0);
+}
+
+function quantidadeCadastrada(produto) {
+    return Number(produto?.estoqueMovel ?? produto?.estoqueDisponivel ?? produto?.estoque ?? 0);
+}
+
+const DEPOSITO_DA_UNIDADE = {
+    "agua-limpa": "AL",
+    "santo-agostinho": "STG",
+    grafica: "GRAF",
+    deposito: "DEP"
+};
+
+export function depositoDaUnidade(unidade, locais) {
+    const sigla = DEPOSITO_DA_UNIDADE[unidade?.id || unidadeAtual().id] || "AL";
+    const lista = Array.isArray(locais) ? locais : [];
+    return lista.find((item) => String(item.codigo || item.sigla || "").toUpperCase() === sigla)
+        || { id: 0, codigo: sigla, nome: unidade?.nome || sigla };
+}
+
+export function quantidadeNoDeposito(produto, deposito) {
+    if (!deposito?.codigo) {
+        return quantidadeCadastrada(produto);
+    }
+    const cache = lerCacheSaldos()?.[String(produto?.id ?? "")];
+    if (cache && typeof cache === "object" && Object.keys(cache).length) {
+        return Number(cache[deposito.codigo] || 0);
+    }
+    const localId = Number(produto?.localId || 0);
+    if (localId) {
+        return localId === Number(deposito.id) ? quantidadeCadastrada(produto) : 0;
+    }
+    return deposito.codigo === "AL" ? quantidadeCadastrada(produto) : 0;
+}
+
+export function totalEmTodosEstoques(produto) {
+    const cache = lerCacheSaldos()?.[String(produto?.id ?? "")];
+    if (cache && typeof cache === "object" && Object.keys(cache).length) {
+        return Object.values(cache).reduce((soma, valor) => soma + Number(valor || 0), 0);
+    }
+    return quantidadeCadastrada(produto);
+}
+
+export function origemDoEstoque(produto, deposito, locais) {
+    const cache = lerCacheSaldos()?.[String(produto?.id ?? "")];
+    if (!cache) {
+        return "";
+    }
+    const nomes = new Map((locais || []).map((item) => [String(item.codigo || item.sigla || "").toUpperCase(), item.nome]));
+    return Object.entries(cache)
+        .filter(([codigo, valor]) => Number(valor) !== 0 && codigo !== deposito?.codigo)
+        .map(([codigo, valor]) => `${qtdSimples(valor)} em ${nomes.get(codigo) || codigo}`)
+        .join(", ");
+}
+
+function qtdSimples(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 }
 
 export function temEstoqueDisponivel(produto) {
@@ -243,12 +434,23 @@ export function metricasCatalogo(produtos) {
     };
 }
 
+function tituloSetor(texto) {
+    const bruto = String(texto).trim();
+    if (!bruto.includes(" ")) {
+        return bruto;
+    }
+    return bruto
+        .toLocaleLowerCase("pt-BR")
+        .replace(/(^|[\s/])([a-zà-ÿ])/g, (_, sep, letra) => sep + letra.toLocaleUpperCase("pt-BR"));
+}
+
 export function setorDaLocalizacao(codigo) {
     if (!codigo || codigo === SEM_LOCAL_ROTULO) {
         return "Sem prateleira";
     }
-    const pedaco = String(codigo).split(/[-\s/]/)[0].trim().toUpperCase();
-    return pedaco || "Outros";
+    const texto = String(codigo).trim();
+    const area = texto.split(/\s+-\s+/)[0].trim();
+    return tituloSetor(area) || "Outros";
 }
 
 export function catalogoLocalizacoes(produtos) {

@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 export const INTEGRACOES_KEY = "erp-integracoes-v1";
 
 export const CATALOGO_INTEGRACOES = [
@@ -37,36 +39,92 @@ export const CATALOGO_INTEGRACOES = [
     { id: "mercos", nome: "Mercos", tipo: "Outra Integração", grupo: "outras", sigla: "Me", cor: "#0ea5e9", tinta: "#fff" },
     { id: "arquivei", nome: "Arquivei", tipo: "Outra Integração", grupo: "outras", sigla: "Ar", cor: "#16a34a", tinta: "#fff" },
     { id: "meli99", nome: "99Meli", tipo: "Outra Integração", grupo: "outras", sigla: "99", cor: "#f97316", tinta: "#111" },
-    { id: "whatsapp-business", nome: "WhatsApp Business", tipo: "Outra Integração", grupo: "outras", sigla: "WA", cor: "#25d366", tinta: "#052e16" },
-    { id: "chatgpt", nome: "ChatGPT", tipo: "Inteligência artificial", grupo: "outras", sigla: "GPT", cor: "#10a37f", tinta: "#fff" }
+    { id: "chatgpt", nome: "ChatGPT", tipo: "Inteligência artificial", grupo: "outras", sigla: "GPT", cor: "#10a37f", tinta: "#fff" },
+    { id: "whatsapp-business", nome: "WhatsApp", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "WA", cor: "#25d366", tinta: "#052e16" },
+    { id: "instagram", nome: "Instagram", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "IG", cor: "#e1306c", tinta: "#fff" },
+    { id: "facebook", nome: "Facebook", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "FB", cor: "#1877f2", tinta: "#fff" },
+    { id: "telegram", nome: "Telegram", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "TG", cor: "#229ed9", tinta: "#fff" },
+    { id: "email", nome: "E-mail", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "@", cor: "#2563eb", tinta: "#fff" },
+    { id: "chat-site", nome: "Chat Site", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "CS", cor: "#0ea5e9", tinta: "#fff" },
+    { id: "telefone", nome: "Telefone", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "TEL", cor: "#f59e0b", tinta: "#111" },
+    { id: "messenger", nome: "Messenger", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "MS", cor: "#a855f7", tinta: "#fff" },
+    { id: "sms", nome: "SMS", tipo: "Canal de atendimento", grupo: "atendimento", sigla: "SMS", cor: "#22c55e", tinta: "#052e16" }
 ];
 
-export const PADRAO_MINHAS_INTEGRACOES = [
+const IDS_ATENDIMENTO = [
+    "whatsapp-business",
+    "instagram",
+    "facebook",
+    "telegram",
+    "email",
+    "chat-site",
+    "mercado-livre",
+    "shopee",
+    "telefone",
+    "messenger",
+    "sms"
+];
+
+function comCanaisAtendimento(lista) {
+    const ids = new Set(lista.map((item) => item.id));
+    const extras = IDS_ATENDIMENTO
+        .filter((id) => !ids.has(id))
+        .map((id) => ({ id, ativa: true }));
+    return extras.length ? [...lista, ...extras] : lista;
+}
+
+export const PADRAO_MINHAS_INTEGRACOES = comCanaisAtendimento([
     { id: "loja-integrada", ativa: true },
     { id: "shopee", ativa: true },
     { id: "mercado-livre", ativa: true },
     { id: "nuvemshop", ativa: false }
-];
+]);
 
 export function catalogoPorId(id) {
     return CATALOGO_INTEGRACOES.find((item) => item.id === id);
 }
 
 export function lerMinhasIntegracoes() {
+    if (sementeBloqueada(INTEGRACOES_KEY)) {
+        return [];
+    }
     try {
         const bruto = localStorage.getItem(INTEGRACOES_KEY);
         if (!bruto) {
             return PADRAO_MINHAS_INTEGRACOES;
         }
         const lido = JSON.parse(bruto);
-        return Array.isArray(lido) ? lido : PADRAO_MINHAS_INTEGRACOES;
+        return comCanaisAtendimento(Array.isArray(lido) ? lido : PADRAO_MINHAS_INTEGRACOES);
     } catch {
         return PADRAO_MINHAS_INTEGRACOES;
     }
 }
 
+export const INTEGRACOES_EVT = "erp-integracoes-atualizadas";
+
+export const INTEGRACAO_DO_CANAL_CRM = {
+    whatsapp: "whatsapp-business",
+    instagram: "instagram",
+    facebook: "facebook",
+    telegram: "telegram",
+    email: "email",
+    "chat-site": "chat-site",
+    "mercado-livre": "mercado-livre",
+    shopee: "shopee",
+    telefone: "telefone",
+    messenger: "messenger",
+    sms: "sms"
+};
+
+export function canalCrmAtivo(canalId, lista = lerMinhasIntegracoes()) {
+    const id = INTEGRACAO_DO_CANAL_CRM[canalId] || canalId;
+    const item = (lista || []).find((entry) => entry.id === id);
+    return Boolean(item && item.ativa !== false);
+}
+
 export function gravarMinhasIntegracoes(lista) {
     localStorage.setItem(INTEGRACOES_KEY, JSON.stringify(lista));
+    window.dispatchEvent(new CustomEvent(INTEGRACOES_EVT));
 }
 
 export const CFG_KEY = "erp-integracao-cfg-v1";

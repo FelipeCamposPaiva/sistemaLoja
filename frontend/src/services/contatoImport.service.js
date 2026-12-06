@@ -1,5 +1,9 @@
 import * as XLSX from "xlsx";
 
+import { normalizarTipoPessoa } from "../constants/contatos";
+import { capitalizarNome } from "../constants/mascarasContato";
+import { normalizarRegime } from "../constants/naturezasOperacao";
+
 function chave(valor) {
     return String(valor || "")
         .normalize("NFD")
@@ -21,14 +25,30 @@ const CAMPOS = {
     cidade: ["cidade", "municipio"],
     estado: ["estado", "uf"],
     fone: ["fone", "telefone"],
+    fax: ["fax"],
     celular: ["celular", "whatsapp"],
     email: ["email"],
+    website: ["website", "site"],
+    emailNfe: ["emailparaenviodenotasfiscais", "emailnfe"],
     cpfCnpj: ["cnpjcpf", "cpfcnpj", "cnpj", "cpf"],
+    ieRg: ["ierg", "inscricaoestadual", "rg"],
     situacao: ["situacao", "status"],
     observacoes: ["observacoes"],
     obsContato: ["observacoesdocontato"],
     tipos: ["tiposdecontatos", "tipodecontato", "tipo"],
-    tipoPessoa: ["tipopessoa"]
+    tipoPessoa: ["tipopessoa"],
+    contribuinte: ["contribuinte"],
+    regime: ["codigoderegimetributario", "regimetributario"],
+    vendedor: ["vendedor"],
+    estadoCivil: ["estadocivil"],
+    profissao: ["profissao"],
+    sexo: ["sexo"],
+    nascimento: ["datanascimento", "nascimento"],
+    naturalidade: ["naturalidade"],
+    nomePai: ["nomepai"],
+    cpfPai: ["cpfpai"],
+    nomeMae: ["nomemae"],
+    cpfMae: ["cpfmae"]
 };
 
 function mapaCabecalho(linha) {
@@ -82,11 +102,6 @@ function uf(valor) {
     return s.slice(0, 2);
 }
 
-function telefone(fone, celular) {
-    const t = texto(celular, 20) || texto(fone, 20);
-    return t;
-}
-
 function ativoDe(situacao) {
     const t = String(situacao || "").trim().toLowerCase();
     if (!t) {
@@ -132,17 +147,89 @@ function tinyIdDe(valor) {
     return Number.isInteger(n) && n > 0 && n <= 2147483647 ? n : null;
 }
 
-function enderecoDe(linha, mapa) {
-    return [
-        celula(linha, mapa, "endereco"),
-        celula(linha, mapa, "numero") ? `nº ${celula(linha, mapa, "numero")}` : "",
-        celula(linha, mapa, "complemento"),
-        celula(linha, mapa, "bairro")
-    ].filter(Boolean).join(", ");
+function tipoPessoaDe(valor) {
+    const token = String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    if (/jurid/.test(token) && /estrangeir/.test(token)) {
+        return "PJE";
+    }
+    if (/estrangeir/.test(token) && /brasil/.test(token)) {
+        return "PF no Brasil";
+    }
+    if (/estrangeir/.test(token)) {
+        return "PFE";
+    }
+    if (/jurid/.test(token)) {
+        return "PJ";
+    }
+    return normalizarTipoPessoa(valor) || "PF";
+}
+
+function estadoCivilDe(valor) {
+    const token = String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z]/g, "");
+    const mapa = {
+        solteiro: "Solteiro(a)",
+        solteira: "Solteiro(a)",
+        casado: "Casado(a)",
+        casada: "Casado(a)",
+        divorciado: "Divorciado(a)",
+        divorciada: "Divorciado(a)",
+        viuvo: "Viúvo(a)",
+        viuva: "Viúvo(a)",
+        uniaoestavel: "União estável"
+    };
+    return mapa[token] || texto(valor);
+}
+
+function sexoDe(valor) {
+    const token = String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    if (/^f\b|femin/.test(token)) {
+        return "Feminino";
+    }
+    if (/^m\b|mascul/.test(token)) {
+        return "Masculino";
+    }
+    return texto(valor);
+}
+
+function dataDe(valor) {
+    if (valor instanceof Date && !Number.isNaN(valor.getTime())) {
+        return valor.toISOString().slice(0, 10);
+    }
+    const bruto = String(valor || "").trim();
+    const br = bruto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (br) {
+        return `${br[3]}-${br[2].padStart(2, "0")}-${br[1].padStart(2, "0")}`;
+    }
+    if (/^\d{4}-\d{2}-\d{2}/.test(bruto)) {
+        return bruto.slice(0, 10);
+    }
+    return "";
+}
+
+function pistaLinha(linha) {
+    const entradas = Object.entries(linha || {}).filter(([, valor]) => String(valor || "").trim());
+    if (!entradas.length) {
+        return "";
+    }
+    const preferida = entradas.find(([coluna]) => /mail|cpf|cnpj|fone|tel|cel|id/.test(chave(coluna)));
+    const [coluna, valor] = preferida || entradas[0];
+    const textoValor = String(valor).trim().replace(/\s+/g, " ");
+    const curto = textoValor.length > 48 ? `${textoValor.slice(0, 48)}…` : textoValor;
+    return `${coluna}: ${curto}`;
 }
 
 export function linhaParaContato(linha, mapa) {
-    const nome = texto(celula(linha, mapa, "nome"), 150);
+    const nome = capitalizarNome(texto(celula(linha, mapa, "nome"), 150));
     if (!nome) {
         return null;
     }
@@ -150,21 +237,44 @@ export function linhaParaContato(linha, mapa) {
     const obs = [celula(linha, mapa, "observacoes"), celula(linha, mapa, "obsContato")]
         .filter(Boolean)
         .join("\n");
+    const tipoPessoa = tipoPessoaDe(celula(linha, mapa, "tipoPessoa"));
+    const fiscal = texto(celula(linha, mapa, "ieRg"), 30);
+    const pessoaFisica = tipoPessoa === "PF" || tipoPessoa === "PFE" || tipoPessoa === "PF no Brasil";
     return {
         tinyId: tinyIdDe(celula(linha, mapa, "id")),
         nome,
-        fantasia: texto(celula(linha, mapa, "fantasia"), 255),
+        fantasia: capitalizarNome(texto(celula(linha, mapa, "fantasia"), 255)),
         cpfCnpj: cpfCnpj(celula(linha, mapa, "cpfCnpj")),
-        telefone: telefone(celula(linha, mapa, "fone"), celula(linha, mapa, "celular")),
-        celular: telefone(celula(linha, mapa, "celular"), celula(linha, mapa, "fone")),
+        telefone: texto(celula(linha, mapa, "fone"), 20),
+        telefone2: texto(celula(linha, mapa, "fax"), 20),
+        celular: texto(celula(linha, mapa, "celular"), 20),
         email: texto(celula(linha, mapa, "email"), 150),
-        endereco: enderecoDe(linha, mapa),
+        website: texto(celula(linha, mapa, "website")),
+        emailNfe: texto(celula(linha, mapa, "emailNfe"), 150),
+        endereco: texto(celula(linha, mapa, "endereco")),
+        numero: texto(celula(linha, mapa, "numero"), 20),
+        complemento: texto(celula(linha, mapa, "complemento")),
+        bairro: texto(celula(linha, mapa, "bairro"), 80),
         municipio: texto(celula(linha, mapa, "cidade"), 100),
         uf: uf(celula(linha, mapa, "estado")),
         cep: cep(celula(linha, mapa, "cep")),
         observacoes: obs,
         tipos,
-        tipoPessoa: /juridica/i.test(String(celula(linha, mapa, "tipoPessoa")).normalize("NFD").replace(/[\u0300-\u036f]/g, "")) ? "juridica" : "fisica",
+        tipoPessoa,
+        contribuinte: texto(celula(linha, mapa, "contribuinte"), 2) || "9",
+        regimeTributario: normalizarRegime(celula(linha, mapa, "regime")),
+        vendedor: capitalizarNome(texto(celula(linha, mapa, "vendedor"), 150)),
+        ie: pessoaFisica ? "" : fiscal,
+        rg: pessoaFisica ? fiscal : "",
+        estadoCivil: estadoCivilDe(celula(linha, mapa, "estadoCivil")),
+        profissao: texto(celula(linha, mapa, "profissao")),
+        sexo: sexoDe(celula(linha, mapa, "sexo")),
+        nascimento: dataDe(celula(linha, mapa, "nascimento")),
+        naturalidade: texto(celula(linha, mapa, "naturalidade")),
+        nomePai: capitalizarNome(texto(celula(linha, mapa, "nomePai"))),
+        cpfPai: texto(celula(linha, mapa, "cpfPai"), 20),
+        nomeMae: capitalizarNome(texto(celula(linha, mapa, "nomeMae"))),
+        cpfMae: texto(celula(linha, mapa, "cpfMae"), 20),
         ativo: ativoDe(celula(linha, mapa, "situacao"))
     };
 }
@@ -305,11 +415,11 @@ export async function lerPlanilhaContatos(arquivo) {
         if (!contato) {
             const vazio = Object.values(linha).every((valor) => String(valor || "").trim() === "");
             if (!vazio) {
-                erros.push({ linha: indice + 2, motivo: "Sem nome" });
+                erros.push({ linha: indice + 2, motivo: "Sem nome", pista: pistaLinha(linha) });
             }
             return;
         }
-        brutos.push(contato);
+        brutos.push({ ...contato, linha: indice + 2, arquivo: arquivo.name });
     });
     return {
         itens: deduparContatos(brutos),

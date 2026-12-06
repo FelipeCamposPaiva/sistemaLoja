@@ -13,7 +13,7 @@ import {
     Warehouse
 } from "lucide-react";
 
-import ROTAS from "../../constants/rotas";
+import ROTAS, { rotaContato } from "../../constants/rotas";
 import { dataPedidoBr, moedaPedido, notaFiscalPedido } from "../../constants/pedidosVenda";
 import { listarClientes } from "../../services/clientes.service";
 import {
@@ -420,7 +420,7 @@ export default function Expedicao() {
     }
 
     const contato = foco ? clienteCadastro(foco, clientes) : null;
-    const contatoRota = contato?.id ? `/contatos/${encodeURIComponent(contato.id)}` : "";
+    const contatoRota = contato?.id ? rotaContato(contato) : "";
     const rastreioUrl = rotaRastreio(form.rastreio || foco?.rastreio);
 
     return (
@@ -754,5 +754,5 @@ export default function Expedicao() {
 
 function contatoRotaPedido(pedido, clientes) {
     const contato = clienteCadastro(pedido, clientes);
-    return contato?.id ? `/contatos/${encodeURIComponent(contato.id)}` : "";
+    return contato?.id ? rotaContato(contato) : "";
 }

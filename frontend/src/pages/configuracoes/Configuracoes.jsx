@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 
+import { gravarConfigFci, lerConfigFci } from "../../constants/fciConfig";
 import { PREFERENCIAS, PREFERENCIAS_ABAS, abaPorRota } from "../../constants/preferencias";
 import ROTAS from "../../constants/rotas";
 
@@ -23,7 +24,30 @@ function Selo({ texto, tom }) {
     return <span className={`pref-selo${tom === "alerta" ? " is-alerta" : " is-info"}`}>{texto}</span>;
 }
 
+function FciVincularNota() {
+    const [vincular, setVincular] = useState(() => lerConfigFci().vincularNota);
+
+    function alterar(evento) {
+        const vincularNota = evento.target.value === "sim";
+        setVincular(vincularNota);
+        gravarConfigFci({ vincularNota });
+    }
+
+    return (
+        <label className="pref-linha is-estatica">
+            <span>Vincular FCI na nota fiscal automaticamente</span>
+            <select className="pref-select" value={vincular ? "sim" : "nao"} onChange={alterar}>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+        </label>
+    );
+}
+
 function Linha({ item }) {
+    if (item.controle === "fci-nota") {
+        return <FciVincularNota />;
+    }
     const miolo = (
         <>
             <span>{item.nome}</span>

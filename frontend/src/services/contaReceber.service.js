@@ -7,6 +7,16 @@ export async function listarContasReceber() {
     return Array.isArray(dados) ? dados : [];
 }
 
+export async function listarContasDoContato(clienteId, nome) {
+    const dados = await contas.list({
+        params: {
+            clienteId,
+            clienteNome: nome || undefined
+        }
+    });
+    return Array.isArray(dados) ? dados : [];
+}
+
 export async function salvarContaReceber(conta) {
     return contas.create(conta);
 }

@@ -1,26 +1,37 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import * as XLSX from "xlsx";
 import {
+    AlertTriangle,
     ArrowDownUp,
     ArrowUp,
     Ban,
+    Barcode,
     Briefcase,
     Building2,
+    Cake,
     CalendarDays,
     Check,
+    Circle,
     CircleX,
     ChevronDown,
+    Download,
     ChevronLeft,
     ChevronRight,
+    Eye,
     FileText,
     Filter,
     History,
+    Home,
     Info,
     Link2,
+    Layers,
+    LayoutGrid,
     List,
     Mail,
     MapPin,
+    MapPinned,
     MoreHorizontal,
     MoreVertical,
     Plus,
@@ -34,6 +45,8 @@ import {
     Tag,
     Trash2,
     Truck,
+    Upload,
+    User,
     UserPlus,
     UserRound,
     UserRoundCheck,
@@ -44,6 +57,7 @@ import {
 } from "lucide-react";
 
 import {
+    CONTATOS_INICIAIS,
     ESTADOS,
     gravarContatos,
     lerContatos,
@@ -51,10 +65,11 @@ import {
     TIPOS
 } from "../../constants/contatos";
 import { municipiosPorUf } from "../../services/ibge.service";
-import { listarFuncionarios, nomePessoa } from "../../constants/rh";
+import { FUNCIONARIOS_RH, listarFuncionarios, nomePessoa } from "../../constants/rh";
 import {
     atualizarCliente,
     excluirCliente,
+    unificarClientes,
     importarClientesLote,
     listarClientes
 } from "../../services/clientes.service";
@@ -65,8 +80,9 @@ import {
     preverImportacaoContatos
 } from "../../services/contatoImport.service";
 import { unidadeAtual, unidadesDestino } from "../../constants/empresas";
-import ROTAS from "../../constants/rotas";
+import ROTAS, { rotaContato, rotaTornarVendedor } from "../../constants/rotas";
 import ContatoForm from "./ContatoForm";
+import { imprimirFichaCadastral } from "./fichaCadastral";
 import ImportadorMassa from "./ImportadorMassa";
 
 import "../../styles/layout/app-shell.css";
@@ -155,15 +171,16 @@ function faixasPagina(atual, total) {
 }
 
 const COLUNAS_KEY = "erp-contatos-colunas-v1";
+const ICONE_KEY = "erp-contatos-icone";
 
 const COLUNAS = [
-    { id: "nome", label: "Nome", sort: "nome" },
-    { id: "cpf", label: "CPF/CNPJ" },
-    { id: "contato", label: "Contato" },
-    { id: "cidade", label: "Cidade", sort: "cidade" },
-    { id: "situacao", label: "Situação" },
-    { id: "tipo", label: "Tipo" },
-    { id: "cadastro", label: "Cadastro em", sort: "recentes" }
+    { id: "nome", label: "Nome", sort: "nome", icone: User },
+    { id: "cpf", label: "CPF/CNPJ", icone: FileText },
+    { id: "contato", label: "Contato", icone: Phone },
+    { id: "cidade", label: "Cidade", sort: "cidade", icone: MapPin },
+    { id: "situacao", label: "Situação", icone: Tag },
+    { id: "tipo", label: "Tipo", icone: LayoutGrid },
+    { id: "cadastro", label: "Cadastro em", sort: "recentes", icone: CalendarDays }
 ];
 
 const COLUNAS_PADRAO = ["nome", "cpf", "contato", "cidade", "situacao"];
@@ -179,6 +196,23 @@ const SITUACOES = [
     { id: "ativos", label: "ativos" },
     { id: "inativos", label: "inativos" },
     { id: "excluidos", label: "excluídos" }
+];
+
+const FILTROS_VAZIOS = {
+    vendedor: "",
+    municipio: "",
+    uf: "",
+    tipo: "",
+    segmento: "",
+    tag: ""
+};
+
+const MODOS_PERIODO = [
+    ["sem", "sem filtro"],
+    ["dia", "dia"],
+    ["intervalo", "período"],
+    ["mes", "mês"],
+    ["ano", "ano"]
 ];
 
 function rotuloCadastros(quantidade) {
@@ -224,6 +258,56 @@ function formatarDataBr(iso) {
         return "";
     }
     return `${dia}/${mes}/${ano}`;
+}
+
+function textoUnificar(valor) {
+    const texto = String(valor ?? "").trim();
+    return texto || "—";
+}
+
+function dataHoraUnificar(iso) {
+    const data = new Date(iso);
+    if (!iso || Number.isNaN(data.getTime())) {
+        return "—";
+    }
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(data.getDate())}/${p(data.getMonth() + 1)}/${data.getFullYear()} ${p(data.getHours())}:${p(data.getMinutes())}:${p(data.getSeconds())}`;
+}
+
+const CAMPOS_UNIFICAR = [
+    { id: "id", rotulo: "Código", chave: "id", icone: Barcode, ler: (c) => String(c.id || ""), mostrar: (c) => String(c.id || "—") },
+    { id: "nome", rotulo: "Nome", chave: "nome", icone: User, ler: (c) => String(c.nome || "").trim(), mostrar: (c) => textoUnificar(c.nome) },
+    { id: "fantasia", rotulo: "Nome fantasia", chave: "fantasia", icone: Building2, ler: (c) => String(c.fantasia || "").trim(), mostrar: (c) => textoUnificar(c.fantasia) },
+    { id: "cpfCnpj", rotulo: "CPF/CNPJ", chave: "cpfCnpj", icone: FileText, ler: (c) => String(c.cpfCnpj || "").replace(/\D/g, ""), mostrar: (c) => textoUnificar(c.cpfCnpj) },
+    { id: "limiteCredito", rotulo: "Limite de crédito", chave: "limiteCredito", icone: Tag, ler: (c) => String(c.limiteCredito || "").replace(/\./g, "").replace(",", ".").trim(), mostrar: (c) => textoUnificar(c.limiteCredito) },
+    { id: "email", rotulo: "E-mail", chave: "email", icone: Mail, ler: (c) => String(c.email || "").trim(), mostrar: (c) => textoUnificar(c.email) },
+    { id: "celular", rotulo: "Celular", chave: "celular", icone: Phone, ler: (c) => String(c.celular || c.telefone || "").replace(/\D/g, ""), mostrar: (c) => textoUnificar(c.celular || c.telefone) },
+    { id: "endereco", rotulo: "Endereço", chave: "endereco", icone: Home, ler: (c) => String(c.endereco || "").trim(), mostrar: (c) => textoUnificar(c.endereco) },
+    { id: "municipio", rotulo: "Cidade", chave: "municipio", icone: MapPin, ler: (c) => String(c.municipio || "").trim(), mostrar: (c) => textoUnificar(c.municipio) },
+    { id: "uf", rotulo: "UF", chave: "uf", icone: MapPin, ler: (c) => String(c.uf || "").trim(), mostrar: (c) => textoUnificar(c.uf) },
+    { id: "cep", rotulo: "CEP", chave: "cep", icone: MapPinned, ler: (c) => String(c.cep || "").replace(/\D/g, ""), mostrar: (c) => textoUnificar(c.cep) },
+    { id: "vendedor", rotulo: "Vendedor", chave: "vendedor", icone: UserRound, ler: (c) => String(c.vendedor || "").trim(), mostrar: (c) => textoUnificar(c.vendedor) },
+    { id: "listaPreco", rotulo: "Lista de preço", chave: "listaPreco", icone: List, ler: (c) => String(c.listaPreco || "").trim(), mostrar: (c) => textoUnificar(c.listaPreco) },
+    { id: "tipos", rotulo: "Tipo de contato", chave: "tipos", icone: Users, ler: (c) => (c.tipos || []).slice().sort().join(","), mostrar: (c) => (c.tipos || []).map((tipo) => rotuloTipo(tipo)).filter(Boolean).join(", ") || "—" },
+    { id: "ativo", rotulo: "Situação", chave: "ativo", icone: UserRoundCheck, ler: (c) => (c.ativo === false ? "0" : "1"), mostrar: (c) => (c.ativo === false ? "Inativo" : "Ativo") },
+    { id: "dataCadastro", rotulo: "Data de criação", chave: "dataCadastro", icone: CalendarDays, ler: (c) => {
+        const tempo = new Date(c.dataCadastro).getTime();
+        return c.dataCadastro && !Number.isNaN(tempo) ? String(Math.floor(tempo / 2000)) : "";
+    }, mostrar: (c) => dataHoraUnificar(c.dataCadastro) }
+];
+
+function conflitosDe(grupo) {
+    return CAMPOS_UNIFICAR.filter((campo) => {
+        const valores = new Set(grupo.map((contato) => campo.ler(contato).toLowerCase()));
+        return valores.size > 1;
+    }).map((campo) => ({
+        ...campo,
+        opcoes: grupo.map((contato) => ({ contatoId: contato.id, texto: campo.mostrar(contato) }))
+    }));
+}
+
+function escolhaPadrao(conflitos) {
+    return Object.fromEntries(conflitos.map((campo) => [campo.id, campo.opcoes[0]?.contatoId]));
 }
 
 function celulasMes(ano, mes) {
@@ -274,9 +358,9 @@ function Calendario({ iso, onEscolher }) {
     return (
         <div className="ctt-cal">
             <header>
-                <button type="button" aria-label="Mês anterior" onClick={() => mudar(-1)}>‹</button>
+                <button type="button" aria-label="Mês anterior" onClick={() => mudar(-1)}><ChevronLeft size={16} /></button>
                 <strong>{MESES[visao.mes]} {visao.ano}</strong>
-                <button type="button" aria-label="Próximo mês" onClick={() => mudar(1)}>›</button>
+                <button type="button" aria-label="Próximo mês" onClick={() => mudar(1)}><ChevronRight size={16} /></button>
             </header>
             <div className="ctt-cal-sem">
                 {SEMANA.map((letra, indice) => <span key={`${letra}-${indice}`}>{letra}</span>)}
@@ -343,8 +427,9 @@ function IlustracaoBusca() {
     );
 }
 
-function CampoData({ rotulo, prefixo, iso, onChange, onLimpar, iconeEsquerda }) {
+function CampoData({ rotulo, prefixo, iso, onChange, onLimpar, iconeEsquerda, sempreAberto }) {
     const [aberto, setAberto] = useState(false);
+    const visivel = Boolean(sempreAberto || aberto);
     const [texto, setTexto] = useState(() => formatarDataBr(iso));
     const caixa = useRef(null);
 
@@ -381,9 +466,9 @@ function CampoData({ rotulo, prefixo, iso, onChange, onLimpar, iconeEsquerda }) 
     return (
         <label className="ctt-data-campo">
             {rotulo}
-            <div className={`ctt-data-caixa${aberto ? " is-aberto" : ""}${iconeEsquerda ? " is-dia" : ""}`} ref={caixa}>
+            <div className={`ctt-data-caixa${visivel ? " is-aberto" : ""}${iconeEsquerda ? " is-dia" : ""}`} ref={caixa}>
                 {iconeEsquerda ? (
-                    <button type="button" aria-label={`Abrir calendário de ${rotulo}`} onClick={() => setAberto((atual) => !atual)}>
+                    <button type="button" aria-label={`Abrir calendário de ${rotulo}`} onClick={() => { if (!sempreAberto) setAberto((atual) => !atual); }}>
                         <CalendarDays size={16} />
                     </button>
                 ) : (
@@ -411,7 +496,17 @@ function CampoData({ rotulo, prefixo, iso, onChange, onLimpar, iconeEsquerda }) 
                         <CalendarDays size={16} />
                     </button>
                 )}
-                {aberto ? <Calendario iso={iso} onEscolher={(valor) => { onChange(valor); setAberto(false); }} /> : null}
+                {visivel ? (
+                    <Calendario
+                        iso={iso}
+                        onEscolher={(valor) => {
+                            onChange(valor);
+                            if (!sempreAberto) {
+                                setAberto(false);
+                            }
+                        }}
+                    />
+                ) : null}
             </div>
         </label>
     );
@@ -420,6 +515,155 @@ function CampoData({ rotulo, prefixo, iso, onChange, onLimpar, iconeEsquerda }) 
 function mudarMesPeriodo(atual, delta) {
     const data = new Date(atual.ano, atual.mes + delta, 1);
     return { ...atual, mes: data.getMonth(), ano: data.getFullYear() };
+}
+
+function textoMes(mes, ano) {
+    return `${String(mes + 1).padStart(2, "0")}/${ano}`;
+}
+
+function mascaraMes(valor) {
+    const digitos = String(valor || "").replace(/\D/g, "").slice(0, 6);
+    if (digitos.length <= 2) {
+        return digitos;
+    }
+    return `${digitos.slice(0, 2)}/${digitos.slice(2)}`;
+}
+
+function mesDeTexto(texto) {
+    const partes = /^(\d{2})\/(\d{4})$/.exec(texto || "");
+    if (!partes) {
+        return null;
+    }
+    const mes = Number(partes[1]);
+    const ano = Number(partes[2]);
+    if (mes < 1 || mes > 12 || ano < 1900 || ano > 2100) {
+        return null;
+    }
+    return { mes: mes - 1, ano };
+}
+
+function posicaoMes(mascarado, digitos) {
+    if (digitos <= 0) {
+        return 0;
+    }
+    let vistos = 0;
+    for (let i = 0; i < mascarado.length; i += 1) {
+        if (/\d/.test(mascarado[i])) {
+            vistos += 1;
+        }
+        if (vistos >= digitos) {
+            return i + 1;
+        }
+    }
+    return mascarado.length;
+}
+
+function CampoMes({ mes, ano, onChange }) {
+    const [texto, setTexto] = useState(() => textoMes(mes, ano));
+    const editando = useRef(false);
+
+    useEffect(() => {
+        if (editando.current) {
+            return;
+        }
+        setTexto(textoMes(mes, ano));
+    }, [mes, ano]);
+
+    function digitar(ev) {
+        const bruto = ev.target.value;
+        const cursor = ev.target.selectionStart ?? bruto.length;
+        const digitosAteCursor = bruto.slice(0, cursor).replace(/\D/g, "").length;
+        const mascarado = mascaraMes(bruto);
+        setTexto(mascarado);
+        const convertido = mesDeTexto(mascarado);
+        if (convertido) {
+            onChange(convertido);
+        }
+        const campo = ev.target;
+        requestAnimationFrame(() => {
+            const posicao = posicaoMes(mascarado, digitosAteCursor);
+            campo.setSelectionRange(posicao, posicao);
+        });
+    }
+
+    return (
+        <label className="ctt-data-campo">
+            Mês
+            <div className="ctt-mes-caixa">
+                <button type="button" className="ctt-mes-seta" aria-label="Mês anterior" onClick={() => onChange(mudarMesPeriodo({ mes, ano }, -1))}>
+                    <ChevronLeft size={18} />
+                </button>
+                <input
+                    className="ctt-data-valor"
+                    inputMode="numeric"
+                    placeholder="mm/aaaa"
+                    aria-label="Mês"
+                    value={texto}
+                    onFocus={() => { editando.current = true; }}
+                    onChange={digitar}
+                    onBlur={() => {
+                        editando.current = false;
+                        const convertido = mesDeTexto(texto);
+                        setTexto(convertido ? textoMes(convertido.mes, convertido.ano) : textoMes(mes, ano));
+                    }}
+                />
+                <button type="button" className="ctt-mes-seta" aria-label="Próximo mês" onClick={() => onChange(mudarMesPeriodo({ mes, ano }, 1))}>
+                    <ChevronRight size={18} />
+                </button>
+            </div>
+        </label>
+    );
+}
+
+function CampoAno({ ano, onChange }) {
+    const [texto, setTexto] = useState(() => String(ano));
+    const editando = useRef(false);
+
+    useEffect(() => {
+        if (editando.current) {
+            return;
+        }
+        setTexto(String(ano));
+    }, [ano]);
+
+    return (
+        <label className="ctt-data-campo">
+            Ano
+            <div className="ctt-mes-caixa">
+                <button type="button" className="ctt-mes-seta" aria-label="Ano anterior" onClick={() => onChange(ano - 1)}>
+                    <ChevronLeft size={18} />
+                </button>
+                <input
+                    className="ctt-data-valor"
+                    inputMode="numeric"
+                    placeholder="aaaa"
+                    aria-label="Ano"
+                    value={texto}
+                    onFocus={() => { editando.current = true; }}
+                    onChange={(ev) => {
+                        const digitos = ev.target.value.replace(/\D/g, "").slice(0, 4);
+                        setTexto(digitos);
+                        const numero = Number(digitos);
+                        if (digitos.length === 4 && numero >= 1900 && numero <= 2100) {
+                            onChange(numero);
+                        }
+                    }}
+                    onBlur={() => {
+                        editando.current = false;
+                        const numero = Number(texto);
+                        if (texto.length === 4 && numero >= 1900 && numero <= 2100) {
+                            onChange(numero);
+                            return;
+                        }
+                        setTexto(String(ano));
+                    }}
+                />
+                <button type="button" className="ctt-mes-seta" aria-label="Próximo ano" onClick={() => onChange(ano + 1)}>
+                    <ChevronRight size={18} />
+                </button>
+            </div>
+        </label>
+    );
 }
 
 function noPeriodo(iso, periodo) {
@@ -438,6 +682,9 @@ function noPeriodo(iso, periodo) {
     }
     if (periodo.modo === "mes") {
         return data.getMonth() === periodo.mes && data.getFullYear() === periodo.ano;
+    }
+    if (periodo.modo === "ano") {
+        return data.getFullYear() === periodo.ano;
     }
     const de = periodo.de ? new Date(`${periodo.de}T00:00:00`) : null;
     const ate = periodo.ate ? new Date(`${periodo.ate}T23:59:59`) : null;
@@ -471,17 +718,146 @@ function ordenarColunas(ids) {
     return ordem.length ? ordem : [...COLUNAS_PADRAO];
 }
 
+function iconeSalvo() {
+    return localStorage.getItem(ICONE_KEY) === "sem" ? "sem" : "foto";
+}
+
+function iniciaisCliente(nome) {
+    const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+    if (!partes.length) {
+        return "?";
+    }
+    const primeira = partes[0][0] || "";
+    const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
+    return `${primeira}${ultima}`.toUpperCase();
+}
+
+function FotoContato({ contato, miuda = false }) {
+    const [falhou, setFalhou] = useState(false);
+    const foto = String(contato?.foto || "").trim();
+    const mostraFoto = Boolean(foto) && !falhou;
+    return (
+        <span className={`ctt-foto${miuda ? " is-miuda" : ""}`} title={contato?.nome || ""}>
+            {mostraFoto
+                ? <img src={foto} alt="" onError={() => setFalhou(true)} />
+                : iniciaisCliente(contato?.nome)}
+        </span>
+    );
+}
+
 const LISTAS_PRECO = [
     { id: "Padrão", nome: "Padrão" },
     { id: "Atacado", nome: "Atacado" },
     { id: "Promocional", nome: "Promocional" }
 ];
-const POR_PAGINA = 10;
-const TAMANHOS = [10, 20, 50];
+const POR_PAGINA = 50;
+const TAMANHOS = [10, 20, 50, 100, 200];
 const MESES = [
     "janeiro", "fevereiro", "março", "abril", "maio", "junho",
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
 ];
+
+function diasNoMes(mes) {
+    return new Date(2024, mes, 0).getDate();
+}
+
+function chaveAniversario(nasc) {
+    return nasc.mes * 100 + nasc.dia;
+}
+
+function passaAniversario(nasc, modo, mes, dia, inicio, fim) {
+    if (!nasc) {
+        return false;
+    }
+    if (modo === "dia") {
+        return nasc.mes === mes && nasc.dia === dia;
+    }
+    if (modo === "intervalo") {
+        const chave = chaveAniversario(nasc);
+        const a = chaveAniversario({ mes: inicio.mes, dia: Math.min(inicio.dia, diasNoMes(inicio.mes)) });
+        const b = chaveAniversario({ mes: fim.mes, dia: Math.min(fim.dia, diasNoMes(fim.mes)) });
+        if (a <= b) {
+            return chave >= a && chave <= b;
+        }
+        return chave >= a || chave <= b;
+    }
+    return nasc.mes === mes;
+}
+
+function tituloMes(mes) {
+    const nome = MESES[mes - 1] || "";
+    return nome.charAt(0).toUpperCase() + nome.slice(1);
+}
+
+function imprimirAniversariantes(itens, periodo, aoBloquear) {
+    const campo = (valor) => {
+        const texto = String(valor || "").trim();
+        return texto ? escaparHtml(texto) : "—";
+    };
+    const linhas = itens.map(({ contato, nasc }) => `
+        <tr>
+            <td>${String(nasc.dia).padStart(2, "0")}/${String(nasc.mes).padStart(2, "0")}</td>
+            <td>${campo(contato.nome)}</td>
+            <td>${idadeDe(nasc)}</td>
+            <td>${campo(contato.celular || contato.telefone)}</td>
+            <td>${campo(rotuloCidade(contato) === "Sem cidade" ? "" : rotuloCidade(contato))}</td>
+        </tr>`).join("");
+    const janela = window.open("", "_blank");
+    if (!janela) {
+        aoBloquear();
+        return;
+    }
+    janela.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tem de Tudo - Aniversariantes</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1c1c1c; font: 12px Arial, sans-serif; }
+  .faixa { display: flex; justify-content: space-between; color: #777; font-size: 10px; margin-bottom: 14px; }
+  .marca { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+  .loja { display: flex; gap: 10px; align-items: center; }
+  .selo { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #111; color: #fff; font-weight: 700; }
+  .loja strong { display: block; font-size: 16px; letter-spacing: 0.04em; }
+  .loja small { color: #555; }
+  .docu { text-align: right; }
+  .docu strong { display: block; font-size: 13px; letter-spacing: 0.08em; }
+  h1 { margin: 0; font-size: 20px; }
+  .resumo { margin: 2px 0 14px; color: #666; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid #ececec; }
+  th { font-size: 10px; border-bottom: 2px solid #222; }
+  tr { break-inside: avoid; }
+  .rodape { margin-top: 18px; color: #888; font-size: 9px; }
+</style>
+</head>
+<body>
+  <div class="faixa"><span>Tem de Tudo • Aniversariantes</span><span>Página 1</span></div>
+  <header class="marca">
+    <div class="loja">
+      <span class="selo">T</span>
+      <div>
+        <strong>TEM DE TUDO</strong>
+        <small>Papelaria, Presentes e Personalizados • Gráfica LTDA</small>
+      </div>
+    </div>
+    <div class="docu"><strong>ANIVERSARIANTES</strong></div>
+  </header>
+  <h1>Aniversariantes</h1>
+  <p class="resumo">${escaparHtml(periodo)}. ${itens.length} contato${itens.length === 1 ? "" : "s"}.</p>
+  <table>
+    <thead><tr><th>Data</th><th>Nome</th><th>Idade</th><th>Telefone</th><th>Cidade</th></tr></thead>
+    <tbody>${linhas}</tbody>
+  </table>
+  <p class="rodape">Documento gerado a partir do cadastro de contatos. Campos sem informação foram apresentados como “—”.</p>
+</body>
+</html>`);
+    janela.document.close();
+    janela.focus();
+    setTimeout(() => janela.print(), 250);
+}
 
 function soDigitos(valor) {
     return String(valor || "").replace(/\D/g, "");
@@ -565,20 +941,21 @@ function passaBusca(contato, termo, refino) {
     return digitos.length >= 3 && texto.includes(digitos);
 }
 
-function gruposAcao(id) {
+function gruposAcao(contato) {
+    const id = contato?.id;
     return [
         [
             { label: "incluir assunto no CRM", icon: UserPlus, to: `${ROTAS.CRM}?contato=${id}` },
-            { label: "vender no PDV", icon: ShoppingCart, to: `${ROTAS.PDV}?contato=${id}` },
-            { label: "fazer uma proposta", icon: Briefcase, to: `${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1` },
-            { label: "criar um pedido de venda", icon: Mail, to: `${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1` },
+            { label: "vender no PDV", icon: ShoppingCart, to: `${ROTAS.PDV}?contato=${id}&nome=${encodeURIComponent(contato?.nome || "")}` },
+            { label: "fazer uma proposta", icon: Briefcase, to: `${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1#add` },
+            { label: "criar um pedido de venda", icon: Mail, to: `${ROTAS.PEDIDO_VENDA}?contato=${id}&novo=1#add` },
             { label: "cadastrar uma nota fiscal", icon: FileText, to: `${ROTAS.ORDEM_SERVICO}?contato=${id}#add` },
             { label: "histórico de cashback", icon: History, to: `${ROTAS.CONTAS_RECEBER}?contato=${id}` }
         ],
         [
-            { label: "tornar vendedor", icon: UserRound, to: `/vendedores?contato=${id}#list` },
-            { label: "vincular a outro registro", icon: Link2, to: `/contatos/${id}` },
-            { label: "imprimir ficha cadastral", icon: Printer, to: `/contatos/${id}` },
+            { label: "tornar vendedor", icon: UserRound, to: rotaTornarVendedor(contato) },
+            { label: "vincular a outro registro", icon: Link2, acao: "vincular" },
+            { label: "imprimir ficha cadastral", icon: Printer, acao: "ficha" },
             { label: "enviar cadastro para outras empresas", icon: Share2, acao: "empresas" }
         ],
         [
@@ -590,8 +967,41 @@ function gruposAcao(id) {
     ];
 }
 
+function sugerirVinculo(lista, origem, termo) {
+    const q = String(termo || "").trim().toLocaleLowerCase("pt-BR");
+    if (!q || !origem) {
+        return [];
+    }
+    const digitos = q.replace(/\D/g, "");
+    return lista.filter((contato) => {
+        if (!contato || contato.excluido || contato.id === origem.id) {
+            return false;
+        }
+        const nome = String(contato.nome || "").toLocaleLowerCase("pt-BR");
+        const fantasia = String(contato.fantasia || "").toLocaleLowerCase("pt-BR");
+        const doc = String(contato.cpfCnpj || "").toLocaleLowerCase("pt-BR");
+        if (nome.includes(q) || fantasia.includes(q) || doc.includes(q)) {
+            return true;
+        }
+        if (String(contato.id) === q || String(contato.tinyId || "") === q) {
+            return true;
+        }
+        return digitos.length >= 3 && soDigitos(contato.cpfCnpj).includes(digitos);
+    }).slice(0, 8);
+}
+
 function nomeCidade(valor) {
     return String(valor || "").replace(/\s+-\s+[A-Za-z]{2}$/, "").trim();
+}
+
+function tagsDe(contato) {
+    if (Array.isArray(contato?.tags)) {
+        return contato.tags.map((tag) => String(tag || "").trim()).filter(Boolean);
+    }
+    return String(contato?.tags || "")
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean);
 }
 
 function rotuloCidade(contato) {
@@ -617,6 +1027,32 @@ function dataNascimento(valor) {
         return { dia: Number(br[1]), mes: Number(br[2]), ano: Number(br[3]) };
     }
     return null;
+}
+
+function chaveNome(nome) {
+    return String(nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+const NASCIMENTO_POR_NOME = (() => {
+    const porNome = new Map();
+    function guardar(nome, nascimento) {
+        const chave = chaveNome(nome);
+        if (!chave || !dataNascimento(nascimento)) {
+            return;
+        }
+        porNome.set(chave, nascimento);
+    }
+    CONTATOS_INICIAIS.forEach((contato) => guardar(contato.nome, contato.nascimento));
+    FUNCIONARIOS_RH.forEach((pessoa) => guardar(pessoa.nome, pessoa.nascimento));
+    return porNome;
+})();
+
+function nascimentoDoContato(contato) {
+    const direto = dataNascimento(contato?.nascimento);
+    if (direto) {
+        return direto;
+    }
+    return dataNascimento(NASCIMENTO_POR_NOME.get(chaveNome(contato?.nome)));
 }
 
 function idadeDe(nasc, hoje = new Date()) {
@@ -717,6 +1153,12 @@ function exportarCsv(lista) {
 }
 
 function exportarXlsx(lista) {
+    const livro = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(livro, planilhaCadastros(lista), "Clientes e fornecedores");
+    XLSX.writeFile(livro, "clientes-fornecedores.xlsx");
+}
+
+function planilhaCadastros(lista) {
     const cabecalho = ["ID", "Nome", "Tipo", "CPF/CNPJ", "Cidade", "UF", "Telefone", "E-mail"];
     const linhas = lista.map((c) => [
         c.id,
@@ -728,10 +1170,44 @@ function exportarXlsx(lista) {
         c.celular || c.telefone || "",
         c.email || ""
     ]);
-    const planilha = XLSX.utils.aoa_to_sheet([cabecalho, ...linhas]);
+    return XLSX.utils.aoa_to_sheet([cabecalho, ...linhas]);
+}
+
+function planilhaPessoas(lista) {
+    const cabecalho = ["ID do cadastro", "Cadastro", "Nome", "Setor", "E-mail", "Telefone", "Ramal"];
+    const linhas = [];
+    lista.forEach((c) => {
+        (c.pessoasContato || []).forEach((p) => {
+            if (!p || (!p.nome && !p.email && !p.telefone)) {
+                return;
+            }
+            linhas.push([c.id, c.nome || "", p.nome || "", p.setor || "", p.email || "", p.telefone || "", p.ramal || ""]);
+        });
+    });
+    return { folha: XLSX.utils.aoa_to_sheet([cabecalho, ...linhas]), total: linhas.length };
+}
+
+function exportarEmMassa(lista) {
+    const pessoas = planilhaPessoas(lista);
     const livro = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(livro, planilha, "Contatos");
-    XLSX.writeFile(livro, "clientes-fornecedores.xlsx");
+    XLSX.utils.book_append_sheet(livro, planilhaCadastros(lista), "Clientes e fornecedores");
+    XLSX.utils.book_append_sheet(livro, pessoas.folha, "Contatos");
+    XLSX.writeFile(livro, "clientes-fornecedores-completo.xlsx");
+    return { cadastros: lista.length, pessoas: pessoas.total };
+}
+
+function exportarPessoasXlsx(lista) {
+    const pessoas = planilhaPessoas(lista);
+    const livro = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(livro, pessoas.folha, "Contatos");
+    XLSX.writeFile(livro, "contatos-de-clientes-fornecedores.xlsx");
+    return pessoas.total;
+}
+
+function textoPlanilha(linha, nomes) {
+    const alvo = new Set(nomes.map((nome) => nome.toLowerCase()));
+    const chave = Object.keys(linha).find((item) => alvo.has(String(item).trim().toLowerCase()));
+    return chave ? String(linha[chave] ?? "").trim() : "";
 }
 
 function mesclarExcluidos(remotos, locais) {
@@ -756,6 +1232,9 @@ function mesclarExcluidos(remotos, locais) {
 
 function ListaContatos() {
     const navigate = useNavigate();
+    const [params] = useSearchParams();
+    const envioAberto = useRef(false);
+    const vincularAberto = useRef(false);
     const [lista, setLista] = useState(lerContatos);
     const [carregando, setCarregando] = useState(true);
     const [erroApi, setErroApi] = useState("");
@@ -770,24 +1249,44 @@ function ListaContatos() {
     const [porPagina, setPorPagina] = useState(POR_PAGINA);
     const [marcados, setMarcados] = useState([]);
     const [menuLinha, setMenuLinha] = useState(null);
+    const [menuPos, setMenuPos] = useState(null);
     const [aberto, setAberto] = useState(null);
     const [subFiltro, setSubFiltro] = useState(null);
-    const [filtros, setFiltros] = useState({ vendedor: "", municipio: "", uf: "" });
-    const [rascunho, setRascunho] = useState({ vendedor: "", municipio: "", uf: "" });
+    const [filtros, setFiltros] = useState(FILTROS_VAZIOS);
+    const [rascunho, setRascunho] = useState(FILTROS_VAZIOS);
+    const [rascunhoBusca, setRascunhoBusca] = useState("");
+    const [rascunhoSituacao, setRascunhoSituacao] = useState("sem");
+    const aplicarRef = useRef(null);
     const [cidadesIbge, setCidadesIbge] = useState([]);
     const [cidadesStatus, setCidadesStatus] = useState("");
     const [painel, setPainel] = useState(null);
+    const [vincularOrigem, setVincularOrigem] = useState(null);
+    const [vincularBusca, setVincularBusca] = useState("");
+    const [vincularDestino, setVincularDestino] = useState(null);
+    const [vinculando, setVinculando] = useState(false);
     const [confirma, setConfirma] = useState(null);
     const [irPagina, setIrPagina] = useState(false);
     const [numeroPagina, setNumeroPagina] = useState("");
     const [colunas, setColunas] = useState(colunasSalvas);
     const [rascunhoColunas, setRascunhoColunas] = useState(COLUNAS_PADRAO);
+    const [modoIcone, setModoIcone] = useState(iconeSalvo);
+    const [rascunhoIcone, setRascunhoIcone] = useState(iconeSalvo);
     const [vendedorLote, setVendedorLote] = useState("");
     const [tipoLote, setTipoLote] = useState("cliente");
     const [listaPrecoLote, setListaPrecoLote] = useState("");
+    const [unificarGrupo, setUnificarGrupo] = useState([]);
+    const [unificarEscolha, setUnificarEscolha] = useState({});
+    const [unificarVersao, setUnificarVersao] = useState(0);
+    const [unificando, setUnificando] = useState(false);
+    const escolhaInicial = useRef({});
     const [etiquetas, setEtiquetas] = useState(null);
     const [niverAberto, setNiverAberto] = useState(false);
+    const [niverModo, setNiverModo] = useState("mes");
     const [niverMes, setNiverMes] = useState(() => new Date().getMonth() + 1);
+    const [niverDia, setNiverDia] = useState(() => new Date().getDate());
+    const [niverInicio, setNiverInicio] = useState(() => ({ dia: 1, mes: new Date().getMonth() + 1 }));
+    const [niverFim, setNiverFim] = useState(() => ({ dia: new Date().getDate(), mes: new Date().getMonth() + 1 }));
+    const [niverLista, setNiverLista] = useState("");
     const [empresasLote, setEmpresasLote] = useState([]);
     const [envioBase, setEnvioBase] = useState([]);
     const [envioMarcados, setEnvioMarcados] = useState([]);
@@ -801,6 +1300,7 @@ function ListaContatos() {
     const [importando, setImportando] = useState(false);
     const [importadorMassa, setImportadorMassa] = useState(false);
     const xlsRef = useRef(null);
+    const pessoasRef = useRef(null);
     const raiz = useRef(null);
 
     function mostrarErro(texto) {
@@ -881,6 +1381,67 @@ function ListaContatos() {
         }
     }
 
+    async function importarPessoasPlanilha(arquivo) {
+        if (!arquivo) {
+            return;
+        }
+        setImportando(true);
+        setAberto(null);
+        try {
+            const dados = await arquivo.arrayBuffer();
+            const livro = XLSX.read(dados, { type: "array" });
+            const linhas = XLSX.utils.sheet_to_json(livro.Sheets[livro.SheetNames[0]], { defval: "" });
+            const grupos = new Map();
+            linhas.forEach((linha) => {
+                const nome = textoPlanilha(linha, ["Nome", "Contato", "Nome do contato"]);
+                const id = textoPlanilha(linha, ["ID do cadastro", "ID"]);
+                const cadastro = textoPlanilha(linha, ["Cadastro", "Cliente", "Fornecedor", "Nome do cliente"]);
+                if (!nome || (!id && !cadastro)) {
+                    return;
+                }
+                const chave = id || cadastro.toLowerCase();
+                if (!grupos.has(chave)) {
+                    grupos.set(chave, { id, cadastro, pessoas: [] });
+                }
+                grupos.get(chave).pessoas.push({
+                    nome,
+                    setor: textoPlanilha(linha, ["Setor"]),
+                    email: textoPlanilha(linha, ["E-mail", "Email"]),
+                    telefone: textoPlanilha(linha, ["Telefone", "Celular"]),
+                    ramal: textoPlanilha(linha, ["Ramal"])
+                });
+            });
+            if (!grupos.size) {
+                mostrarErro("A planilha não tem pessoas de contato. Use as colunas Cadastro, Nome, Setor, E-mail, Telefone e Ramal.");
+                return;
+            }
+            let gravados = 0;
+            let faltou = 0;
+            for (const grupo of grupos.values()) {
+                const contato = lista.find((c) => (
+                    (grupo.id && String(c.id) === grupo.id)
+                    || (grupo.cadastro && String(c.nome || "").toLowerCase() === grupo.cadastro.toLowerCase())
+                ));
+                if (!contato) {
+                    faltou += 1;
+                    continue;
+                }
+                await atualizarCliente(contato.id, { ...contato, pessoasContato: grupo.pessoas });
+                gravados += 1;
+            }
+            const avisoFalta = faltou ? `, ${faltou} cadastros não encontrados` : "";
+            setAviso(`${arquivo.name}: pessoas de contato gravadas em ${gravados} cadastros${avisoFalta}.`);
+            await carregarContatos();
+        } catch (erro) {
+            mostrarErro(motivoErro(erro, "Não foi possível importar os contatos."));
+        } finally {
+            setImportando(false);
+            if (pessoasRef.current) {
+                pessoasRef.current.value = "";
+            }
+        }
+    }
+
     useEffect(() => {
         if (!carregando) {
             gravarContatos(lista);
@@ -893,7 +1454,7 @@ function ListaContatos() {
             if (!(alvo instanceof Element)) {
                 return;
             }
-            if (alvo.closest(".ctt-drop, .ctt-row-menu, .ctt-ir-pagina, .ctt-cols")) {
+            if (alvo.closest(".ctt-drop, .ctt-row-menu, .ctt-menu, .ctt-ir-pagina, .ctt-cols")) {
                 return;
             }
             setAberto(null);
@@ -903,6 +1464,26 @@ function ListaContatos() {
         document.addEventListener("mousedown", fechar);
         return () => document.removeEventListener("mousedown", fechar);
     }, []);
+
+    useEffect(() => {
+        if (!menuLinha) {
+            return undefined;
+        }
+        function recolher(ev) {
+            const alvo = ev.target;
+            if (alvo instanceof Element && alvo.closest(".ctt-menu")) {
+                return;
+            }
+            setMenuLinha(null);
+            setMenuPos(null);
+        }
+        window.addEventListener("scroll", recolher, true);
+        window.addEventListener("resize", recolher);
+        return () => {
+            window.removeEventListener("scroll", recolher, true);
+            window.removeEventListener("resize", recolher);
+        };
+    }, [menuLinha]);
 
     useEffect(() => {
         if (!irPagina) {
@@ -916,6 +1497,25 @@ function ListaContatos() {
         document.addEventListener("keydown", tecla);
         return () => document.removeEventListener("keydown", tecla);
     }, [irPagina]);
+
+    useEffect(() => {
+        if (aberto !== "filtros") {
+            return undefined;
+        }
+        function tecla(ev) {
+            if (ev.key === "Escape") {
+                ev.preventDefault();
+                setAberto(null);
+                setSubFiltro(null);
+            }
+            if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) {
+                ev.preventDefault();
+                aplicarRef.current?.();
+            }
+        }
+        document.addEventListener("keydown", tecla);
+        return () => document.removeEventListener("keydown", tecla);
+    }, [aberto]);
 
     const filtrados = useMemo(() => {
         const termo = busca.trim().toLowerCase();
@@ -934,7 +1534,20 @@ function ListaContatos() {
             if (termo && !passaBusca(c, termo, refino)) {
                 return false;
             }
+            if (filtros.tipo && !(c.tipos || []).includes(filtros.tipo)) {
+                return false;
+            }
             if (filtros.vendedor && !(c.vendedor || "").toLowerCase().includes(filtros.vendedor.toLowerCase())) {
+                return false;
+            }
+            if (filtros.segmento) {
+                const seg = filtros.segmento.toLocaleLowerCase("pt-BR");
+                const valor = String(c.segmento || c.profissao || "").trim().toLocaleLowerCase("pt-BR");
+                if (valor !== seg) {
+                    return false;
+                }
+            }
+            if (filtros.tag && !tagsDe(c).some((tag) => tag.toLocaleLowerCase("pt-BR") === filtros.tag.toLocaleLowerCase("pt-BR"))) {
                 return false;
             }
             if (filtros.municipio) {
@@ -1011,6 +1624,68 @@ function ListaContatos() {
 
     function selecionados() {
         return lista.filter((c) => marcados.includes(c.id) && !c.excluido);
+    }
+
+    useEffect(() => {
+        const envio = params.get("envio");
+        if (!envio || envioAberto.current || !lista.length) {
+            return;
+        }
+        const alvo = lista.find((contato) => String(contato.id) === envio || String(contato.tinyId || "") === envio);
+        if (!alvo) {
+            return;
+        }
+        envioAberto.current = true;
+        abrirEnvioEmpresas([alvo.id]);
+    }, [params, lista]);
+
+    useEffect(() => {
+        const chave = params.get("vincular");
+        if (!chave || vincularAberto.current || !lista.length) {
+            return;
+        }
+        const alvo = lista.find((contato) => String(contato.id) === chave || String(contato.tinyId || "") === chave);
+        if (!alvo || alvo.excluido) {
+            return;
+        }
+        vincularAberto.current = true;
+        setVincularOrigem(alvo);
+        setVincularBusca("");
+        setVincularDestino(null);
+        setVinculando(false);
+        setPainel("vincular");
+        setAberto(null);
+        setMenuLinha(null);
+    }, [params, lista]);
+
+    function abrirVincular(contato) {
+        setVincularOrigem(contato);
+        setVincularBusca("");
+        setVincularDestino(null);
+        setVinculando(false);
+        setPainel("vincular");
+        setAberto(null);
+        setMenuLinha(null);
+    }
+
+    async function confirmarVinculo() {
+        if (!vincularOrigem || !vincularDestino || vinculando || vincularOrigem.id === vincularDestino.id) {
+            return;
+        }
+        setVinculando(true);
+        try {
+            await unificarClientes(vincularDestino.id, [vincularOrigem.id]);
+            setLista((atual) => atual.filter((contato) => contato.id !== vincularOrigem.id));
+            setMarcados((atual) => atual.filter((id) => id !== vincularOrigem.id));
+            setAviso(`${vincularOrigem.nome} foi vinculado a ${vincularDestino.nome}. Os vínculos passaram para o cadastro de destino.`);
+            setPainel(null);
+            setVincularOrigem(null);
+            setVincularDestino(null);
+        } catch (erro) {
+            mostrarErro(motivoErro(erro, "Não foi possível vincular o cadastro."));
+        } finally {
+            setVinculando(false);
+        }
     }
 
     function abrirEnvioEmpresas(ids) {
@@ -1392,32 +2067,98 @@ function ListaContatos() {
         setAberto(null);
     }
 
-    async function unificar() {
+    const conflitosUnificar = useMemo(() => conflitosDe(unificarGrupo), [unificarGrupo]);
+
+    function unificar() {
         const grupo = selecionados();
         if (grupo.length < 2) {
+            mostrarErro("Selecione ao menos dois cadastros para unificar.");
             return;
         }
-        const restantes = grupo.slice(1);
-        const ids = restantes.map((c) => c.id);
-        await tentarLote(ids, (id) => excluirCliente(id));
-        setLista((atual) => atual.filter((c) => !ids.includes(c.id)));
-        setMarcados([]);
-        setPainel(null);
+        const conflitos = conflitosDe(grupo);
+        const padrao = escolhaPadrao(conflitos);
+        escolhaInicial.current = padrao;
+        setUnificarGrupo(grupo);
+        setUnificarEscolha(padrao);
+        setUnificarVersao((atual) => atual + 1);
+        setPainel("unificar");
         setAberto(null);
     }
 
+    function desfazerUnificacao() {
+        setUnificarEscolha({ ...escolhaInicial.current });
+        setUnificarVersao((atual) => atual + 1);
+    }
+
+    async function aplicarUnificacao() {
+        const grupo = unificarGrupo;
+        if (grupo.length < 2 || unificando) {
+            return;
+        }
+        const idPrincipal = unificarEscolha.id || grupo[0].id;
+        const principal = grupo.find((contato) => contato.id === idPrincipal) || grupo[0];
+        const fundido = { ...principal, tinyId: principal.tinyId || null };
+        conflitosUnificar.forEach((campo) => {
+            if (campo.chave === "id") {
+                return;
+            }
+            const origem = grupo.find((contato) => contato.id === unificarEscolha[campo.id]);
+            if (origem) {
+                fundido[campo.chave] = origem[campo.chave];
+            }
+        });
+        const ids = grupo.filter((contato) => contato.id !== principal.id).map((contato) => contato.id);
+        setUnificando(true);
+        try {
+            await unificarClientes(principal.id, ids, fundido);
+            setLista((atual) => atual
+                .filter((contato) => !ids.includes(contato.id))
+                .map((contato) => (contato.id === principal.id ? { ...contato, ...fundido } : contato)));
+            setAviso(`Cadastros unificados em ${fundido.nome || principal.nome}. Orçamentos e demais vínculos foram transferidos.`);
+            setMarcados([]);
+            setUnificarGrupo([]);
+            setPainel(null);
+        } catch (erro) {
+            mostrarErro(motivoErro(erro, "Não foi possível unificar os cadastros."));
+        } finally {
+            setUnificando(false);
+        }
+    }
+
+    function gravarIcone(modo) {
+        const valor = modo === "sem" ? "sem" : "foto";
+        setModoIcone(valor);
+        localStorage.setItem(ICONE_KEY, valor);
+    }
+
+    function aplicarFiltros() {
+        setFiltros(rascunho);
+        setPeriodo(rascunhoPeriodo);
+        setBusca(rascunhoBusca);
+        setRefino("");
+        setSituacao(rascunhoSituacao);
+        gravarIcone(rascunhoIcone);
+        setSubFiltro(null);
+        setAberto(null);
+    }
+    aplicarRef.current = aplicarFiltros;
+
     function limparFiltros() {
+        const vazio = periodoVazio();
         setBusca("");
         setRefino("");
         setSituacao("sem");
-        setPeriodo(periodoVazio());
-        setFiltros({ vendedor: "", municipio: "", uf: "" });
-        setRascunho({ vendedor: "", municipio: "", uf: "" });
+        setPeriodo(vazio);
+        setRascunhoPeriodo(vazio);
+        setFiltros(FILTROS_VAZIOS);
+        setRascunho(FILTROS_VAZIOS);
+        setRascunhoBusca("");
+        setRascunhoSituacao("sem");
         setSubFiltro(null);
         setAberto(null);
     }
 
-    const temFiltro = busca || refino || situacao !== "sem" || periodo.modo !== "sem" || filtros.uf || filtros.municipio || filtros.vendedor;
+    const temFiltro = busca || refino || situacao !== "sem" || periodo.modo !== "sem" || filtros.uf || filtros.municipio || filtros.vendedor || filtros.tipo || filtros.segmento || filtros.tag;
     const rotuloOrdem = ORDENS.find((item) => item.id === ordem)?.label || "nome";
     const ufSelecionada = (rascunho.uf || "").trim().toUpperCase();
     const vendedores = useMemo(
@@ -1426,6 +2167,34 @@ function ListaContatos() {
             .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
         []
     );
+    const segmentos = useMemo(() => {
+        const nomes = new Set();
+        lista.forEach((contato) => {
+            const valor = String(contato.segmento || contato.profissao || "").trim();
+            if (valor) {
+                nomes.add(valor);
+            }
+        });
+        return [...nomes].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    }, [lista]);
+    const tagsFiltro = useMemo(() => {
+        const nomes = new Set();
+        lista.forEach((contato) => tagsDe(contato).forEach((tag) => nomes.add(tag)));
+        return [...nomes].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    }, [lista]);
+    const ufsPresentes = useMemo(() => {
+        const nomes = new Set();
+        lista.forEach((contato) => {
+            const uf = String(contato.uf || "").trim().toUpperCase();
+            if (uf) {
+                nomes.add(uf);
+            }
+        });
+        if (rascunho.uf) {
+            nomes.add(rascunho.uf.trim().toUpperCase());
+        }
+        return ESTADOS.filter((uf) => nomes.has(uf));
+    }, [lista, rascunho.uf]);
 
     useEffect(() => {
         if (!ufSelecionada) {
@@ -1467,6 +2236,39 @@ function ListaContatos() {
     }, [ufSelecionada]);
 
     const paginas = faixasPagina(paginaAtual, totalPaginas);
+
+    function abrirMenuLinha(evento, id) {
+        evento.stopPropagation();
+        if (menuLinha === id) {
+            setMenuLinha(null);
+            setMenuPos(null);
+            return;
+        }
+        const rect = evento.currentTarget.getBoundingClientRect();
+        const largura = 340;
+        const margem = 12;
+        let left = rect.left;
+        if (left + largura > window.innerWidth - margem) {
+            left = Math.max(margem, window.innerWidth - largura - margem);
+        }
+        const abaixo = window.innerHeight - rect.bottom - margem;
+        const acima = rect.top - margem;
+        if (abaixo < 560 && acima > abaixo) {
+            const maxHeight = Math.max(180, Math.min(560, acima - 6));
+            setMenuPos({
+                left,
+                bottom: window.innerHeight - rect.top + 6,
+                maxHeight
+            });
+        } else {
+            setMenuPos({
+                left,
+                top: rect.bottom + 6,
+                maxHeight: Math.max(180, Math.min(560, abaixo - 6))
+            });
+        }
+        setMenuLinha(id);
+    }
 
     function abrirIrPagina() {
         setNumeroPagina(String(paginaAtual));
@@ -1522,9 +2324,10 @@ function ListaContatos() {
     const podeAtivar = marcadosAgora.some((c) => !c.excluido && c.ativo === false);
     const podeInativar = marcadosAgora.some((c) => !c.excluido && c.ativo !== false);
     const podeRestaurar = marcadosAgora.some((c) => c.excluido);
+    const contatoMenu = menuLinha ? lista.find((item) => item.id === menuLinha) : null;
 
     return (
-        <div className="ctt-page ctt-loja has-pager" ref={raiz}>
+        <div className="ctt-page ctt-loja" ref={raiz}>
             <nav className="dash-crumb" aria-label="Trilha">
                 <Link to={ROTAS.INDICE}>Início</Link>
                 <span>›</span>
@@ -1562,21 +2365,53 @@ function ListaContatos() {
                             <ChevronDown size={16} />
                         </button>
                         {aberto === "mais" ? (
-                            <div className="ctt-menu">
-                                <button type="button" onClick={imprimirLista}>Imprimir</button>
-                                <button type="button" onClick={imprimirAgrupados}>Imprimir cadastros agrupados</button>
-                                <button type="button" onClick={() => { setNiverAberto(true); setAberto(null); }}>Listar aniversariantes</button>
-                                <button type="button" onClick={() => { exportarCsv(visiveis); setAberto(null); }}>
-                                    Exportar (.csv)
+                            <div className="ctt-menu ctt-menu-mais">
+                                <button type="button" onClick={imprimirLista}>
+                                    <Printer size={15} />
+                                    Imprimir
                                 </button>
+                                <button type="button" onClick={imprimirAgrupados}>
+                                    <Printer size={15} />
+                                    Imprimir cadastros agrupados
+                                </button>
+                                <button type="button" onClick={() => { setNiverAberto(true); setAberto(null); }}>
+                                    <Cake size={15} />
+                                    Listar aniversariantes
+                                </button>
+                                <hr />
                                 <button type="button" onClick={() => { exportarXlsx(visiveis); setAberto(null); }}>
-                                    Exportar (.xlsx)
+                                    <Download size={15} />
+                                    Exportar clientes e fornecedores para planilha
                                 </button>
                                 <button type="button" disabled={importando} onClick={() => { xlsRef.current?.click(); setAberto(null); }}>
-                                    {importando ? "Importando planilha…" : "Importar Planilha (.xls)"}
+                                    <Upload size={15} />
+                                    {importando ? "Importando planilha…" : "Importar clientes e fornecedores de uma planilha"}
+                                </button>
+                                <hr />
+                                <button type="button" onClick={() => {
+                                    const total = exportarPessoasXlsx(visiveis);
+                                    setAviso(total ? `${total} pessoas de contato exportadas.` : "Planilha modelo baixada. Nenhum cadastro tem pessoa de contato.");
+                                    setAberto(null);
+                                }}>
+                                    <Download size={15} />
+                                    Exportar contatos de clientes e fornecedores para planilha
+                                </button>
+                                <button type="button" disabled={importando} onClick={() => { pessoasRef.current?.click(); setAberto(null); }}>
+                                    <Upload size={15} />
+                                    Importar contatos de clientes e fornecedores de uma planilha
+                                </button>
+                                <hr />
+                                <button type="button" onClick={() => {
+                                    const resumo = exportarEmMassa(lista);
+                                    setAviso(`${resumo.cadastros} cadastros e ${resumo.pessoas} pessoas de contato exportados.`);
+                                    setAberto(null);
+                                }}>
+                                    <Download size={15} />
+                                    Exportar em massa
                                 </button>
                                 <button type="button" disabled={importando} onClick={() => { setImportadorMassa(true); setAberto(null); }}>
-                                    Importar Planilha em Massa (.xls)
+                                    <Upload size={15} />
+                                    Importar planilha em massa
                                 </button>
                             </div>
                         ) : null}
@@ -1590,6 +2425,13 @@ function ListaContatos() {
                 hidden
                 accept=".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 onChange={(e) => importarExcel(e.target.files?.[0])}
+            />
+            <input
+                ref={pessoasRef}
+                type="file"
+                hidden
+                accept=".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                onChange={(e) => importarPessoasPlanilha(e.target.files?.[0])}
             />
 
             <div className="ctt-toolbar">
@@ -1650,6 +2492,10 @@ function ListaContatos() {
                                 const abrindo = aberto !== "filtros";
                                 setRascunho(filtros);
                                 setRascunhoPeriodo(periodo);
+                                setRascunhoColunas(colunas);
+                                setRascunhoIcone(modoIcone);
+                                setRascunhoBusca(busca);
+                                setRascunhoSituacao(situacao);
                                 setSubFiltro(abrindo ? "data" : null);
                                 setAberto(abrindo ? "filtros" : null);
                             }}
@@ -1658,8 +2504,20 @@ function ListaContatos() {
                             Filtros
                         </button>
                         {aberto === "filtros" ? (
-                            <div className="ctt-menu ctt-menu-form ctt-filtros-painel">
-                                <strong>Filtros</strong>
+                            <div className="ctt-filtros-bg" onClick={() => setAberto(null)}>
+                            <div className="ctt-menu ctt-menu-form ctt-filtros-painel" onClick={(evento) => evento.stopPropagation()}>
+                                <header className="ctt-filtros-topo">
+                                    <span className="ctt-filtros-marca" aria-hidden="true"><Filter size={18} /></span>
+                                    <div className="ctt-filtros-titulo-bloco">
+                                    <h3>Filtros</h3>
+                                        <p>Refine a listagem para encontrar os clientes/fornecedores que você precisa.</p>
+                                    </div>
+                                    <button type="button" className="ctt-filtros-fechar" onClick={() => setAberto(null)}>
+                                        <X size={14} />
+                                        fechar
+                                        <kbd>ESC</kbd>
+                                    </button>
+                                </header>
                                 <div className="ctt-chips">
                                     <button
                                         type="button"
@@ -1684,6 +2542,34 @@ function ListaContatos() {
                                     >
                                         <Tag size={14} />
                                         por situação
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`ctt-chip${subFiltro === "tipo" ? " is-on" : ""}`}
+                                        onClick={() => setSubFiltro("tipo")}
+                                    >
+                                        <LayoutGrid size={14} />
+                                        por tipo
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`ctt-chip${subFiltro === "localizacao" ? " is-on" : ""}`}
+                                        onClick={() => setSubFiltro("localizacao")}
+                                    >
+                                        <MapPin size={14} />
+                                        por localização
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`ctt-chip${subFiltro === "colunas" ? " is-on" : ""}`}
+                                        onClick={() => setSubFiltro("colunas")}
+                                    >
+                                        <List size={14} />
+                                        informações visíveis
+                                    </button>
+                                    <button type="button" className="ctt-chip ctt-chip-limpar" onClick={limparFiltros}>
+                                        <CircleX size={14} />
+                                        Limpar filtros
                                     </button>
                                 </div>
                                 <div className="ctt-filtros-corpo">
@@ -1713,8 +2599,8 @@ function ListaContatos() {
                                                         <button
                                                             key={item.id}
                                                             type="button"
-                                                            className={situacao === item.id ? "is-on" : ""}
-                                                            onClick={() => setSituacao(item.id)}
+                                                            className={rascunhoSituacao === item.id ? "is-on" : ""}
+                                                            onClick={() => setRascunhoSituacao(item.id)}
                                                         >
                                                             {item.label}
                                                         </button>
@@ -1722,16 +2608,62 @@ function ListaContatos() {
                                                 </div>
                                             </>
                                         ) : null}
+                                        {subFiltro === "tipo" ? (
+                                            <>
+                                                <p className="ctt-filtros-titulo">Tipo de cadastro</p>
+                                                <div className="ctt-pills">
+                                                    <button
+                                                        type="button"
+                                                        className={rascunho.tipo ? "" : "is-on"}
+                                                        onClick={() => setRascunho((atual) => ({ ...atual, tipo: "" }))}
+                                                    >
+                                                        sem filtro
+                                                    </button>
+                                                    {TIPOS.map((tipo) => (
+                                                        <button
+                                                            key={tipo.id}
+                                                            type="button"
+                                                            className={rascunho.tipo === tipo.id ? "is-on" : ""}
+                                                            onClick={() => setRascunho((atual) => ({ ...atual, tipo: tipo.id }))}
+                                                        >
+                                                            {capital(tipo.id)}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        ) : null}
+                                        {subFiltro === "localizacao" ? (
+                                            <>
+                                                <p className="ctt-filtros-titulo">Localização</p>
+                                                <div className="ctt-pills">
+                                                    <button
+                                                        type="button"
+                                                        className={rascunho.uf ? "" : "is-on"}
+                                                        onClick={() => setRascunho((atual) => ({ ...atual, uf: "", municipio: "" }))}
+                                                    >
+                                                        todos
+                                                    </button>
+                                                    {ufsPresentes.map((uf) => (
+                                                        <button
+                                                            key={uf}
+                                                            type="button"
+                                                            className={rascunho.uf === uf ? "is-on" : ""}
+                                                            onClick={() => setRascunho((atual) => ({ ...atual, uf, municipio: "" }))}
+                                                        >
+                                                            {uf}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        ) : null}
                                         {subFiltro === "data" ? (
                                             <>
-                                                <p className="ctt-filtros-titulo">Período</p>
+                                                <div className="ctt-filtros-linha">
+                                                    <p className="ctt-filtros-titulo">Período de cadastro</p>
+                                                    <span className="ctt-filtros-dica">Selecionar período</span>
+                                                </div>
                                                 <div className="ctt-pills">
-                                                    {[
-                                                        ["sem", "sem filtro"],
-                                                        ["dia", "dia"],
-                                                        ["intervalo", "período"],
-                                                        ["mes", "mês"]
-                                                    ].map(([id, nome]) => (
+                                                    {MODOS_PERIODO.map(([id, nome]) => (
                                                         <button
                                                             key={id}
                                                             type="button"
@@ -1751,19 +2683,23 @@ function ListaContatos() {
                                                         rotulo="Data"
                                                         iso={rascunhoPeriodo.dia}
                                                         iconeEsquerda
+                                                        sempreAberto
                                                         onLimpar={() => setRascunhoPeriodo((atual) => ({ ...atual, dia: "" }))}
                                                         onChange={(dia) => setRascunhoPeriodo((atual) => ({ ...atual, dia }))}
                                                     />
                                                 ) : null}
                                                 {rascunhoPeriodo.modo === "mes" ? (
-                                                    <label className="ctt-data-campo">
-                                                        Mês
-                                                        <div className="ctt-mes-caixa">
-                                                            <button type="button" aria-label="Mês anterior" onClick={() => setRascunhoPeriodo((atual) => mudarMesPeriodo(atual, -1))}>‹</button>
-                                                            <span>{String(rascunhoPeriodo.mes + 1).padStart(2, "0")}/{rascunhoPeriodo.ano}</span>
-                                                            <button type="button" aria-label="Próximo mês" onClick={() => setRascunhoPeriodo((atual) => mudarMesPeriodo(atual, 1))}>›</button>
-                                                        </div>
-                                                    </label>
+                                                    <CampoMes
+                                                        mes={rascunhoPeriodo.mes}
+                                                        ano={rascunhoPeriodo.ano}
+                                                        onChange={(proximo) => setRascunhoPeriodo((atual) => ({ ...atual, mes: proximo.mes, ano: proximo.ano }))}
+                                                    />
+                                                ) : null}
+                                                {rascunhoPeriodo.modo === "ano" ? (
+                                                    <CampoAno
+                                                        ano={rascunhoPeriodo.ano}
+                                                        onChange={(ano) => setRascunhoPeriodo((atual) => ({ ...atual, ano }))}
+                                                    />
                                                 ) : null}
                                                 {rascunhoPeriodo.modo === "intervalo" ? (
                                                     <div className="ctt-datas">
@@ -1783,37 +2719,135 @@ function ListaContatos() {
                                                 ) : null}
                                             </>
                                         ) : null}
+                                        {subFiltro === "colunas" ? (
+                                            <div className="ctt-cols-painel is-no-filtro">
+                                                <div className="ctt-filtros-cabeca">
+                                                    <span className="ctt-filtros-marca" aria-hidden="true"><Eye size={18} /></span>
+                                                    <div>
+                                                        <strong>Informações visíveis</strong>
+                                                        <p>Selecione abaixo quais informações deseja que estejam visíveis na listagem de clientes/fornecedores.</p>
+                                                    </div>
+                                                </div>
+                                                <div className="ctt-icone-opcoes" role="group" aria-label="Ícone do cliente">
+                                                    <span>Ícone na lista</span>
+                                                    <div>
+                                                        <button type="button" className={rascunhoIcone === "foto" ? "is-on" : ""} onClick={() => setRascunhoIcone("foto")}>Foto</button>
+                                                        <button type="button" className={rascunhoIcone === "sem" ? "is-on" : ""} onClick={() => setRascunhoIcone("sem")}>Sem ícone</button>
+                                                    </div>
+                                                </div>
+                                                <div className="ctt-cols-grade">
+                                                    <span>Colunas</span>
+                                                    <span>Mostrar</span>
+                                                </div>
+                                                <ul>
+                                                    {COLUNAS.map((c) => {
+                                                        const ligada = rascunhoColunas.includes(c.id);
+                                                        const Icone = c.icone;
+                                                        return (
+                                                            <li key={c.id}>
+                                                                <span className="ctt-col-nome">
+                                                                    <span className="ctt-col-ico" aria-hidden="true"><Icone size={15} /></span>
+                                                                    {c.label}
+                                                                </span>
+                                                                <button
+                                                                    type="button"
+                                                                    className={`ctt-switch${ligada ? " is-on" : ""}`}
+                                                                    role="switch"
+                                                                    aria-checked={ligada}
+                                                                    aria-label={c.label}
+                                                                    onClick={() => setRascunhoColunas((atual) => (
+                                                                        ligada ? atual.filter((id) => id !== c.id) : [...atual, c.id]
+                                                                    ))}
+                                                                >
+                                                                    <i />
+                                                                </button>
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                                <div className="ctt-filtros-acoes">
+                                                    <button
+                                                        type="button"
+                                                        className="ctt-aplicar"
+                                                        onClick={() => {
+                                                            const next = ordenarColunas(rascunhoColunas);
+                                                            setColunas(next);
+                                                            localStorage.setItem(COLUNAS_KEY, JSON.stringify(next));
+                                                            gravarIcone(rascunhoIcone);
+                                                        }}
+                                                    >
+                                                        <Check size={15} />
+                                                        aplicar
+                                                    </button>
+                                                    <button type="button" className="ctt-filtros-cancelar" onClick={() => { setRascunhoColunas(colunas); setRascunhoIcone(modoIcone); }}>
+                                                        cancelar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ) : null}
                                     </div>
                                     <div className="ctt-filtros-card">
+                                        <div className="ctt-filtros-cabeca">
+                                            <span className="ctt-filtros-marca" aria-hidden="true"><Filter size={18} /></span>
+                                            <div>
+                                                <strong>Filtros de pesquisa</strong>
+                                                <p>Utilize os filtros ao lado para refinar a listagem de clientes/fornecedores.</p>
+                                            </div>
+                                        </div>
+                                        <div className="ctt-filtros-grade">
                                         <label>
-                                            Vendedor
+                                                Nome, código, fantasia ou CNPJ/CPF
                                             <span className="ctt-campo-ico">
-                                                <UserRound size={16} />
+                                                    <Search size={16} />
+                                                    <input
+                                                        value={rascunhoBusca}
+                                                        placeholder="Digite o nome, código, fantasia, email ou CPF/CNPJ..."
+                                                        autoComplete="off"
+                                                        onChange={(e) => setRascunhoBusca(e.target.value)}
+                                                    />
+                                                </span>
+                                            </label>
+                                            <label>
+                                                Tipo de cadastro
+                                                <span className="ctt-campo-ico">
+                                                    <LayoutGrid size={16} />
                                                 <select
-                                                    value={rascunho.vendedor}
-                                                    onChange={(e) => setRascunho((a) => ({ ...a, vendedor: e.target.value }))}
-                                                >
-                                                    <option value="">Qualquer vendedor</option>
-                                                    {vendedores.map((func) => (
-                                                        <option key={func.id} value={func.nome}>{func.nome}</option>
+                                                        value={rascunho.tipo}
+                                                        onChange={(e) => setRascunho((a) => ({ ...a, tipo: e.target.value }))}
+                                                    >
+                                                        <option value="">Selecione o tipo</option>
+                                                        {TIPOS.map((tipo) => (
+                                                            <option key={tipo.id} value={tipo.id}>{capital(tipo.id)}</option>
                                                     ))}
                                                 </select>
                                             </span>
                                         </label>
                                         <label>
-                                            Estado
+                                                Situação
                                             <span className="ctt-campo-ico">
-                                                <MapPin size={16} />
+                                                    <Circle size={16} />
                                                 <select
-                                                    value={rascunho.uf}
-                                                    onChange={(e) => {
-                                                        const uf = e.target.value;
-                                                        setRascunho((a) => ({ ...a, uf, municipio: "" }));
-                                                    }}
-                                                >
-                                                    <option value="">Selecione</option>
-                                                    {ESTADOS.map((uf) => (
-                                                        <option key={uf} value={uf}>{uf}</option>
+                                                        value={rascunhoSituacao === "sem" ? "" : rascunhoSituacao}
+                                                        onChange={(e) => setRascunhoSituacao(e.target.value || "sem")}
+                                                    >
+                                                        <option value="">Selecione a situação</option>
+                                                        <option value="ativos">Ativos</option>
+                                                        <option value="inativos">Inativos</option>
+                                                        <option value="excluidos">Excluídos</option>
+                                                    </select>
+                                                </span>
+                                            </label>
+                                            <label>
+                                                Vendedor responsável
+                                                <span className="ctt-campo-ico">
+                                                    <UserRound size={16} />
+                                                    <select
+                                                        value={rascunho.vendedor}
+                                                        onChange={(e) => setRascunho((a) => ({ ...a, vendedor: e.target.value }))}
+                                                    >
+                                                        <option value="">Qualquer vendedor</option>
+                                                        {vendedores.map((func) => (
+                                                            <option key={func.id} value={func.nome}>{func.nome}</option>
                                                     ))}
                                                 </select>
                                             </span>
@@ -1830,7 +2864,7 @@ function ListaContatos() {
                                                 >
                                                     <option value="">
                                                         {!ufSelecionada
-                                                            ? "Selecione o estado"
+                                                            ? "Selecione o estado primeiro"
                                                             : cidadesStatus === "carregando"
                                                                 ? "Carregando cidades..."
                                                                 : cidadesStatus === "erro"
@@ -1843,26 +2877,68 @@ function ListaContatos() {
                                                 </select>
                                             </span>
                                         </label>
+                                            <label>
+                                                Estado
+                                                <span className="ctt-campo-ico">
+                                                    <MapPin size={16} />
+                                                    <select
+                                                        value={rascunho.uf}
+                                                        onChange={(e) => {
+                                                            const uf = e.target.value;
+                                                            setRascunho((a) => ({ ...a, uf, municipio: "" }));
+                                                        }}
+                                                    >
+                                                        <option value="">Selecione o estado</option>
+                                                        {ESTADOS.map((uf) => (
+                                                            <option key={uf} value={uf}>{uf}</option>
+                                                        ))}
+                                                    </select>
+                                                </span>
+                                            </label>
+                                            <label>
+                                                Segmento/Atividade
+                                                <span className="ctt-campo-ico">
+                                                    <Layers size={16} />
+                                                    <select
+                                                        value={rascunho.segmento}
+                                                        onChange={(e) => setRascunho((a) => ({ ...a, segmento: e.target.value }))}
+                                                    >
+                                                        <option value="">Selecione o segmento</option>
+                                                        {segmentos.map((nome) => (
+                                                            <option key={nome} value={nome}>{nome}</option>
+                                                        ))}
+                                                    </select>
+                                                </span>
+                                            </label>
+                                            <label>
+                                                Tags
+                                                <span className="ctt-campo-ico">
+                                                    <Tag size={16} />
+                                                    <select
+                                                        value={rascunho.tag}
+                                                        onChange={(e) => setRascunho((a) => ({ ...a, tag: e.target.value }))}
+                                                    >
+                                                        <option value="">Selecione as tags</option>
+                                                        {tagsFiltro.map((tag) => (
+                                                            <option key={tag} value={tag}>{tag}</option>
+                                                        ))}
+                                                    </select>
+                                                </span>
+                                            </label>
+                                        </div>
                                         <div className="ctt-filtros-acoes">
-                                            <button
-                                                type="button"
-                                                className="ctt-aplicar"
-                                                onClick={() => {
-                                                    setFiltros(rascunho);
-                                                    setPeriodo(rascunhoPeriodo);
-                                                    setSubFiltro(null);
-                                                    setAberto(null);
-                                                }}
-                                            >
+                                            <button type="button" className="ctt-aplicar" onClick={aplicarFiltros}>
                                                 <Filter size={14} />
                                                 Aplicar filtros
+                                                <kbd>CTRL + ENTER</kbd>
                                             </button>
-                                            <button type="button" className="ctt-cancelar" onClick={() => { setSubFiltro(null); setAberto(null); }}>
-                                                Cancelar
+                                            <button type="button" className="ctt-filtros-limpar" onClick={limparFiltros}>
+                                                Limpar filtros
                                             </button>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
                             </div>
                         ) : null}
                     </div>
@@ -1897,82 +2973,6 @@ function ListaContatos() {
                             </button>
                         );
                     })}
-                </div>
-                <div className="ctt-cols">
-                    <button
-                        type="button"
-                        className={`ctt-cols-btn${aberto === "colunas" ? " is-on" : ""}`}
-                        title="Configurar informações visíveis"
-                        aria-label="Configurar informações visíveis"
-                        onClick={() => {
-                            if (aberto === "colunas") {
-                                setAberto(null);
-                                return;
-                            }
-                            setRascunhoColunas(colunas);
-                            setAberto("colunas");
-                        }}
-                    >
-                        <SlidersHorizontal size={16} />
-                    </button>
-                    {aberto === "colunas" ? (
-                        <div className="ctt-cols-painel" onMouseDown={(e) => e.stopPropagation()}>
-                            <header>
-                                <strong>Informações visíveis</strong>
-                                <button type="button" onClick={() => setAberto(null)}>
-                                    fechar <X size={14} />
-                                </button>
-                            </header>
-                            <p>Selecione abaixo quais informações deseja que estejam visíveis</p>
-                            <label className="ctt-cols-todas">
-                                <input
-                                    type="checkbox"
-                                    checked={rascunhoColunas.length === COLUNAS.length}
-                                    onChange={(e) => setRascunhoColunas(e.target.checked ? COLUNAS.map((c) => c.id) : [...COLUNAS_PADRAO])}
-                                />
-                                Colunas
-                            </label>
-                            <ul>
-                                {COLUNAS.map((c) => {
-                                    const ligada = rascunhoColunas.includes(c.id);
-                                    return (
-                                        <li key={c.id}>
-                                            <span>{c.label}</span>
-                                            <button
-                                                type="button"
-                                                className={`ctt-switch${ligada ? " is-on" : ""}`}
-                                                role="switch"
-                                                aria-checked={ligada}
-                                                aria-label={c.label}
-                                                onClick={() => setRascunhoColunas((atual) => (
-                                                    ligada ? atual.filter((id) => id !== c.id) : [...atual, c.id]
-                                                ))}
-                                            >
-                                                <i />
-                                            </button>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                            <div className="ctt-menu-acoes">
-                                <button
-                                    type="button"
-                                    className="idx-pill int-add"
-                                    onClick={() => {
-                                        const next = ordenarColunas(rascunhoColunas);
-                                        setColunas(next);
-                                        localStorage.setItem(COLUNAS_KEY, JSON.stringify(next));
-                                        setAberto(null);
-                                    }}
-                                >
-                                    aplicar
-                                </button>
-                                <button type="button" className="ctt-ghost" onClick={() => setAberto(null)}>
-                                    cancelar
-                                </button>
-                            </div>
-                        </div>
-                    ) : null}
                 </div>
                 </div>
             </div>
@@ -2019,7 +3019,7 @@ function ListaContatos() {
                         <tr
                             key={c.id}
                             className={`ctt-linha${marcados.includes(c.id) ? " is-sel" : ""}`}
-                            onClick={() => navigate(`/contatos/${c.id}`)}
+                            onClick={() => navigate(rotaContato(c))}
                         >
                             <td className="ctt-check" onClick={(e) => e.stopPropagation()}>
                                 <input
@@ -2036,49 +3036,20 @@ function ListaContatos() {
                                             <div className="ctt-row-menu">
                                                 <button
                                                     type="button"
-                                                    onClick={() => setMenuLinha(menuLinha === c.id ? null : c.id)}
+                                                    className={menuLinha === c.id ? "is-on" : ""}
+                                                    onClick={(evento) => abrirMenuLinha(evento, c.id)}
                                                     aria-label={`Ações de ${c.nome}`}
+                                                    aria-expanded={menuLinha === c.id}
                                                 >
                                                     <MoreVertical size={16} />
                                                 </button>
-                                                {menuLinha === c.id ? (
-                                                    <div className="ctt-menu is-row" role="menu">
-                                                        <div className="ctt-menu-cab">
-                                                            <span className="ctt-menu-pontos" aria-hidden="true">
-                                                                <MoreHorizontal size={14} />
-                                                            </span>
-                                                            <strong title={c.nome}>{c.nome}</strong>
-                                                        </div>
-                                                        {gruposAcao(c.id).map((grupo, indice) => (
-                                                            <div key={indice} className="ctt-menu-grupo">
-                                                                {indice ? <hr /> : null}
-                                                                {grupo.map((item) => {
-                                                                    const Icone = item.icon;
-                                                                    return (
-                                                                        <button
-                                                                            key={item.label}
-                                                                            type="button"
-                                                                            role="menuitem"
-                                                                            onClick={() => {
-                                                                                setMenuLinha(null);
-                                                                                if (item.to) navigate(item.to);
-                                                                                else if (item.acao === "empresas") abrirEnvioEmpresas([c.id]);
-                                                                                else mostrarErro(item.aviso);
-                                                                            }}
-                                                                        >
-                                                                            <Icone size={16} />
-                                                                            {item.label}
-                                                                        </button>
-                                                                    );
-                                                                })}
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                ) : null}
                                             </div>
-                                            <Link to={`/contatos/${c.id}`} className="ctt-nome">
-                                                {c.nome}
-                                                {c.fantasia ? <small> / {c.fantasia}</small> : null}
+                                            <Link to={rotaContato(c)} className="ctt-nome">
+                                                {modoIcone === "sem" ? null : <FotoContato contato={c} />}
+                                                <span>
+                                                    {c.nome}
+                                                    {c.fantasia ? <small> / {c.fantasia}</small> : null}
+                                                </span>
                                             </Link>
                                         </td>
                                     );
@@ -2151,6 +3122,58 @@ function ListaContatos() {
             </table>
             )}
             </div>
+
+            {contatoMenu && menuPos ? createPortal(
+                <div
+                    className="ctt-menu is-row is-fixo"
+                    role="menu"
+                    style={{
+                        top: menuPos.top,
+                        bottom: menuPos.bottom,
+                        left: menuPos.left,
+                        maxHeight: menuPos.maxHeight
+                    }}
+                >
+                    <div className="ctt-menu-cab">
+                        <span className="ctt-menu-pontos" aria-hidden="true">
+                            <MoreHorizontal size={14} />
+                        </span>
+                        {modoIcone === "sem" ? null : <FotoContato contato={contatoMenu} miuda />}
+                        <strong title={contatoMenu.nome}>{contatoMenu.nome}</strong>
+                    </div>
+                    {gruposAcao(contatoMenu).map((grupo, indice) => (
+                        <div key={indice} className="ctt-menu-grupo">
+                            {indice ? <hr /> : null}
+                            {grupo.map((item) => {
+                                const Icone = item.icon;
+                                return (
+                                    <button
+                                        key={item.label}
+                                        type="button"
+                                        role="menuitem"
+                                        onClick={() => {
+                                            setMenuLinha(null);
+                                            setMenuPos(null);
+                                            if (item.to) navigate(item.to);
+                                            else if (item.acao === "empresas") abrirEnvioEmpresas([contatoMenu.id]);
+                                            else if (item.acao === "vincular") abrirVincular(contatoMenu);
+                                            else if (item.acao === "ficha") {
+                                                if (!imprimirFichaCadastral(contatoMenu)) {
+                                                    mostrarErro("O navegador bloqueou a janela de impressão.");
+                                                }
+                                            } else mostrarErro(item.aviso);
+                                        }}
+                                    >
+                                        <Icone size={16} />
+                                        {item.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    ))}
+                </div>,
+                document.body
+            ) : null}
 
             {marcados.length && visiveis.length ? (
                 <div className="ctt-lote">
@@ -2338,6 +3361,87 @@ function ListaContatos() {
                 </div>
             ) : null}
 
+            {painel === "unificar" ? (
+                <div className="ctt-unificar-bg" onClick={() => setPainel(null)}>
+                    <aside
+                        className="ctt-unificar"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="ctt-unificar-titulo"
+                        onClick={(evento) => evento.stopPropagation()}
+                    >
+                        <header className="ctt-unificar-topo">
+                            <span className="ctt-unificar-marca" aria-hidden="true">
+                                <Users size={22} />
+                                <span><Link2 size={11} /></span>
+                            </span>
+                            <div>
+                                <h3 id="ctt-unificar-titulo">Unificar cadastros</h3>
+                                <p>
+                                    {unificarGrupo.length} cadastros serão unificados após a resolução dos conflitos:
+                                </p>
+                            </div>
+                            <button type="button" className="ctt-unificar-fechar" onClick={() => setPainel(null)}>
+                                fechar
+                                <X size={14} />
+                            </button>
+                        </header>
+                        <div className="ctt-unificar-corpo">
+                            <table className="ctt-unificar-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Campo</th>
+                                        <th>Valor</th>
+                                        <th>Escolha</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {conflitosUnificar.map((campo) => {
+                                        const Icone = campo.icone;
+                                        return campo.opcoes.map((opcao, indice) => (
+                                            <tr key={`${campo.id}-${opcao.contatoId}`} className={indice === campo.opcoes.length - 1 ? "is-fim" : ""}>
+                                                {indice === 0 ? (
+                                                    <th scope="row" rowSpan={campo.opcoes.length}>
+                                                        <span className="ctt-unificar-campo">
+                                                            <span className="ctt-unificar-icone"><Icone size={16} /></span>
+                                                            {campo.rotulo}
+                                                        </span>
+                                                    </th>
+                                                ) : null}
+                                                <td>{opcao.texto}</td>
+                                                <td>
+                                                    <label className="ctt-unificar-escolha">
+                                                        <input
+                                                            key={`${unificarVersao}-${campo.id}-${opcao.contatoId}`}
+                                                            type="radio"
+                                                            name={`unificar-${unificarVersao}-${campo.id}`}
+                                                            checked={String(unificarEscolha[campo.id] ?? "") === String(opcao.contatoId)}
+                                                            onChange={() => setUnificarEscolha((atual) => ({
+                                                                ...atual,
+                                                                [campo.id]: opcao.contatoId
+                                                            }))}
+                                                        />
+                                                    </label>
+                                                </td>
+                                            </tr>
+                                        ));
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer className="ctt-unificar-acoes">
+                            <button type="button" className="ctt-unificar-aplicar" disabled={unificando} onClick={aplicarUnificacao}>
+                                <Check size={16} />
+                                {unificando ? "unificando..." : "aplicar mudanças"}
+                            </button>
+                            <button type="button" className="ctt-unificar-desfazer" onClick={desfazerUnificacao}>
+                                desfazer
+                            </button>
+                        </footer>
+                    </aside>
+                </div>
+            ) : null}
+
             {painel === "vendedor" ? (
                 <div className="ctt-envio-bg" onClick={() => setPainel(null)}>
                     <div
@@ -2391,6 +3495,96 @@ function ListaContatos() {
                             </button>
                         </footer>
                     </div>
+                </div>
+            ) : null}
+
+            {painel === "vincular" && vincularOrigem ? (
+                <div className="ctt-envio-bg ctt-vincular-bg" onClick={() => setPainel(null)}>
+                    <aside
+                        className="ctt-vincular"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="ctt-vincular-titulo"
+                        onClick={(evento) => evento.stopPropagation()}
+                    >
+                        <header className="ctt-vincular-topo">
+                            <h3 id="ctt-vincular-titulo">Vincular a outro registro</h3>
+                            <button type="button" className="ctt-envio-fechar" onClick={() => setPainel(null)}>
+                                fechar
+                                <X size={14} />
+                            </button>
+                        </header>
+                        <label className="ctt-vincular-busca">
+                            Vincular <strong>{vincularOrigem.nome}</strong> ao contato:
+                            <span className="ctt-campo-ico">
+                                <Search size={16} />
+                                <input
+                                    value={vincularBusca}
+                                    autoFocus
+                                    placeholder="Nome, código, fantasia ou CPF/CNPJ"
+                                    autoComplete="off"
+                                    onChange={(evento) => {
+                                        setVincularBusca(evento.target.value);
+                                        setVincularDestino(null);
+                                    }}
+                                />
+                            </span>
+                        </label>
+                        {vincularDestino ? (
+                            <p className="ctt-vincular-escolhido">
+                                <Link2 size={15} />
+                                {vincularDestino.nome}
+                                {vincularDestino.fantasia ? ` / ${vincularDestino.fantasia}` : ""}
+                            </p>
+                        ) : null}
+                        {!vincularDestino && vincularBusca.trim() && !sugerirVinculo(lista, vincularOrigem, vincularBusca).length ? (
+                            <p className="ctt-vincular-erro" role="alert">
+                                <CircleX size={15} />
+                                Cadastro não encontrado
+                            </p>
+                        ) : null}
+                        {!vincularDestino && sugerirVinculo(lista, vincularOrigem, vincularBusca).length ? (
+                            <ul className="ctt-vincular-lista">
+                                {sugerirVinculo(lista, vincularOrigem, vincularBusca).map((contato) => (
+                                    <li key={contato.id}>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setVincularDestino(contato);
+                                                setVincularBusca(contato.nome || "");
+                                            }}
+                                        >
+                                            <strong>{contato.nome}</strong>
+                                            <span>{contato.cpfCnpj || contato.fantasia || `#${contato.tinyId || contato.id}`}</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : null}
+                        <div className="ctt-vincular-aviso">
+                            <AlertTriangle size={18} />
+                            <div>
+                                <strong>Atenção!</strong>
+                                <p>O processo de vincular um contato a outro é uma operação permanente e irreversível.</p>
+                                <p>Todas as relações com este contato (notas fiscais, pedidos de venda, propostas comerciais, ordens de compra, assuntos do CRM, contas a receber, contas a pagar, caixa, etc...) serão transferidas para o novo contato informado acima.</p>
+                                <p>Você tem certeza de que quer continuar?</p>
+                            </div>
+                        </div>
+                        <footer className="ctt-vincular-acoes">
+                            <button
+                                type="button"
+                                className="ctt-aplicar"
+                                disabled={!vincularDestino || vinculando}
+                                onClick={confirmarVinculo}
+                            >
+                                <Link2 size={15} />
+                                {vinculando ? "vinculando..." : "vincular contato"}
+                            </button>
+                            <button type="button" className="ctt-envio-cancelar" onClick={() => setPainel(null)}>
+                                cancelar
+                            </button>
+                        </footer>
+                    </aside>
                 </div>
             ) : null}
 
@@ -2468,7 +3662,7 @@ function ListaContatos() {
             {painel === "tipo" ? (
                 <div className="ctt-envio-bg" onClick={() => setPainel(null)}>
                     <div
-                        className="ctt-vend ctt-tipo"
+                        className="ctt-vend ctt-tipo-dialog"
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="ctt-tipo-titulo"
@@ -2508,10 +3702,25 @@ function ListaContatos() {
             ) : null}
 
             {niverAberto ? (() => {
-                const itens = visiveis
-                    .map((contato) => ({ contato, nasc: dataNascimento(contato.nascimento) }))
-                    .filter((item) => item.nasc && (!niverMes || item.nasc.mes === niverMes))
-                    .sort((a, b) => a.nasc.mes - b.nasc.mes || a.nasc.dia - b.nasc.dia || String(a.contato.nome || "").localeCompare(String(b.contato.nome || ""), "pt-BR"));
+                const inicio = { mes: niverInicio.mes, dia: Math.min(niverInicio.dia, diasNoMes(niverInicio.mes)) };
+                const fim = { mes: niverFim.mes, dia: Math.min(niverFim.dia, diasNoMes(niverFim.mes)) };
+                const voltaAno = niverModo === "intervalo" && chaveAniversario(inicio) > chaveAniversario(fim);
+                const comData = visiveis
+                    .map((contato) => ({ contato, nasc: nascimentoDoContato(contato) }))
+                    .filter((item) => item.nasc);
+                const mesesComGente = MESES.map((nome, indice) => ({
+                    mes: indice + 1,
+                    qtd: comData.filter((item) => item.nasc.mes === indice + 1).length
+                })).filter((item) => item.qtd);
+                const itens = comData
+                    .filter((item) => passaAniversario(item.nasc, niverModo, niverMes, niverDia, inicio, fim))
+                    .sort((a, b) => {
+                        const ordem = (nasc) => {
+                            const chave = chaveAniversario(nasc);
+                            return voltaAno && chave < chaveAniversario(inicio) ? chave + 1300 : chave;
+                        };
+                        return ordem(a.nasc) - ordem(b.nasc) || String(a.contato.nome || "").localeCompare(String(b.contato.nome || ""), "pt-BR");
+                    });
                 const grupos = [];
                 itens.forEach((item) => {
                     const ultimo = grupos[grupos.length - 1];
@@ -2521,6 +3730,81 @@ function ListaContatos() {
                         ultimo.itens.push(item);
                     }
                 });
+                const periodo = niverModo === "dia"
+                    ? `${String(niverDia).padStart(2, "0")} de ${tituloMes(niverMes)}`
+                    : niverModo === "intervalo"
+                        ? `${String(inicio.dia).padStart(2, "0")}/${String(inicio.mes).padStart(2, "0")} a ${String(fim.dia).padStart(2, "0")}/${String(fim.mes).padStart(2, "0")}`
+                        : tituloMes(niverMes);
+                function moverMes(delta) {
+                    const proximo = ((niverMes - 1 + delta) % 12 + 12) % 12 + 1;
+                    setNiverMes(proximo);
+                    setNiverDia((atual) => Math.min(atual, diasNoMes(proximo)));
+                }
+                function moverDia(delta) {
+                    const data = new Date(2024, niverMes - 1, niverDia);
+                    data.setDate(data.getDate() + delta);
+                    setNiverMes(data.getMonth() + 1);
+                    setNiverDia(data.getDate());
+                }
+                function escolherMes(mes) {
+                    setNiverMes(mes);
+                    setNiverDia((atual) => Math.min(atual, diasNoMes(mes)));
+                    setNiverLista("");
+                }
+                function escolha(id, rotulo, texto, opcoes, ativoId, aoMudar) {
+                    const aberto = niverLista === id;
+                    return (
+                        <span className={`ctt-niver-escolha${aberto ? " is-aberto" : ""}`}>
+                            <button
+                                type="button"
+                                className="ctt-niver-valor"
+                                aria-label={rotulo}
+                                aria-expanded={aberto}
+                                onClick={() => setNiverLista(aberto ? "" : id)}
+                            >
+                                {texto}
+                            </button>
+                            {aberto ? (
+                                <ul className="ctt-niver-opcoes" role="listbox">
+                                    {opcoes.map((opcao) => (
+                                        <li key={opcao.id}>
+                                            <button
+                                                type="button"
+                                                role="option"
+                                                aria-selected={opcao.id === ativoId}
+                                                className={opcao.id === ativoId ? "is-sel" : ""}
+                                                onClick={() => {
+                                                    aoMudar(opcao.id);
+                                                    setNiverLista("");
+                                                }}
+                                            >
+                                                {opcao.nome}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : null}
+                        </span>
+                    );
+                }
+                function campoData(valor, aoMudar, chave) {
+                    const limite = diasNoMes(valor.mes);
+                    const dia = Math.min(valor.dia, limite);
+                    const meses = MESES.map((nome, indice) => ({ id: indice + 1, nome: tituloMes(indice + 1) }));
+                    const dias = Array.from({ length: limite }, (_, indice) => ({
+                        id: indice + 1,
+                        nome: String(indice + 1).padStart(2, "0")
+                    }));
+                    return (
+                        <span className="ctt-niver-campo">
+                            <CalendarDays size={16} />
+                            {escolha(`${chave}-dia`, "Dia", String(dia).padStart(2, "0"), dias, dia, (proximo) => aoMudar({ ...valor, dia: proximo }))}
+                            <span>de</span>
+                            {escolha(`${chave}-mes`, "Mês", tituloMes(valor.mes), meses, valor.mes, (mes) => aoMudar({ mes, dia: Math.min(valor.dia, diasNoMes(mes)) }))}
+                            <ChevronDown size={16} />
+                        </span>
+                    );
+                }
                 return (
                     <div className="ctt-envio-bg" onClick={() => setNiverAberto(false)}>
                         <div
@@ -2528,11 +3812,16 @@ function ListaContatos() {
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="ctt-niver-titulo"
-                            onClick={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (!e.target.closest(".ctt-niver-campo") && !e.target.closest(".ctt-niver-escolha")) {
+                                    setNiverLista("");
+                                }
+                            }}
                         >
                             <header className="ctt-precos-topo">
                                 <span className="ctt-vend-icone" aria-hidden="true">
-                                    <CalendarDays size={22} />
+                                    <Cake size={22} />
                                 </span>
                                 <div>
                                     <h3 id="ctt-niver-titulo">Aniversariantes</h3>
@@ -2543,20 +3832,88 @@ function ListaContatos() {
                                     <X size={14} />
                                 </button>
                             </header>
-                            <label className="ctt-niver-mes">
-                                Mês
-                                <select value={niverMes} onChange={(e) => setNiverMes(Number(e.target.value))}>
-                                    <option value={0}>Todos os meses</option>
-                                    {MESES.map((nome, indice) => (
-                                        <option key={nome} value={indice + 1}>{nome}</option>
-                                    ))}
-                                </select>
-                            </label>
+                            <div className="ctt-niver-periodo">
+                                <span>Período</span>
+                                {[
+                                    ["mes", "Do mês"],
+                                    ["dia", "Do dia"],
+                                    ["intervalo", "Intervalo"]
+                                ].map(([id, rotulo]) => (
+                                    <label key={id}>
+                                        <input
+                                            type="radio"
+                                            name="niver-periodo"
+                                            checked={niverModo === id}
+                                            onChange={() => {
+                                                setNiverModo(id);
+                                                setNiverLista("");
+                                            }}
+                                        />
+                                        {rotulo}
+                                    </label>
+                                ))}
+                            </div>
+                            {niverModo === "intervalo" ? (
+                                <div className="ctt-niver-intervalo">
+                                    <label>
+                                        De
+                                        {campoData(niverInicio, setNiverInicio, "inicio")}
+                                    </label>
+                                    <label>
+                                        até
+                                        {campoData(niverFim, setNiverFim, "fim")}
+                                    </label>
+                                </div>
+                            ) : (
+                                <div className="ctt-niver-nav">
+                                    <button type="button" className="ctt-niver-seta" aria-label={niverModo === "dia" ? "Dia anterior" : "Mês anterior"} onClick={() => (niverModo === "dia" ? moverDia(-1) : moverMes(-1))}>
+                                        <ChevronLeft size={18} />
+                                    </button>
+                                    {niverModo === "dia" ? campoData({ dia: niverDia, mes: niverMes }, (valor) => {
+                                        setNiverDia(valor.dia);
+                                        setNiverMes(valor.mes);
+                                    }, "unico") : (
+                                        <label className={`ctt-niver-campo${niverLista === "mes" ? " is-aberto" : ""}`}>
+                                            <CalendarDays size={16} />
+                                            <button
+                                                type="button"
+                                                className="ctt-niver-valor"
+                                                aria-label="Mês"
+                                                aria-expanded={niverLista === "mes"}
+                                                onClick={() => setNiverLista(niverLista === "mes" ? "" : "mes")}
+                                            >
+                                                {tituloMes(niverMes)}
+                                            </button>
+                                            <ChevronDown size={16} />
+                                            {niverLista === "mes" ? (
+                                                <ul className="ctt-niver-opcoes" role="listbox">
+                                                    {MESES.map((nome, indice) => (
+                                                        <li key={nome}>
+                                                            <button
+                                                                type="button"
+                                                                role="option"
+                                                                aria-selected={niverMes === indice + 1}
+                                                                className={niverMes === indice + 1 ? "is-sel" : ""}
+                                                                onClick={() => escolherMes(indice + 1)}
+                                                            >
+                                                                {tituloMes(indice + 1)}
+                                                            </button>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            ) : null}
+                                        </label>
+                                    )}
+                                    <button type="button" className="ctt-niver-seta" aria-label={niverModo === "dia" ? "Próximo dia" : "Próximo mês"} onClick={() => (niverModo === "dia" ? moverDia(1) : moverMes(1))}>
+                                        <ChevronRight size={18} />
+                                    </button>
+                                </div>
+                            )}
                             {itens.length ? (
                                 <div className="ctt-niver-lista">
                                     {grupos.map((grupo) => (
                                         <section key={grupo.mes}>
-                                            <h4>{MESES[grupo.mes - 1]} <span>{grupo.itens.length}</span></h4>
+                                            <h4>{tituloMes(grupo.mes)} ({grupo.itens.length})</h4>
                                             <table>
                                                 <thead>
                                                     <tr>
@@ -2568,23 +3925,75 @@ function ListaContatos() {
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    {grupo.itens.map(({ contato, nasc }) => (
-                                                        <tr key={contato.id}>
-                                                            <td>{String(nasc.dia).padStart(2, "0")}/{String(nasc.mes).padStart(2, "0")}</td>
-                                                            <td>{contato.nome}</td>
-                                                            <td>{idadeDe(nasc)}</td>
-                                                            <td>{contato.celular || contato.telefone || "—"}</td>
-                                                            <td>{rotuloCidade(contato)}</td>
-                                                        </tr>
-                                                    ))}
+                                                    {grupo.itens.map(({ contato, nasc }) => {
+                                                        const fone = contato.celular || contato.telefone;
+                                                        return (
+                                                            <tr key={contato.id}>
+                                                                <td>{String(nasc.dia).padStart(2, "0")}/{String(nasc.mes).padStart(2, "0")}</td>
+                                                                <td>{contato.nome}</td>
+                                                                <td>{idadeDe(nasc)}</td>
+                                                                <td>
+                                                                    {fone ? (
+                                                                        <a className="ctt-niver-fone" href={`tel:${soDigitos(fone)}`}>
+                                                                            <Phone size={14} />
+                                                                            {fone}
+                                                                        </a>
+                                                                    ) : "—"}
+                                                                </td>
+                                                                <td>{rotuloCidade(contato)}</td>
+                                                            </tr>
+                                                        );
+                                                    })}
                                                 </tbody>
                                             </table>
                                         </section>
                                     ))}
                                 </div>
                             ) : (
-                                <p className="ctt-niver-vazio">Nenhum aniversariante {niverMes ? `em ${MESES[niverMes - 1]}` : "com data de nascimento"} nesta lista.</p>
+                                <div className="ctt-niver-vazio">
+                                    <p>Nenhum aniversariante em {periodo}.</p>
+                                    {mesesComGente.length ? (
+                                        <>
+                                            <p>Há {comData.length} {comData.length === 1 ? "contato com data de nascimento" : "contatos com data de nascimento"} em outros meses:</p>
+                                            <div className="ctt-niver-meses">
+                                                {mesesComGente.map((item) => (
+                                                    <button
+                                                        key={item.mes}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setNiverModo("mes");
+                                                            escolherMes(item.mes);
+                                                        }}
+                                                    >
+                                                        {tituloMes(item.mes)} ({item.qtd})
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <p>Nenhum contato desta lista tem data de nascimento preenchida.</p>
+                                    )}
+                                </div>
                             )}
+                            <footer className="ctt-niver-acoes">
+                                <button
+                                    type="button"
+                                    className="ctt-niver-imprimir"
+                                    onClick={() => {
+                                        if (!itens.length) {
+                                            mostrarErro("Nenhum aniversariante neste período.");
+                                            return;
+                                        }
+                                        imprimirAniversariantes(itens, `Aniversariantes de ${periodo}`, () => mostrarErro("O navegador bloqueou a janela de impressão."));
+                                    }}
+                                >
+                                    <Printer size={16} />
+                                    Imprimir
+                                </button>
+                                <button type="button" className="ctt-niver-cancelar" onClick={() => setNiverAberto(false)}>
+                                    Cancelar
+                                </button>
+                            </footer>
                         </div>
                     </div>
                 );
@@ -2957,6 +4366,14 @@ export default function ClientesFornecedores() {
     }
     if (hash === "#/add" || hash === "#add") {
         return <ContatoForm />;
+    }
+    const ver = String(hash || "").match(/^#\/?view\/([^/?#]+)/);
+    if (ver) {
+        return <ContatoForm chave={decodeURIComponent(ver[1])} visualizando />;
+    }
+    const editar = String(hash || "").match(/^#\/?edit\/([^/?#]+)/);
+    if (editar) {
+        return <ContatoForm chave={decodeURIComponent(editar[1])} />;
     }
     return <ListaContatos />;
 }

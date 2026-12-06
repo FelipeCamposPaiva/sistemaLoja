@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Component
@@ -159,33 +160,67 @@ public class MaquinaSchema {
             } catch (Exception ignored) {
                 /* índice já existe */
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM maquinas")) {
-                if (rs.next() && rs.getLong(1) == 0) {
-                    semear(conexao);
+            if (!DadosApagados.marcado(conexao)) {
+                if (soAmostra(conexao)) {
+                    System.out.println("[maquinas] amostra de demonstracao encontrada; carregando inventario real");
+                    limparCatalogo(conexao);
+                }
+                try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM maquinas")) {
+                    if (rs.next() && rs.getLong(1) == 0) {
+                        semear(conexao);
+                        System.out.println("[maquinas] inventario real gravado: 17 registros");
+                    }
+                }
+                completarDemo(conexao);
+            }
+        } catch (Exception ex) {
+            System.out.println("[maquinas] schema: " + ex.getMessage());
+        }
+    }
+
+    private boolean soAmostra(Connection conexao) throws Exception {
+        Set<String> amostra = Set.of(
+                "Epson WorkForce 5710",
+                "Epson L3150",
+                "Epson L1800",
+                "Plotter T3150",
+                "Creality MAGE S 14K",
+                "Sonic Touch 33W",
+                "Prensa Térmica",
+                "Guilhotina"
+        );
+        int total = 0;
+        try (Statement st = conexao.createStatement();
+             ResultSet rs = st.executeQuery("SELECT nome FROM maquinas")) {
+            while (rs.next()) {
+                total++;
+                if (!amostra.contains(rs.getString(1))) {
+                    return false;
                 }
             }
-            completarDemo(conexao);
-        } catch (Exception ignored) {
-            /* ambiente sem MySQL */
+        }
+        return total > 0;
+    }
+
+    private void limparCatalogo(Connection conexao) throws Exception {
+        try (Statement st = conexao.createStatement()) {
+            st.execute("DELETE FROM maquina_manutencao_fotos");
+            st.execute("DELETE FROM maquina_manutencoes");
+            st.execute("DELETE FROM maquina_consumiveis");
+            st.execute("DELETE FROM maquina_fotos");
+            st.execute("DELETE FROM maquina_documentos");
+            st.execute("DELETE FROM maquina_checklist");
+            st.execute("DELETE FROM maquinas");
         }
     }
 
     private void semear(Connection conexao) throws Exception {
         String sql = """
                 INSERT INTO maquinas
-                (nome, detalhe, tipo, modelo, marca, localizacao, status, prox_manutencao, horas_uso)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (id, nome, detalhe, tipo, modelo, marca, localizacao, status, horas_uso, observacao)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'inativa', NULL, ?)
                 """;
-        Object[][] linhas = {
-                {"Epson WorkForce 5710", "Impressora Jato de Tinta", "Impressora", "WorkForce 5710", "Epson", "Produção (AL)", "operacao", "2026-10-15", 1250},
-                {"Epson L3150", "Impressora Multifuncional", "Impressora", "L3150", "Epson", "Produção (STG)", "operacao", "2026-10-20", 980},
-                {"Epson L1800", "Impressora Fotográfica", "Impressora", "L1800", "Epson", "Produção (AL)", "operacao", "2026-10-18", 1430},
-                {"Plotter T3150", "Plotter de Impressão", "Plotter", "T3150", "Epson", "Produção (AL)", "operacao", "2026-10-25", 2100},
-                {"Creality MAGE S 14K", "Impressora 3D", "Impressora 3D", "MAGE S 14K", "Creality", "Produção (STG)", "manutencao", "2026-10-05", 780},
-                {"Sonic Touch 33W", "Máquina a Laser", "Laser", "ScoopFan2033OA", "Sonic", "Produção (STG)", "operacao", "2026-10-22", 1560},
-                {"Prensa Térmica", "Prensa para Sublimação", "Prensa", "38x38", "Genérica", "Produção (AL)", "operacao", "2026-10-10", 620},
-                {"Guilhotina", "Corte de Papel", "Corte", "Guilhotina 45cm", "Excentrix", "Produção (AL)", "inativa", null, 31}
-        };
+        Object[][] linhas = inventarioReal();
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             for (Object[] linha : linhas) {
                 for (int i = 0; i < linha.length; i++) {
@@ -195,6 +230,134 @@ public class MaquinaSchema {
             }
             ps.executeBatch();
         }
+        try (Statement st = conexao.createStatement()) {
+            st.execute("ALTER TABLE maquinas AUTO_INCREMENT = 638291521");
+        }
+    }
+
+    /** Inventário da planilha maquinas_preenchida_com_dados_reais.xlsx. Horas e manutenção ficam em branco. */
+    private Object[][] inventarioReal() {
+        return new Object[][] {
+                linha(638291504L,
+                        "Impressora 3D de resina Creality HALOT-MAGE S 14K",
+                        "Impressora 3D de resina", "Impressora 3D", "HALOT-MAGE S 14K", "Creality", "Produção (STG)",
+                        "Tecnologia MSLA/LCD monocromático 14K; volume de impressão 223 × 126 × 230 mm; resina UV de 405 nm.",
+                        "https://crealitybrasil.com.br/products/impressora-3d-creality-halot-mage-s-velocidade-maxima-150mm-s-usb-ethernet-bivolt",
+                        "Confirmar localização e status atual; preencher horas de uso e próxima manutenção com dados internos. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291505L,
+                        "Impressora fotográfica Epson EcoTank L1800",
+                        "Impressora fotográfica tanque de tinta", "Impressora fotográfica", "L1800", "Epson", "Produção (AL)",
+                        "Impressão em 6 cores; resolução otimizada de até 5760 × 1440 dpi; impressão sem bordas até A3+.",
+                        "https://epson.com.br/Para-casa/Impressoras/Impressoras-de-fotos/Impressora-Epson-EcoTank%C2%AE-L1800/p/C11CD82302",
+                        "Confirmar status atual; preencher horas de uso e próxima manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291506L,
+                        "Impressora multifuncional Epson EcoTank L3150",
+                        "Multifuncional tanque de tinta", "Impressora", "L3150", "Epson", "Produção (STG)",
+                        "Imprime, copia e digitaliza; Wi-Fi e Wi-Fi Direct; resolução otimizada de até 5760 × 1440 dpi.",
+                        "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-EcoTank-L3150/p/C11CG86302",
+                        "Confirmar status atual; preencher horas de uso e próxima manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291507L,
+                        "Impressora multifuncional Epson WorkForce Pro WF-C5710",
+                        "Multifuncional jato de tinta corporativa", "Impressora", "WF-C5710", "Epson", "Produção (AL)",
+                        "Impressão colorida; resolução otimizada de até 4800 × 1200 dpi; impressão duplex; linha WorkForce Pro.",
+                        "https://epson.com.br/Para-empresas/Impressoras/Impressoras-a-Jato-de-Tinta/Impressora-Multifuncional-WorkForce-Pro-WF-C5710/p/C11CG03301",
+                        "Confirmar status atual; preencher horas de uso e próxima manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291508L,
+                        "Guilhotina manual — corte informado de 300 mm",
+                        "Guilhotina de papel", "Corte", "Capacidade informada: 15 folhas; base 255 × 295 mm", null, "Produção (AL)",
+                        "Descrição baseada apenas nos dados do cadastro original: corte de 300 mm, capacidade declarada de 15 folhas e base 255 × 295 mm.",
+                        null,
+                        "Confirmar marca, modelo exato e especificações na etiqueta/manual; confirmar status e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291509L,
+                        "Plotter Epson SureColor T3170 com sistema bulk ink",
+                        "Plotter de impressão de grande formato", "Plotter", "SureColor T3170", "Epson", "Produção (AL)",
+                        "Impressão de grande formato até 24 polegadas (aprox. 61 cm); resolução máxima de até 2400 × 1200 dpi; indicada para desenhos e pôsteres.",
+                        "https://epson.com.br/Para-empresas/Impressoras/Impressoras-de-Grande-Formato/Impressora-Wireless-SureColor-T3170/p/SCT3170SR",
+                        "Modelo corrigido para T3170 conforme o nome do equipamento; confirmar instalação do sistema bulk ink e status atual. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291510L,
+                        "Prensa térmica plana 38 × 38 cm",
+                        "Prensa térmica", "Prensa", "Área/plato informado: 38 × 38 cm", null, "Produção (AL)",
+                        "Área de prensagem indicada no cadastro: 38 × 38 cm; demais especificações dependem da etiqueta/manual do equipamento.",
+                        null,
+                        "Confirmar marca, modelo, tensão e faixa de temperatura; preencher manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291511L,
+                        "Máquina de corte e gravação a laser SCULPFUN S30 Ultra 33W",
+                        "Gravadora e cortadora a laser de diodo", "Laser", "S30 Ultra 33W", "SCULPFUN", "Produção (STG)",
+                        "Potência óptica do laser de 33 W; área de trabalho padrão de 590 × 595 mm; comprimento de onda 455 ± 5 nm.",
+                        "https://eu.sculpfun.com/pt/products/sculpfun-s30-ultra-33w-gravura-e-maquina-de-corte",
+                        "Modelo corrigido a partir do nome do equipamento; confirmar status atual e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291512L,
+                        "Impressora multifuncional Epson WorkForce Pro WF-C5810",
+                        "Multifuncional jato de tinta corporativa", "Impressora", "WF-C5810", "Epson", null,
+                        "Tecnologia PrecisionCore Heat-Free; impressão colorida; até 25 páginas ISO/min em preto e em cores, conforme especificação do fabricante.",
+                        "https://epson.com.br/Para-empresas/Impressoras/Impressoras-a-Jato-de-Tinta/Impressora-WorkForce-Pro-WF-C5810/p/C11CK24301",
+                        "Localização não informada no cadastro; confirmar status, horas de uso e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291513L,
+                        "Impressora multifuncional Epson EcoTank L3150",
+                        "Multifuncional tanque de tinta", "Impressora", "L3150", "Epson", null,
+                        "Imprime, copia e digitaliza; Wi-Fi e Wi-Fi Direct; resolução otimizada de até 5760 × 1440 dpi.",
+                        "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-EcoTank-L3150/p/C11CG86302",
+                        "Cadastro duplicado do modelo L3150; confirmar se é outro equipamento físico; localização, status e manutenção pendentes. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291514L,
+                        "Impressora multifuncional Epson EcoTank L3150",
+                        "Multifuncional tanque de tinta", "Impressora", "L3150", "Epson", null,
+                        "Imprime, copia e digitaliza; Wi-Fi e Wi-Fi Direct; resolução otimizada de até 5760 × 1440 dpi.",
+                        "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-EcoTank-L3150/p/C11CG86302",
+                        "Cadastro duplicado do modelo L3150; confirmar se é outro equipamento físico; localização, status e manutenção pendentes. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291515L,
+                        "Impressora multifuncional Canon MegaTank G3110",
+                        "Multifuncional tanque de tinta", "Impressora", "G3110", "Canon", null,
+                        "Imprime, copia, digitaliza e possui conexão Wi-Fi; resolução de impressão colorida de até 4800 × 1200 dpi.",
+                        "https://www.canon.com.br/para-voce/impressoras-e-multifuncionais/serie-mega-tank/megatank-g3110",
+                        "Localização não informada no cadastro; confirmar status, horas de uso e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291516L,
+                        "Impressora multifuncional Epson EcoTank L3250",
+                        "Multifuncional tanque de tinta", "Impressora", "L3250", "Epson", null,
+                        "Imprime, copia e digitaliza; USB, Wi-Fi e Wi-Fi Direct; resolução de impressão de até 5760 × 1440 dpi.",
+                        "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-3-em-1-Epson-EcoTank-L3250/p/C11CJ67303",
+                        "Localização não informada no cadastro; confirmar status, horas de uso e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291517L,
+                        "Plotter de recorte Silhouette Cameo 3",
+                        "Plotter de recorte", "Corte", "Cameo 3", "Silhouette", null,
+                        "Equipamento de recorte eletrônico para materiais compatíveis; confirmar largura útil e acessórios na etiqueta/manual da unidade.",
+                        null,
+                        "Localização não informada no cadastro; confirmar status, horas de uso e manutenção. Status registrado no arquivo original como Inativa; confirmar se continua assim."),
+                linha(638291518L,
+                        "Cadastro sem nome",
+                        "Registro 638291518 — identificar o equipamento", "Outro", null, null, null,
+                        null, null,
+                        "Cadastro sem nome da máquina: identificar o equipamento fisicamente antes de preencher marca, modelo, localização, horas e manutenção. Status veio como Inativa no arquivo original; confirmar."),
+                linha(638291519L,
+                        "Cadastro sem nome",
+                        "Registro 638291519 — identificar o equipamento", "Outro", null, null, null,
+                        null, null,
+                        "Cadastro sem nome da máquina: identificar o equipamento fisicamente antes de preencher marca, modelo, localização, horas e manutenção. Status veio como Inativa no arquivo original; confirmar."),
+                linha(638291520L,
+                        "Cadastro sem nome",
+                        "Registro 638291520 — identificar o equipamento", "Outro", null, null, null,
+                        null, null,
+                        "Cadastro sem nome da máquina: identificar o equipamento fisicamente antes de preencher marca, modelo, localização, horas e manutenção. Status veio como Inativa no arquivo original; confirmar.")
+        };
+    }
+
+    private Object[] linha(Long id, String nome, String detalhe, String tipo, String modelo, String marca, String localizacao, String especificacao, String fonte, String pendencia) {
+        StringBuilder obs = new StringBuilder();
+        if (especificacao != null && !especificacao.isBlank()) {
+            obs.append(especificacao);
+        }
+        if (fonte != null && !fonte.isBlank()) {
+            if (!obs.isEmpty()) {
+                obs.append("\n");
+            }
+            obs.append("Fonte: ").append(fonte);
+        }
+        if (pendencia != null && !pendencia.isBlank()) {
+            if (!obs.isEmpty()) {
+                obs.append("\n");
+            }
+            obs.append(pendencia);
+        }
+        return new Object[] {id, nome, detalhe, tipo, modelo, marca, localizacao, obs.isEmpty() ? null : obs.toString()};
     }
 
     private void completarDemo(Connection conexao) throws Exception {

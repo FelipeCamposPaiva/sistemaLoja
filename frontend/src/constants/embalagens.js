@@ -1,3 +1,5 @@
+import { sementeBloqueada } from "./dadosApagados";
+
 export const EMBALAGENS_KEY = "erp-embalagens-v2";
 
 export const TIPOS_EMBALAGEM = [
@@ -135,6 +137,9 @@ export function chaveEmbalagem(emb) {
 }
 
 export function lerEmbalagens() {
+    if (sementeBloqueada(EMBALAGENS_KEY)) {
+        return [];
+    }
     try {
         const bruto = JSON.parse(localStorage.getItem(EMBALAGENS_KEY) || "null");
         if (Array.isArray(bruto) && bruto.length) {
@@ -143,7 +148,9 @@ export function lerEmbalagens() {
     } catch {
         /* ignore */
     }
-    return EMBALAGENS_INICIAIS.map((emb) => ({ ...emb }));
+    const seed = EMBALAGENS_INICIAIS.map((emb) => ({ ...emb }));
+    gravarEmbalagens(seed);
+    return seed;
 }
 
 export function gravarEmbalagens(lista) {
@@ -168,6 +175,11 @@ export function upsertEmbalagem(lista, embalagem) {
         ? lista.map((atual, i) => (i === idx ? { ...atual, ...itemNovo } : atual))
         : [itemNovo, ...lista];
     return { lista: gravarEmbalagens(nova), item: itemNovo };
+}
+
+export function definirEmbalagemPadrao(lista, id) {
+    const nova = lista.map((emb) => ({ ...emb, padrao: String(emb.id) === String(id) }));
+    return gravarEmbalagens(nova);
 }
 
 export function removerEmbalagem(lista, id) {

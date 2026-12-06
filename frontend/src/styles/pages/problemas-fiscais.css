@@ -1,0 +1,213 @@
+.fiscal-page {
+    flex: 1;
+    min-height: 100%;
+    background: #2b2b2f;
+    color: #fff;
+    padding: 22px 28px 48px;
+}
+
+.fiscal-trilha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.fiscal-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.fiscal-voltar-ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1d6fe8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fiscal-page .dash-crumb {
+    margin: 0;
+    color: #bdbdc2;
+    font-size: 13px;
+}
+
+.fiscal-page .dash-crumb a,
+.fiscal-page .dash-crumb span {
+    color: #bdbdc2;
+}
+
+.fiscal-page h1 {
+    margin: 0 0 26px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.fiscal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: min(360px, 100%);
+}
+
+.fiscal-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    color: #d0d0d4;
+    font-size: 14px;
+}
+
+.fiscal-busca,
+.fiscal-select {
+    position: relative;
+    display: block;
+}
+
+.fiscal-busca input,
+.fiscal-select select {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #3d3d42;
+    border-radius: 8px;
+    background: #242428;
+    color: #fff;
+    padding: 0 64px 0 12px;
+    font: inherit;
+}
+
+.fiscal-select select {
+    appearance: none;
+    padding-right: 32px;
+    background-image: linear-gradient(45deg, transparent 50%, #c8c8cc 50%), linear-gradient(135deg, #c8c8cc 50%, transparent 50%);
+    background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.fiscal-busca svg {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #c8c8cc;
+    pointer-events: none;
+}
+
+.fiscal-busca button {
+    position: absolute;
+    top: 8px;
+    right: 34px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #c8c8cc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.fiscal-sugestoes {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 10px;
+    background: #1c1c1e;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.fiscal-sugestoes button {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+}
+
+.fiscal-sugestoes button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.fiscal-gerar {
+    border: 0;
+    border-radius: 999px;
+    background: #1d6fe8;
+    color: #fff;
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.fiscal-gerar:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.fiscal-aviso,
+.fiscal-resultado p,
+.fiscal-vazio {
+    margin: 22px 0 0;
+    color: #d0d0d4;
+}
+
+.fiscal-resultado {
+    margin-top: 28px;
+    overflow: auto;
+}
+
+.fiscal-resultado table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.fiscal-resultado th,
+.fiscal-resultado td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    font-size: 13px;
+}
+
+.fiscal-resultado th {
+    color: #bdbdc2;
+    font-weight: 650;
+}
+
+.fiscal-nome {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+}
+
+.fiscal-nome:hover {
+    text-decoration: underline;
+}

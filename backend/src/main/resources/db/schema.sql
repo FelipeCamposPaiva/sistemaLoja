@@ -178,6 +178,7 @@ CREATE TABLE IF NOT EXISTS contatos (
 
 CREATE TABLE IF NOT EXISTS produtos (
   id INT NOT NULL AUTO_INCREMENT,
+  origem_id BIGINT DEFAULT NULL,
   sku VARCHAR(50) DEFAULT NULL,
   codigo_barras VARCHAR(50) DEFAULT NULL,
   nome VARCHAR(255) DEFAULT NULL,
@@ -214,7 +215,8 @@ CREATE TABLE IF NOT EXISTS produtos (
   dias_validade INT DEFAULT NULL,
   fabricante VARCHAR(255) DEFAULT NULL,
   referencia_fabricante VARCHAR(100) DEFAULT NULL,
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_produtos_origem_id (origem_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS estoque (
@@ -716,6 +718,29 @@ CREATE TABLE IF NOT EXISTS bens_patrimoniais (
   localizacao VARCHAR(255) DEFAULT NULL,
   observacao TEXT,
   PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS documento_erp (
+  chave VARCHAR(80) NOT NULL,
+  payload LONGTEXT NOT NULL,
+  atualizado_em TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (chave)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS cadastro_registro (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  origem_chave VARCHAR(80) NOT NULL,
+  modulo VARCHAR(40) NOT NULL,
+  ref VARCHAR(120) NOT NULL,
+  codigo VARCHAR(80) DEFAULT NULL,
+  nome VARCHAR(255) DEFAULT NULL,
+  status VARCHAR(40) DEFAULT NULL,
+  pai_ref VARCHAR(120) DEFAULT NULL,
+  dados LONGTEXT,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_cadastro_origem_ref (origem_chave, modulo, ref),
+  KEY idx_cadastro_modulo (modulo),
+  KEY idx_cadastro_pai (modulo, pai_ref)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 

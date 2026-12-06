@@ -4,6 +4,7 @@ import {
     UserCircle,
     Plug,
     Wrench,
+    Briefcase,
 
     Users,
     Package,
@@ -157,6 +158,12 @@ const MENU = [
             },
 
             {
+                nome: "Serviços",
+                rota: "/servicos#list",
+                icon: Briefcase
+            },
+
+            {
                 nome: "Categorias",
                 rota: "/produto_categorias",
                 icon: FolderTree
@@ -182,7 +189,7 @@ const MENU = [
 
             {
                 nome: "Técnicos",
-                rota: "/tecnicos",
+                rota: "/tecnicos#list",
                 icon: Users
             },
 
@@ -263,7 +270,7 @@ const MENU = [
 
             {
                 nome: "Necessidades de Compra",
-                rota: "/necessidades-compra",
+                rota: "/relatorio_necessidade_compra",
                 icon: ShoppingCart
             },
 
@@ -275,13 +282,13 @@ const MENU = [
 
             {
                 nome: "Giro de Estoque",
-                rota: "/dashboard#/estoque",
+                rota: "/giro_estoque",
                 icon: RotateCcw
             },
 
             {
                 nome: "FCI",
-                rota: "/fci",
+                rota: "/fci#list",
                 icon: Boxes
             },
 
@@ -311,14 +318,8 @@ const MENU = [
             },
 
             {
-                nome: "Promoções",
-                rota: "/promocoes",
-                icon: Tags
-            },
-
-            {
-                nome: "Reajuste de preços",
-                rota: "/produtos/reajuste",
+                nome: "Reajustes de preços e promoções",
+                rota: "/relatorio_produtos_lista_precos?reajustar_precos=1",
                 icon: BadgeDollarSign
             },
 
@@ -329,14 +330,14 @@ const MENU = [
             },
 
             {
-                nome: "Nota Fiscal",
-                rota: "/nota-fiscal",
+                nome: "Notas Fiscais",
+                rota: "/notas_fiscais#list",
                 icon: ReceiptText
             },
 
             {
-                nome: "NFC-e",
-                rota: "/nfce",
+                nome: "Notas Fiscais Consumidor",
+                rota: "/notas_fiscais_consumidor#list",
                 icon: ReceiptText
             },
 
@@ -512,18 +513,6 @@ const MENU = [
             },
 
             {
-                nome: "Pedidos Ecommerce",
-                rota: "/pedido-ecommerce",
-                icon: ShoppingBag
-            },
-
-            {
-                nome: "Perguntas Ecommerce",
-                rota: "/perguntas-ecommerce",
-                icon: FileText
-            },
-
-            {
                 nome: "Pós Venda",
                 rota: "/pos-venda-ecommerce",
                 icon: RotateCcw
@@ -575,7 +564,7 @@ const MENU = [
                 nome: "Vendas",
                 icon: ClipboardList,
                 filhos: [
-                    { nome: "Listar pedidos", rota: "/loja-admin/pedidos" },
+                    { nome: "Listar pedidos", rota: "/vendas#list" },
                     { nome: "Criar pedido", rota: "/loja-admin/pedido-novo" },
                     { nome: "Link de carrinho", rota: "/loja-admin/link-carrinho" },
                     { nome: "Clientes", rota: "/loja-admin/usuarios" },
@@ -883,15 +872,19 @@ export function itensPlanos(grupo) {
     ));
 }
 
+function caminhoMenu(valor) {
+    return String(valor || "").split("#")[0].split("?")[0];
+}
+
 export function acharItemMenu(pathname) {
-    const caminho = String(pathname || "").split("#")[0];
+    const caminho = caminhoMenu(pathname);
     for (const grupo of MENU) {
         for (const entrada of grupo.itens) {
-            const rota = String(entrada.rota || "").split("#")[0];
+            const rota = caminhoMenu(entrada.rota);
             if (rota && rota === caminho) {
                 return { grupo, item: entrada, irmaos: grupo.itens.filter((i) => i !== entrada) };
             }
-            const filho = entrada.filhos?.find((f) => String(f.rota || "").split("#")[0] === caminho);
+            const filho = entrada.filhos?.find((f) => caminhoMenu(f.rota) === caminho);
             if (filho) {
                 return { grupo, item: filho, irmaos: entrada.filhos.filter((f) => f !== filho) };
             }

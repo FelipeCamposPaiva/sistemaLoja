@@ -23,6 +23,7 @@ import ROTAS from "../../constants/rotas";
 import { imprimirEtiquetasGondola } from "../../services/etiquetaGondola";
 import { lerPlanilhaProdutos } from "../../services/produtoImport.service";
 import { urlMidia } from "../../services/produtoMidia.service";
+import { listarClientes } from "../../services/clientes.service";
 import { aplicarPromocao, importarProdutosLote, listarProdutos, reajustarPrecos } from "../../services/produto.service";
 
 import "../../styles/layout/app-shell.css";
@@ -43,6 +44,31 @@ const ABAS = [
 const POR_PAGINA = 10;
 const PRESETS = ["10", "20", "30", "50"];
 const PRESETS_REAJUSTE = ["-10", "-5", "5", "10", "15", "20"];
+
+const FORM_REAJUSTE = {
+    lista: "Padrão",
+    estoque: "nao",
+    custo: "nao",
+    fornecedor: "",
+    marca: "",
+    produto: "",
+    tag: "",
+    categoria: "",
+    soPromocao: false,
+    imagem: false
+};
+
+function precoDaLista(produto, lista) {
+    if (!lista || lista === "Padrão") {
+        return Number(produto?.preco) || 0;
+    }
+    if (lista === "Atacado") {
+        return Number(produto?.precoAtacado) || 0;
+    }
+    const item = (produto?.ficha?.precos || []).find((preco) => preco?.lista === lista);
+    const valor = Number(String(item?.preco ?? "").replace(",", "."));
+    return Number.isFinite(valor) ? valor : 0;
+}
 
 function paginasVisiveis(atual, total) {
     if (total <= 7) {
@@ -161,7 +187,7 @@ export default function Promocoes() {
     const { pathname } = useLocation();
     const [params] = useSearchParams();
     const arquivoRef = useRef(null);
-    const aba = pathname.includes("reajuste")
+    const aba = params.get("reajustar_precos") === "1" || pathname.includes("reajuste")
         ? "reajuste"
         : (ABAS.some((a) => a.id === params.get("aba")) ? params.get("aba") : "promocao");
     const [lista, setLista] = useState([]);
@@ -187,6 +213,12 @@ export default function Promocoes() {
     const [reajuste, setReajuste] = useState("10");
     const [reajVenda, setReajVenda] = useState(true);
     const [reajAtacado, setReajAtacado] = useState(true);
+    const [formReaj, setFormReaj] = useState(() => ({ ...FORM_REAJUSTE, produto: params.get("q") || "" }));
+    const [consultaReaj, setConsultaReaj] = useState(() => {
+        const produto = params.get("q") || "";
+        return produto ? { ...FORM_REAJUSTE, produto } : null;
+    });
+    const [fornecedoresNome, setFornecedoresNome] = useState({});
     const [ordem, setOrdem] = useState("nome");
     const [dir, setDir] = useState("asc");
     const [pagina, setPagina] = useState(1);
@@ -250,6 +282,115 @@ export default function Promocoes() {
         return [...nomes].sort((a, b) => a.localeCompare(b, "pt-BR"));
     }, [lista]);
 
+    const listasPreco = useMemo(() => {
+        const nomes = new Set(["Padrão"]);
+        lista.forEach((p) => {
+            if (Number(p.precoAtacado) > 0) {
+                nomes.add("Atacado");
+            }
+            (Array.isArray(p.ficha?.precos) ? p.ficha.precos : []).forEach((item) => {
+                const nome = String(item?.lista || "").trim();
+                if (nome) {
+                    nomes.add(nome);
+                }
+            });
+        });
+        return [...nomes];
+    }, [lista]);
+
+    const tagsProduto = useMemo(() => {
+        const nomes = new Set();
+        lista.forEach((p) => {
+            (Array.isArray(p.tags) ? p.tags : []).forEach((tag) => {
+                const nome = String(tag || "").trim();
+                if (nome) {
+                    nomes.add(nome);
+                }
+            });
+        });
+        return [...nomes].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    }, [lista]);
+
+    function nomeFornecedor(produto) {
+        const ficha = produto?.ficha || {};
+        const extras = Array.isArray(ficha.fornecedores) ? ficha.fornecedores.map((item) => item?.nome) : [];
+        return [ficha.fornecedor, ...extras, fornecedoresNome[String(produto?.fornecedor || "")]]
+            .map((item) => String(item || "").trim())
+            .filter(Boolean)
+            .join(" ");
+    }
+
+    const itensReajuste = useMemo(() => {
+        if (!consultaReaj) {
+            return [];
+        }
+        const produto = consultaReaj.produto.trim().toLowerCase();
+        const marca = consultaReaj.marca.trim().toLowerCase();
+        const categoria = consultaReaj.categoria.trim().toLowerCase();
+        const fornecedor = consultaReaj.fornecedor.trim().toLowerCase();
+        return lista.filter((p) => {
+            if (p.ativo === false) {
+                return false;
+            }
+            if (produto && ![p.nome, p.sku, p.gtin].join(" ").toLowerCase().includes(produto)) {
+                return false;
+            }
+            if (marca && !String(p.marca || p.ficha?.marca || "").toLowerCase().includes(marca)) {
+                return false;
+            }
+            if (categoria && !String(p.grupo || p.categoria || "").toLowerCase().includes(categoria)) {
+                return false;
+            }
+            if (consultaReaj.tag && !(p.tags || []).includes(consultaReaj.tag)) {
+                return false;
+            }
+            if (consultaReaj.soPromocao && !emPromocao(p)) {
+                return false;
+            }
+            if (fornecedor) {
+                const texto = `${nomeFornecedor(p)} ${p.codigoFornecedor || ""}`.toLowerCase();
+                if (!texto.includes(fornecedor)) {
+                    return false;
+                }
+            }
+            if (consultaReaj.lista === "Atacado" && !(Number(p.precoAtacado) > 0)) {
+                return false;
+            }
+            if (consultaReaj.lista && consultaReaj.lista !== "Padrão" && consultaReaj.lista !== "Atacado") {
+                const tem = (p.ficha?.precos || []).some((item) => item?.lista === consultaReaj.lista);
+                if (!tem) {
+                    return false;
+                }
+            }
+            return true;
+        });
+    }, [lista, consultaReaj, fornecedoresNome]);
+
+    useEffect(() => {
+        if (aba !== "reajuste") {
+            return undefined;
+        }
+        let vivo = true;
+        listarClientes()
+            .then((dados) => {
+                if (!vivo) {
+                    return;
+                }
+                const mapa = {};
+                (Array.isArray(dados) ? dados : []).forEach((contato) => {
+                    const nome = String(contato.fantasia || contato.nome || "").trim();
+                    if (contato.id != null && nome) {
+                        mapa[String(contato.id)] = nome;
+                    }
+                });
+                setFornecedoresNome(mapa);
+            })
+            .catch(() => setFornecedoresNome({}));
+        return () => {
+            vivo = false;
+        };
+    }, [aba]);
+
     const filtrados = useMemo(() => {
         const termo = busca.trim().toLowerCase();
         const marcaTermo = marca.trim().toLowerCase();
@@ -304,7 +445,7 @@ export default function Promocoes() {
 
     function escolherAba(id) {
         if (id === "reajuste") {
-            navigate("/produtos/reajuste", { replace: true });
+            navigate(ROTAS.REAJUSTE_PRECOS, { replace: true });
         } else if (id === "etiquetas") {
             navigate("/promocoes?aba=etiquetas", { replace: true });
         } else {
@@ -555,6 +696,333 @@ export default function Promocoes() {
     const subtitulo = aba === "reajuste"
         ? "O preço novo entra no cadastro e passa a valer no PDV, na loja, nos pedidos novos e na ordem de serviço. O custo fica igual, o % OFF da promoção permanece e o preço promocional é recalculado."
         : "O preço promocional vale no PDV, na loja e na ordem de serviço. A etiqueta de gôndola mostra De / Por e o % OFF.";
+
+    if (aba === "reajuste") {
+        const totalReaj = Math.max(1, Math.ceil(itensReajuste.length / POR_PAGINA));
+        const paginaReaj = Math.min(pagina, totalReaj);
+        const inicioReaj = (paginaReaj - 1) * POR_PAGINA;
+        const fatiaReaj = itensReajuste.slice(inicioReaj, inicioReaj + POR_PAGINA);
+        const paginaMarcadaReaj = fatiaReaj.length > 0 && fatiaReaj.every((p) => marcados.includes(p.id));
+        const mostraEstoque = consultaReaj?.estoque === "sim";
+        const mostraCusto = consultaReaj?.custo === "sim";
+        const mostraImagem = Boolean(consultaReaj?.imagem);
+        const colunasReaj = 6 + Number(mostraImagem) + Number(mostraEstoque) + Number(mostraCusto);
+        const nomesFornecedor = [...new Set(Object.values(fornecedoresNome))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+        function campoReaj(chave, valor) {
+            setFormReaj((atual) => ({ ...atual, [chave]: valor }));
+        }
+
+        function listarReajuste(evento) {
+            evento.preventDefault();
+            const proximo = { ...formReaj };
+            setConsultaReaj(proximo);
+            setPagina(1);
+            setMarcados([]);
+            setReajVenda(proximo.lista !== "Atacado");
+            setReajAtacado(proximo.lista === "Atacado");
+            setAviso("");
+        }
+
+        return (
+            <div className="prd-page promo-page reaj-olist">
+                <div className="reaj-crumb">
+                    <button type="button" className="reaj-voltar" onClick={() => navigate(-1)}>
+                        <ChevronLeft size={14} /> voltar
+                    </button>
+                    <nav aria-label="Trilha">
+                        <Link to="/index">início</Link>
+                        <span>›</span>
+                        <Link to="/produtos#list">cadastros</Link>
+                        <span>›</span>
+                        <Link to="/relatorio/cadastros">relatórios</Link>
+                        <span>›</span>
+                        <span>preços de produtos</span>
+                    </nav>
+                </div>
+
+                <h2>Reajustes de Preços e Promoções</h2>
+                {aviso ? <p className="prd-aviso">{aviso}</p> : null}
+
+                <form onSubmit={listarReajuste}>
+                    <div className="reaj-grade">
+                        <label>
+                            Lista de preços
+                            <select value={formReaj.lista} onChange={(e) => campoReaj("lista", e.target.value)}>
+                                {listasPreco.map((nome) => <option key={nome} value={nome}>{nome}</option>)}
+                            </select>
+                        </label>
+                        <label>
+                            Exibir estoque
+                            <select value={formReaj.estoque} onChange={(e) => campoReaj("estoque", e.target.value)}>
+                                <option value="nao">Não</option>
+                                <option value="sim">Sim</option>
+                            </select>
+                        </label>
+                        <label>
+                            Exibir custo
+                            <select value={formReaj.custo} onChange={(e) => campoReaj("custo", e.target.value)}>
+                                <option value="nao">Não</option>
+                                <option value="sim">Sim</option>
+                            </select>
+                        </label>
+                        <label>
+                            Fornecedor
+                            <input
+                                value={formReaj.fornecedor}
+                                list="reaj-fornecedores"
+                                placeholder="Razão social ou o nome fantasia"
+                                onChange={(e) => campoReaj("fornecedor", e.target.value)}
+                            />
+                            <datalist id="reaj-fornecedores">
+                                {nomesFornecedor.map((nome) => <option key={nome} value={nome} />)}
+                            </datalist>
+                        </label>
+                        <label className="reaj-marca">
+                            Marca
+                            <input
+                                value={formReaj.marca}
+                                placeholder="Pesquise pelo nome da marca"
+                                onChange={(e) => campoReaj("marca", e.target.value)}
+                            />
+                        </label>
+                        <label className="reaj-produto">
+                            Produto
+                            <input
+                                value={formReaj.produto}
+                                placeholder="Parte da descrição ou código (SKU)"
+                                onChange={(e) => campoReaj("produto", e.target.value)}
+                            />
+                        </label>
+                        <label className="reaj-tag">
+                            Tags dos produtos
+                            <select value={formReaj.tag} onChange={(e) => campoReaj("tag", e.target.value)}>
+                                <option value="">Sem filtro por tags</option>
+                                {tagsProduto.map((tag) => <option key={tag} value={tag}>{tag}</option>)}
+                            </select>
+                        </label>
+                        <label className="reaj-cat reaj-busca">
+                            Categoria
+                            <input
+                                value={formReaj.categoria}
+                                list="reaj-categorias"
+                                onChange={(e) => campoReaj("categoria", e.target.value)}
+                            />
+                            <Search size={16} />
+                            <datalist id="reaj-categorias">
+                                {categorias.map((nome) => <option key={nome} value={nome} />)}
+                            </datalist>
+                        </label>
+                    </div>
+                    <div className="reaj-checks">
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={formReaj.soPromocao}
+                                onChange={(e) => campoReaj("soPromocao", e.target.checked)}
+                            />
+                            Exibir apenas produtos em promoção
+                        </label>
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={formReaj.imagem}
+                                onChange={(e) => campoReaj("imagem", e.target.checked)}
+                            />
+                            Exibir imagem dos produtos
+                        </label>
+                    </div>
+                    <button type="submit" className="prd-btn prd-btn-primary reaj-listar">listar produtos</button>
+                </form>
+
+                {consultaReaj ? (
+                    <div className="reaj-resultado">
+                        <div className="reaj-painel">
+                            <div className="reaj-linha">
+                                <label className="promo-field">
+                                    Percentual
+                                    <span className="promo-affix">
+                                        <input value={reajuste} onChange={(e) => setReajuste(e.target.value)} inputMode="decimal" aria-label="Reajuste percentual" />
+                                        <em>%</em>
+                                    </span>
+                                </label>
+                                <div className="promo-presets" role="group" aria-label="Atalhos de reajuste">
+                                    {PRESETS_REAJUSTE.map((valor) => (
+                                        <button
+                                            key={valor}
+                                            type="button"
+                                            className={reajuste === valor ? "is-on" : ""}
+                                            onClick={() => setReajuste(valor)}
+                                        >
+                                            {Number(valor) > 0 ? `+${valor}` : valor}%
+                                        </button>
+                                    ))}
+                                </div>
+                                <div className="reaj-escopo" role="group" aria-label="Preços que recebem o reajuste">
+                                    <button type="button" className={reajVenda ? "is-on" : ""} onClick={() => setReajVenda((atual) => !atual)}>
+                                        Preço de venda
+                                    </button>
+                                    <button type="button" className={reajAtacado ? "is-on" : ""} onClick={() => setReajAtacado((atual) => !atual)}>
+                                        Preço de atacado
+                                    </button>
+                                </div>
+                                <button type="button" className="prd-btn prd-btn-primary" disabled={ocupado || !marcados.length} onClick={() => aplicarReajuste()}>
+                                    <TrendingUp size={14} /> Aplicar reajuste
+                                </button>
+                            </div>
+                            <div className="reaj-linha">
+                                <label className="promo-field">
+                                    % de desconto
+                                    <span className="promo-affix">
+                                        <input value={desconto} onChange={(e) => setDesconto(e.target.value)} inputMode="decimal" aria-label="% de desconto" />
+                                        <em>%</em>
+                                    </span>
+                                </label>
+                                <div className="promo-presets" role="group" aria-label="Atalhos de desconto">
+                                    {PRESETS.map((valor) => (
+                                        <button
+                                            key={valor}
+                                            type="button"
+                                            className={desconto === valor && !precoPromo ? "is-on" : ""}
+                                            onClick={() => { setDesconto(valor); setPrecoPromo(""); }}
+                                        >
+                                            {valor}%
+                                        </button>
+                                    ))}
+                                </div>
+                                <span className="promo-ou">ou</span>
+                                <label className="promo-field">
+                                    preço promocional
+                                    <span className="promo-affix">
+                                        <em>R$</em>
+                                        <input
+                                            value={precoPromo}
+                                            onChange={(e) => setPrecoPromo(e.target.value)}
+                                            placeholder="Opcional"
+                                            inputMode="decimal"
+                                            aria-label="Preço promocional"
+                                        />
+                                    </span>
+                                </label>
+                                <button type="button" className="prd-btn prd-btn-primary" disabled={ocupado || !marcados.length} onClick={() => aplicarPromo()}>
+                                    <Percent size={14} /> Aplicar promoção
+                                </button>
+                                <button type="button" className="prd-btn" disabled={ocupado || !marcados.length} onClick={() => limparPromo()}>
+                                    <Trash2 size={14} /> Remover promoção
+                                </button>
+                                <button type="button" className="prd-btn" onClick={() => imprimir(marcados.length ? selecionados : fatiaReaj)}>
+                                    <Printer size={14} /> Etiquetas
+                                </button>
+                            </div>
+                        </div>
+                        <div className="prd-scroll">
+                            <table className="fer-table prd-table">
+                                <thead>
+                                    <tr>
+                                        <th className="ctt-check">
+                                            <input
+                                                type="checkbox"
+                                                checked={paginaMarcadaReaj}
+                                                onChange={(e) => {
+                                                    const ids = fatiaReaj.map((p) => p.id);
+                                                    setMarcados((atual) => (e.target.checked
+                                                        ? [...new Set([...atual, ...ids])]
+                                                        : atual.filter((id) => !ids.includes(id))));
+                                                }}
+                                                aria-label="Selecionar página"
+                                            />
+                                        </th>
+                                        {mostraImagem ? <th>Imagem</th> : null}
+                                        <th>Produto</th>
+                                        <th>SKU</th>
+                                        {mostraEstoque ? <th className="is-num">Estoque</th> : null}
+                                        {mostraCusto ? <th className="is-num">Custo</th> : null}
+                                        <th className="is-num">{consultaReaj.lista === "Padrão" ? "Preço" : consultaReaj.lista}</th>
+                                        <th className="is-num">Promocional</th>
+                                        <th className="prd-th-acoes">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {carregando ? (
+                                        <tr>
+                                            <td colSpan={colunasReaj} className="ctt-vazio">Carregando produtos...</td>
+                                        </tr>
+                                    ) : fatiaReaj.length === 0 ? (
+                                        <tr>
+                                            <td colSpan={colunasReaj} className="ctt-vazio">Nenhum produto encontrado.</td>
+                                        </tr>
+                                    ) : fatiaReaj.map((p) => {
+                                        const foto = visualProduto(p);
+                                        const precoLista = precoDaLista(p, consultaReaj.lista);
+                                        const sim = simularReajuste(p, pctValido ? pctReajuste : 0, opcoesReajuste);
+                                        const marcado = marcados.includes(p.id);
+                                        const precoNovo = consultaReaj.lista === "Atacado" ? sim.precoAtacado : sim.preco;
+                                        return (
+                                            <tr key={p.id} className={marcado ? "is-sel" : ""}>
+                                                <td className="ctt-check">
+                                                    <input type="checkbox" checked={marcado} onChange={() => toggle(p.id)} aria-label={`Selecionar ${p.nome}`} />
+                                                </td>
+                                                {mostraImagem ? (
+                                                    <td>
+                                                        <span className="prd-foto" aria-hidden>
+                                                            {foto.img ? <img src={foto.img} alt="" /> : foto.emoji}
+                                                        </span>
+                                                    </td>
+                                                ) : null}
+                                                <td>
+                                                    <Link className="prd-nome" to={`${ROTAS.PRODUTOS}?id=${p.id}`}>
+                                                        <strong className="prd-desc">{p.nome || "Sem nome"}</strong>
+                                                    </Link>
+                                                </td>
+                                                <td>{p.sku || "—"}</td>
+                                                {mostraEstoque ? <td className="is-num">{Number(p.estoque || 0).toLocaleString("pt-BR")}</td> : null}
+                                                {mostraCusto ? <td className="is-num">{Number(p.custo) > 0 ? moedaPreco(p.custo) : "—"}</td> : null}
+                                                <td className="is-num">
+                                                    <span className="reaj-par">
+                                                        {marcado && pctValido ? <s>{moedaPreco(precoLista)}</s> : null}
+                                                        <strong>{moedaPreco(marcado && pctValido ? precoNovo : precoLista)}</strong>
+                                                    </span>
+                                                </td>
+                                                <td className="is-num">{emPromocao(p) ? moedaPreco(p.precoPromocional) : "—"}</td>
+                                                <td>
+                                                    <div className="prd-acoes">
+                                                        <button type="button" className="prd-btn" onClick={() => aplicarReajuste([p.id])}>reajustar</button>
+                                                        <button type="button" className="prd-btn" onClick={() => aplicarPromo([p.id])}>promoção</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div className="promo-foot">
+                            <span>
+                                {itensReajuste.length
+                                    ? `${inicioReaj + 1}–${Math.min(inicioReaj + POR_PAGINA, itensReajuste.length)} de ${itensReajuste.length.toLocaleString("pt-BR")} produtos`
+                                    : "0 produtos"}
+                            </span>
+                            <div className="prd-foot-nav">
+                                <button type="button" disabled={paginaReaj <= 1} onClick={() => setPagina((p) => Math.max(1, p - 1))} aria-label="Página anterior">
+                                    <ChevronLeft size={16} />
+                                </button>
+                                {paginasVisiveis(paginaReaj, totalReaj).map((p, i) => (
+                                    p === "…" ? <span key={`e${i}`}>–</span> : (
+                                        <button key={p} type="button" className={p === paginaReaj ? "is-active" : ""} onClick={() => setPagina(p)}>
+                                            {p}
+                                        </button>
+                                    )
+                                ))}
+                                <button type="button" disabled={paginaReaj >= totalReaj} onClick={() => setPagina((p) => p + 1)} aria-label="Próxima página">
+                                    <ChevronRight size={16} />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                ) : null}
+            </div>
+        );
+    }
 
     return (
         <div className="prd-page promo-page has-pager">

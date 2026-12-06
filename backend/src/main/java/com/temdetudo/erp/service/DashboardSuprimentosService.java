@@ -161,21 +161,22 @@ public class DashboardSuprimentosService {
     }
 
     @Transactional
-    public PedidosCompraGeradosDTO gerarPedidos(List<Long> idsPedidos) {
+    public PedidosCompraGeradosDTO gerarPedidos(List<Long> idsPedidos, Map<Long, BigDecimal> quantidades) {
         DashboardSuprimentosDTO painel = montar();
         Map<Long, ProdutoLinha> porId = new HashMap<>();
         for (ProdutoLinha linha : painel.getProdutos()) {
             porId.put(linha.getId(), linha);
         }
         List<ProdutoLinha> escolhidos = new ArrayList<>();
-        if (idsPedidos == null || idsPedidos.isEmpty()) {
-            escolhidos.addAll(painel.getReposicao());
-        } else {
-            for (Long id : idsPedidos) {
-                ProdutoLinha linha = porId.get(id);
-                if (linha != null && linha.getComprar().compareTo(BigDecimal.ZERO) > 0) {
-                    escolhidos.add(linha);
-                }
+        Map<Long, BigDecimal> qtdPorProduto = new HashMap<>();
+        List<ProdutoLinha> origem = idsPedidos == null || idsPedidos.isEmpty()
+                ? painel.getReposicao()
+                : idsPedidos.stream().map(porId::get).filter(linha -> linha != null).toList();
+        for (ProdutoLinha linha : origem) {
+            BigDecimal qtd = quantidadeInformada(quantidades, linha);
+            if (qtd.compareTo(BigDecimal.ZERO) > 0) {
+                escolhidos.add(linha);
+                qtdPorProduto.put(linha.getId(), qtd);
             }
         }
         if (escolhidos.isEmpty()) {
@@ -188,6 +189,7 @@ public class DashboardSuprimentosService {
             porFornecedor.computeIfAbsent(chave, k -> new ArrayList<>()).add(linha);
         }
 
+        boolean peloRelatorio = quantidades != null && !quantidades.isEmpty();
         PedidosCompraGeradosDTO saida = new PedidosCompraGeradosDTO();
         int itens = 0;
         BigDecimal total = BigDecimal.ZERO;
@@ -197,22 +199,25 @@ public class DashboardSuprimentosService {
             ordem.setFornecedorId(fornecedorId);
             ordem.setDataEmissao(LocalDateTime.now());
             ordem.setStatus("ABERTA");
-            ordem.setObservacao("Gerada pelo dashboard de suprimentos");
+            ordem.setObservacao(peloRelatorio
+                    ? "Gerada pelo relatório de necessidades de compra"
+                    : "Gerada pelo dashboard de suprimentos");
             BigDecimal valorOrdem = BigDecimal.ZERO;
             for (ProdutoLinha linha : grupo.getValue()) {
-                valorOrdem = valorOrdem.add(linha.getCusto().multiply(linha.getComprar()));
+                valorOrdem = valorOrdem.add(linha.getCusto().multiply(qtdPorProduto.get(linha.getId())));
             }
             ordem.setValorTotal(valorOrdem.setScale(2, RoundingMode.HALF_UP));
             OrdemCompra salvo = ordemCompraRepository.save(ordem);
             auditoria.registrarCriacao("PEDIDO", salvo.getId(), "OC #" + salvo.getId(), salvo);
 
             for (ProdutoLinha linha : grupo.getValue()) {
+                BigDecimal qtd = qtdPorProduto.get(linha.getId());
                 OrdemCompraItem item = new OrdemCompraItem();
                 item.setOrdemId(salvo.getId());
                 item.setProdutoId(linha.getId());
-                item.setQuantidade(linha.getComprar());
+                item.setQuantidade(qtd);
                 item.setValorUnitario(linha.getCusto());
-                item.setValorTotal(linha.getCusto().multiply(linha.getComprar()).setScale(2, RoundingMode.HALF_UP));
+                item.setValorTotal(linha.getCusto().multiply(qtd).setScale(2, RoundingMode.HALF_UP));
                 ordemCompraItemRepository.save(item);
                 itens++;
             }
@@ -396,6 +401,14 @@ public class DashboardSuprimentosService {
             return true;
         }
         return minimo.compareTo(BigDecimal.ZERO) > 0 && estoque.compareTo(minimo) <= 0;
+    }
+
+    private BigDecimal quantidadeInformada(Map<Long, BigDecimal> quantidades, ProdutoLinha linha) {
+        if (quantidades != null && linha.getId() != null && quantidades.containsKey(linha.getId())) {
+            BigDecimal qtd = quantidades.get(linha.getId());
+            return qtd == null || qtd.compareTo(BigDecimal.ZERO) < 0 ? BigDecimal.ZERO : qtd;
+        }
+        return n(linha.getComprar());
     }
 
     private BigDecimal quantidadeComprar(Produto produto) {

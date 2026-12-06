@@ -257,11 +257,42 @@
     font: inherit;
 }
 
+.lja-hint {
+    color: #767676;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.lja-row {
+    display: flex;
+    gap: 8px;
+}
+
 .lja-check {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
+}
+
+.lja-yt {
+    margin-top: 8px;
+    width: 100%;
+    max-width: 320px;
+    border-radius: 8px;
+}
+
+.lja-insta-prev {
+    display: flex;
+    gap: 8px;
+}
+
+.lja-insta-prev img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .lja-card {
@@ -550,4 +581,40 @@
     .lja-links-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.lja-ordem {
+    list-style: none;
+    margin: 8px 0 18px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    max-width: 460px;
+}
+
+.lja-ordem li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e7dff0;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: grab;
+}
+
+.lja-ordem li span {
+    color: #8632c1;
+    letter-spacing: -2px;
+}
+
+.lja-ordem li button {
+    border: 0;
+    background: transparent;
+    color: #8632c1;
+    cursor: pointer;
+}
+
+.lja-ordem li button:first-of-type {
+    margin-left: auto;
 }

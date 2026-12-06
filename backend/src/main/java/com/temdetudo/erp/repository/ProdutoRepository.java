@@ -52,6 +52,10 @@ public interface ProdutoRepository
             String sku
     );
 
+    java.util.Optional<Produto> findFirstByOrigemId(
+            Long origemId
+    );
+
     java.util.Optional<Produto> findFirstByCodigoBarras(
             String codigoBarras
     );
