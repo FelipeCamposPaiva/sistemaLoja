@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teste Apache → ERP Tem de Tudo</title>
+  <style>
+    :root { color-scheme: light; --bg:#0f172a; --card:#1e293b; --ok:#22c55e; --bad:#ef4444; --muted:#94a3b8; --fg:#e2e8f0; }
+    body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background: linear-gradient(160deg,#0f172a,#1e3a5f 55%,#0f172a); color:var(--fg); min-height:100vh; }
+    main { max-width:720px; margin:0 auto; padding:2.5rem 1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 .35rem; }
+    p { color:var(--muted); margin:0 0 1.5rem; }
+    .card { background:var(--card); border:1px solid #334155; border-radius:12px; padding:1rem 1.1rem; margin-bottom:.75rem; }
+    .row { display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+    .badge { font:600 .85rem/1 monospace; padding:.35rem .55rem; border-radius:999px; }
+    .ok { background:rgba(34,197,94,.15); color:var(--ok); }
+    .bad { background:rgba(239,68,68,.15); color:var(--bad); }
+    a { color:#38bdf8; }
+    code { background:#0b1220; padding:.1rem .35rem; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teste do proxy Apache</h1>
+    <p>HTTP / HTTPS / WS — rotas do ERP Tem de Tudo.</p>
+    <div class="card row"><span>SPA <code>/</code></span><span id="spa" class="badge">…</span></div>
+    <div class="card row"><span>API <code>/api/</code></span><span id="api" class="badge">…</span></div>
+    <div class="card row"><span>WebSocket <code>/ws/</code></span><span id="ws" class="badge">…</span></div>
+    <div class="card">
+      <div>Abrir app: <a id="app" href="/">/</a></div>
+      <div style="margin-top:.5rem;color:var(--muted);font-size:.9rem">Origem: <span id="origin"></span></div>
+    </div>
+  </main>
+  <script>
+    const origin = location.origin;
+    document.getElementById('origin').textContent = origin;
+    document.getElementById('app').href = origin + '/';
+
+    function set(id, ok, text) {
+      const el = document.getElementById(id);
+      el.className = 'badge ' + (ok ? 'ok' : 'bad');
+      el.textContent = text;
+    }
+
+    (async () => {
+      try {
+        const r = await fetch('/', { cache: 'no-store' });
+        const t = await r.text();
+        set('spa', r.ok && /html/i.test(r.headers.get('content-type')||'') , r.status + (t.includes('root') || t.includes('ERP') || t.includes('<div') ? ' OK' : ''));
+      } catch (e) { set('spa', false, String(e.message||e)); }
+
+      try {
+        const r = await fetch('/api/', { cache: 'no-store' });
+        set('api', r.status < 500, 'HTTP ' + r.status);
+      } catch (e) { set('api', false, String(e.message||e)); }
+
+      try {
+        const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+        const socket = new WebSocket(proto + '://' + location.host + '/ws/');
+        const timer = setTimeout(() => { try { socket.close(); } catch(_){}; set('ws', false, 'timeout'); }, 2500);
+        socket.onopen = () => { clearTimeout(timer); set('ws', true, 'conectado'); socket.close(); };
+        socket.onerror = () => { clearTimeout(timer); set('ws', false, 'sem endpoint (proxy ok se API OK)'); };
+      } catch (e) { set('ws', false, String(e.message||e)); }
+    })();
+  </script>
+</body>
+</html>

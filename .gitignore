@@ -46,3 +46,8 @@ desktop/saida/
 *.class
 hs_err_pid*
 replay_pid*
+
+# Artefatos locais
+frontend/NUL.css
+ops/__pycache__/
+.wiki-tmp/

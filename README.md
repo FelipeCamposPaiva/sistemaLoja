@@ -3,7 +3,9 @@
 Sistema ERP para varejo e serviços (cadastros, estoque, compras, PDV, financeiro, OS/produção, e-commerce e painel de funcionários). Monorepo com backend Java/Spring Boot e frontend React/Vite.
 
 Documentação HTML: [resumo-projeto.html](resumo-projeto.html)  
-Wiki: [Inicio](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Inicio) · [Backend](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Backend) · [Frontend](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Frontend) · [EER](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/EER)
+Wiki: [Home](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki) · [Goals](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Goals) · [Andamento](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Andamento) · [Backend](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Backend) · [Frontend](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Frontend) · [Serviços](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Servico-Cadastros) · [Infra Apache](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/Infra-Apache) · [EER](https://github.com/FelipeCamposPaiva/sistemaLoja/wiki/EER)
+
+Book no repo: pasta [`book/`](book/index.md).
 
 ## Stack
 
