@@ -1,52 +1,70 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AlertTriangle, ChevronLeft } from "lucide-react";
 
 import ROTAS from "../../constants/rotas";
+import { get, post, remove } from "../../services/api";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
 import "../../styles/pages/empresa.css";
 import "../../styles/pages/token-api.css";
 
-const CHAVE = "erp-token-api-v1";
-
-function ler() {
-    try {
-        const bruto = JSON.parse(localStorage.getItem(CHAVE) || "null");
-        if (bruto && typeof bruto.token === "string") {
-            return bruto.token;
-        }
-    } catch {
-        /* vazio */
-    }
-    return "";
-}
-
-function segmento(bytes) {
-    const lista = new Uint8Array(bytes);
-    crypto.getRandomValues(lista);
-    return [...lista].map((item) => item.toString(16).padStart(2, "0")).join("");
-}
-
 export default function TokenApi() {
     const navigate = useNavigate();
-    const [token, setToken] = useState(ler);
+    const [token, setToken] = useState("");
+    const [prefixo, setPrefixo] = useState("");
     const [aviso, setAviso] = useState("");
+    const [erro, setErro] = useState("");
+    const [carregando, setCarregando] = useState(true);
 
-    function gravar(valor) {
-        setToken(valor);
-        localStorage.setItem(CHAVE, JSON.stringify({ token: valor }));
+    async function carregar() {
+        setCarregando(true);
+        setErro("");
+        try {
+            const lista = await get("/config/api-tokens", { aviso: false }).then((r) => r.data);
+            const ativo = (lista || []).find((t) => t.ativo && !t.revogadoEm);
+            setPrefixo(ativo?.tokenPrefixo || "");
+            if (!token && ativo?.tokenPrefixo) {
+                setToken("");
+            }
+        } catch (e) {
+            setErro("Não foi possível carregar tokens da API.");
+        } finally {
+            setCarregando(false);
+        }
     }
 
-    function gerar() {
-        gravar(`${segmento(4)}/${segmento(12)}/${segmento(6)}/${segmento(4)}`);
-        setAviso(token ? "Novo token gerado. O anterior deixa de valer neste ERP." : "Token gerado. Ele identifica a conta só neste ERP.");
+    useEffect(() => {
+        carregar();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    async function gerar() {
+        setErro("");
+        try {
+            const criado = await post("/config/api-tokens", { nome: "Token principal" }, { aviso: false }).then((r) => r.data);
+            setToken(criado.tokenPlain || "");
+            setPrefixo(criado.tokenPrefixo || "");
+            setAviso(criado.tokenPlain
+                ? "Novo token gerado. Copie agora — ele não será exibido de novo."
+                : "Token gerado.");
+        } catch {
+            setErro("Falha ao gerar token.");
+        }
     }
 
-    function remover() {
-        gravar("");
-        setAviso("Token removido.");
+    async function removerToken() {
+        setErro("");
+        try {
+            await remove("/config/api-tokens", { aviso: false });
+            setToken("");
+            setPrefixo("");
+            setAviso("Token removido.");
+            await carregar();
+        } catch {
+            setErro("Falha ao remover token.");
+        }
     }
 
     return (
@@ -67,13 +85,20 @@ export default function TokenApi() {
             <h2>Token API</h2>
             <p className="tok-sub">Interface de programação de aplicativos</p>
             {aviso ? <p className="emp-ok">{aviso}</p> : null}
+            {erro ? <p className="emp-erro">{erro}</p> : null}
             <label className="tok-campo">
                 Token
-                <input readOnly value={token} aria-label="Token" />
+                <input
+                    readOnly
+                    value={token || (prefixo ? `${prefixo}…` : "")}
+                    placeholder={carregando ? "carregando…" : "nenhum token ativo"}
+                    aria-label="Token"
+                />
             </label>
             <p className="tok-ajuda">
                 O Token é o identificador único de sua conta no Sistema ERP e permite operações nesta conta através das{" "}
-                <Link to={ROTAS.APLICATIVOS_API}>APIs</Link>.
+                <Link to={ROTAS.APLICATIVOS_API}>APIs</Link>. Use no header{" "}
+                <code>Authorization: Bearer &lt;token&gt;</code>.
             </p>
             <aside className="tok-alerta">
                 <AlertTriangle size={18} />
@@ -85,7 +110,9 @@ export default function TokenApi() {
             </aside>
             <div className="emp-acoes">
                 <button type="button" className="emp-salvar" onClick={gerar}>gerar token API</button>
-                <button type="button" className="tok-remover" onClick={remover} disabled={!token}>remover token API</button>
+                <button type="button" className="tok-remover" onClick={removerToken} disabled={!token && !prefixo}>
+                    remover token API
+                </button>
             </div>
         </div>
     );

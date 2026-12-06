@@ -1,0 +1,100 @@
+﻿{
+  "atual": {
+    "contatos": 754,
+    "contatos_tiny_id": 711,
+    "produtos": 11001,
+    "estoque": 10948,
+    "pedidos": 26474,
+    "pedidos_abertos": 826,
+    "caixa": 22173,
+    "contas_receber": 14387,
+    "contas_pagar": 1466,
+    "ordens_compra": 11,
+    "ordens_servico": 609,
+    "contratos_servico": 0,
+    "parametros_sistema": 21,
+    "migracao_lotes": 8,
+    "usuarios": 1
+  },
+  "metaTiny": {
+    "contatos": 822,
+    "pedidosAbertos": 405
+  },
+  "lotes": [
+    {
+      "onda": "P0-Onda0",
+      "entidade": "fundacao",
+      "qtd_ok": 1,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P0-Onda1",
+      "entidade": "produtos_estoque",
+      "qtd_ok": 10939,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P0-Onda2",
+      "entidade": "vendas_nf",
+      "qtd_ok": 26474,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P0-Onda3",
+      "entidade": "financeiro",
+      "qtd_ok": 22173,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P1-Onda4",
+      "entidade": "suprimentos",
+      "qtd_ok": 12,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P2-Onda5",
+      "entidade": "servicos_ecommerce",
+      "qtd_ok": 611,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "P2-Onda6",
+      "entidade": "config_api",
+      "qtd_ok": 20,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "CUTOVER",
+      "entidade": "bling_planilhas",
+      "qtd_ok": 11001,
+      "qtd_erro": 0,
+      "status": "OK"
+    }
+  ],
+  "aceitacao": {
+    "schema_ondas_0_6": true,
+    "contatos_ok": true,
+    "produtos_ok": true,
+    "pedidos_ok": true,
+    "financeiro_ok": true,
+    "usuarios_locais": true,
+    "nf_producao": false,
+    "canais_ecommerce": false,
+    "pdv_apache": false
+  },
+  "gaps": [
+    "contatos 754 < meta 822",
+    "contratos_servico vazio (Tiny reportou 1 ativo)",
+    "NF-e/NFC-e produ��o SEFAZ pendente (certificado/ambiente)",
+    "OAuth canais LI/Shopee/ML pendente",
+    "Homologar PDV+caixa do dia no Apache :8088"
+  ],
+  "prontoCutoverDados": true
+}

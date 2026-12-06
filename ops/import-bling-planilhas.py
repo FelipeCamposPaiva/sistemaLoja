@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -13,8 +14,18 @@ from pathlib import Path
 import pymysql
 import xlrd
 
-BASE = Path(r"D:\ITENS_AREA_TRABALHO\Downloads\b310f7e55ef406bdaed39e75b56750ba")
-PROPS = Path(r"C:\Projetos\ERP-TemDeTudo\backend\config\local.properties")
+BASE = Path(
+    os.environ.get(
+        "TINY_EXPORT_DIR",
+        r"D:\ITENS_AREA_TRABALHO\Downloads\b310f7e55ef406bdaed39e75b56750ba",
+    )
+)
+PROPS = Path(
+    os.environ.get(
+        "ERP_DB_PROPS",
+        r"C:\Projetos\ERP-TemDeTudo\backend\config\local.properties",
+    )
+)
 LOTE = 250
 
 
@@ -588,9 +599,9 @@ def espelhar_contatos(cur, linhas):
                 por_doc[doc] = -1
             por_nome[chave(nome)] = -1
     executar_lotes(cur, """
-        INSERT INTO contatos (tipo, nome, fantasia, cpf_cnpj, telefone, email, cidade)
-        VALUES (%s,%s,%s,%s,%s,%s,%s)
-    """, novos, "contatos novos")
+        INSERT INTO contatos (tipo, nome, fantasia, cpf_cnpj, telefone, email, cidade, tiny_id)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+    """, [r + (None,) for r in novos], "contatos novos")
     executar_lotes(cur, """
         UPDATE contatos SET tipo=%s, nome=%s, fantasia=%s, cpf_cnpj=%s, telefone=%s, email=%s, cidade=%s
         WHERE id=%s
@@ -611,7 +622,25 @@ def espelhar_contatos(cur, linhas):
             ident = por_nome.get(nome_chave)
         if tiny and ident:
             por_tiny[tiny] = ident
-    print(f"  espelho contatos: {len(novos)} novos, {len(atualizar)} atualizados", flush=True)
+    # Grava tiny_id no espelho (match por doc/nome da planilha)
+    tiny_updates = []
+    for linha in linhas:
+        tiny = inteiro(pick(linha, "id"))
+        if not tiny:
+            continue
+        documento = clip(pick(linha, "cnpjcpf", "cpfcnpj"), 20)
+        doc = digitos(documento)
+        nome = clip(capitalizar_nome(pick(linha, "nome")), 150)
+        ident = por_doc.get(doc) if doc else None
+        if ident is None and nome:
+            ident = por_nome.get(chave(nome))
+        if ident and ident > 0:
+            tiny_updates.append((tiny, ident))
+            por_tiny[tiny] = ident
+    if tiny_updates:
+        executar_lotes(cur, "UPDATE contatos SET tiny_id=%s WHERE id=%s AND (tiny_id IS NULL OR tiny_id<>%s)",
+                       [(t, i, t) for t, i in tiny_updates], "contatos tiny_id")
+    print(f"  espelho contatos: {len(novos)} novos, {len(atualizar)} atualizados, tiny_id={len(tiny_updates)}", flush=True)
     return por_tiny, por_nome
 
 

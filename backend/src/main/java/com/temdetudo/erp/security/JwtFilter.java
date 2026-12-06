@@ -1,7 +1,9 @@
 package com.temdetudo.erp.security;
 
+import com.temdetudo.erp.entity.ApiToken;
 import com.temdetudo.erp.entity.Usuario;
 import com.temdetudo.erp.repository.UsuarioRepository;
+import com.temdetudo.erp.service.ConfigSistemaService;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -24,13 +26,16 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UsuarioRepository usuarioRepository;
+    private final ConfigSistemaService configSistemaService;
 
     public JwtFilter(
             JwtService jwtService,
-            UsuarioRepository usuarioRepository
+            UsuarioRepository usuarioRepository,
+            ConfigSistemaService configSistemaService
     ) {
         this.jwtService = jwtService;
         this.usuarioRepository = usuarioRepository;
+        this.configSistemaService = configSistemaService;
     }
 
     @Override
@@ -54,51 +59,50 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String token = authorizationHeader.substring(7);
 
-        if (!jwtService.tokenValido(token)) {
-            recusarSessao(response);
+        if (jwtService.tokenValido(token)) {
+            String usuarioLogin = jwtService.getUsuario(token);
+            Optional<Usuario> usuarioOpt =
+                    usuarioRepository.findByEmailOrUsuario(usuarioLogin, usuarioLogin);
+            if (usuarioOpt.isEmpty()) {
+                recusarSessao(response);
+                return;
+            }
+            Usuario usuario = usuarioOpt.get();
+            if (Boolean.FALSE.equals(usuario.getAtivo()) || Boolean.TRUE.equals(usuario.getBloqueado())) {
+                recusarSessao(response);
+                return;
+            }
+            autenticar(request, usuario, "ROLE_" + usuario.getPerfil().name());
+            filterChain.doFilter(request, response);
             return;
         }
 
-        String usuarioLogin = jwtService.getUsuario(token);
-
-        Optional<Usuario> usuarioOpt =
-                usuarioRepository.findByEmailOrUsuario(
-                        usuarioLogin,
-                        usuarioLogin
-                );
-
-        if (usuarioOpt.isEmpty()) {
-            recusarSessao(response);
+        Optional<ApiToken> apiToken = configSistemaService.autenticarTokenApi(token);
+        if (apiToken.isPresent()) {
+            ApiToken at = apiToken.get();
+            Usuario apiUser = null;
+            if (at.getUsuarioId() != null) {
+                apiUser = usuarioRepository.findById(at.getUsuarioId().longValue()).orElse(null);
+            }
+            Object principal = apiUser != null ? apiUser : "api-token:" + at.getId();
+            String role = apiUser != null ? "ROLE_" + apiUser.getPerfil().name() : "ROLE_API";
+            autenticar(request, principal, role);
+            filterChain.doFilter(request, response);
             return;
         }
 
-        Usuario usuario = usuarioOpt.get();
-        if (Boolean.FALSE.equals(usuario.getAtivo()) || Boolean.TRUE.equals(usuario.getBloqueado())) {
-            recusarSessao(response);
-            return;
-        }
+        recusarSessao(response);
+    }
 
+    private void autenticar(HttpServletRequest request, Object principal, String role) {
         UsernamePasswordAuthenticationToken authentication =
                 new UsernamePasswordAuthenticationToken(
-                        usuario,
+                        principal,
                         null,
-                        List.of(
-                                new SimpleGrantedAuthority(
-                                        "ROLE_" + usuario.getPerfil().name()
-                                )
-                        )
+                        List.of(new SimpleGrantedAuthority(role))
                 );
-
-        authentication.setDetails(
-                new WebAuthenticationDetailsSource()
-                        .buildDetails(request)
-        );
-
-        SecurityContextHolder
-                .getContext()
-                .setAuthentication(authentication);
-
-        filterChain.doFilter(request, response);
+        authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 
     private static boolean entradaPublica(HttpServletRequest request) {

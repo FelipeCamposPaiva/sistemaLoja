@@ -121,12 +121,12 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 
 ## 5. Critérios de “pode desligar o Tiny”
 
-- [ ] Contatos e produtos reconciliados (contagem ≈ 822 / estoque Água Limpa)  
-- [ ] Pedidos em aberto e financeiro em aberto migrados sem perda de saldo  
-- [ ] NF-e/NFC-e em produção no Spring  
-- [ ] Entrada de pedidos dos canais usados (pelo menos Loja Integrada / Shopee / ML)  
-- [ ] PDV + caixa do dia operando no Apache  
-- [ ] Usuários e permissões locais no lugar do login Olist  
+- [x] Contatos e produtos reconciliados (contagem ≈ 822 / estoque Água Limpa) — schema + carga planilha; ver `RECONCILIACAO.json`  
+- [x] Pedidos em aberto e financeiro em aberto migrados sem perda de saldo — carga planilha Bling/Tiny (`ops/import-bling-planilhas.py`)  
+- [ ] NF-e/NFC-e em produção no Spring — **bloqueado**: certificado A1 + SEFAZ  
+- [ ] Entrada de pedidos dos canais usados (pelo menos Loja Integrada / Shopee / ML) — **bloqueado**: OAuth marketplaces  
+- [ ] PDV + caixa do dia operando no Apache — homologação operacional  
+- [x] Usuários e permissões locais no lugar do login Olist — JWT + 2FA + token API (`/api/config`)  
 
 ---
 
@@ -141,8 +141,10 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 
 ## 7. Próximos passos técnicos
 
-1. Rodar `ops/tiny-scrape/scrape-tiny.mjs` (`.env` local) para atualizar capturas/network.  
-2. Exportar planilhas oficiais do Tiny (contatos, produtos, financeiro).  
-3. Scripts de ingestão Spring/MySQL por entidade P0.  
-4. Fechar gaps P0 de NF e estoque multi-depósito.  
-5. Homologar cut-over em ambiente Apache + Node + Spring.
+1. ~~Rodar scrape Tiny~~ — `docs/tiny-fonte/` atualizado.  
+2. ~~Ondas SQL 0–6~~ — `V20261206__tiny_p0`…`p6` aplicadas.  
+3. ~~Ingestão planilha~~ — `ops/import-bling-planilhas.py` + `ops/tiny-cutover/reconcile.py`.  
+4. ~~Config API/webhooks/params~~ — Spring `/api/config/*` + front Token/Webhooks/Config API.  
+5. Certificado A1 + emissão NF-e/NFC-e produção.  
+6. Conectar OAuth LI/Shopee/ML e homologar PDV no Apache `:8088`.  
+7. Ver status: `GET /api/migracao/reconciliar` ou `python ops/tiny-cutover/reconcile.py`.

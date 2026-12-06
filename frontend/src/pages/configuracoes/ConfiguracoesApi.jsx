@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 
 import ROTAS from "../../constants/rotas";
+import { get, put } from "../../services/api";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -10,27 +11,10 @@ import "../../styles/pages/empresa.css";
 import "../../styles/pages/envio-documentos.css";
 import "../../styles/pages/configuracoes-api.css";
 
-const CHAVE = "erp-configuracoes-api-v1";
-
 const PADRAO = {
     forcarBalanco: true,
     syncAnuncios: true
 };
-
-function ler() {
-    try {
-        const bruto = JSON.parse(localStorage.getItem(CHAVE) || "null");
-        if (bruto && typeof bruto === "object") {
-            return {
-                forcarBalanco: typeof bruto.forcarBalanco === "boolean" ? bruto.forcarBalanco : PADRAO.forcarBalanco,
-                syncAnuncios: typeof bruto.syncAnuncios === "boolean" ? bruto.syncAnuncios : PADRAO.syncAnuncios
-            };
-        }
-    } catch {
-        /* padrão */
-    }
-    return { ...PADRAO };
-}
 
 const OPCOES = [
     {
@@ -45,19 +29,48 @@ const OPCOES = [
     }
 ];
 
+function paraBool(valor, padrao) {
+    if (valor === true || valor === "1" || valor === "true") return true;
+    if (valor === false || valor === "0" || valor === "false") return false;
+    return padrao;
+}
+
 export default function ConfiguracoesApi() {
     const navigate = useNavigate();
-    const [form, setForm] = useState(ler);
+    const [form, setForm] = useState(PADRAO);
     const [aviso, setAviso] = useState("");
+    const [erro, setErro] = useState("");
+
+    useEffect(() => {
+        get("/config/parametros/api", { aviso: false })
+            .then((r) => {
+                const m = r.data || {};
+                setForm({
+                    forcarBalanco: paraBool(m.forcar_balanco, PADRAO.forcarBalanco),
+                    syncAnuncios: paraBool(m.sync_anuncios, PADRAO.syncAnuncios)
+                });
+            })
+            .catch(() => {
+                /* seeds podem não existir ainda */
+            });
+    }, []);
 
     function voltar() {
         navigate(ROTAS.CONFIGURACOES);
     }
 
-    function salvar(evento) {
+    async function salvar(evento) {
         evento.preventDefault();
-        localStorage.setItem(CHAVE, JSON.stringify(form));
-        setAviso("Configurações de API salvas.");
+        setErro("");
+        try {
+            await put("/config/parametros/api", {
+                forcar_balanco: form.forcarBalanco,
+                sync_anuncios: form.syncAnuncios
+            }, { aviso: false });
+            setAviso("Configurações de API salvas no servidor.");
+        } catch {
+            setErro("Falha ao salvar configurações.");
+        }
     }
 
     return (
@@ -72,15 +85,15 @@ export default function ConfiguracoesApi() {
                     <span>›</span>
                     <Link to={ROTAS.CONFIGURACOES}>configurações</Link>
                     <span>›</span>
-                    <span>configurações de api</span>
+                    <span>configurações de API</span>
                 </nav>
             </div>
             <h2>Configurações de API</h2>
             {aviso ? <p className="emp-ok">{aviso}</p> : null}
-            <h3>Estoque API</h3>
-            <div className="capi-opcoes">
+            {erro ? <p className="emp-erro">{erro}</p> : null}
+            <div className="wh-opcoes">
                 {OPCOES.map((opcao) => (
-                    <label key={opcao.id} className="env-opcao capi-opcao">
+                    <label key={opcao.id} className="env-opcao">
                         <input
                             type="checkbox"
                             role="switch"
@@ -92,7 +105,7 @@ export default function ConfiguracoesApi() {
                         />
                         <span>
                             {opcao.nome}
-                            <small>{opcao.ajuda}</small>
+                            {opcao.ajuda ? <small className="capi-ajuda">{opcao.ajuda}</small> : null}
                         </span>
                     </label>
                 ))}
