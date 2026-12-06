@@ -121,12 +121,13 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 
 ## 5. Critérios de “pode desligar o Tiny”
 
-- [x] Contatos e produtos reconciliados (contagem ≈ 822 / estoque Água Limpa) — schema + carga planilha; ver `RECONCILIACAO.json`  
-- [x] Pedidos em aberto e financeiro em aberto migrados sem perda de saldo — carga planilha Bling/Tiny (`ops/import-bling-planilhas.py`)  
-- [ ] NF-e/NFC-e em produção no Spring — **bloqueado**: certificado A1 + SEFAZ  
-- [ ] Entrada de pedidos dos canais usados (pelo menos Loja Integrada / Shopee / ML) — **bloqueado**: OAuth marketplaces  
-- [ ] PDV + caixa do dia operando no Apache — homologação operacional  
+- [x] Contatos e produtos reconciliados (contagem ≈ 822 / estoque Água Limpa) — **pós-Olist 2026-12-06: contatos 829 / tiny_id 797 / produtos 11 445**; ver `RECONCILIACAO.json`  
+- [x] Pedidos em aberto e financeiro em aberto migrados sem perda de saldo — reingestão `ops/tiny-cutover/reingest_olist.py` (pedidos 29 815, caixa 24 735, CR 17 410, CP 1 682)  
+- [ ] NF-e/NFC-e em produção no Spring — A1 em `Certificado/` + `/api/fiscal/certificado/status`; falta biblioteca/emissão SEFAZ e virar `producao`  
+- [ ] Entrada de pedidos dos canais usados (pelo menos Loja Integrada / Shopee / ML) — conector LI (`/api/integracoes/loja-integrada`); falta chave API do painel + Shopee/ML  
+- [x] PDV + caixa do dia operando no Apache — homologado em `http://127.0.0.1:8088` (login JWT, `/pdv`, `/financeiro` caixa do dia via `/api/caixa?data=YYYY-MM-DD`; capturas `docs/tiny-fonte/capturas/homolog-*.png`)  
 - [x] Usuários e permissões locais no lugar do login Olist — JWT + 2FA + token API (`/api/config`)  
+- [ ] Contrato de serviço ativo (1 no Tiny) — **backup Olist sem planilha `contratos_*`; `contratos_servico` ainda 0**  
 
 ---
 
@@ -143,8 +144,9 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 
 1. ~~Rodar scrape Tiny~~ — `docs/tiny-fonte/` atualizado.  
 2. ~~Ondas SQL 0–6~~ — `V20261206__tiny_p0`…`p6` aplicadas.  
-3. ~~Ingestão planilha~~ — `ops/import-bling-planilhas.py` + `ops/tiny-cutover/reconcile.py`.  
+3. ~~Ingestão planilha~~ — `ops/tiny-cutover/reingest_olist.py` (zip `Olist/` → MySQL) + `reconcile.py`. Relatório: `ops/tiny-cutover/REINGESTAO-OLIST.md`.  
 4. ~~Config API/webhooks/params~~ — Spring `/api/config/*` + front Token/Webhooks/Config API.  
 5. Certificado A1 + emissão NF-e/NFC-e produção.  
-6. Conectar OAuth LI/Shopee/ML e homologar PDV no Apache `:8088`.  
-7. Ver status: `GET /api/migracao/reconciliar` ou `python ops/tiny-cutover/reconcile.py`.
+6. Conectar OAuth LI/Shopee/ML. ~~Homologar PDV no Apache `:8088`~~ (feito).  
+7. Exportar/cadastrar o **1 contrato de serviço** ativo (não veio no zip).  
+8. Ver status: `GET /api/migracao/reconciliar` ou `python ops/tiny-cutover/reconcile.py`.
