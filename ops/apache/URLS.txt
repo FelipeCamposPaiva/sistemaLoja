@@ -1,6 +1,9 @@
-﻿ERP Apache
+﻿ERP Apache + Node back
 HTTP  http://127.0.0.1:8088/
 HTTPS https://127.0.0.1:8443/
 Teste http://127.0.0.1:8088/teste.html
-API   http://127.0.0.1:8088/api/
+API   http://127.0.0.1:8088/api/   (Apache → Node :3000 → Spring :8080)
+Health http://127.0.0.1:8088/health
+Planilha http://127.0.0.1:8088/planilha/
 WS    ws://127.0.0.1:8088/ws/
+Static C:\Apache24\htdocs\erp  (cópia do Spring target/classes/static)

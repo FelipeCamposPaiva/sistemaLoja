@@ -1,0 +1,322 @@
+[
+  {
+    "id": 97,
+    "import_id": 4,
+    "descricao": "Envelope 5 Cards",
+    "qtde": 3452.0,
+    "preco_un": 3.085,
+    "preco_venda": 4.0,
+    "total_custo": 10649.42,
+    "total_vendido": 13808.0
+  },
+  {
+    "id": 98,
+    "import_id": 4,
+    "descricao": "Kit Com 10 Envelopes",
+    "qtde": null,
+    "preco_un": 30.85,
+    "preco_venda": 40.0,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 99,
+    "import_id": 4,
+    "descricao": "Kit Com 20 Envelopes",
+    "qtde": null,
+    "preco_un": 61.7,
+    "preco_venda": 80.0,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 100,
+    "import_id": 4,
+    "descricao": "Álbum Capa Cartão",
+    "qtde": 110.0,
+    "preco_un": 8.69,
+    "preco_venda": 12.0,
+    "total_custo": 955.9,
+    "total_vendido": 1320.0
+  },
+  {
+    "id": 101,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura",
+    "qtde": 10.0,
+    "preco_un": 34.69,
+    "preco_venda": 44.9,
+    "total_custo": 346.9,
+    "total_vendido": 449.0
+  },
+  {
+    "id": 102,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura - Prata",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 103,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura - Ouro",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 104,
+    "import_id": 4,
+    "descricao": "Kit Com Álbum Capa Cartão + 10 Envelopes",
+    "qtde": null,
+    "preco_un": 37.64,
+    "preco_venda": 52.0,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 105,
+    "import_id": 4,
+    "descricao": "Kit Com Álbum Capa Cartão + 20 Envelopes",
+    "qtde": null,
+    "preco_un": 68.49,
+    "preco_venda": 92.0,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 106,
+    "import_id": 4,
+    "descricao": "Figurinha avulsa",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": 0.8,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 107,
+    "import_id": 4,
+    "descricao": "Total de figurinhas",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": 670.0,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 108,
+    "import_id": 4,
+    "descricao": "Início da pré-venda no site da Panini",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 109,
+    "import_id": 4,
+    "descricao": "Chegada nas bancas (lançamento físico)",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 110,
+    "import_id": 4,
+    "descricao": "Envelope 7 Cards",
+    "qtde": 5700.0,
+    "preco_un": 5.6,
+    "preco_venda": 7.0,
+    "total_custo": 31920.0,
+    "total_vendido": 39900.0
+  },
+  {
+    "id": 111,
+    "import_id": 4,
+    "descricao": "Kit Com 12 Envelopes",
+    "qtde": 177.0,
+    "preco_un": 67.2,
+    "preco_venda": 84.0,
+    "total_custo": 11894.4,
+    "total_vendido": 14868.0
+  },
+  {
+    "id": 112,
+    "import_id": 4,
+    "descricao": "Kit Com 24 Envelopes",
+    "qtde": null,
+    "preco_un": 134.4,
+    "preco_venda": 168.0,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 113,
+    "import_id": 4,
+    "descricao": "Álbum Capa Cartão",
+    "qtde": 262.0,
+    "preco_un": 19.92,
+    "preco_venda": 24.9,
+    "total_custo": 5219.04,
+    "total_vendido": 6523.8
+  },
+  {
+    "id": 114,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura",
+    "qtde": 20.0,
+    "preco_un": 59.92,
+    "preco_venda": 74.9,
+    "total_custo": 1198.4,
+    "total_vendido": 1498.0
+  },
+  {
+    "id": 115,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura - Prata",
+    "qtde": null,
+    "preco_un": 63.92,
+    "preco_venda": 79.9,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 116,
+    "import_id": 4,
+    "descricao": "Álbum Capa Dura - Ouro",
+    "qtde": 20.0,
+    "preco_un": 63.92,
+    "preco_venda": 79.9,
+    "total_custo": 1278.4,
+    "total_vendido": 1598.0
+  },
+  {
+    "id": 117,
+    "import_id": 4,
+    "descricao": "Kit Com Álbum Capa Cartão + 12 Envelopes",
+    "qtde": null,
+    "preco_un": 87.12,
+    "preco_venda": 108.9,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 118,
+    "import_id": 4,
+    "descricao": "Kit Com Álbum Capa Cartão + 24 Envelopes",
+    "qtde": null,
+    "preco_un": 154.32,
+    "preco_venda": 192.9,
+    "total_custo": 0.0,
+    "total_vendido": 0.0
+  },
+  {
+    "id": 119,
+    "import_id": 4,
+    "descricao": "Figurinha avulsa",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": 1.5,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 120,
+    "import_id": 4,
+    "descricao": "Total de figurinhas",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": 980.0,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 121,
+    "import_id": 4,
+    "descricao": "Início da pré-venda no site da Panini",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 122,
+    "import_id": 4,
+    "descricao": "Chegada nas bancas (lançamento físico)",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 123,
+    "import_id": 4,
+    "descricao": "Fim nas bancas",
+    "qtde": null,
+    "preco_un": null,
+    "preco_venda": null,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 124,
+    "import_id": 4,
+    "descricao": "Copa Do Mundo 2026 - Kit Com 12 Envelopes - FIFA WORLD CUP QATAR 2026™️",
+    "qtde": 50.0,
+    "preco_un": 0.0,
+    "preco_venda": 0.0,
+    "total_custo": 600.0,
+    "total_vendido": null
+  },
+  {
+    "id": 125,
+    "import_id": 4,
+    "descricao": "Copa Do Mundo 2026 - Envelope 7 Cards - FIFA WORLD CUP QATAR 2026™️",
+    "qtde": 2800.0,
+    "preco_un": 26.0,
+    "preco_venda": 40.0,
+    "total_custo": 2866.0,
+    "total_vendido": null
+  },
+  {
+    "id": 126,
+    "import_id": 4,
+    "descricao": "Copa Do Mundo 2026 - Álbum Capa Cartão - FIFA WORLD CUP QATAR 2026™️",
+    "qtde": 60.0,
+    "preco_un": 0.0,
+    "preco_venda": 0.0,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 127,
+    "import_id": 4,
+    "descricao": "Copa Do Mundo 2026 - Álbum Capa Dura - FIFA WORLD CUP QATAR 2026™️",
+    "qtde": 0.0,
+    "preco_un": 1.0,
+    "preco_venda": 0.0,
+    "total_custo": null,
+    "total_vendido": null
+  },
+  {
+    "id": 128,
+    "import_id": 4,
+    "descricao": "Copa Do Mundo 2026 - Álbum Capa Dura Ouro - FIFA WORLD CUP QATAR 2026™️",
+    "qtde": 0.0,
+    "preco_un": 0.0,
+    "preco_venda": 0.0,
+    "total_custo": null,
+    "total_vendido": null
+  }
+]

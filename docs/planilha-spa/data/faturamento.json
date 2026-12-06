@@ -1,0 +1,1325 @@
+[
+  {
+    "id": 226,
+    "import_id": 4,
+    "ano": 2014,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 0.0
+  },
+  {
+    "id": 347,
+    "import_id": 4,
+    "ano": 2021,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 777.1
+  },
+  {
+    "id": 360,
+    "import_id": 4,
+    "ano": 2021,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 13078.0
+  },
+  {
+    "id": 227,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 9982.45
+  },
+  {
+    "id": 228,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 0.0
+  },
+  {
+    "id": 239,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 13575.85
+  },
+  {
+    "id": 240,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 3637.51
+  },
+  {
+    "id": 251,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 10979.4
+  },
+  {
+    "id": 252,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 3647.2
+  },
+  {
+    "id": 263,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 10781.05
+  },
+  {
+    "id": 264,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 3984.4
+  },
+  {
+    "id": 275,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 12822.6
+  },
+  {
+    "id": 276,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 6539.76
+  },
+  {
+    "id": 287,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 13056.75
+  },
+  {
+    "id": 288,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 5448.5
+  },
+  {
+    "id": 299,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 11824.9
+  },
+  {
+    "id": 300,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 5214.17
+  },
+  {
+    "id": 311,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 15242.15
+  },
+  {
+    "id": 312,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 7253.98
+  },
+  {
+    "id": 323,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 20120.15
+  },
+  {
+    "id": 324,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 15784.95
+  },
+  {
+    "id": 335,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 20145.63
+  },
+  {
+    "id": 336,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 15805.87
+  },
+  {
+    "id": 348,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 16018.65
+  },
+  {
+    "id": 349,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 9630.12
+  },
+  {
+    "id": 361,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 18239.9
+  },
+  {
+    "id": 362,
+    "import_id": 4,
+    "ano": 2022,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 12592.15
+  },
+  {
+    "id": 229,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 11361.31
+  },
+  {
+    "id": 230,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 7750.87
+  },
+  {
+    "id": 241,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 17956.69
+  },
+  {
+    "id": 242,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 10998.3
+  },
+  {
+    "id": 253,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 15165.28
+  },
+  {
+    "id": 254,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 8371.4
+  },
+  {
+    "id": 265,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 11779.55
+  },
+  {
+    "id": 266,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 7960.31
+  },
+  {
+    "id": 277,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 14797.3
+  },
+  {
+    "id": 278,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 11251.59
+  },
+  {
+    "id": 289,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 14782.53
+  },
+  {
+    "id": 290,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 10063.65
+  },
+  {
+    "id": 301,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 14920.45
+  },
+  {
+    "id": 302,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 7359.8
+  },
+  {
+    "id": 313,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 14226.75
+  },
+  {
+    "id": 314,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 10260.7
+  },
+  {
+    "id": 325,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 13480.47
+  },
+  {
+    "id": 326,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 9874.02
+  },
+  {
+    "id": 337,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 15070.25
+  },
+  {
+    "id": 338,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 13019.6
+  },
+  {
+    "id": 350,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 12386.35
+  },
+  {
+    "id": 351,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 9922.63
+  },
+  {
+    "id": 363,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 12919.76
+  },
+  {
+    "id": 364,
+    "import_id": 4,
+    "ano": 2023,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 13263.16
+  },
+  {
+    "id": 231,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 11171.64
+  },
+  {
+    "id": 232,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 10074.28
+  },
+  {
+    "id": 243,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 13438.11
+  },
+  {
+    "id": 244,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 13438.11
+  },
+  {
+    "id": 255,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 10610.52
+  },
+  {
+    "id": 256,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 10610.52
+  },
+  {
+    "id": 267,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 10515.59
+  },
+  {
+    "id": 268,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 10515.59
+  },
+  {
+    "id": 279,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 12946.57
+  },
+  {
+    "id": 280,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 12946.57
+  },
+  {
+    "id": 291,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 10003.3
+  },
+  {
+    "id": 292,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 10003.3
+  },
+  {
+    "id": 303,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 11746.17
+  },
+  {
+    "id": 304,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 11746.17
+  },
+  {
+    "id": 315,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 14218.11
+  },
+  {
+    "id": 316,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 14218.11
+  },
+  {
+    "id": 327,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 11511.08
+  },
+  {
+    "id": 328,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 11511.08
+  },
+  {
+    "id": 339,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 17130.11
+  },
+  {
+    "id": 340,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 17130.11
+  },
+  {
+    "id": 352,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 12484.0
+  },
+  {
+    "id": 353,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 12484.0
+  },
+  {
+    "id": 365,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 15908.84
+  },
+  {
+    "id": 366,
+    "import_id": 4,
+    "ano": 2024,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 15908.84
+  },
+  {
+    "id": 233,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 11645.59
+  },
+  {
+    "id": 234,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 11645.59
+  },
+  {
+    "id": 245,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 14809.73
+  },
+  {
+    "id": 246,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 14809.73
+  },
+  {
+    "id": 257,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 11885.58
+  },
+  {
+    "id": 258,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 9863.55
+  },
+  {
+    "id": 269,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 14229.34
+  },
+  {
+    "id": 270,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 5940.88
+  },
+  {
+    "id": 281,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 16566.99
+  },
+  {
+    "id": 282,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 10133.44
+  },
+  {
+    "id": 293,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 14316.92
+  },
+  {
+    "id": 294,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 7851.64
+  },
+  {
+    "id": 305,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 16589.99
+  },
+  {
+    "id": 306,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 7233.38
+  },
+  {
+    "id": 317,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 16727.95
+  },
+  {
+    "id": 318,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 7726.78
+  },
+  {
+    "id": 329,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 14461.8
+  },
+  {
+    "id": 330,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 8028.35
+  },
+  {
+    "id": 341,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 21916.43
+  },
+  {
+    "id": 342,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 12272.0
+  },
+  {
+    "id": 354,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 15112.66
+  },
+  {
+    "id": 355,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 8419.95
+  },
+  {
+    "id": 367,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 24718.37
+  },
+  {
+    "id": 368,
+    "import_id": 4,
+    "ano": 2025,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 9693.99
+  },
+  {
+    "id": 235,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 15950.98
+  },
+  {
+    "id": 236,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 8720.45
+  },
+  {
+    "id": 247,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 18405.95
+  },
+  {
+    "id": 248,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 12063.44
+  },
+  {
+    "id": 259,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 15800.0
+  },
+  {
+    "id": 260,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 11766.65
+  },
+  {
+    "id": 271,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 16672.55
+  },
+  {
+    "id": 272,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 9373.01
+  },
+  {
+    "id": 283,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 29116.1
+  },
+  {
+    "id": 284,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 23756.18
+  },
+  {
+    "id": 295,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 33867.38
+  },
+  {
+    "id": 296,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 32601.45
+  },
+  {
+    "id": 307,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 22381.75
+  },
+  {
+    "id": 308,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 17407.43
+  },
+  {
+    "id": 319,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 27529.81
+  },
+  {
+    "id": 320,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 14866.76
+  },
+  {
+    "id": 331,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 17968.89
+  },
+  {
+    "id": 332,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 13671.11
+  },
+  {
+    "id": 343,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 25755.43
+  },
+  {
+    "id": 344,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 19134.09
+  },
+  {
+    "id": 356,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 22376.55
+  },
+  {
+    "id": 357,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 14249.0
+  },
+  {
+    "id": 369,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 0.0
+  },
+  {
+    "id": 370,
+    "import_id": 4,
+    "ano": 2026,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 127.1
+  },
+  {
+    "id": 237,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Água Limpa",
+    "valor": 11361.31
+  },
+  {
+    "id": 238,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Janeiro",
+    "mes_num": 1,
+    "canal": "Santo Agostinho",
+    "valor": 10074.28
+  },
+  {
+    "id": 249,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Água Limpa",
+    "valor": 17956.69
+  },
+  {
+    "id": 250,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Fevereiro",
+    "mes_num": 2,
+    "canal": "Santo Agostinho",
+    "valor": 10998.3
+  },
+  {
+    "id": 261,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Água Limpa",
+    "valor": 15165.28
+  },
+  {
+    "id": 262,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Março",
+    "mes_num": 3,
+    "canal": "Santo Agostinho",
+    "valor": 9863.55
+  },
+  {
+    "id": 273,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Água Limpa",
+    "valor": 14229.34
+  },
+  {
+    "id": 274,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Abril",
+    "mes_num": 4,
+    "canal": "Santo Agostinho",
+    "valor": 7960.31
+  },
+  {
+    "id": 285,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Água Limpa",
+    "valor": 16566.99
+  },
+  {
+    "id": 286,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Maio",
+    "mes_num": 5,
+    "canal": "Santo Agostinho",
+    "valor": 11251.59
+  },
+  {
+    "id": 297,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Água Limpa",
+    "valor": 14782.53
+  },
+  {
+    "id": 298,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Junho",
+    "mes_num": 6,
+    "canal": "Santo Agostinho",
+    "valor": 10063.65
+  },
+  {
+    "id": 309,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Água Limpa",
+    "valor": 16589.99
+  },
+  {
+    "id": 310,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Julho",
+    "mes_num": 7,
+    "canal": "Santo Agostinho",
+    "valor": 7359.8
+  },
+  {
+    "id": 321,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Água Limpa",
+    "valor": 16727.95
+  },
+  {
+    "id": 322,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Agosto",
+    "mes_num": 8,
+    "canal": "Santo Agostinho",
+    "valor": 10260.7
+  },
+  {
+    "id": 333,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Água Limpa",
+    "valor": 20120.15
+  },
+  {
+    "id": 334,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Setembro",
+    "mes_num": 9,
+    "canal": "Santo Agostinho",
+    "valor": 15784.95
+  },
+  {
+    "id": 345,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Água Limpa",
+    "valor": 21916.43
+  },
+  {
+    "id": 346,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Outubro",
+    "mes_num": 10,
+    "canal": "Santo Agostinho",
+    "valor": 15805.87
+  },
+  {
+    "id": 358,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Água Limpa",
+    "valor": 16018.65
+  },
+  {
+    "id": 359,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Novembro",
+    "mes_num": 11,
+    "canal": "Santo Agostinho",
+    "valor": 9630.12
+  },
+  {
+    "id": 371,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Água Limpa",
+    "valor": 24718.37
+  },
+  {
+    "id": 372,
+    "import_id": 4,
+    "ano": 2027,
+    "mes": "Dezembro",
+    "mes_num": 12,
+    "canal": "Santo Agostinho",
+    "valor": 13263.16
+  }
+]

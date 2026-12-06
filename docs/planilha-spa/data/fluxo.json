@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 390,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "2026-11-05 00:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 391,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "2026-09-22 00:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 392,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "0.7",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 393,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "200.64999999999998",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 394,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "2026-08-18 00:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 395,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "2026-08-18 00:00:00",
+    "dia": null,
+    "valor": 40.0
+  },
+  {
+    "id": 396,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "2025-08-11 00:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 397,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "25/11/2026 - 5:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 398,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "25/11/2026 - 5:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 399,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "25/11/2026 - 5:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 400,
+    "import_id": 4,
+    "competencia": "Novembro",
+    "semana": "Semana 4:",
+    "descricao": "25/11/2026 - 5:00:00",
+    "dia": null,
+    "valor": null
+  },
+  {
+    "id": 203,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-01-03",
+    "valor": null
+  },
+  {
+    "id": 206,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-01-03",
+    "valor": null
+  },
+  {
+    "id": 210,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Manutenção conta",
+    "dia": "2026-01-03",
+    "valor": 30.85
+  },
+  {
+    "id": 216,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-01-05",
+    "valor": 80.52
+  },
+  {
+    "id": 219,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Canella e Santos",
+    "dia": "2026-01-05",
+    "valor": 606.0
+  },
+  {
+    "id": 221,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Contabilidade Nova",
+    "dia": "2026-01-05",
+    "valor": 300.0
+  },
+  {
+    "id": 225,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Reval",
+    "dia": "2026-01-05",
+    "valor": 544.53
+  },
+  {
+    "id": 230,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Saae",
+    "dia": "2026-01-06",
+    "valor": null
+  },
+  {
+    "id": 233,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Elen",
+    "dia": "2026-01-06",
+    "valor": null
+  },
+  {
+    "id": 237,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriela",
+    "dia": "2026-01-06",
+    "valor": null
+  },
+  {
+    "id": 241,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Maria Antonia",
+    "dia": "2026-01-06",
+    "valor": null
+  },
+  {
+    "id": 245,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriel",
+    "dia": "2026-01-06",
+    "valor": null
+  },
+  {
+    "id": 251,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 1:",
+    "descricao": "CC MercadoPago",
+    "dia": "2026-01-07",
+    "valor": null
+  },
+  {
+    "id": 256,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "GMS",
+    "dia": "2026-01-10",
+    "valor": 32.0
+  },
+  {
+    "id": 257,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Vivo",
+    "dia": "2026-01-10",
+    "valor": 320.0
+  },
+  {
+    "id": 261,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Arthur",
+    "dia": "2026-01-10",
+    "valor": null
+  },
+  {
+    "id": 264,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Nadia",
+    "dia": "2026-01-10",
+    "valor": null
+  },
+  {
+    "id": 271,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Seguro PagSeguro",
+    "dia": "2026-01-11",
+    "valor": 4.9
+  },
+  {
+    "id": 273,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Leonora",
+    "dia": "2026-01-11",
+    "valor": 2005.65
+  },
+  {
+    "id": 277,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Camol",
+    "dia": "2026-01-11",
+    "valor": 821.16
+  },
+  {
+    "id": 281,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "CDL",
+    "dia": "2026-01-12",
+    "valor": 66.54
+  },
+  {
+    "id": 285,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Light",
+    "dia": "2026-01-13",
+    "valor": null
+  },
+  {
+    "id": 290,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Lúcio",
+    "dia": "2026-01-15",
+    "valor": 600.0
+  },
+  {
+    "id": 293,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 2:",
+    "descricao": "Imobiliária",
+    "dia": "2026-01-15",
+    "valor": 1500.0
+  },
+  {
+    "id": 297,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-01-17",
+    "valor": null
+  },
+  {
+    "id": 302,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-01-18",
+    "valor": null
+  },
+  {
+    "id": 305,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Camol",
+    "dia": "2026-01-18",
+    "valor": 545.77
+  },
+  {
+    "id": 307,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Jandaia",
+    "dia": "2026-01-18",
+    "valor": 1010.29
+  },
+  {
+    "id": 312,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "FGTS",
+    "dia": "2026-01-20",
+    "valor": null
+  },
+  {
+    "id": 315,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "INSS",
+    "dia": "2026-01-20",
+    "valor": null
+  },
+  {
+    "id": 319,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Me",
+    "dia": "2026-01-20",
+    "valor": null
+  },
+  {
+    "id": 321,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Mei",
+    "dia": "2026-01-20",
+    "valor": null
+  },
+  {
+    "id": 325,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-01-20",
+    "valor": 84.54
+  },
+  {
+    "id": 328,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-01-20",
+    "valor": 84.54
+  },
+  {
+    "id": 332,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Barão",
+    "dia": "2026-01-20",
+    "valor": 649.61
+  },
+  {
+    "id": 338,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 3:",
+    "descricao": "Leonora",
+    "dia": "2026-01-21",
+    "valor": 1277.78
+  },
+  {
+    "id": 342,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Santander",
+    "dia": "2026-01-25",
+    "valor": 201.46
+  },
+  {
+    "id": 346,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "CC PicPay",
+    "dia": "2026-01-25",
+    "valor": null
+  },
+  {
+    "id": 360,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Camol",
+    "dia": "2026-01-25",
+    "valor": 821.53
+  },
+  {
+    "id": 352,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-01-27",
+    "valor": null
+  },
+  {
+    "id": 356,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-01-27",
+    "valor": null
+  },
+  {
+    "id": 364,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Leonora",
+    "dia": "2026-01-29",
+    "valor": 1277.78
+  },
+  {
+    "id": 365,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Saae",
+    "dia": "2026-01-30",
+    "valor": 64.65
+  },
+  {
+    "id": 368,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Mei",
+    "dia": "2026-01-30",
+    "valor": null
+  },
+  {
+    "id": 370,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Saae",
+    "dia": "2026-01-30",
+    "valor": 64.65
+  },
+  {
+    "id": 372,
+    "import_id": 4,
+    "competencia": "Novembro (2026-01)",
+    "semana": "Semana 4:",
+    "descricao": "Mei",
+    "dia": "2026-01-30",
+    "valor": null
+  },
+  {
+    "id": 204,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-02-03",
+    "valor": null
+  },
+  {
+    "id": 207,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-02-03",
+    "valor": null
+  },
+  {
+    "id": 211,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Manutenção conta",
+    "dia": "2026-02-03",
+    "valor": 30.85
+  },
+  {
+    "id": 217,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Reval",
+    "dia": "2026-02-04",
+    "valor": 544.53
+  },
+  {
+    "id": 222,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-02-05",
+    "valor": 80.52
+  },
+  {
+    "id": 226,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Canella e Santos",
+    "dia": "2026-02-05",
+    "valor": 606.0
+  },
+  {
+    "id": 228,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Contabilidade Nova",
+    "dia": "2026-02-05",
+    "valor": null
+  },
+  {
+    "id": 234,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Saae",
+    "dia": "2026-02-06",
+    "valor": null
+  },
+  {
+    "id": 238,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Elen",
+    "dia": "2026-02-06",
+    "valor": null
+  },
+  {
+    "id": 242,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriela",
+    "dia": "2026-02-06",
+    "valor": null
+  },
+  {
+    "id": 246,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Maria Antonia",
+    "dia": "2026-02-06",
+    "valor": null
+  },
+  {
+    "id": 248,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriel",
+    "dia": "2026-02-06",
+    "valor": null
+  },
+  {
+    "id": 253,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "CC MercadoPago",
+    "dia": "2026-02-07",
+    "valor": null
+  },
+  {
+    "id": 258,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 1:",
+    "descricao": "Camol",
+    "dia": "2026-02-08",
+    "valor": 821.16
+  },
+  {
+    "id": 265,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "GMS",
+    "dia": "2026-02-10",
+    "valor": 32.0
+  },
+  {
+    "id": 268,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Vivo",
+    "dia": "2026-02-10",
+    "valor": 320.0
+  },
+  {
+    "id": 272,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Arthur",
+    "dia": "2026-02-10",
+    "valor": null
+  },
+  {
+    "id": 274,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Nadia",
+    "dia": "2026-02-10",
+    "valor": null
+  },
+  {
+    "id": 278,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Leonora",
+    "dia": "2026-02-10",
+    "valor": 1277.78
+  },
+  {
+    "id": 282,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Seguro PagSeguro",
+    "dia": "2026-02-11",
+    "valor": 4.9
+  },
+  {
+    "id": 286,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "CDL",
+    "dia": "2026-02-12",
+    "valor": 66.54
+  },
+  {
+    "id": 291,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Light",
+    "dia": "2026-02-13",
+    "valor": null
+  },
+  {
+    "id": 296,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Lúcio",
+    "dia": "2026-02-15",
+    "valor": 600.0
+  },
+  {
+    "id": 298,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 2:",
+    "descricao": "Imobiliária",
+    "dia": "2026-02-15",
+    "valor": 1500.0
+  },
+  {
+    "id": 303,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-02-17",
+    "valor": null
+  },
+  {
+    "id": 308,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-02-18",
+    "valor": null
+  },
+  {
+    "id": 313,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Barão",
+    "dia": "2026-02-19",
+    "valor": 649.61
+  },
+  {
+    "id": 316,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Leonora",
+    "dia": "2026-02-19",
+    "valor": 1277.78
+  },
+  {
+    "id": 322,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "FGTS",
+    "dia": "2026-02-20",
+    "valor": null
+  },
+  {
+    "id": 326,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "INSS",
+    "dia": "2026-02-20",
+    "valor": null
+  },
+  {
+    "id": 329,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Me",
+    "dia": "2026-02-20",
+    "valor": null
+  },
+  {
+    "id": 333,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Mei",
+    "dia": "2026-02-20",
+    "valor": null
+  },
+  {
+    "id": 335,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-02-20",
+    "valor": 84.54
+  },
+  {
+    "id": 339,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-02-20",
+    "valor": 84.54
+  },
+  {
+    "id": 343,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 3:",
+    "descricao": "Camol",
+    "dia": "2026-02-22",
+    "valor": 821.53
+  },
+  {
+    "id": 349,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 4:",
+    "descricao": "Santander",
+    "dia": "2026-02-25",
+    "valor": 201.46
+  },
+  {
+    "id": 353,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 4:",
+    "descricao": "CC PicPay",
+    "dia": "2026-02-25",
+    "valor": null
+  },
+  {
+    "id": 358,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-02-27",
+    "valor": null
+  },
+  {
+    "id": 361,
+    "import_id": 4,
+    "competencia": "Novembro (2026-02)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-02-27",
+    "valor": null
+  },
+  {
+    "id": 201,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Jandaia",
+    "dia": "2026-11-03",
+    "valor": 926.34
+  },
+  {
+    "id": 205,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-11-03",
+    "valor": 814.94
+  },
+  {
+    "id": 208,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-11-03",
+    "valor": 620.8
+  },
+  {
+    "id": 212,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Manutenção conta",
+    "dia": "2026-11-03",
+    "valor": 30.85
+  },
+  {
+    "id": 214,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Tranportadora - Expresso GIBB",
+    "dia": "2026-11-03",
+    "valor": 183.79
+  },
+  {
+    "id": 218,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Assinatura - CapCUT",
+    "dia": "2026-11-03",
+    "valor": 6.5
+  },
+  {
+    "id": 223,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Canella e Santos",
+    "dia": "2026-11-05",
+    "valor": 606.0
+  },
+  {
+    "id": 227,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Contabilidade Nova",
+    "dia": "2026-11-05",
+    "valor": 300.0
+  },
+  {
+    "id": 231,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Reval",
+    "dia": "2026-11-06",
+    "valor": 544.53
+  },
+  {
+    "id": 235,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Saae",
+    "dia": "2026-11-06",
+    "valor": 84.04
+  },
+  {
+    "id": 239,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Elen",
+    "dia": "2026-11-06",
+    "valor": 1309.72
+  },
+  {
+    "id": 243,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriela",
+    "dia": "2026-11-06",
+    "valor": 1488.96
+  },
+  {
+    "id": 247,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Maria Antonia",
+    "dia": "2026-11-06",
+    "valor": 1485.21
+  },
+  {
+    "id": 249,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriel",
+    "dia": "2026-11-06",
+    "valor": 1058.7
+  },
+  {
+    "id": 254,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 1:",
+    "descricao": "CC MercadoPago",
+    "dia": "2026-11-07",
+    "valor": 299.95
+  },
+  {
+    "id": 259,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "GMS",
+    "dia": "2026-11-10",
+    "valor": 32.0
+  },
+  {
+    "id": 262,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Vivo",
+    "dia": "2026-11-10",
+    "valor": 320.0
+  },
+  {
+    "id": 266,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Arthur",
+    "dia": "2026-11-10",
+    "valor": 699.25
+  },
+  {
+    "id": 269,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Nadia",
+    "dia": "2026-11-10",
+    "valor": null
+  },
+  {
+    "id": 275,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Seguro PagSeguro",
+    "dia": "2026-11-11",
+    "valor": 4.9
+  },
+  {
+    "id": 280,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "CDL",
+    "dia": "2026-11-12",
+    "valor": 66.54
+  },
+  {
+    "id": 284,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Camol",
+    "dia": "2026-11-13",
+    "valor": 821.53
+  },
+  {
+    "id": 287,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Light",
+    "dia": "2026-11-13",
+    "valor": 941.2
+  },
+  {
+    "id": 292,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Lúcio",
+    "dia": "2026-11-15",
+    "valor": 750.0
+  },
+  {
+    "id": 294,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 2:",
+    "descricao": "Imobiliária",
+    "dia": "2026-11-15",
+    "valor": 1500.0
+  },
+  {
+    "id": 299,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Grupo Cards",
+    "dia": "2026-11-16",
+    "valor": 240.0
+  },
+  {
+    "id": 304,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-11-17",
+    "valor": 262.26
+  },
+  {
+    "id": 309,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-11-18",
+    "valor": 182.31
+  },
+  {
+    "id": 310,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Camol",
+    "dia": "2026-11-18",
+    "valor": 545.77
+  },
+  {
+    "id": 317,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Jandaia",
+    "dia": "2026-11-19",
+    "valor": 1010.29
+  },
+  {
+    "id": 320,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "FGTS",
+    "dia": "2026-11-19",
+    "valor": 532.37
+  },
+  {
+    "id": 330,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-11-20",
+    "valor": 84.54
+  },
+  {
+    "id": 334,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-11-20",
+    "valor": 84.54
+  },
+  {
+    "id": 336,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Comissao - Maria",
+    "dia": "2026-11-20",
+    "valor": 382.18
+  },
+  {
+    "id": 340,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "Comissao - Gabriela",
+    "dia": "2026-11-20",
+    "valor": 597.87
+  },
+  {
+    "id": 323,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 3:",
+    "descricao": "INSS",
+    "dia": "2026-11-23",
+    "valor": 688.19
+  },
+  {
+    "id": 344,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Grupo Cards",
+    "dia": "2026-11-23",
+    "valor": 58.5
+  },
+  {
+    "id": 347,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Me",
+    "dia": "2026-11-23",
+    "valor": 792.8
+  },
+  {
+    "id": 350,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Mei",
+    "dia": "2026-11-23",
+    "valor": 82.05
+  },
+  {
+    "id": 354,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Barão",
+    "dia": "2026-11-23",
+    "valor": 649.61
+  },
+  {
+    "id": 359,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Santander",
+    "dia": "2026-11-25",
+    "valor": 201.46
+  },
+  {
+    "id": 362,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "CC PicPay",
+    "dia": "2026-11-25",
+    "valor": 835.09
+  },
+  {
+    "id": 366,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-11-26",
+    "valor": 75.78
+  },
+  {
+    "id": 371,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-11-27",
+    "valor": 65.88
+  },
+  {
+    "id": 373,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-11-27",
+    "valor": 0.0
+  },
+  {
+    "id": 375,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Camol",
+    "dia": "2026-11-27",
+    "valor": 821.53
+  },
+  {
+    "id": 377,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Elen",
+    "dia": "2026-11-30",
+    "valor": 940.5
+  },
+  {
+    "id": 379,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Nadia",
+    "dia": "2026-11-30",
+    "valor": 555.75
+  },
+  {
+    "id": 380,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Arthur",
+    "dia": "2026-11-30",
+    "valor": 614.55
+  },
+  {
+    "id": 382,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Maria",
+    "dia": "2026-11-30",
+    "valor": 705.38
+  },
+  {
+    "id": 383,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Gabriela",
+    "dia": "2026-11-30",
+    "valor": 940.5
+  },
+  {
+    "id": 385,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "13 Parte 1 - Gabriel",
+    "dia": "2026-11-30",
+    "valor": 646.55
+  },
+  {
+    "id": 387,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "1/3 da Ferias - Gabriel",
+    "dia": "2026-11-30",
+    "valor": 431.03
+  },
+  {
+    "id": 388,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Saae",
+    "dia": "2026-11-30",
+    "valor": 64.65
+  },
+  {
+    "id": 389,
+    "import_id": 4,
+    "competencia": "Novembro (2026-11)",
+    "semana": "Semana 4:",
+    "descricao": "Mei",
+    "dia": "2026-11-30",
+    "valor": 63.44
+  },
+  {
+    "id": 215,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Manutenção conta",
+    "dia": "2026-12-01",
+    "valor": 30.85
+  },
+  {
+    "id": 202,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Jandaia",
+    "dia": "2026-12-02",
+    "valor": 926.34
+  },
+  {
+    "id": 209,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-12-03",
+    "valor": 814.83
+  },
+  {
+    "id": 213,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "CC Sicoob",
+    "dia": "2026-12-03",
+    "valor": 827.45
+  },
+  {
+    "id": 220,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Canella e Santos",
+    "dia": "2026-12-05",
+    "valor": 606.0
+  },
+  {
+    "id": 224,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Contabilidade Nova",
+    "dia": "2026-12-05",
+    "valor": 300.0
+  },
+  {
+    "id": 374,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-12-05",
+    "valor": 80.52
+  },
+  {
+    "id": 229,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Saae",
+    "dia": "2026-12-06",
+    "valor": null
+  },
+  {
+    "id": 232,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Elen",
+    "dia": "2026-12-06",
+    "valor": 427.03
+  },
+  {
+    "id": 236,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriela",
+    "dia": "2026-12-06",
+    "valor": null
+  },
+  {
+    "id": 240,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Maria Antonia",
+    "dia": "2026-12-06",
+    "valor": 1459.19
+  },
+  {
+    "id": 244,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Gabriel",
+    "dia": "2026-12-06",
+    "valor": 1175.35
+  },
+  {
+    "id": 250,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Reval",
+    "dia": "2026-12-07",
+    "valor": 544.53
+  },
+  {
+    "id": 252,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "Reval",
+    "dia": "2026-12-07",
+    "valor": 313.44
+  },
+  {
+    "id": 255,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 1:",
+    "descricao": "CC MercadoPago",
+    "dia": "2026-12-07",
+    "valor": 395.77
+  },
+  {
+    "id": 260,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "GMS",
+    "dia": "2026-12-10",
+    "valor": 32.0
+  },
+  {
+    "id": 263,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Vivo",
+    "dia": "2026-12-10",
+    "valor": 320.0
+  },
+  {
+    "id": 267,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Arthur",
+    "dia": "2026-12-10",
+    "valor": null
+  },
+  {
+    "id": 270,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Nadia",
+    "dia": "2026-12-10",
+    "valor": null
+  },
+  {
+    "id": 276,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Seguro PagSeguro",
+    "dia": "2026-12-11",
+    "valor": 4.9
+  },
+  {
+    "id": 279,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Santa Clara Embalagens",
+    "dia": "2026-12-11",
+    "valor": 283.94
+  },
+  {
+    "id": 283,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "CDL",
+    "dia": "2026-12-12",
+    "valor": 79.85
+  },
+  {
+    "id": 288,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Camol",
+    "dia": "2026-12-13",
+    "valor": 821.53
+  },
+  {
+    "id": 289,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Light",
+    "dia": "2026-12-13",
+    "valor": null
+  },
+  {
+    "id": 295,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Issam",
+    "dia": "2026-12-14",
+    "valor": 318.7
+  },
+  {
+    "id": 300,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Lúcio",
+    "dia": "2026-12-15",
+    "valor": 600.0
+  },
+  {
+    "id": 301,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Imobiliária",
+    "dia": "2026-12-15",
+    "valor": 1500.0
+  },
+  {
+    "id": 306,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 2:",
+    "descricao": "Camol",
+    "dia": "2026-12-16",
+    "valor": 821.53
+  },
+  {
+    "id": 311,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-12-17",
+    "valor": null
+  },
+  {
+    "id": 314,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Dalla",
+    "dia": "2026-12-17",
+    "valor": 540.62
+  },
+  {
+    "id": 318,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Dalla",
+    "dia": "2026-12-17",
+    "valor": 134.2
+  },
+  {
+    "id": 324,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Light",
+    "dia": "2026-12-18",
+    "valor": null
+  },
+  {
+    "id": 327,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Camol",
+    "dia": "2026-12-18",
+    "valor": 545.77
+  },
+  {
+    "id": 331,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Santa Clara Embalagens",
+    "dia": "2026-12-18",
+    "valor": 283.94
+  },
+  {
+    "id": 337,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Jandaia",
+    "dia": "2026-12-19",
+    "valor": 1010.29
+  },
+  {
+    "id": 341,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "FGTS",
+    "dia": "2026-12-20",
+    "valor": null
+  },
+  {
+    "id": 345,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "INSS",
+    "dia": "2026-12-20",
+    "valor": null
+  },
+  {
+    "id": 348,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Me",
+    "dia": "2026-12-20",
+    "valor": null
+  },
+  {
+    "id": 351,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Mei",
+    "dia": "2026-12-20",
+    "valor": null
+  },
+  {
+    "id": 355,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-12-20",
+    "valor": 84.54
+  },
+  {
+    "id": 357,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Seguro Sicoob",
+    "dia": "2026-12-20",
+    "valor": 84.54
+  },
+  {
+    "id": 363,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 3:",
+    "descricao": "Barão",
+    "dia": "2026-12-21",
+    "valor": 649.61
+  },
+  {
+    "id": 367,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "Santander",
+    "dia": "2026-12-25",
+    "valor": 201.46
+  },
+  {
+    "id": 369,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "CC PicPay",
+    "dia": "2026-12-25",
+    "valor": null
+  },
+  {
+    "id": 376,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-12-27",
+    "valor": null
+  },
+  {
+    "id": 378,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "CC NuBank",
+    "dia": "2026-12-27",
+    "valor": null
+  },
+  {
+    "id": 381,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "Camol",
+    "dia": "2026-12-28",
+    "valor": 821.53
+  },
+  {
+    "id": 384,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "Saae",
+    "dia": "2026-12-30",
+    "valor": 64.65
+  },
+  {
+    "id": 386,
+    "import_id": 4,
+    "competencia": "Novembro (2026-12)",
+    "semana": "Semana 4:",
+    "descricao": "Mei",
+    "dia": "2026-12-30",
+    "valor": null
+  }
+]

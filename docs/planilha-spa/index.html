@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planilha Anual — Tem de Tudo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">ERP Tem de Tudo · lab local</p>
+      <h1>Planilha Anual</h1>
+      <p class="sub" id="metaLine">Carregando…</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab active" data-tab="copa">Copa / Panini</button>
+    <button class="tab" data-tab="cartoes">Cartões</button>
+    <button class="tab" data-tab="fluxo">Fluxo</button>
+    <button class="tab" data-tab="faturamento">Faturamento</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-copa">
+      <div class="toolbar">
+        <input id="qCopa" type="search" placeholder="Filtrar revendedor, código ou descrição…" />
+        <select id="revFilter"><option value="">Todos os revendedores</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Revendedor</th><th>Data</th><th>Código</th><th>Descrição</th>
+              <th class="num">Qtde</th><th class="num">Preço un</th><th class="num">Preço venda</th>
+              <th class="num">Total custo</th><th class="num">Total vendido</th>
+            </tr>
+          </thead>
+          <tbody id="tbCopa"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-cartoes">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Conta</th><th class="num">Limite</th><th class="num">Disponível</th>
+              <th class="num">Em uso</th><th class="num">Próx. fatura</th><th class="num">Fatura futura</th><th>Vencimento</th>
+            </tr>
+          </thead>
+          <tbody id="tbCartoes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-fluxo">
+      <div class="toolbar">
+        <input id="qFluxo" type="search" placeholder="Filtrar descrição…" />
+        <select id="compFilter"><option value="">Todas competências</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Competência</th><th>Semana</th><th>Descrição</th><th>Dia</th><th class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="tbFluxo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-faturamento">
+      <h2 class="sec-title">Comparativo anual · Água Limpa × Santo Agostinho</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th class="num">Água Limpa</th>
+              <th class="num">Santo Agostinho</th>
+              <th class="num">Total</th>
+              <th>Proporção</th>
+              <th class="num">vs ano ant.</th>
+              <th>Tendência</th>
+              <th>Barras (total)</th>
+            </tr>
+          </thead>
+          <tbody id="tbFatComp"></tbody>
+        </table>
+      </div>
+
+      <h2 class="sec-title">Faturamento mensal por loja</h2>
+      <div class="toolbar">
+        <select id="anoFilter"><option value="">Todos os anos</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Mês</th>
+              <th class="num">Água Limpa</th>
+              <th class="num">Santo Agostinho</th>
+              <th class="num">Total</th>
+              <th>Proporção</th>
+            </tr>
+          </thead>
+          <tbody id="tbFat"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Dados de <code>docs/Planilha Anual.xlsx</code> → MySQL <code>planilha_*</code> · SPA estática lendo <code>data/*.json</code>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

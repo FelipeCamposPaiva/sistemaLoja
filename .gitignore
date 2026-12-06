@@ -51,3 +51,9 @@ replay_pid*
 frontend/NUL.css
 ops/__pycache__/
 .wiki-tmp/
+ops/tiny-scrape/out/
+ops/tiny-scrape/.env
+ops/tiny-scrape/node_modules/
+ops/node-back/node_modules/
+docs/tiny-fonte/storage-state.json
+docs/tiny-fonte/capturas/

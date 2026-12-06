@@ -1,0 +1,13 @@
+{
+  "name": "tiny-scrape",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "node scrape-tiny.mjs",
+    "scrape:menu": "node scrape-tiny.mjs --menu-only"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}

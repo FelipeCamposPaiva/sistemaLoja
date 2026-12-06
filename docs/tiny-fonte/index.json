@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-06T18:45:00-03:00",
+  "fonte": "https://erp.olist.com/",
+  "loginVia": "https://erp.tiny.com.br/ → Keycloak Olist → erp.olist.com",
+  "usuarioSessao": "Adeline",
+  "arquivos": [
+    "menu.json",
+    "menu-servicos.json",
+    "volumes.json",
+    "ALCANCE-MIGRACAO.md",
+    "index.json"
+  ],
+  "modulos": 7,
+  "itensMenuAprox": 90,
+  "nota": "Capturas PNG em capturas/ (gitignored). Credenciais em ops/tiny-scrape/.env (gitignored)."
+}

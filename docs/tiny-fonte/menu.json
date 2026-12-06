@@ -1,0 +1,164 @@
+{
+  "capturedAt": "2026-12-06T18:45:00-03:00",
+  "fonte": "https://erp.olist.com/ (Tiny/Olist ERP — sessão Adeline)",
+  "empresaCnpj": "40424076000169",
+  "modulosTopo": [
+    "Início",
+    "Cadastros",
+    "Suprimentos",
+    "Vendas",
+    "Finanças",
+    "Serviços",
+    "Configurações"
+  ],
+  "integracoesObservadas": [
+    "Loja Integrada",
+    "Shopee",
+    "Mercado Livre",
+    "Nuvemshop",
+    "Google Shopping"
+  ],
+  "menus": {
+    "Inicio": {
+      "urlEntrada": "https://erp.olist.com/",
+      "submenu": [
+        { "nome": "Índice", "href": "index" },
+        { "nome": "Dashboard", "href": "dashboard" },
+        { "nome": "Agenda", "href": "home_agenda" },
+        { "nome": "Minha conta", "href": "dados_conta" },
+        { "nome": "Integrações", "href": "integracoes" },
+        { "nome": "Upgrade de plano", "href": "contratacao_servico" },
+        { "nome": "Sobre a versão", "href": "detalhes_versao" },
+        { "nome": "Ajuda do ERP", "href": "ajuda/" },
+        { "nome": "Ferramentas", "href": "ferramentas_geral" },
+        { "nome": "Loja de extensões", "href": "loja_aplicativos" },
+        { "nome": "Shopping de Serviços", "href": "https://olist.com/parceiros" }
+      ]
+    },
+    "Cadastros": {
+      "urlEntrada": "https://erp.olist.com/contatos",
+      "contatosResumo": {
+        "todos": 822,
+        "cliente": 622,
+        "fornecedor": 142,
+        "transportador": 59,
+        "funcionario": 8,
+        "outro": 38,
+        "paginasAprox": 17
+      },
+      "submenu": [
+        { "nome": "Clientes e Fornecedores", "href": "contatos" },
+        { "nome": "Produtos", "href": "produtos#list" },
+        { "nome": "Anúncios", "href": "anuncios" },
+        { "nome": "Campanhas Promocionais", "href": "promocoes" },
+        { "nome": "Serviços", "href": "servicos#list" },
+        { "nome": "Categorias dos Produtos", "href": "produto_categorias" },
+        { "nome": "Vendedores", "href": "vendedores#list" },
+        { "nome": "Embalagens", "href": "embalagens" },
+        { "nome": "Relatórios", "href": "relatorios_sistema?id=1" }
+      ]
+    },
+    "Suprimentos": {
+      "urlEntrada": "https://erp.olist.com/estoques",
+      "depositoAtivo": "Água Limpa",
+      "tiposProduto": ["Todos", "Simples", "Kits", "Fabricado", "Matéria-prima"],
+      "paginasAprox": 77,
+      "submenu": [
+        { "nome": "WMS", "href": "/wms?origem=suprimentos", "badge": "Novo" },
+        { "nome": "Controle de Estoques", "href": "estoques" },
+        { "nome": "Ordens de Compra", "href": "pedidos_compra#list" },
+        { "nome": "Serviços Tomados", "href": "servicos_tomados" },
+        { "nome": "Notas de Entrada", "href": "notas_entrada#list" },
+        { "nome": "Conferência de compra", "href": "entrada_de_mercadorias" },
+        { "nome": "Ordens de Produção", "href": "ordens_producao" },
+        { "nome": "Necessidades de Compra", "href": "relatorio_necessidade_compra" },
+        { "nome": "Giro de Estoque", "href": "giro_estoque" },
+        { "nome": "FCI", "href": "fci" },
+        { "nome": "Relatórios", "href": "relatorios_sistema?id=2" }
+      ]
+    },
+    "Vendas": {
+      "urlEntrada": "https://erp.olist.com/vendas#list",
+      "pedidosResumo": { "todos": 1818, "emAberto": 405, "periodoFiltro": "Últimos 30 dias" },
+      "submenu": [
+        { "nome": "WMS", "href": "/wms?origem=vendas", "badge": "Novo" },
+        { "nome": "CRM", "href": "crm" },
+        { "nome": "Painel de Automações", "href": "automacoes" },
+        { "nome": "PDV", "href": "pdv" },
+        { "nome": "Propostas Comerciais", "href": "orcamentos#list" },
+        { "nome": "Pedidos de Venda", "href": "vendas#list" },
+        { "nome": "Venda Consignada", "href": "vendas_consignadas" },
+        { "nome": "Notas Fiscais", "href": "notas_fiscais#list" },
+        { "nome": "Comissões", "href": "comissoes#list" },
+        { "nome": "Notas Fiscais Consumidor", "href": "notas_fiscais_consumidor#list" },
+        { "nome": "Performance de Vendas", "href": "metas_venda#list" },
+        { "nome": "Margem Contribuição", "href": "margem_contribuicao" },
+        { "nome": "Custos do e-commerce", "href": "custos_ecommerce" },
+        { "nome": "Separação", "href": "separacao" },
+        { "nome": "Expedição", "href": "expedicao" },
+        { "nome": "Devoluções de venda", "href": "devolucoes_vendas" },
+        { "nome": "Pedidos no e-commerce", "href": "lista_pedidos_ecommerce" },
+        { "nome": "Perguntas do e-commerce", "href": "perguntas_ecommerce" },
+        { "nome": "Pós-venda Mercado Livre", "href": "ecommerce_pos_venda" },
+        { "nome": "Relatórios", "href": "relatorios_sistema?id=3" }
+      ]
+    },
+    "Financas": {
+      "urlEntrada": "https://erp.olist.com/caixa",
+      "submenu": [
+        { "nome": "Caixa", "href": "caixa" },
+        { "nome": "Conta Digital", "href": "https://internet-banking.olistcontadigital.com.br?utm=modulo", "badge": "pix grátis" },
+        { "nome": "Crédito da Olist", "href": "credito_da_olist?utm=menu", "badge": "Novo" },
+        { "nome": "Transações de vendas", "href": "demonstrativo_de_vendas" },
+        { "nome": "Contas a Pagar", "href": "contas_pagar" },
+        { "nome": "Contas a Receber", "href": "contas_receber" },
+        { "nome": "Cobranças Bancárias", "href": "cobrancas_registradas" },
+        { "nome": "Extratos Bancários", "href": "extratos_bancarios" },
+        { "nome": "Relatórios", "href": "relatorios_sistema?id=5" },
+        { "nome": "Painel de Contadores", "href": "painel_contador", "badge": "Novo" }
+      ]
+    },
+    "Servicos": {
+      "urlEntrada": "https://erp.olist.com/contratos#list",
+      "contratosResumo": { "todos": 1, "ativos": 1 },
+      "submenu": [
+        { "nome": "Contratos", "href": "contratos#list" },
+        { "nome": "Ordens de Serviço", "href": "ordem_servicos" },
+        { "nome": "Notas de Serviço", "href": "notas_servico#list" },
+        { "nome": "Cobranças", "href": "cobrancas" },
+        { "nome": "Relatórios", "href": "relatorios_sistema?id=6" }
+      ]
+    },
+    "Configuracoes": {
+      "urlEntrada": "https://erp.olist.com/preferencias_geral",
+      "abasPreferencias": [
+        { "nome": "Geral", "href": "preferencias_geral" },
+        { "nome": "Cadastros", "href": "preferencias_cadastros" },
+        { "nome": "Suprimentos", "href": "preferencias_suprimentos" },
+        { "nome": "Vendas", "href": "preferencias_vendas" },
+        { "nome": "Notas Fiscais", "href": "preferencias_notas_fiscais" },
+        { "nome": "Finanças", "href": "preferencias_financeiro" },
+        { "nome": "Serviços", "href": "preferencias_servicos" },
+        { "nome": "E-commerce", "href": "preferencias_ecommerce" },
+        { "nome": "Tributação (RTC)", "href": "preferencias_tributacao", "badge": "Novo" }
+      ],
+      "outras": [
+        { "nome": "Alterar dados da empresa", "href": "empresa" },
+        { "nome": "Alterar dados do usuário", "href": "dados_usuario" },
+        { "nome": "Cadastro de usuários do sistema", "href": "usuarios_sistema" },
+        { "nome": "Configurações do servidor de e-mail", "href": "configuracoes_servidor_email" },
+        { "nome": "Configurações do envio de documentos", "href": "parametros_envio_doc_geral" },
+        { "nome": "Configurações das etiquetas", "href": "configuracoes_etiquetas" },
+        { "nome": "Configurações da agenda", "href": "configuracoes_agenda" },
+        { "nome": "Interface do usuário", "href": "interface_usuario" },
+        { "nome": "Central de notificações", "href": "configuracoes_notificacoes" },
+        { "nome": "Impressão PrintNode", "href": "configuracoes_print_node" },
+        { "nome": "Multiempresa", "href": "multi_empresas" },
+        { "nome": "Aplicativos", "href": "aplicativos_api" },
+        { "nome": "Token API", "href": "configuracoes_api_web_services" },
+        { "nome": "Configurações de API", "href": "configuracoes_api" },
+        { "nome": "Webhooks", "href": "configuracoes_webhooks_empresa" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "ano": 2014,
+    "lojas": {
+      "Santo Agostinho": 0.0,
+      "Água Limpa": 0.0
+    },
+    "total": 0.0,
+    "pct_agua_limpa": null,
+    "pct_santo_agostinho": null,
+    "total_ano_anterior": null,
+    "variacao_pct": null,
+    "tendencia": null
+  },
+  {
+    "ano": 2021,
+    "lojas": {
+      "Santo Agostinho": 0.0,
+      "Água Limpa": 13855.1
+    },
+    "total": 13855.1,
+    "pct_agua_limpa": 100.0,
+    "pct_santo_agostinho": 0.0,
+    "total_ano_anterior": null,
+    "variacao_pct": null,
+    "tendencia": null
+  },
+  {
+    "ano": 2022,
+    "lojas": {
+      "Santo Agostinho": 89538.61,
+      "Água Limpa": 172789.48
+    },
+    "total": 262328.09,
+    "pct_agua_limpa": 65.87,
+    "pct_santo_agostinho": 34.13,
+    "total_ano_anterior": 13855.1,
+    "variacao_pct": 1793.37,
+    "tendencia": "alta"
+  },
+  {
+    "ano": 2023,
+    "lojas": {
+      "Santo Agostinho": 120096.03,
+      "Água Limpa": 168846.69
+    },
+    "total": 288942.72,
+    "pct_agua_limpa": 58.44,
+    "pct_santo_agostinho": 41.56,
+    "total_ano_anterior": 262328.09,
+    "variacao_pct": 10.15,
+    "tendencia": "alta"
+  },
+  {
+    "ano": 2024,
+    "lojas": {
+      "Santo Agostinho": 150586.68,
+      "Água Limpa": 151684.04
+    },
+    "total": 302270.72,
+    "pct_agua_limpa": 50.18,
+    "pct_santo_agostinho": 49.82,
+    "total_ano_anterior": 288942.72,
+    "variacao_pct": 4.61,
+    "tendencia": "alta"
+  },
+  {
+    "ano": 2025,
+    "lojas": {
+      "Santo Agostinho": 113619.28,
+      "Água Limpa": 192981.35
+    },
+    "total": 306600.63,
+    "pct_agua_limpa": 62.94,
+    "pct_santo_agostinho": 37.06,
+    "total_ano_anterior": 302270.72,
+    "variacao_pct": 1.43,
+    "tendencia": "alta"
+  },
+  {
+    "ano": 2026,
+    "lojas": {
+      "Santo Agostinho": 177736.67,
+      "Água Limpa": 245825.39
+    },
+    "total": 423562.06,
+    "pct_agua_limpa": 58.04,
+    "pct_santo_agostinho": 41.96,
+    "total_ano_anterior": 306600.63,
+    "variacao_pct": 38.15,
+    "tendencia": "alta"
+  },
+  {
+    "ano": 2027,
+    "lojas": {
+      "Santo Agostinho": 132316.28,
+      "Água Limpa": 206153.68
+    },
+    "total": 338469.96,
+    "pct_agua_limpa": 60.91,
+    "pct_santo_agostinho": 39.09,
+    "total_ano_anterior": 423562.06,
+    "variacao_pct": -20.09,
+    "tendencia": "baixa"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-06T18:45:00-03:00",
+  "contatos": {
+    "todos": 822,
+    "cliente": 622,
+    "fornecedor": 142,
+    "transportador": 59,
+    "funcionario": 8,
+    "outro": 38,
+    "paginasListagem": 17
+  },
+  "estoques": {
+    "depositoAtivo": "Água Limpa",
+    "paginasListagemAprox": 77,
+    "tipos": ["Simples", "Kits", "Fabricado", "Matéria-prima"]
+  },
+  "pedidosVenda": {
+    "filtro": "Últimos 30 dias",
+    "todos": 1818,
+    "emAberto": 405
+  },
+  "contratos": {
+    "todos": 1,
+    "ativos": 1
+  },
+  "integracoesAtivasHome": [
+    "Loja Integrada",
+    "Shopee",
+    "Mercado Livre"
+  ]
+}
