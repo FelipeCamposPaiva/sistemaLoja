@@ -20,7 +20,8 @@ Checklist objetivo. Marque `[x]` quando o critério de `goals.md` (“módulo pr
 - [ ] Extrato bancário: importação OFX + conciliação
 - [ ] Cobrança bancária: remessa/retorno + status no CR
 - [ ] Checkout loja: Pix/cartão com confirmação automática
-- [ ] Loja admin: seções cosméticas → dados reais
+- [x] Loja admin: menu SaaS enxuto (Dropshipping/canais/planos removidos); seções restantes ainda parciais
+- [x] Bind listagens chave (contatos/pedidos/CR) à base ingerida com limite/período
 - [ ] RH: holerite/guias/documentos ligados a API
 - [ ] Config: email SMTP testado, PrintNode, webhooks, multiempresa
 - [ ] Notificações em tempo real (WS) no app autenticado

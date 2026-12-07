@@ -101,7 +101,7 @@ export default function ContasReceber() {
     async function carregar() {
         setLoading(true);
         try {
-            const dados = await listarContasReceber();
+            const dados = await listarContasReceber({ limit: 5000 });
             setContas(Array.isArray(dados) ? dados : []);
             setAviso("");
         } catch (erro) {

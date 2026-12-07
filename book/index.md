@@ -1,7 +1,7 @@
 # Book — ERP Tem de Tudo
 
 Documentação viva do monorepo `sistemaLoja` / pasta local `C:\Projetos\ERP-TemDeTudo`.  
-Atualizado em **2026-12-06** (branch `20261206`).
+Atualizado em **2026-12-06** (branch `20261206`) — cut-over Olist + bind front + wiki por serviço.
 
 ## Sumário
 

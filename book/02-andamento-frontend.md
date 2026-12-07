@@ -25,7 +25,7 @@ Fonte: `frontend/src/routes/AppRoutes.jsx`, `constants/menu.js`, páginas em `pa
 
 | Item | Status | Notas |
 |------|--------|-------|
-| Clientes/Fornecedores | Pronto | Form grande, unificação, painéis financeiro/vendas |
+| Clientes/Fornecedores | Pronto | Bind `/api/contatos` (fallback `/clientes`); sem seed inicial |
 | Produtos | Pronto | Form/view, mídia, kits, problemas fiscais, preços anúncio |
 | Serviços / Categorias / Marcas | Pronto | |
 | Móveis / Máquinas | Pronto | Inclui página pública `/m/:codigo` |
@@ -48,7 +48,7 @@ Fonte: `frontend/src/routes/AppRoutes.jsx`, `constants/menu.js`, páginas em `pa
 | Item | Status | Notas |
 |------|--------|-------|
 | PDV | Pronto | Caixa/movimento na UI |
-| Pedidos de venda | Pronto | |
+| Pedidos de venda | Pronto | Filtro período → API `desde`/`ate`/`limit`; sem seed demo |
 | Promoções / reajuste | Pronto | |
 | Separação / Expedição / Devoluções | Pronto | |
 | NF-e / NFC-e | **Parcial** | Telas de lista/form; sem SEFAZ completo |
@@ -57,7 +57,7 @@ Fonte: `frontend/src/routes/AppRoutes.jsx`, `constants/menu.js`, páginas em `pa
 
 | Item | Status | Notas |
 |------|--------|-------|
-| Contas receber / pagar | Pronto | |
+| Contas receber / pagar | Pronto | CR com `limit` (base ~17k) |
 | Balancete / Balanço | Pronto | |
 | Cobrança bancária | Parcial | UI + endpoints; remessa/banco real limitado |
 | Extrato bancário | **Parcial/Stub** | Página existe; profundidade de OFX/conciliação limitada |
@@ -77,7 +77,7 @@ Fonte: `frontend/src/routes/AppRoutes.jsx`, `constants/menu.js`, páginas em `pa
 |------|--------|-------|
 | CRM / perguntas | Pronto | |
 | Loja pública (home, catálogo, produto, carrinho, checkout) | Pronto | Arte/banners papelaria na branch |
-| Loja admin / painel | Parcial | Muitas seções; parte cosméticas |
+| Loja admin / painel | Parcial | Menu enxuto (removidos SaaS LI: Dropshipping/Enviaí/Pagai, canais, planos…) |
 | Pós-venda / custos e-commerce | **Stub** | |
 
 ### RH / Painel funcionário — parcial

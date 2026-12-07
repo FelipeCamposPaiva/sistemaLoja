@@ -111,7 +111,7 @@ public class MigracaoCutoverController {
         if (((Number) c.get("apiTokensAtivos")).longValue() < 1) {
             gaps.add("Nenhum token API ativo — gerar em Configurações > Token API");
         }
-        gaps.add("NF-e/NFC-e produção SEFAZ: requer certificado A1 e ambiente (não automatizável aqui)");
+        gaps.add("NF-e/NFC-e: A1 configurado — falta emissão SEFAZ (lib) e NFE_AMBIENTE=producao");
         gaps.add("Sync canais LI/Shopee/ML: requer OAuth/credenciais dos marketplaces");
         return gaps;
     }

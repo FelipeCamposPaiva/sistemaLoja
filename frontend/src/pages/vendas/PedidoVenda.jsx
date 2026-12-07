@@ -1446,10 +1446,22 @@ export function ListaPedidos({ vista = "pedidos" }) {
     const [importadorMassa, setImportadorMassa] = useState(false);
     const olist = vista === "pedidos";
 
-    async function carregar() {
+    function filtrosApiPeriodo(periodoAtual) {
+        if (!periodoAtual || periodoAtual.modo === "nenhum") {
+            return { limit: 1500 };
+        }
+        const faixa = periodoParaRascunho(periodoAtual);
+        return {
+            desde: faixa.de || undefined,
+            ate: faixa.ate || undefined,
+            limit: 8000
+        };
+    }
+
+    async function carregar(periodoAtual = periodo) {
         setLoading(true);
         try {
-            const dados = await listarPedidosVenda();
+            const dados = await listarPedidosVenda(filtrosApiPeriodo(periodoAtual));
             setLista(dados);
             if (olist && !periodoInicial.current) {
                 periodoInicial.current = true;
@@ -1477,7 +1489,10 @@ export function ListaPedidos({ vista = "pedidos" }) {
     }
 
     useEffect(() => {
-        carregar();
+        carregar(periodo);
+    }, [periodo.modo, periodo.mes, periodo.ano, periodo.dia, periodo.de, periodo.ate, olist]);
+
+    useEffect(() => {
         listarClientes().then(setClientes).catch(() => setClientes([]));
         listarProdutos().then(setProdutos).catch(() => setProdutos([]));
         listarNaturezasOperacao().then(setNaturezas).catch(() => setNaturezas([]));

@@ -43,10 +43,8 @@ import {
     Store,
     Monitor,
     Megaphone,
-    Share2,
     Layers,
     Radio,
-    Send,
     ExternalLink,
 
     Clock3,
@@ -544,31 +542,11 @@ const MENU = [
         itens: [
 
             {
-                id: "li-inicio",
-                nome: "Início",
-                rota: "/loja-admin",
-                icon: LayoutDashboard
-            },
-
-            {
-                id: "li-visao",
-                nome: "Visão de Negócio",
-                icon: BarChart3,
-                filhos: [
-                    { nome: "Diário de Bordo", rota: "/loja-admin/diario" }
-                ]
-            },
-
-            {
                 id: "li-vendas",
                 nome: "Vendas",
                 icon: ClipboardList,
                 filhos: [
-                    { nome: "Listar pedidos", rota: "/vendas#list" },
-                    { nome: "Criar pedido", rota: "/loja-admin/pedido-novo" },
-                    { nome: "Link de carrinho", rota: "/loja-admin/link-carrinho" },
-                    { nome: "Clientes", rota: "/loja-admin/usuarios" },
-                    { nome: "Notas fiscais", rota: "/loja-admin/nfe", beta: true }
+                    { nome: "Link de carrinho", rota: "/loja-admin/link-carrinho" }
                 ]
             },
 
@@ -577,15 +555,7 @@ const MENU = [
                 nome: "Produtos",
                 icon: Package,
                 filhos: [
-                    { nome: "Listar produtos", rota: "/loja-admin/produtos" },
-                    { nome: "Criar produto", rota: "/loja-admin/produto-novo" },
-                    { nome: "Avaliações", rota: "/loja-admin/avaliacoes" },
-                    { nome: "Importar", rota: "/loja-admin/importar" },
-                    { nome: "Preços segmentados", rota: "/loja-admin/precos" },
-                    { nome: "Categorias", rota: "/loja-admin/categorias" },
-                    { nome: "Marcas", rota: "/loja-admin/marcas" },
-                    { nome: "Grades", rota: "/loja-admin/grades" },
-                    { nome: "Lixeira de produtos", rota: "/loja-admin/lixeira" }
+                    { nome: "Avaliações", rota: "/loja-admin/avaliacoes" }
                 ]
             },
 
@@ -606,16 +576,6 @@ const MENU = [
             },
 
             {
-                id: "li-canais",
-                nome: "Canais de vendas",
-                icon: Share2,
-                filhos: [
-                    { nome: "TikTok", rota: "/loja-admin/tiktok" },
-                    { nome: "Google Shopping", rota: "/loja-admin/google-shopping" }
-                ]
-            },
-
-            {
                 id: "li-solucoes",
                 nome: "Soluções",
                 icon: Layers,
@@ -623,17 +583,6 @@ const MENU = [
                     { nome: "Aplicativos", rota: "/loja-admin/aplicativos" },
                     { nome: "Temas", rota: "/loja-admin/temas" },
                     { nome: "Serviços", rota: "/loja-admin/servicos-loja" }
-                ]
-            },
-
-            {
-                id: "li-financeiro",
-                nome: "Financeiro",
-                icon: Wallet,
-                filhos: [
-                    { nome: "Planos", rota: "/loja-admin/planos" },
-                    { nome: "Dados para pagamento", rota: "/loja-admin/dados-pagamento" },
-                    { nome: "Histórico de faturas", rota: "/loja-admin/faturas" }
                 ]
             },
 
@@ -663,27 +612,6 @@ const MENU = [
                 rota: "/loja-admin/hub-canais",
                 icon: Radio,
                 beta: true
-            },
-
-            {
-                id: "li-drop",
-                nome: "Dropshipping",
-                rota: "/loja-admin/dropshipping",
-                icon: Truck
-            },
-
-            {
-                id: "li-enviai",
-                nome: "Enviaí",
-                rota: "/loja-admin/enviai",
-                icon: Send
-            },
-
-            {
-                id: "li-pagai",
-                nome: "Pagai",
-                rota: "/loja-admin/pagai",
-                icon: CreditCard
             },
 
             {

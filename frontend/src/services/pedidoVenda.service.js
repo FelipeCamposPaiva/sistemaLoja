@@ -1,6 +1,6 @@
 import api, { resource } from "./api";
 import { dadosForamApagados } from "../constants/dadosApagados";
-import { notaFiscalPedido, pedidoDaApi, pedidoParaApi, pedidosSemente } from "../constants/pedidosVenda";
+import { notaFiscalPedido, pedidoDaApi, pedidoParaApi } from "../constants/pedidosVenda";
 import { listarClientes } from "./clientes.service";
 
 const pedidos = resource("/pedidos-venda");
@@ -165,53 +165,53 @@ export async function carregarPainelVendasContato(clienteId, nome) {
     return { vendas, notas, produtos, produtosLimitados: produtos.length >= 80 };
 }
 
-export async function listarPedidosVenda() {
+function paramsPedidos(filtros = {}) {
+    const params = {};
+    if (filtros.desde) {
+        params.desde = filtros.desde;
+    }
+    if (filtros.ate) {
+        params.ate = filtros.ate;
+    }
+    if (filtros.limit != null) {
+        params.limit = filtros.limit;
+    }
+    if (filtros.offset != null) {
+        params.offset = filtros.offset;
+    }
+    if (filtros.estoqueLancado != null) {
+        params.estoqueLancado = filtros.estoqueLancado;
+    }
+    if (filtros.contasLancadas != null) {
+        params.contasLancadas = filtros.contasLancadas;
+    }
+    return params;
+}
+
+export async function listarPedidosVenda(filtros = {}) {
     try {
-        const dados = await pedidos.list();
+        const dados = await pedidos.list({ params: paramsPedidos(filtros) });
         const lista = Array.isArray(dados) ? dados.map(pedidoDaApi) : [];
         if (lista.length) {
             lembrarLista(lista);
             return lista;
         }
-        const local = lerLocal();
-        if (local?.length) {
-            return local;
-        }
-        let jaSemeou = false;
+        // API respondeu vazia: não semear demo por cima da base ingerida.
         try {
-            jaSemeou = localStorage.getItem(SEED_KEY) === "1";
-        } catch {
-            jaSemeou = false;
-        }
-        if (jaSemeou || dadosForamApagados()) {
-            return [];
-        }
-        const semente = [];
-        for (const item of pedidosSemente()) {
-            semente.push({ ...item, itens: await enriquecerItens(item.itens) });
-        }
-        try {
-            const gravados = [];
-            for (const item of semente) {
-                gravados.push(pedidoDaApi(await pedidos.create(pedidoParaApi(item))));
-            }
             localStorage.setItem(SEED_KEY, "1");
-            gravarLocal(gravados);
-            return gravados;
         } catch {
-            const fallback = semente.map((p, i) => ({ ...p, id: i + 1 }));
-            try {
-                localStorage.setItem(SEED_KEY, "1");
-            } catch {
-                /* ignore */
-            }
-            return gravarLocal(fallback);
+            /* ignore */
         }
+        return [];
     } catch {
         if (dadosForamApagados()) {
             return lerLocal() || [];
         }
-        return lerLocal() || gravarLocal(pedidosSemente().map((p, i) => ({ ...p, id: i + 1 })));
+        const local = lerLocal();
+        if (local?.length) {
+            return local;
+        }
+        return [];
     }
 }
 

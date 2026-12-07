@@ -40,12 +40,38 @@ public class ContaReceberController {
     @GetMapping
     public List<ContaReceber> listar(
             @RequestParam(required = false) Long clienteId,
-            @RequestParam(required = false) String clienteNome
+            @RequestParam(required = false) String clienteNome,
+            @RequestParam(required = false) String desde,
+            @RequestParam(required = false) String ate,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) Integer limit
     ) {
         if (clienteId != null || (clienteNome != null && !clienteNome.isBlank())) {
             return jurosMulta.listarAtualizadasDoCliente(clienteId, clienteNome);
         }
-        return jurosMulta.listarAtualizadas();
+        int limite = limit == null ? 5000 : Math.min(Math.max(limit, 1), 20000);
+        String filtroStatus = status == null ? "" : status.trim().toUpperCase();
+        LocalDate ini = parseData(desde);
+        LocalDate fim = parseData(ate);
+        if (ini != null || fim != null) {
+            LocalDate de = ini != null ? ini : LocalDate.of(1970, 1, 1);
+            LocalDate ateData = fim != null ? fim : LocalDate.of(2100, 1, 1);
+            return jurosMulta.atualizarLista(repository.listarPorVencimento(de, ateData, limite));
+        }
+        if ("ABERTO".equals(filtroStatus) || "ABERTOS".equals(filtroStatus)) {
+            return jurosMulta.atualizarLista(repository.listarAbertas(limite));
+        }
+        // Evita carregar dezenas de milhares de linhas da base ingerida de uma vez.
+        return jurosMulta.atualizarLista(
+                repository.listarPorVencimento(LocalDate.of(1970, 1, 1), LocalDate.of(2100, 1, 1), limite)
+        );
+    }
+
+    private static LocalDate parseData(String valor) {
+        if (valor == null || valor.isBlank() || valor.trim().length() < 10) {
+            return null;
+        }
+        return LocalDate.parse(valor.trim().substring(0, 10));
     }
 
     @GetMapping("/{id}")

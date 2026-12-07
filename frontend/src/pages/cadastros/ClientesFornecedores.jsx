@@ -1235,7 +1235,7 @@ function ListaContatos() {
     const [params] = useSearchParams();
     const envioAberto = useRef(false);
     const vincularAberto = useRef(false);
-    const [lista, setLista] = useState(lerContatos);
+    const [lista, setLista] = useState([]);
     const [carregando, setCarregando] = useState(true);
     const [erroApi, setErroApi] = useState("");
     const [busca, setBusca] = useState("");
@@ -1338,9 +1338,12 @@ function ListaContatos() {
     async function carregarContatos() {
         setCarregando(true);
         try {
-            const dados = mesclarExcluidos(await listarClientes(), lerContatos());
+            const remotos = await listarClientes({ limit: 5000 });
+            const dados = mesclarExcluidos(remotos, lerContatos());
             setLista(dados);
-            gravarContatos(dados);
+            if (dados.length && dados.length <= 2000) {
+                gravarContatos(dados);
+            }
             setErroApi("");
         } catch (erro) {
             mostrarErro(motivoErro(erro, "Não foi possível carregar os cadastros do servidor."));

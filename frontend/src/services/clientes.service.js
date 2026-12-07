@@ -4,6 +4,7 @@ import { normalizarRegime } from "../constants/naturezasOperacao";
 import { capitalizarNome, formatarLimite } from "../constants/mascarasContato";
 
 const clientes = resource("/clientes");
+const contatos = resource("/contatos");
 
 function separarEnderecoLegado(contato) {
     if (contato.numero || contato.bairro || contato.complemento) {
@@ -44,13 +45,17 @@ export function contatoDaApi(raw) {
     const contato = separarEnderecoLegado({
         ...base,
         id: raw?.id,
+        contatoId: raw?.contatoId || raw?.id,
         nome: raw?.nome || "",
-        fantasia: raw?.nomeFantasia || "",
+        fantasia: raw?.nomeFantasia || raw?.fantasia || "",
         cpfCnpj: raw?.cpfCnpj || "",
         telefone: raw?.telefone || "",
         celular: raw?.telefone || "",
         email: raw?.email || "",
         endereco: raw?.endereco || "",
+        numero: raw?.numero || "",
+        bairro: raw?.bairro || "",
+        complemento: raw?.complemento || "",
         municipio: raw?.cidade || "",
         uf: raw?.estado || "",
         cep: raw?.cep || "",
@@ -260,15 +265,6 @@ function diaValido(valor) {
     return Number.isInteger(dia) && dia >= 1 && dia <= 31 ? dia : null;
 }
 
-export async function listarClientes() {
-    const dados = await clientes.list();
-    return Array.isArray(dados) ? dados.map(contatoDaApi) : [];
-}
-
-export async function buscarCliente(id) {
-    return contatoDaApi(await clientes.get(id));
-}
-
 const consultaSilenciosa = { aviso: false, headers: { "X-Silencioso": "1" } };
 
 function sessaoRecusada(erro) {
@@ -276,8 +272,61 @@ function sessaoRecusada(erro) {
     return status === 401 || status === 403;
 }
 
+export async function listarContatos(filtros = {}) {
+    const params = {};
+    if (filtros.tipo) {
+        params.tipo = filtros.tipo;
+    }
+    if (filtros.q) {
+        params.q = filtros.q;
+    }
+    if (filtros.limit != null) {
+        params.limit = filtros.limit;
+    }
+    if (filtros.offset != null) {
+        params.offset = filtros.offset;
+    }
+    const dados = await contatos.list({ params });
+    return Array.isArray(dados) ? dados.map(contatoDaApi) : [];
+}
+
+export async function listarClientes(filtros = {}) {
+    try {
+        const daTabelaContatos = await listarContatos({
+            limit: filtros.limit ?? 5000,
+            tipo: filtros.tipo,
+            q: filtros.q
+        });
+        if (daTabelaContatos.length) {
+            return daTabelaContatos;
+        }
+    } catch {
+        /* fallback na tabela clientes legada */
+    }
+    const dados = await clientes.list();
+    return Array.isArray(dados) ? dados.map(contatoDaApi) : [];
+}
+
+export async function buscarCliente(id) {
+    try {
+        return contatoDaApi(await contatos.get(id, consultaSilenciosa));
+    } catch (erro) {
+        if (sessaoRecusada(erro)) {
+            throw erro;
+        }
+    }
+    return contatoDaApi(await clientes.get(id));
+}
+
 export async function buscarClientePorChave(chave) {
     const texto = String(chave || "").trim();
+    try {
+        return contatoDaApi(await contatos.get(texto, consultaSilenciosa));
+    } catch (erro) {
+        if (sessaoRecusada(erro)) {
+            throw erro;
+        }
+    }
     try {
         return contatoDaApi(await clientes.get(texto, consultaSilenciosa));
     } catch (erro) {

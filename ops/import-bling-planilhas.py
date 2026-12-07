@@ -179,9 +179,19 @@ def ler_grupo(prefixo: str) -> list[dict]:
     return tudo
 
 
+def _ler_texto(caminho: Path) -> str:
+    bruto = caminho.read_bytes()
+    for enc in ("utf-8", "utf-8-sig", "cp1252", "latin-1"):
+        try:
+            return bruto.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return bruto.decode("utf-8", errors="replace")
+
+
 def conectar():
     props = {}
-    for linha in PROPS.read_text(encoding="utf-8").splitlines():
+    for linha in _ler_texto(PROPS).splitlines():
         linha = linha.strip()
         if not linha or linha.startswith("#") or "=" not in linha:
             continue
@@ -622,8 +632,12 @@ def espelhar_contatos(cur, linhas):
             ident = por_nome.get(nome_chave)
         if tiny and ident:
             por_tiny[tiny] = ident
-    # Grava tiny_id no espelho (match por doc/nome da planilha)
+    # Grava tiny_id no espelho (match por doc/nome da planilha).
+    # Respeita uk_contatos_tiny_id: não reatribui tiny_id já usado por outro contato.
+    cur.execute("SELECT id, tiny_id FROM contatos WHERE tiny_id IS NOT NULL")
+    dono_tiny = {int(tiny): int(ident) for ident, tiny in cur.fetchall()}
     tiny_updates = []
+    conflitos = 0
     for linha in linhas:
         tiny = inteiro(pick(linha, "id"))
         if not tiny:
@@ -634,13 +648,28 @@ def espelhar_contatos(cur, linhas):
         ident = por_doc.get(doc) if doc else None
         if ident is None and nome:
             ident = por_nome.get(chave(nome))
-        if ident and ident > 0:
-            tiny_updates.append((tiny, ident))
-            por_tiny[tiny] = ident
-    if tiny_updates:
-        executar_lotes(cur, "UPDATE contatos SET tiny_id=%s WHERE id=%s AND (tiny_id IS NULL OR tiny_id<>%s)",
-                       [(t, i, t) for t, i in tiny_updates], "contatos tiny_id")
-    print(f"  espelho contatos: {len(novos)} novos, {len(atualizar)} atualizados, tiny_id={len(tiny_updates)}", flush=True)
+        if not ident or ident <= 0:
+            continue
+        dono = dono_tiny.get(tiny)
+        if dono is not None and dono != ident:
+            conflitos += 1
+            por_tiny[tiny] = dono
+            continue
+        dono_tiny[tiny] = ident
+        tiny_updates.append((tiny, ident))
+        por_tiny[tiny] = ident
+    aplicados = 0
+    for tiny, ident in tiny_updates:
+        cur.execute(
+            "UPDATE contatos SET tiny_id=%s WHERE id=%s AND (tiny_id IS NULL OR tiny_id<>%s)",
+            (tiny, ident, tiny),
+        )
+        aplicados += cur.rowcount
+    print(
+        f"  espelho contatos: {len(novos)} novos, {len(atualizar)} atualizados, "
+        f"tiny_id={aplicados}/{len(tiny_updates)} conflitos={conflitos}",
+        flush=True,
+    )
     return por_tiny, por_nome
 
 

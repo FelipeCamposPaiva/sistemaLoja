@@ -55,6 +55,10 @@ public class JurosMultaService {
         return atualizar(contaRepository.findAll());
     }
 
+    public List<ContaReceber> atualizarLista(List<ContaReceber> lista) {
+        return atualizar(lista == null ? List.of() : lista);
+    }
+
     @Transactional
     public List<ContaReceber> listarAtualizadasDoCliente(Long clienteId) {
         return listarAtualizadasDoCliente(clienteId, null);

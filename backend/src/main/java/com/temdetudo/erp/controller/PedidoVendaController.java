@@ -146,9 +146,23 @@ public class PedidoVendaController {
     @GetMapping
     public List<PedidoVenda> listar(
             @RequestParam(required = false) Boolean estoqueLancado,
-            @RequestParam(required = false) Boolean contasLancadas
+            @RequestParam(required = false) Boolean contasLancadas,
+            @RequestParam(required = false) String desde,
+            @RequestParam(required = false) String ate,
+            @RequestParam(required = false) Integer limit,
+            @RequestParam(required = false) Integer offset
     ) {
-        List<PedidoVenda> lista = repository.findAll();
+        LocalDateTime inicio = parseInicio(desde);
+        LocalDateTime fimExclusivo = parseFimExclusivo(ate);
+        boolean filtrarPeriodo = inicio != null || fimExclusivo != null;
+        int limite = limit == null
+                ? (filtrarPeriodo ? 8000 : 800)
+                : Math.min(Math.max(limit, 1), 20000);
+        int deslocamento = offset == null ? 0 : Math.max(offset, 0);
+        LocalDateTime de = inicio != null ? inicio : LocalDateTime.of(1970, 1, 1, 0, 0);
+        LocalDateTime ateEx = fimExclusivo != null ? fimExclusivo : LocalDateTime.of(2100, 1, 1, 0, 0);
+
+        List<PedidoVenda> lista = repository.listarFiltrado(de, ateEx, limite, deslocamento);
         if (estoqueLancado != null) {
             lista = lista.stream()
                     .filter((p) -> estoqueLancado.equals(Boolean.TRUE.equals(p.getEstoqueLancado())))
@@ -160,6 +174,28 @@ public class PedidoVendaController {
                     .toList();
         }
         return lista;
+    }
+
+    private static LocalDateTime parseInicio(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        String texto = valor.trim();
+        if (texto.length() >= 10) {
+            return LocalDateTime.parse(texto.substring(0, 10) + "T00:00:00");
+        }
+        return null;
+    }
+
+    private static LocalDateTime parseFimExclusivo(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        String texto = valor.trim();
+        if (texto.length() >= 10) {
+            return LocalDateTime.parse(texto.substring(0, 10) + "T00:00:00").plusDays(1);
+        }
+        return null;
     }
 
     @GetMapping("/por-numero")

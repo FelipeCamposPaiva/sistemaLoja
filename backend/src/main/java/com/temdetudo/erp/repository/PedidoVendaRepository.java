@@ -20,6 +20,23 @@ public interface PedidoVendaRepository extends JpaRepository<PedidoVenda, Intege
 
     List<PedidoVenda> findByDataPedidoGreaterThanEqual(LocalDateTime inicio);
 
+    List<PedidoVenda> findByDataPedidoBetweenOrderByDataPedidoDesc(LocalDateTime inicio, LocalDateTime fim);
+
+    @Query(value = """
+            SELECT *
+            FROM pedidos_venda
+            WHERE data_pedido >= :inicio
+              AND data_pedido < :fim
+            ORDER BY data_pedido DESC, id DESC
+            LIMIT :limite OFFSET :offset
+            """, nativeQuery = true)
+    List<PedidoVenda> listarFiltrado(
+            @Param("inicio") LocalDateTime inicio,
+            @Param("fim") LocalDateTime fim,
+            @Param("limite") int limite,
+            @Param("offset") int offset
+    );
+
     @Query(value = """
             SELECT p.id,
                    p.numero,

@@ -7,20 +7,19 @@ Fonte: `backend/src/main/java/com/temdetudo/erp/controller/` (+ pacotes `whatsap
 ### Núcleo operacional — pronto / sólido
 
 - Auth JWT
-- Cliente / Produto / ProdutoMidia / Categoria / Marca
+- Contato (JDBC `contatos`) / Cliente / Produto / ProdutoMidia / Categoria / Marca
 - EstoqueMovimentacao / Inventário (+ itens)
 - OrdemCompra (+ itens) / NotaEntrada (+ itens)
-- PedidoVenda / Caixa
-- ContaReceber / ContaPagar
+- PedidoVenda (filtros data/limit) / Caixa
+- ContaReceber (limit + juros) / ContaPagar
 - Balancete / BalancoPatrimonial / BemPatrimonial
 - NaturezaOperacao / FinanceiroParametros (juros/multa)
-- AgendaEvento / Auditoria
+- AgendaEvento / Auditoria / ConfigSistema (tokens, webhooks, params)
 - Dashboards: geral, vendas, financeiro, suprimentos, expedição
 - OrdemServico / Orcamento / Producao / OsConsumo / Maquina (+ pública)
-- Anuncio
-- VitrinePublica (loja)
-- GiroEstoque / NecessidadeCompra *(novos na branch)*
-- ApagarDados / ContaUso / DocumentoErp *(novos)*
+- Anuncio / VitrinePublica / GiroEstoque / NecessidadeCompra
+- ApagarDados / ContaUso / DocumentoErp
+- MigracaoCutover / FiscalCertificado / LojaIntegrada / Shopee
 
 ### Integrações — parcial
 
@@ -28,9 +27,12 @@ Fonte: `backend/src/main/java/com/temdetudo/erp/controller/` (+ pacotes `whatsap
 |------|--------|-------|
 | WhatsApp Z-API | Parcial | Webhook + inbox em arquivo; QR/fluxo CRM |
 | OpenAI | Parcial | Chave e chat assistente |
+| Loja Integrada | Parcial | Controller + client; falta chave API painel |
+| Shopee | Parcial | Shop mapeado; falta Partner ID/Key + OAuth |
 | Boleto em CR | Parcial | Endpoint existe; banco/CNAB incompleto |
-| NF-e / NFC-e / NFS-e | **Faltando** | Sem stack SEFAZ/prefeitura completa nos controllers |
-| WebSocket | **Faltando** | Front/Apache preparados; Spring sem endpoint `/ws` |
+| Certificado A1 | Parcial | Status/path; sem emissão SEFAZ |
+| NF-e / NFC-e / NFS-e | **Faltando** | Sem stack SEFAZ/prefeitura completa |
+| WebSocket | **Faltando** | Front/Apache preparados; Spring sem `/ws` |
 | Gateway Pix/cartão loja | **Faltando** | Pedido vitrine; pagamento real não |
 
 ### Persistência

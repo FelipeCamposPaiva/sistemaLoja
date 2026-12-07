@@ -13,6 +13,10 @@ backend/.tmp/
 !.env.example
 *.local
 backend/config/local.properties
+Certificado/
+*.pfx
+*.p12
+*.pem
 
 # Logs
 *.log
@@ -57,3 +61,21 @@ ops/tiny-scrape/node_modules/
 ops/node-back/node_modules/
 docs/tiny-fonte/storage-state.json
 docs/tiny-fonte/capturas/
+
+# Backup Tiny/Olist (PII + volume — não versionar)
+Olist/
+!Olist/README.md
+ops/tiny-cutover/.env
+ops/tiny-cutover/__pycache__/
+ops/tiny-cutover/_*.log
+ops/tiny-cutover/_*.py
+ops/tiny-cutover/_extract/
+
+
+ops/loja-integrada/.env
+ops/loja-integrada/storage-state.json
+ops/loja-integrada/out/
+
+ops/shopee/.env
+ops/shopee/storage-state.json
+ops/shopee/out/

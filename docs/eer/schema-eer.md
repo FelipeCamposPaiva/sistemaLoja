@@ -1,172 +1,184 @@
 # EER — ERP Tem de Tudo (`temdetudo_db`)
 
-Modelo extraído do MySQL 8.0.45 em 2026-08-29 e cruzado com as entidades JPA em `backend/src/main/java/com/temdetudo/erp/entity`.  
-`ddl-auto=none`: o schema vive no MySQL. Scripts versionados:
+Modelo alinhado ao MySQL 8 após as ondas Tiny `V20261206__tiny_p0`…`p6` (2026-12-06), cruzado com JPA em `backend/src/main/java/com/temdetudo/erp/entity`.  
+`ddl-auto=none`: o schema vive no MySQL.
 
 | Arquivo | Função |
 | --- | --- |
 | `backend/src/main/resources/db/schema.sql` | Referência / bootstrap das tabelas de operação |
-| `backend/src/main/resources/db/V20260829__indexes_views.sql` | FKs, índices e views aplicados no lab |
-| Este arquivo | Relacionamentos, gaps JPA ↔ banco, satélites |
+| `backend/src/main/resources/db/V20260829__indexes_views.sql` | FKs/índices legados + views base |
+| `backend/src/main/resources/db/V20261206__tiny_p0`…`p6_*.sql` | Adequação Tiny (DDL + views por onda) |
+| `backend/src/main/resources/db/V20261206__eer_views.sql` | **Catálogo consolidado de views** (reaplicar) |
+| Este arquivo | Relacionamentos, gaps JPA ↔ banco, catálogo de views |
 
 Não há arquivo `.mwb`. Diagrama abaixo (Mermaid) + SQL são o modelo.
 
-## Diagrama (núcleo operacional)
+## Diagrama (núcleo + Tiny)
 
 ```mermaid
 erDiagram
+    EMPRESAS ||--o{ LOCAIS : possui
+    EMPRESAS ||--o{ USUARIOS : multiempresa
+    EMPRESAS ||--o{ CONTATOS : escopo
+    EMPRESAS ||--o{ PARAMETROS_SISTEMA : config
+    USUARIOS ||--o{ USUARIO_EMPRESAS : vinculo
+    EMPRESAS ||--o{ USUARIO_EMPRESAS : vinculo
     USUARIOS ||--o{ ESTOQUE_MOVIMENTACAO : registra
-    USUARIOS ||--o{ INVENTARIOS : executa
-    LOCAIS ||--o{ PRODUTOS : armazena
+    USUARIOS ||--o{ API_TOKENS : gera
     LOCAIS ||--o{ ESTOQUE : saldo
+    LOCAIS ||--o{ ESTOQUE_RESERVAS : reserva
     LOCAIS ||--o{ ESTOQUE_MOVIMENTACAO : origem_destino
-    LOCAIS ||--o{ INVENTARIOS : conta
-    LOCAIS ||--o{ PRODUCAO : executa
-    LOCAIS ||--o{ ORDENS_SERVICO : unidade
     MARCAS ||--o{ PRODUTOS : marca
     PRODUTOS ||--o{ ESTOQUE : saldo
-    PRODUTOS ||--o{ ESTOQUE_MOVIMENTACAO : move
-    PRODUTOS ||--o{ INVENTARIO_ITENS : conta
-    PRODUTOS ||--o{ ORDEM_COMPRA_ITENS : compra
-    PRODUTOS ||--o{ NOTAS_ENTRADA_ITENS : entra
-    PRODUTOS ||--o{ OS_CONSUMO : consome
+    PRODUTOS ||--o{ ESTOQUE_RESERVAS : reserva
+    PRODUTOS ||--o{ PRODUTO_ANUNCIO : anuncia
     PRODUTOS ||--o{ PEDIDOS_VENDA_ITENS : vende
-    INVENTARIOS ||--|{ INVENTARIO_ITENS : itens
-    FORNECEDORES ||--o{ ORDENS_COMPRA : fornece
-    FORNECEDORES ||--o{ NOTAS_ENTRADA : emite
+    PRODUTOS ||--o{ ORDEM_COMPRA_ITENS : compra
+    CONTATOS ||--o{ PEDIDOS_VENDA : compra
+    CONTATOS ||--o{ CONTAS_PAGAR : paga
+    CONTATOS ||--o{ CONTAS_RECEBER : recebe
+    CONTATOS ||--o{ ORDENS_SERVICO : solicita
+    CONTATOS ||--o{ CONTRATOS_SERVICO : contrata
+    CONTATOS ||--o{ ORDENS_COMPRA : fornece
+    CLIENTES ||--o{ PEDIDOS_VENDA : legado
+    PEDIDOS_VENDA ||--|{ PEDIDOS_VENDA_ITENS : itens
+    PEDIDOS_VENDA ||--o{ NOTAS_FISCAIS : fatura
+    PEDIDOS_VENDA ||--o{ EXPEDICOES : envia
+    PEDIDOS_VENDA ||--o{ ESTOQUE_RESERVAS : reserva
+    CONTAS_FINANCEIRAS ||--o{ CAIXA : movimenta
+    CONTAS_RECEBER ||--o{ COBRANCAS_BANCARIAS : boleto_pix
     ORDENS_COMPRA ||--|{ ORDEM_COMPRA_ITENS : itens
     ORDENS_COMPRA ||--o{ NOTAS_ENTRADA : atende
-    NOTAS_ENTRADA ||--|{ NOTAS_ENTRADA_ITENS : itens
-    NOTAS_ENTRADA ||--o{ CONTAS_PAGAR : gera
-    CLIENTES ||--o{ CONTAS_RECEBER : deve
-    CLIENTES ||--o{ PEDIDOS_VENDA : compra
-    CLIENTES ||--o{ ORCAMENTOS : orca
-    CONTATOS ||--o{ CONTAS_PAGAR : fk_legado
-    CONTATOS ||--o{ CONTAS_RECEBER : fk_legado
-    CONTATOS ||--o{ ORDENS_SERVICO : fk_legado
+    NOTAS_ENTRADA ||--o{ CONFERENCIA_COMPRA : confere
+    CONTRATOS_SERVICO ||--o{ COBRANCAS_SERVICO : recorrencia
+    CONTRATOS_SERVICO ||--o{ NOTAS_SERVICO : nfs_e
+    CONTRATOS_SERVICO ||--o{ ORDENS_SERVICO : gera
     ORDENS_SERVICO ||--o{ OS_ITENS : itens
     ORDENS_SERVICO ||--o{ OS_CONSUMO : consumo
-    ORDENS_SERVICO ||--o{ OS_HISTORICO : historico
-    ORDENS_SERVICO ||--o{ OS_ARQUIVOS : arquivos
     ORDENS_SERVICO ||--o{ PRODUCAO : produz
-    OS_STATUS ||--o{ ORDENS_SERVICO : status
-    PEDIDOS_VENDA ||--|{ PEDIDOS_VENDA_ITENS : itens
-    LOCAIS ||--o{ LOCALIZACOES : enderecos
-    USUARIOS {
-        int id PK
-        varchar usuario UK
-        varchar email UK
-        enum perfil
-    }
-    PRODUTOS {
-        int id PK
-        varchar sku UK
-        varchar codigo_barras UK
-        varchar nome
-        varchar categoria
-        int marca_id FK
-        int local_id FK
-        bigint fornecedor_id
-        decimal estoque
-        decimal estoque_minimo
-    }
-    ESTOQUE {
-        int id PK
-        int produto_id FK
-        int local_id FK
-    }
-    CLIENTES {
-        int id PK
-        varchar cpf_cnpj UK
-        varchar nome
-    }
-    ORDENS_SERVICO {
-        int id PK
-        int numero
-        int cliente_id FK
-        varchar status
-        int status_id FK
-    }
-    CONTAS_PAGAR {
-        int id PK
-        int fornecedor_id FK
-        bigint nota_entrada_id FK
-        date vencimento
-        varchar status
-    }
-    CONTAS_RECEBER {
-        int id PK
-        int cliente_id FK
-        date vencimento
+    EMPRESAS ||--o{ WEBHOOKS : notifica
+    MIGRACAO_LOTES {
+        bigint id PK
+        varchar onda
+        varchar entidade
+        int qtd_ok
         varchar status
     }
 ```
 
-## Entidades JPA ↔ tabelas reais
+## Entidades JPA ↔ tabelas (pós-Tiny)
 
-| JPA | Tabela MySQL | Relacionamentos reais |
+| JPA / domínio | Tabela | Notas |
 | --- | --- | --- |
-| `Usuario` | `usuarios` | `perfil` é **ENUM** (`ADMIN`,`GERENTE`,`FUNCIONARIO`), não FK para `perfis` |
-| `Perfil` | *(enum Java)* | Tabela `perfis` existe (10 cargos: Admin, Gerente, …) e **não** é usada pelo JPA |
-| `Produto` | `produtos` | `categoria` é **varchar** (não FK para `categorias`); `marca_id`→`marcas`; `local_id`→`locais`; `fornecedor_id` BIGINT sem FK (tipo ≠ `fornecedores.id` INT) |
-| `Categoria` | `categorias` | Cadastro isolado; produto não referencia `id` |
-| `Marca` | `marcas` | `produtos.marca_id` |
-| `Cliente` | `clientes` | Usado por orçamentos/pedidos; contas a receber no banco apontam a `contatos` |
-| — | `fornecedores` | Sem entidade JPA; IDs nas OCs/NFs/contas |
-| `EstoqueMovimentacao` | `estoque_movimentacao` | `produto_id`→`produtos`; locais origem/destino→`locais`; `usuario_id`→`usuarios` |
-| — | `estoque` | Saldo por produto+local (FKs já existiam) |
-| `Inventario` / `InventarioItem` | `inventarios` / `inventario_itens` | local, usuário, produto |
-| `OrdemCompra` / `OrdemCompraItem` | `ordens_compra` / `ordem_compra_itens` | Item `ordem_id` é INT e cabeçalho é BIGINT — **sem FK** |
-| `NotaEntrada` / `NotaEntradaItem` | `notas_entrada` / `notas_entrada_itens` | NF→OC (bigint); item.produto_id BIGINT — **sem FK** para `produtos.id` INT |
-| `Caixa` | `caixa` | Sem FK; `origem` + `referencia_id` polimórficos |
-| `ContaPagar` | `contas_pagar` | `fornecedor_id`→**`contatos`** (legado); `nota_entrada_id`→`notas_entrada` |
-| `ContaReceber` | `contas_receber` | `cliente_id`→**`contatos`** (legado) |
-| `OrdemServico` | `ordens_servico` | JPA usa `numeroOS`, `cliente` string, `dataCriacao` — **colunas reais**: `numero`, `cliente_id`, `data_abertura`, … |
-| `OsConsumo` | `os_consumo` | `os_id`/`produto_id` BIGINT — **sem FK** (tipos) |
-| `Producao` | `producao` | `os_id`→`ordens_servico`; `local_id`→`locais` |
-| `AgendaEvento` | `agenda_eventos` | Criada neste ajuste (JPA). Tabela legado: `agenda` (`data_inicio`/`data_fim`/`usuario_id`) |
-| — | `locais` / `localizacoes` | Sem entidade JPA; `localizacoes.local_id` BIGINT vs `locais.id` INT |
-| — | `permissoes` | **Não existe** no banco nem no JPA |
+| `Usuario` | `usuarios` | + `dois_fatores`, `empresa_id`, `tiny_id` (Onda 6) |
+| `Produto` | `produtos` | multi-depósito via `estoque`; `tiny_id`, `tipo_produto`, `gtin` |
+| `Cliente` | `clientes` | espelho parcial; pessoa unificada em `contatos` |
+| — | `contatos` | hub Tiny (cliente/fornecedor/transportador) |
+| — | `empresas` / `locais` | multiempresa + depósitos |
+| `PedidoVenda` | `pedidos_venda` | `contato_id`, `canal`, `tiny_id`, vínculo NF |
+| — | `notas_fiscais` | modelo 55/65 |
+| `Caixa` / contas | `caixa`, `contas_*`, `contas_financeiras` | OFX/cobranças nas ondas 3 |
+| `OrdemCompra` / `NotaEntrada` | `ordens_compra`, `notas_entrada` | + `conferencia_compra`, `servicos_tomados` |
+| `OrdemServico` | `ordens_servico` | + `contrato_id`, `contato_id` |
+| — | `contratos_servico`, `cobrancas_servico`, `notas_servico` | Onda 5 |
+| `ProdutoAnuncio` | `produto_anuncio` | + `ecommerce_perguntas`, `ecommerce_pos_venda` |
+| — | `parametros_sistema`, `api_tokens`, `webhooks` | Onda 6 / `/api/config` |
+| — | `migracao_lotes` | auditoria cut-over |
 
-## FKs no MySQL
+### Inconsistência consciente
 
-### Já existiam (mantidas)
+Contas/OS/OC ainda podem apontar IDs em `clientes`/`fornecedores` **e** `contatos`. Views usam `COALESCE(contato, legado)`.
 
-- `estoque.produto_id` → `produtos.id`
-- `estoque.local_id` → `locais.id`
-- `contas_pagar.fornecedor_id` → `contatos.id`
-- `contas_receber.cliente_id` → `contatos.id`
-- `ordens_servico.cliente_id` → `contatos.id`
-- `orcamentos.cliente_id` → `clientes.id`
-- `contracheques.funcionario_id` → `funcionarios.id`
+## Views (catálogo EER)
 
-### Adicionadas em `V20260829__indexes_views.sql`
+Aplicar / reaplicar:
 
-`produtos`→`marcas`/`locais`; `estoque_movimentacao`→`produtos`/`locais`/`usuarios`; `inventarios`/`inventario_itens`; `notas_entrada`→`ordens_compra`; `notas_entrada_itens`→`notas_entrada`; `contas_pagar.nota_entrada_id`→`notas_entrada`; `producao`→`ordens_servico`/`locais`; `ordens_servico`→`os_status`/`locais`; `os_itens`/`os_historico`/`os_arquivos`; `pedidos_venda`→`clientes`/`locais`; `pedidos_venda_itens`; `agenda`→`usuarios`.
+```text
+mysql ... temdetudo_db -e "source .../V20261206__eer_views.sql"
+```
 
-### Inconsistência consciente (não alterada)
-
-Contas e OS no banco tratam pessoa como `contatos`. O JPA e as telas de cadastro usam `clientes` / `fornecedores`. Reapontar essas FKs exigiria migração de dados — fora deste ajuste.
-
-## Views
+### Cadastros / multiempresa
 
 | View | Uso |
 | --- | --- |
-| `vw_produtos_estoque` | Produto + min/max + flag estoque baixo (`minimo > 0` e `estoque <= minimo`) / acima do máximo |
-| `vw_estoque_baixo` | Recorte operacional (ativo e abaixo do mínimo) |
-| `vw_contas_abertas` | Pagar + receber em aberto (join clientes/fornecedores **e** contatos) |
-| `vw_os_resumo` | OS + cliente + status + totais de itens/consumo |
-| `vw_caixa_resumo` | Totais por dia e tipo |
-| `vw_producao_aberta` | Ordens de produção não finalizadas |
+| `vw_empresas_ativas` | Empresas operacionais |
+| `vw_contatos_clientes` | Contatos marcados cliente |
+| `vw_contatos_fornecedores` | Contatos marcados fornecedor |
+| `vw_locais_empresa` | Depósitos × empresa |
+| `vw_usuarios_empresa` | Usuários × empresa / 2FA |
 
-## Tabelas satélite (existem, sem entidade JPA neste backend)
+### Estoque
 
-`anuncios`, `campanhas`, `cobrancas`, `comissoes`, `comunicados`, `comunicados_funcionarios`, `contas_bancarias`, `contracheques`, `contratos`, `dashboard_cache`, `embalagens`, `empresas`, `entregas`, `extrato_bancario`, `funcionarios`, `metas_financeiras`, `metas_vendedores`, `orcamentos`, `pedidos_venda`, `produto_componentes`, `transferencias`, `os_arquivos`, `os_historico`, `os_itens`, `os_status`, `perfis`, `contatos`, `locais`, `localizacoes`.
+| View | Uso |
+| --- | --- |
+| `vw_estoque_por_local` | Saldo + reservado + disponível por depósito |
+| `vw_produtos_estoque` | Produto + soma multi-depósito + flags min/max |
+| `vw_estoque_baixo` | Recorte operacional abaixo do mínimo |
+| `vw_estoque_agua_limpa` | Filtro depósito Água Limpa (AL) |
+| `vw_estoque_auditoria` | Movimentações com usuário/produto |
+| `vw_reservas_estoque_ativas` | Reservas de pedido ainda ativas |
 
-## Como aplicar
+### Vendas / NF / PDV
+
+| View | Uso |
+| --- | --- |
+| `vw_pedidos_abertos` | Pedidos não faturados/cancelados |
+| `vw_pedidos_itens_resumo` | Totais de itens por pedido |
+| `vw_pedidos_faturamento_periodo` | Agregado diário × canal |
+| `vw_nf_pendentes` | NF-e/NFC-e não autorizadas |
+| `vw_expedicoes_pendentes` | Envios em aberto |
+| `vw_pdv_sessoes_abertas` | Caixa PDV aberto |
+
+### Financeiro
+
+| View | Uso |
+| --- | --- |
+| `vw_caixa_resumo` | Lançamentos por dia/conta/tipo |
+| `vw_fluxo_caixa_diario` | Entradas/saídas/saldo do dia |
+| `vw_contas_abertas` | Pagar + receber em aberto (contatos+legado) |
+| `vw_cobrancas_abertas` | Boleto/PIX registrados abertos |
+
+### Suprimentos
+
+| View | Uso |
+| --- | --- |
+| `vw_oc_abertas` | Ordens de compra abertas |
+| `vw_entrada_pendente_estoque` | NF entrada sem estoque lançado |
+| `vw_conferencias_abertas` | Conferências de compra abertas |
+
+### Serviços / e-commerce / produção
+
+| View | Uso |
+| --- | --- |
+| `vw_os_resumo` | OS + cliente/contrato + totais |
+| `vw_producao_aberta` | Produção não finalizada |
+| `vw_contratos_ativos` | Contratos de serviço vigentes |
+| `vw_cobrancas_servico_abertas` | Cobranças recorrentes abertas |
+| `vw_notas_servico_pendentes` | NFS-e pendentes |
+| `vw_anuncios_canais` | Anúncios × SKU/canal |
+| `vw_perguntas_ecommerce_abertas` | Perguntas marketplace abertas |
+| `vw_pos_venda_abertos` | Pós-venda ML/etc. em aberto |
+
+### Config / cut-over
+
+| View | Uso |
+| --- | --- |
+| `vw_parametros_por_modulo` | Preferências (mascara `secret`) |
+| `vw_api_tokens_ativos` | Tokens API válidos (sem hash) |
+| `vw_webhooks_ativos` | Endpoints outbound ativos |
+| `vw_migracao_resumo` | Agregado por onda em `migracao_lotes` |
+| `vw_cutover_metricas` | Contagens para reconciliação Tiny |
+
+## FKs (resumo)
+
+- Mantidas: `estoque`→produto/local; contas/OS legado→`contatos`; pedidos→`clientes`/`locais`.
+- Ondas Tiny preferem colunas `contato_id` / `empresa_id` / `tiny_id` + índices UK; FKs novas só onde tipos batem.
+- Dívida INT×BIGINT (`os_consumo`, itens OC/NF) permanece documentada — views não dependem dessas FKs.
+
+## Como aplicar (lab)
 
 ```text
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -uroot -p temdetudo_db --default-character-set=utf8mb4 -e "source C:/Projetos/ERP-TemDeTudo/backend/src/main/resources/db/V20260829__indexes_views.sql"
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" --defaults-extra-file=... --database=temdetudo_db --default-character-set=utf8mb4 -e "source C:/Projetos/ERP-TemDeTudo/backend/src/main/resources/db/V20261206__eer_views.sql"
 ```
 
-Banco vazio: rode antes `schema.sql` (cria `temdetudo_db` e as tabelas de operação).
+Banco vazio: `schema.sql` → ondas `tiny_p0`…`p6` → `eer_views.sql`.

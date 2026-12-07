@@ -8,7 +8,8 @@ Entregar um ciclo utilizável de loja + operação interna com:
 2. Vendas (PDV / pedidos) e financeiro básico (CR/CP, balancete).
 3. Loja pública + admin com proxy Apache (HTTP/HTTPS/WS).
 4. Backup MySQL versionado (zip, sem LFS).
-5. Book de andamento (esta pasta).
+5. Book de andamento (esta pasta) + wiki por serviço.
+6. Cut-over Olist ingerido e front ligado à API (contatos/pedidos/CR).
 
 ## Definição de “módulo pronto”
 

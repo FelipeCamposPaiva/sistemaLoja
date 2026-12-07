@@ -13,9 +13,19 @@ def digitos(valor) -> str:
     return re.sub(r"\D", "", str(valor or ""))
 
 
+def _ler_texto(caminho: Path) -> str:
+    bruto = caminho.read_bytes()
+    for enc in ("utf-8", "utf-8-sig", "cp1252", "latin-1"):
+        try:
+            return bruto.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return bruto.decode("utf-8", errors="replace")
+
+
 def main() -> None:
     props = {}
-    for linha in PROPS.read_text(encoding="utf-8").splitlines():
+    for linha in _ler_texto(PROPS).splitlines():
         linha = linha.strip()
         if not linha or linha.startswith("#") or "=" not in linha:
             continue

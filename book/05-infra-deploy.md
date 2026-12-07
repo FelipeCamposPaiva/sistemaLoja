@@ -29,12 +29,14 @@ Scripts/conf:
 - `ops/apache/erp-vhost.conf` + `erp-ports.conf`
 - URLs: `ops/apache/URLS.txt`
 
-Build:
+Build + deploy lab:
 
 ```powershell
 cd frontend
 $env:VITE_API_URL='/api'
 npm run build
+# espelhar dist → backend/target/classes/static
+node ops/node-back/deploy.mjs   # C:\Apache24\htdocs\erp + restart Apache
 ```
 
 Deploy Spring (JAR com SPA):
@@ -43,6 +45,8 @@ Deploy Spring (JAR com SPA):
 cd backend
 .\mvnw.cmd -Pdesktop -DskipTests package
 ```
+
+Homologado em `http://127.0.0.1:8088` (PDV + caixa do dia).
 
 ## Backup MySQL
 

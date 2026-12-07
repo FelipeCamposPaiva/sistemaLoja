@@ -2,8 +2,27 @@ import { resource } from "./api";
 
 const contas = resource("/contas-receber");
 
-export async function listarContasReceber() {
-    const dados = await contas.list();
+export async function listarContasReceber(filtros = {}) {
+    const params = {};
+    if (filtros.desde) {
+        params.desde = filtros.desde;
+    }
+    if (filtros.ate) {
+        params.ate = filtros.ate;
+    }
+    if (filtros.status) {
+        params.status = filtros.status;
+    }
+    if (filtros.limit != null) {
+        params.limit = filtros.limit;
+    }
+    if (filtros.clienteId != null) {
+        params.clienteId = filtros.clienteId;
+    }
+    if (filtros.clienteNome) {
+        params.clienteNome = filtros.clienteNome;
+    }
+    const dados = await contas.list({ params });
     return Array.isArray(dados) ? dados : [];
 }
 
