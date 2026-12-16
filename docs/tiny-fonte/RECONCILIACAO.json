@@ -1,24 +1,55 @@
 {
   "atual": {
-    "contatos": 829,
-    "contatos_tiny_id": 797,
+    "contatos": 955,
+    "contatos_tiny_id": 804,
+    "contatos_cliente": 930,
+    "contatos_fornecedor": 82,
+    "contatos_transportador": 46,
+    "clientes": 827,
     "produtos": 11445,
-    "estoque": 10948,
+    "produtos_sem_sku": 0,
+    "produtos_sem_ncm": 546,
+    "produtos_estoque_pos": 5331,
+    "prod_sem_estoque_row": 0,
+    "estoque": 11454,
+    "estoque_movimentacao": 1202,
     "pedidos": 29815,
     "pedidos_abertos": 894,
-    "caixa": 24735,
+    "pedidos_em_aberto_status": 456,
+    "pedidos_sem_cliente": 0,
+    "clientes_sem_contato": 0,
+    "caixa": 24736,
     "contas_receber": 17410,
+    "contas_receber_abertas": 11919,
     "contas_pagar": 1682,
+    "contas_pagar_abertas": 1427,
+    "notas_fiscais": 23011,
+    "notas_entrada": 1,
     "ordens_compra": 11,
     "ordens_servico": 697,
     "contratos_servico": 0,
-    "parametros_sistema": 29,
-    "migracao_lotes": 9,
+    "anuncios": 0,
+    "naturezas_operacao": 4,
+    "parametros_sistema": 30,
+    "migracao_lotes": 13,
     "usuarios": 1
   },
   "metaTiny": {
     "contatos": 822,
-    "pedidosAbertos": 405
+    "contatosCliente": 622,
+    "contatosFornecedor": 142,
+    "contatosTransportador": 59,
+    "pedidosAbertos": 405,
+    "contratosAtivos": 1
+  },
+  "fonteVerdade": {
+    "cadastro_mestre": "contatos (tiny_id / documento)",
+    "fk_vendas_financeiro": "clientes.id (pedidos_venda.cliente_id, contas_receber.cliente_id)",
+    "produtos": "produtos.sku (+ tiny_id quando houver)",
+    "pedidos": "pedidos_venda.numero / tiny_id",
+    "financeiro": "contas_* e caixa (ids da planilha Olist)",
+    "fiscal": "notas_fiscais (+ itens) a partir dos XML do zip Olist; emissao SEFAZ pendente",
+    "doc": "docs/tiny-fonte/FONTE-VERDADE-DB.md"
   },
   "lotes": [
     {
@@ -83,6 +114,34 @@
       "qtd_ok": 37,
       "qtd_erro": 0,
       "status": "OK"
+    },
+    {
+      "onda": "FASE1",
+      "entidade": "unificar_contatos_clientes",
+      "qtd_ok": 896,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "FASE2",
+      "entidade": "produtos_estoque_sku",
+      "qtd_ok": 2742,
+      "qtd_erro": 0,
+      "status": "OK"
+    },
+    {
+      "onda": "FASE3",
+      "entidade": "nfe_xml_olist",
+      "qtd_ok": 23011,
+      "qtd_erro": 6,
+      "status": "OK"
+    },
+    {
+      "onda": "FASE3B",
+      "entidade": "ncm_from_xml",
+      "qtd_ok": 0,
+      "qtd_erro": 0,
+      "status": "OK"
     }
   ],
   "aceitacao": {
@@ -92,15 +151,21 @@
     "pedidos_ok": true,
     "financeiro_ok": true,
     "usuarios_locais": true,
+    "nf_historico": true,
     "nf_producao": false,
     "canais_ecommerce": false,
-    "pdv_apache": false
+    "pdv_apache": true,
+    "integridade_pedidos_cliente": true,
+    "integridade_clientes_contato": true,
+    "produtos_sku_ok": true,
+    "estoque_cobertura_ok": true
   },
   "gaps": [
     "contratos_servico vazio (Tiny reportou 1 ativo)",
-    "NF-e/NFC-e produção SEFAZ pendente (certificado/ambiente)",
+    "emissao SEFAZ producao ainda pendente (A1 + biblioteca)",
     "OAuth canais LI/Shopee/ML pendente",
-    "Homologar PDV+caixa do dia no Apache :8088"
+    "produtos sem NCM: 546"
   ],
-  "prontoCutoverDados": true
+  "prontoCutoverDados": true,
+  "proximaFase": "Fase 7 - OAuth canais LI/Shopee/ML + SEFAZ emissao"
 }

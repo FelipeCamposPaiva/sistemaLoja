@@ -1,0 +1,791 @@
+{
+  "cmds": [
+    {
+      "cmd": "sc",
+      "len": 43
+    },
+    {
+      "cmd": "sc",
+      "len": 24
+    },
+    {
+      "cmd": "as",
+      "elm": "td_categoria_componente",
+      "prop": "innerHTML",
+      "len": 424
+    },
+    {
+      "cmd": "as",
+      "elm": "contato",
+      "prop": "value",
+      "len": 18
+    },
+    {
+      "cmd": "as",
+      "elm": "id",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "idEmpresa",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "idContato",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "data",
+      "prop": "value",
+      "len": 10
+    },
+    {
+      "cmd": "as",
+      "elm": "situacao",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "desconto",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "condicao",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "observacoes",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "totalProdutos",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "totalVenda",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "idOrigem",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "objOrigem",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "origemInterna",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "numeroPedido",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "dataPrevista",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idVendedor",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_categoria",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "frete",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "primeiraCompra",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "observacaoInterna",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "dataFaturamento",
+      "prop": "value",
+      "len": 10
+    },
+    {
+      "cmd": "as",
+      "elm": "numeroDaOrdemDeCompra",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "hashVendaXML",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idNotaFiscalRef",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "transportador",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "fretePorConta",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "numeroPedidoEcommerce",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idFormaFrete",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "codigoRastreamento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "sistemaEcommerce",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idTransportador",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "enderecoAlternativo",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idNaturezaOperacao",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "valorICMSSubst",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "valorIPI",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "dataCriacao",
+      "prop": "value",
+      "len": 19
+    },
+    {
+      "cmd": "as",
+      "elm": "idFormaEnvio",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "pesoBruto",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "pesoLiquido",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "expedicao",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "expedicaoFeita",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idForma",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "idContaContabil",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idMeioPagamento",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idBandeira",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idTransacao",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "qtdVolumes",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "urlRastreamento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idGatewayLogistico",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idListaPreco",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "idDeposito",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "situacaoEstoque",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "enviadoCodigoRastreio",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "dataEnvio",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "dataEntrega",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "freteEmpresa",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "valorDeclarado",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "outrasDespesas",
+      "prop": "value",
+      "len": 4
+    },
+    {
+      "cmd": "as",
+      "elm": "cpfConsumidorFinal",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idIntermediador",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "dataAtualizacao",
+      "prop": "value",
+      "len": 19
+    },
+    {
+      "cmd": "as",
+      "elm": "dataHoraLimiteDespacho",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "numeroPedidoConstraintUnique",
+      "prop": "value",
+      "len": 5
+    },
+    {
+      "cmd": "as",
+      "elm": "valorDescontoFormaPagamento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "percentualDescontoFormaPagamento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "natureza",
+      "prop": "value",
+      "len": 62
+    },
+    {
+      "cmd": "as",
+      "elm": "descontoTotalFormaPagamento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 22
+    },
+    {
+      "cmd": "sc",
+      "len": 1514
+    },
+    {
+      "cmd": "as",
+      "elm": "itemNumber",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 38
+    },
+    {
+      "cmd": "sc",
+      "len": 16
+    },
+    {
+      "cmd": "sc",
+      "len": 12
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_formaPagamento",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "sc",
+      "len": 25
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_idMeioPagamento",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "sc",
+      "len": 24
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_conta",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_bandeira",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "sc",
+      "len": 35
+    },
+    {
+      "cmd": "sc",
+      "len": 473
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_condicao",
+      "prop": "value",
+      "len": 2
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_idCobrancaPdv",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "pag_idCobranca",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idVendedor",
+      "prop": "value",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "nomeVendedor",
+      "prop": "value",
+      "len": 18
+    },
+    {
+      "cmd": "sc",
+      "len": 48
+    },
+    {
+      "cmd": "sc",
+      "len": 71
+    },
+    {
+      "cmd": "as",
+      "elm": "modeloNota",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "view-info-venda",
+      "prop": "innerHTML",
+      "len": 482
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "hashItensEstoqueReserva",
+      "prop": "value",
+      "len": 32
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 21
+    },
+    {
+      "cmd": "as",
+      "elm": "contato",
+      "prop": "value",
+      "len": 18
+    },
+    {
+      "cmd": "as",
+      "elm": "endereco",
+      "prop": "value",
+      "len": 25
+    },
+    {
+      "cmd": "as",
+      "elm": "enderecoNro",
+      "prop": "value",
+      "len": 3
+    },
+    {
+      "cmd": "as",
+      "elm": "complemento",
+      "prop": "value",
+      "len": 6
+    },
+    {
+      "cmd": "as",
+      "elm": "bairro",
+      "prop": "value",
+      "len": 10
+    },
+    {
+      "cmd": "as",
+      "elm": "cep",
+      "prop": "value",
+      "len": 10
+    },
+    {
+      "cmd": "as",
+      "elm": "idCidade",
+      "prop": "value",
+      "len": 7
+    },
+    {
+      "cmd": "as",
+      "elm": "cidade_contato_rapido",
+      "prop": "value",
+      "len": 13
+    },
+    {
+      "cmd": "as",
+      "elm": "uf_contato_rapido",
+      "prop": "value",
+      "len": 2
+    },
+    {
+      "cmd": "as",
+      "elm": "fone",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "email",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "celular",
+      "prop": "value",
+      "len": 15
+    },
+    {
+      "cmd": "as",
+      "elm": "tipo",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "cnpj",
+      "prop": "value",
+      "len": 14
+    },
+    {
+      "cmd": "as",
+      "elm": "ie",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "indIEDest",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "rg",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "dataNascimento",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "idPais",
+      "prop": "value",
+      "len": 1
+    },
+    {
+      "cmd": "as",
+      "elm": "nomePais",
+      "prop": "value",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 48
+    },
+    {
+      "cmd": "as",
+      "elm": "mensagemContasAtrasadas",
+      "prop": "innerHTML",
+      "len": 96
+    },
+    {
+      "cmd": "sc",
+      "len": 37
+    },
+    {
+      "cmd": "as",
+      "elm": "obs_cliente",
+      "prop": "innerHTML",
+      "len": 27
+    },
+    {
+      "cmd": "sc",
+      "len": 28
+    },
+    {
+      "cmd": "sc",
+      "len": 29
+    },
+    {
+      "cmd": "sc",
+      "len": 115
+    },
+    {
+      "cmd": "sc",
+      "len": 17
+    },
+    {
+      "cmd": "sc",
+      "len": 32
+    },
+    {
+      "cmd": "sc",
+      "len": 29
+    },
+    {
+      "cmd": "sc",
+      "len": 21
+    },
+    {
+      "cmd": "as",
+      "elm": "mensagem",
+      "prop": "className",
+      "len": 9
+    },
+    {
+      "cmd": "as",
+      "elm": "mensagem",
+      "prop": "innerHTML",
+      "len": 0
+    },
+    {
+      "cmd": "as",
+      "elm": "detVenda",
+      "prop": "innerHTML",
+      "len": 126
+    },
+    {
+      "cmd": "sc",
+      "len": 32
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 31
+    },
+    {
+      "cmd": "sc",
+      "len": 22
+    },
+    {
+      "cmd": "jc",
+      "len": 0
+    },
+    {
+      "cmd": "sc",
+      "len": 106
+    },
+    {
+      "cmd": "sc",
+      "len": 79
+    },
+    {
+      "cmd": "rt",
+      "len": 15
+    }
+  ],
+  "itens": [
+    "Nº Descrição Código (SKU) Qtde UN Preço lista % Desc Preço un Preço total",
+    "1 BOTTON DE METAL CHAVEIRO 58MM UJGO50689 2,0000 UN 3,26000 0,00 9,90000 19,80",
+    "2 0 Salvar"
+  ]
+}

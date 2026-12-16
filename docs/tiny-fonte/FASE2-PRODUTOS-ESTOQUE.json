@@ -1,0 +1,27 @@
+{
+  "antes": {
+    "produtos": 11445,
+    "sem_sku": 2183,
+    "sem_ncm": 610,
+    "estoque_linhas": 10948,
+    "prod_sem_estoque_row": 506,
+    "divergentes_saldo": 3799,
+    "estoque_agua_limpa": 10939
+  },
+  "depois": {
+    "produtos": 11445,
+    "sem_sku": 0,
+    "sem_ncm": 557,
+    "estoque_linhas": 11454,
+    "prod_sem_estoque_row": 0,
+    "divergentes_saldo": 0,
+    "estoque_agua_limpa": 11445
+  },
+  "stats": {
+    "sku_preenchidos": 2183,
+    "ncm_inferidos": 53,
+    "estoque_rows_criadas": 506,
+    "produtos_saldo_sincronizados": 3423,
+    "local_padrao": 1
+  }
+}

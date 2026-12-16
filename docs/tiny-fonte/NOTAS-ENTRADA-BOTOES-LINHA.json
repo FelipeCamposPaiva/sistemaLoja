@@ -1,0 +1,194 @@
+{
+  "capturedAt": "2026-12-09T04:28:14.615Z",
+  "actions": [
+    {
+      "label": "filtro › Últimos 30 dias",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › Últimos 30 dias",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › data de emissão",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › data de emissão",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › filtros",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › limpar filtros",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › Filtros e busca",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    },
+    {
+      "label": "filtro › Aplicar filtros",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "dialogs": []
+    }
+  ],
+  "rowInfo": {
+    "html": "<td class=\"footable-visible footable-first-column js-check-label\"><input type=\"checkbox\" id=\"marcado963782372\" name=\"marcado963782372\" class=\"tcheck\" value=\"963782372\" data-role=\"row-checkbox\" data-id=\"963782372\" data-valor=\"174.31\" data-situacao=\"8\" data-notatipo=\"X\" data-modelo=\"55\" data-numero=\"000206\" data-dataemissao=\"2026-12-01\" data-tipologistica=\"0\" data-idcontato=\"765072408\" data-nome=\"OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA\"><span class=\"comp-placeholder\"></span></td><td class=\"footable-visible\"><button type=\"button\" class=\"btn btn-link button-navigate \" data-ctx-title=\"Nº 000206 - OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA\"></button></td><td class=\"tline footable-visible\" data-value=\"206\">000206</td><td class=\"tline footable-visible\" data-value=\"1796094000\">01/12/2026</td><td class=\"tline footable-visible\">OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA</td><td class=\"tline nowrap hide\" style=\"display: none;\"></td><td class=\"tline footable-visible\">RJ</td><td class=\"tline text-right footable-visible\" data-value=\"174.31\">174,31</td><td class=\"tline hide\" data-value=\"1796094000\" style=\"display: none;\">01/12/2026</td><td class=\"marcador footable-visible\"></td><td class=\"nowrap footable-visible ocultarColuna-tablet\"><div class=\"icon-badge estoque_lancado_nota\" original-title=\"Estoque lançado pela Nota Fiscal\">E</div><div class=\"icon-badge contas_lancadas_nota\" original-title=\"Contas lançadas pela Nota Fiscal\">C</div><div class=\"icon-badge origem-suprimentos has-tipsy\" original-title=\"Preços atualizados\">P</div><a href=\"distribuicao_dfe.php#/?idNotaFiscal=963782372\" class=\"icon-badge origem-vendas has-tipsy\" original-title=\"Manifestação do destinatário realizada. Clique para ver os detalhes no Buscador de notas\">M</a><div class=\"icon-badge entrada_mercadoria_lancada\" original-title=\"Conferência de compra lançada\">CC</div></td><td class=\"footable-visible\"><div class=\"icon-led icon-led-dgrey has-tipsy\" original-title=\"Registrada\"></div></td><td class=\"colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet\"><span class=\"footable-toggle\"></span></td>",
+    "cells": [
+      {
+        "class": "footable-visible footable-first-column js-check-label",
+        "text": "",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "footable-visible",
+        "text": "",
+        "links": [],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "class": "btn btn-link button-navigate ",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "class": "tline footable-visible",
+        "text": "000206",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline footable-visible",
+        "text": "01/12/2026",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline footable-visible",
+        "text": "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline nowrap hide",
+        "text": "",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline footable-visible",
+        "text": "RJ",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline text-right footable-visible",
+        "text": "174,31",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "tline hide",
+        "text": "01/12/2026",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "marcador footable-visible",
+        "text": "",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "nowrap footable-visible ocultarColuna-tablet",
+        "text": "ECPMCC",
+        "links": [
+          {
+            "href": "distribuicao_dfe.php#/?idNotaFiscal=963782372",
+            "text": "M"
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "class": "footable-visible",
+        "text": "",
+        "links": [],
+        "buttons": []
+      },
+      {
+        "class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+        "text": "",
+        "links": [],
+        "buttons": []
+      }
+    ]
+  },
+  "filterBar": [
+    {
+      "t": "Últimos 30 dias",
+      "tag": "A",
+      "class": "filter-label filter-toggle has-tipsy-top"
+    },
+    {
+      "t": "Últimos 30 dias",
+      "tag": "BUTTON",
+      "class": "btn btn-default item-per filter-apply active"
+    },
+    {
+      "t": "data de emissão",
+      "tag": "A",
+      "class": "filter-label filter-toggle"
+    },
+    {
+      "t": "data de emissão",
+      "tag": "BUTTON",
+      "class": "btn btn-default item-ordem-campo active"
+    },
+    {
+      "t": "filtros",
+      "tag": "A",
+      "class": "filter-label filter-toggle"
+    },
+    {
+      "t": "limpar filtros",
+      "tag": "A",
+      "class": "filter-label filter-clear"
+    },
+    {
+      "t": "Filtros e busca",
+      "tag": "BUTTON",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile filter-active"
+    },
+    {
+      "t": "Aplicar filtros",
+      "tag": "BUTTON",
+      "class": "btn btn-primary"
+    },
+    {
+      "t": "Limpar",
+      "tag": "BUTTON",
+      "class": "btn btn-default"
+    }
+  ]
+}

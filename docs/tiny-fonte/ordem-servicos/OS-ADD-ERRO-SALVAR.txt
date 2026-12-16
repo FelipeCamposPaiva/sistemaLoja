@@ -1,0 +1,4 @@
+Não foi possível salvar a Ordem de Serviço
+Verifique os campos destacados.
+
+O cliente não foi preenchido

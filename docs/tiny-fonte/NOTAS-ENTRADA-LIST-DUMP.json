@@ -1,0 +1,3011 @@
+{
+  "url": "https://erp.olist.com/notas_entrada#list",
+  "title": "ERP da Olist - Notas de entrada",
+  "styles": {
+    "root": {
+      "display": "block",
+      "flex-direction": "row",
+      "align-items": "normal",
+      "justify-content": "normal",
+      "gap": "normal",
+      "padding": "0px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "0px",
+      "padding-left": "0px",
+      "margin": "0px",
+      "margin-top": "0px",
+      "margin-bottom": "0px",
+      "background": "rgb(32, 32, 32) none repeat scroll 0% 0% / auto padding-box border-box",
+      "background-color": "rgb(32, 32, 32)",
+      "color": "rgb(245, 245, 245)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "16px",
+      "font-weight": "300",
+      "line-height": "22.8571px",
+      "border": "0px none rgb(245, 245, 245)",
+      "border-bottom": "0px none rgb(245, 245, 245)",
+      "border-radius": "0px",
+      "box-shadow": "none",
+      "height": "900px",
+      "min-height": "0px",
+      "width": "1440px",
+      "max-width": "none",
+      "overflow": "visible",
+      "text-transform": "none",
+      "letter-spacing": "normal",
+      "white-space": "normal",
+      "_tag": "body",
+      "_class": "menu-closed modulo-suprimentos menu-fixed unified-menu-enabled unified-menu-fixed",
+      "_text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de",
+      "_box": {
+        "w": 1440,
+        "h": 900,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "title": {
+      "display": "block",
+      "flex-direction": "row",
+      "align-items": "normal",
+      "justify-content": "normal",
+      "gap": "normal",
+      "padding": "0px 0px 20px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "20px",
+      "padding-left": "0px",
+      "margin": "0px",
+      "margin-top": "0px",
+      "margin-bottom": "0px",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(252, 251, 248)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "20px",
+      "font-weight": "600",
+      "line-height": "25px",
+      "border": "0px none rgb(252, 251, 248)",
+      "border-bottom": "0px none rgb(252, 251, 248)",
+      "border-radius": "0px",
+      "box-shadow": "none",
+      "height": "45px",
+      "min-height": "auto",
+      "width": "0px",
+      "max-width": "none",
+      "overflow": "hidden",
+      "text-transform": "none",
+      "letter-spacing": "normal",
+      "white-space": "nowrap",
+      "_tag": "h2",
+      "_class": "om:text-[20px] om:pb-[20px] om:font-semibold om:text-[#10100F] om:truncate om:leading-tight",
+      "_text": "ERP",
+      "_box": {
+        "w": 0,
+        "h": 45,
+        "x": 84,
+        "y": 80
+      }
+    },
+    "tabs": {
+      "display": "flex",
+      "flex-direction": "row",
+      "align-items": "stretch",
+      "justify-content": "normal",
+      "gap": "normal",
+      "padding": "0px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "0px",
+      "padding-left": "0px",
+      "margin": "0px 0px 8px",
+      "margin-top": "0px",
+      "margin-bottom": "8px",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(245, 245, 245)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "15px",
+      "font-weight": "400",
+      "line-height": "21.4286px",
+      "border": "0px none rgb(245, 245, 245)",
+      "border-bottom": "0px none rgb(245, 245, 245)",
+      "border-radius": "0px",
+      "box-shadow": "none",
+      "height": "57.8438px",
+      "min-height": "0px",
+      "width": "619.375px",
+      "max-width": "100%",
+      "overflow": "hidden auto",
+      "text-transform": "none",
+      "letter-spacing": "normal",
+      "white-space": "nowrap",
+      "_tag": "ul",
+      "_class": "nav nav-tabs nav-page-view nav-filtros filter-persist nav-page-view--show-icons",
+      "_text": "todas 25 pendentes registradas 25 emitidas canceladas",
+      "_box": {
+        "w": 619,
+        "h": 58,
+        "x": 367,
+        "y": 158
+      }
+    },
+    "toolbar": null,
+    "search": null,
+    "filters": null,
+    "table": {
+      "display": "table",
+      "flex-direction": "row",
+      "align-items": "normal",
+      "justify-content": "normal",
+      "gap": "normal",
+      "padding": "0px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "0px",
+      "padding-left": "0px",
+      "margin": "0px",
+      "margin-top": "0px",
+      "margin-bottom": "0px",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(207, 207, 207)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "15px",
+      "font-weight": "400",
+      "line-height": "21.4286px",
+      "border": "0px none rgb(207, 207, 207)",
+      "border-bottom": "0px none rgb(207, 207, 207)",
+      "border-radius": "0px",
+      "box-shadow": "none",
+      "height": "1357.33px",
+      "min-height": "0px",
+      "width": "1018px",
+      "max-width": "100%",
+      "overflow": "visible",
+      "text-transform": "none",
+      "letter-spacing": "normal",
+      "white-space": "normal",
+      "_tag": "table",
+      "_class": "table table-hover footable sticky toggle-circle footable-loaded default breakpoint",
+      "_text": "Nº Data emissão Remetente UF Valor Marcadores Integrações 000206 01/12/2026 OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA RJ 174,31 ECPMCC 001024 30/1",
+      "_box": {
+        "w": 1018,
+        "h": 1357,
+        "x": 367,
+        "y": 224
+      }
+    },
+    "thead": {
+      "display": "table-header-group",
+      "flex-direction": "row",
+      "align-items": "normal",
+      "justify-content": "normal",
+      "gap": "normal",
+      "padding": "0px",
+      "padding-top": "0px",
+      "padding-right": "0px",
+      "padding-bottom": "0px",
+      "padding-left": "0px",
+      "margin": "0px",
+      "margin-top": "0px",
+      "margin-bottom": "0px",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(207, 207, 207)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "15px",
+      "font-weight": "400",
+      "line-height": "21.4286px",
+      "border": "0px none rgb(207, 207, 207)",
+      "border-bottom": "0px none rgb(207, 207, 207)",
+      "border-radius": "0px",
+      "box-shadow": "none",
+      "height": "42.9844px",
+      "min-height": "0px",
+      "width": "1018px",
+      "max-width": "none",
+      "overflow": "visible",
+      "text-transform": "none",
+      "letter-spacing": "normal",
+      "white-space": "normal",
+      "_tag": "thead",
+      "_class": "",
+      "_text": "Nº Data emissão Remetente UF Valor Marcadores Integrações",
+      "_box": {
+        "w": 1018,
+        "h": 43,
+        "x": 367,
+        "y": 226
+      }
+    },
+    "pagination": null,
+    "chips": null
+  },
+  "tabButtons": [
+    {
+      "text": "todas 25",
+      "class": "item-sit filter-apply selected",
+      "active": false,
+      "style": {
+        "color": "rgb(255, 255, 255)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(255, 255, 255)",
+        "padding": "10px 20px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "item-sit filter-apply selected",
+        "_text": "todas 25",
+        "_box": {
+          "w": 82,
+          "h": 58,
+          "x": 367,
+          "y": 158
+        }
+      }
+    },
+    {
+      "text": "pendentes",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 20px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "item-sit filter-apply",
+        "_text": "pendentes",
+        "_box": {
+          "w": 118,
+          "h": 58,
+          "x": 465,
+          "y": 158
+        }
+      }
+    },
+    {
+      "text": "registradas 25",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 20px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "item-sit filter-apply",
+        "_text": "registradas 25",
+        "_box": {
+          "w": 122,
+          "h": 58,
+          "x": 599,
+          "y": 158
+        }
+      }
+    },
+    {
+      "text": "emitidas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 20px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "item-sit filter-apply",
+        "_text": "emitidas",
+        "_box": {
+          "w": 102,
+          "h": 58,
+          "x": 737,
+          "y": 158
+        }
+      }
+    },
+    {
+      "text": "canceladas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 20px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "item-sit filter-apply",
+        "_text": "canceladas",
+        "_box": {
+          "w": 123,
+          "h": 58,
+          "x": 855,
+          "y": 158
+        }
+      }
+    },
+    {
+      "text": "mais Situação:Todas",
+      "class": "dropdown-toggle",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "6px 2px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "dropdown-toggle",
+        "_text": "mais Situação:Todas",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Produtos ou serviços",
+      "class": "",
+      "active": false,
+      "style": {
+        "color": "rgb(255, 255, 255)",
+        "font-size": "16px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(255, 255, 255)",
+        "padding": "6px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "",
+        "_text": "Produtos ou serviços",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Impostos",
+      "class": "",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "16px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "6px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "",
+        "_text": "Impostos",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "16px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 0px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "dropdown-toggle",
+        "_text": "mais mais",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Parcelas",
+      "class": "",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "",
+        "_text": "Parcelas",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Observações das parcelas",
+      "class": "",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "10px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "",
+        "_text": "Observações das parcelas",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "active": false,
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "border-bottom": "0px none rgb(161, 161, 161)",
+        "padding": "6px 2px 5px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "_tag": "a",
+        "_class": "dropdown-toggle",
+        "_text": "mais mais",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "headers": [
+    {
+      "text": "",
+      "class": "checkbox-datatable ignore-config-coluna footable-visible footable-first-column js-check-label",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "28px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "checkbox-datatable ignore-config-coluna footable-visible footable-first-column js-check-label",
+        "_text": "",
+        "_box": {
+          "w": 28,
+          "h": 43,
+          "x": 367,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "opcoes-datatable ignore-config-coluna footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "38px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "opcoes-datatable ignore-config-coluna footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 38,
+          "h": 43,
+          "x": 395,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Nº",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "84px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "Nº",
+        "_box": {
+          "w": 84,
+          "h": 43,
+          "x": 433,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Data emissão",
+      "class": "nowrap footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "114.203px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap footable-visible footable-sortable",
+        "_text": "Data emissão",
+        "_box": {
+          "w": 114,
+          "h": 43,
+          "x": 517,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Remetente",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "342.719px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "Remetente",
+        "_box": {
+          "w": 343,
+          "h": 43,
+          "x": 631,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Nome fantasia",
+      "class": "hide footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "hide footable-sortable",
+        "_text": "Nome fantasia",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "UF",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "42.375px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "UF",
+        "_box": {
+          "w": 42,
+          "h": 43,
+          "x": 974,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Valor",
+      "class": "text-right footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "right",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "74.3438px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "text-right footable-visible footable-sortable",
+        "_text": "Valor",
+        "_box": {
+          "w": 74,
+          "h": 43,
+          "x": 1016,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Data entrada",
+      "class": "nowrap hide footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap hide footable-sortable",
+        "_text": "Data entrada",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Marcadores",
+      "class": "footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "91.7031px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible",
+        "_text": "Marcadores",
+        "_box": {
+          "w": 92,
+          "h": 43,
+          "x": 1091,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "Integrações",
+      "class": "small-width footable-visible ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "146.656px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width footable-visible ocultarColuna-tablet",
+        "_text": "Integrações",
+        "_box": {
+          "w": 147,
+          "h": 43,
+          "x": 1182,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "small-width footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "24px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 24,
+          "h": 43,
+          "x": 1329,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 10px 10px 5px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "32px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+        "_text": "",
+        "_box": {
+          "w": 32,
+          "h": 43,
+          "x": 1353,
+          "y": 226
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "checkbox-datatable ignore-config-coluna footable-visible footable-first-column js-check-label",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "16px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "checkbox-datatable ignore-config-coluna footable-visible footable-first-column js-check-label",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "opcoes-datatable ignore-config-coluna footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "26px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "opcoes-datatable ignore-config-coluna footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Nº",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "72px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "Nº",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Data emissão",
+      "class": "nowrap footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "102px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap footable-visible footable-sortable",
+        "_text": "Data emissão",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Remetente",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "331px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "Remetente",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Nome fantasia",
+      "class": "hide footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "hide footable-sortable",
+        "_text": "Nome fantasia",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "UF",
+      "class": "footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "30px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible footable-sortable",
+        "_text": "UF",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Valor",
+      "class": "text-right footable-visible footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "right",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "62px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "text-right footable-visible footable-sortable",
+        "_text": "Valor",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Data entrada",
+      "class": "nowrap hide footable-sortable",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap hide footable-sortable",
+        "_text": "Data entrada",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Marcadores",
+      "class": "footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "80px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "footable-visible",
+        "_text": "Marcadores",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Integrações",
+      "class": "small-width footable-visible ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "135px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width footable-visible ocultarColuna-tablet",
+        "_text": "Integrações",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "small-width footable-visible",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "left",
+        "padding": "10px 6px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "12px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "10px 10px 10px 5px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "17px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Nº",
+      "class": "text-center small-width",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "center",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "text-center small-width",
+        "_text": "Nº",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Receituário",
+      "class": "col-xs-4",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "33.3333%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-xs-4",
+        "_text": "Receituário",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "CPF do Responsável",
+      "class": "nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap",
+        "_text": "CPF do Responsável",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Ações",
+      "class": "tab-itens small-width hide-from-view",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens small-width hide-from-view",
+        "_text": "Ações",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "tab-itens text-center small-width",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "center",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens text-center small-width",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Nº",
+      "class": "text-center small-width",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "center",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "text-center small-width",
+        "_text": "Nº",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Descrição",
+      "class": "col-xs-4",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "33.3333%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-xs-4",
+        "_text": "Descrição",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Código (SKU)",
+      "class": "nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "nowrap",
+        "_text": "Código (SKU)",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Un",
+      "class": "tab-itens",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens",
+        "_text": "Un",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Qtde",
+      "class": "tab-itens text-right",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "right",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens text-right",
+        "_text": "Qtde",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Preço un",
+      "class": "tab-itens text-right nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "right",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens text-right nowrap",
+        "_text": "Preço un",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Total",
+      "class": "tab-itens text-right",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "right",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens text-right",
+        "_text": "Total",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Ações",
+      "class": "tab-itens small-width hide-from-view",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens small-width hide-from-view",
+        "_text": "Ações",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "tab-itens text-center small-width",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "center",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-itens text-center small-width",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "CFOP",
+      "class": "tab-impostos hide",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide",
+        "_text": "CFOP",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "CST/CSOSN",
+      "class": "tab-impostos hide nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide nowrap",
+        "_text": "CST/CSOSN",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "ICMS %",
+      "class": "tab-impostos hide nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide nowrap",
+        "_text": "ICMS %",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "ICMS R$",
+      "class": "tab-impostos hide nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide nowrap",
+        "_text": "ICMS R$",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "IPI %",
+      "class": "tab-impostos hide nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide nowrap",
+        "_text": "IPI %",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "IPI R$",
+      "class": "tab-impostos hide nowrap",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide nowrap",
+        "_text": "IPI R$",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "COFINS",
+      "class": "tab-impostos hide",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide",
+        "_text": "COFINS",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "PIS",
+      "class": "tab-impostos hide",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide",
+        "_text": "PIS",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "II",
+      "class": "tab-impostos hide colII",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "tab-impostos hide colII",
+        "_text": "II",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Nº",
+      "class": "small-width",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width",
+        "_text": "Nº",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Dias",
+      "class": "col-sm-1",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "8.33333%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-sm-1",
+        "_text": "Dias",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Data",
+      "class": "col-sm-2",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "16.6667%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-sm-2",
+        "_text": "Data",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Valor",
+      "class": "col-sm-2",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "16.6667%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-sm-2",
+        "_text": "Valor",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Enviar para",
+      "class": "col-sm-3 aba-parcelas",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "25%",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "col-sm-3 aba-parcelas",
+        "_text": "Enviar para",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Meio de Pagamento da NFe",
+      "class": "aba-parcelas",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "aba-parcelas",
+        "_text": "Meio de Pagamento da NFe",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Observação",
+      "class": "aba-observacoes",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "8px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "auto",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "aba-observacoes",
+        "_text": "Observação",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "small-width hide-from-view",
+      "style": {
+        "color": "rgb(161, 161, 161)",
+        "font-size": "14px",
+        "font-weight": "300",
+        "text-align": "left",
+        "padding": "0px",
+        "border-bottom": "1px solid rgb(61, 61, 61)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "width": "5px",
+        "min-width": "0px",
+        "_tag": "th",
+        "_class": "small-width hide-from-view",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "cells": [
+    {
+      "text": "",
+      "class": "footable-visible footable-first-column js-check-label",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "footable-visible footable-first-column js-check-label",
+        "_text": "",
+        "_box": {
+          "w": 28,
+          "h": 62,
+          "x": 367,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 38,
+          "h": 62,
+          "x": 395,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "000206",
+      "class": "tline footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline footable-visible",
+        "_text": "000206",
+        "_box": {
+          "w": 84,
+          "h": 62,
+          "x": 433,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "01/12/2026",
+      "class": "tline footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline footable-visible",
+        "_text": "01/12/2026",
+        "_box": {
+          "w": 114,
+          "h": 62,
+          "x": 517,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA",
+      "class": "tline footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline footable-visible",
+        "_text": "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA",
+        "_box": {
+          "w": 343,
+          "h": 62,
+          "x": 631,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "tline nowrap hide",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline nowrap hide",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "RJ",
+      "class": "tline footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline footable-visible",
+        "_text": "RJ",
+        "_box": {
+          "w": 42,
+          "h": 62,
+          "x": 974,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "174,31",
+      "class": "tline text-right footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "right",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline text-right footable-visible",
+        "_text": "174,31",
+        "_box": {
+          "w": 74,
+          "h": 62,
+          "x": 1016,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "01/12/2026",
+      "class": "tline hide",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "tline hide",
+        "_text": "01/12/2026",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "marcador footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "marcador footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 92,
+          "h": 62,
+          "x": 1091,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "ECPMCC",
+      "class": "nowrap footable-visible ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "nowrap footable-visible ocultarColuna-tablet",
+        "_text": "ECPMCC",
+        "_box": {
+          "w": 147,
+          "h": 62,
+          "x": 1182,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "footable-visible",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "start",
+        "padding": "9px 6px 6px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "footable-visible",
+        "_text": "",
+        "_box": {
+          "w": 24,
+          "h": 62,
+          "x": 1329,
+          "y": 271
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+      "style": {
+        "color": "rgb(250, 250, 250)",
+        "font-size": "15px",
+        "font-weight": "400",
+        "text-align": "center",
+        "padding": "9px 10px 6px 5px",
+        "border-bottom": "2px solid rgba(0, 0, 0, 0)",
+        "_tag": "td",
+        "_class": "colunaToggle ignore-config-coluna footable-visible footable-last-column ocultarColuna-tablet",
+        "_text": "",
+        "_box": {
+          "w": 32,
+          "h": 62,
+          "x": 1353,
+          "y": 271
+        }
+      }
+    }
+  ],
+  "actionButtons": [
+    {
+      "text": "buscador de notas",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "32px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+        "_text": "buscador de notas",
+        "_box": {
+          "w": 167,
+          "h": 32,
+          "x": 805,
+          "y": 18
+        }
+      }
+    },
+    {
+      "text": "importar xml",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "32px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+        "_text": "importar xml",
+        "_box": {
+          "w": 126,
+          "h": 32,
+          "x": 978,
+          "y": 18
+        }
+      }
+    },
+    {
+      "text": "incluir nota fiscal",
+      "class": "btn btn-primary btn-fab",
+      "href": "#",
+      "style": {
+        "background-color": "rgb(10, 78, 228)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(10, 78, 228)",
+        "border-radius": "19px",
+        "padding": "5px 20px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "32px",
+        "box-shadow": "none",
+        "_tag": "a",
+        "_class": "btn btn-primary btn-fab",
+        "_text": "incluir nota fiscal",
+        "_box": {
+          "w": 152,
+          "h": 32,
+          "x": 1109,
+          "y": 18
+        }
+      }
+    },
+    {
+      "text": "mais ações",
+      "class": "btn btn-menu-acoes dropdown-toggle",
+      "href": "",
+      "style": {
+        "background-color": "rgb(36, 36, 36)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "32px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-menu-acoes dropdown-toggle",
+        "_text": "mais ações",
+        "_box": {
+          "w": 117,
+          "h": 32,
+          "x": 1266,
+          "y": 18
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 32,
+          "h": 32,
+          "x": 807,
+          "y": 103
+        }
+      }
+    },
+    {
+      "text": "Últimos 30 dias",
+      "class": "btn btn-default item-per filter-apply active",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(0, 111, 255)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-per filter-apply active",
+        "_text": "Últimos 30 dias",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Sem filtro",
+      "class": "btn btn-default item-per filter-apply",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-per filter-apply",
+        "_text": "Sem filtro",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Do dia",
+      "class": "btn btn-default item-per",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-per",
+        "_text": "Do dia",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Do mês",
+      "class": "btn btn-default item-per",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-per",
+        "_text": "Do mês",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Do intervalo",
+      "class": "btn btn-default item-per",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-per",
+        "_text": "Do intervalo",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "",
+      "class": "btn btn-default",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(61, 61, 61)",
+        "border-radius": "15px",
+        "padding": "0px 5px",
+        "font-size": "13.6px",
+        "font-weight": "500",
+        "height": "30px",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default",
+        "_text": "",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "href": "",
+      "style": {
+        "background-color": "rgb(10, 78, 228)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(10, 78, 228)",
+        "border-radius": "19px",
+        "padding": "5px 20px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-primary filter-apply",
+        "_text": "Aplicar",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default filter-toggle",
+        "_text": "Cancelar",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "data de emissão",
+      "class": "btn btn-default item-ordem-campo active ",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(0, 111, 255)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-ordem-campo active ",
+        "_text": "data de emissão",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "número",
+      "class": "btn btn-default item-ordem-campo  ",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-ordem-campo  ",
+        "_text": "número",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "decrescente",
+      "class": "btn btn-default item-ordem-orientacao active ",
+      "href": "",
+      "style": {
+        "background-color": "rgb(32, 32, 32)",
+        "color": "rgb(0, 111, 255)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-ordem-orientacao active ",
+        "_text": "decrescente",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "crescente",
+      "class": "btn btn-default item-ordem-orientacao  ",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(69, 69, 69)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default item-ordem-orientacao  ",
+        "_text": "crescente",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "href": "",
+      "style": {
+        "background-color": "rgb(10, 78, 228)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgb(10, 78, 228)",
+        "border-radius": "19px",
+        "padding": "5px 20px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-primary filter-apply",
+        "_text": "Aplicar",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "href": "",
+      "style": {
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgb(250, 250, 250)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "19px",
+        "padding": "5px 10px",
+        "font-size": "14px",
+        "font-weight": "500",
+        "height": "auto",
+        "box-shadow": "none",
+        "_tag": "button",
+        "_class": "btn btn-default filter-toggle",
+        "_text": "Cancelar",
+        "_box": {
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "vars": {},
+  "sheets": [
+    "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+    "https://erp.olist.com/build/assets/styles-dark.CRqj89TV.css",
+    "https://erp.olist.com/styles/plugins/tipsy/tipsy.css?v=3.93.02",
+    "https://erp.olist.com/libs/plugins/foo-table/css/footable.core.min.css?v=3.93.02",
+    "https://erp.olist.com/styles/animations.css?v=3.93.02",
+    "https://erp.olist.com/libs/plugins/toastr/toastr.min.css?v=3.93.02",
+    "https://erp.olist.com/libs/jquery-ui/1.12.1/jquery-ui.min.css?v=3.93.02",
+    "https://erp.olist.com/libs/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css?v=3.93.02",
+    "https://erp.olist.com/styles/styles.css?v=3.93.02",
+    "https://erp.olist.com/styles/print.css?v=3.93.02",
+    "https://fast.appcues.com/generic/main/7.36.5/container.560cf36d44a7f59e8d52f2eedfc62e98f356704a.css",
+    "https://erp.olist.com/styles/plugins/tag-it/jquery.tagit.css?v=3.93.02",
+    "https://erp.olist.com/styles/plugins/tag-it/tagit.ui-zendesk.css?v=3.93.02",
+    "https://erp.olist.com/libs/plugins/bootstrap-switch/bootstrapSwitch.css?v=3.93.02",
+    "https://erp.olist.com/libs/plugins/bootstrap-multiselect/bootstrap-multiselect.css?v=3.93.02"
+  ],
+  "topClasses": [
+    {
+      "c": "footable-visible",
+      "n": 297
+    },
+    {
+      "c": "tline",
+      "n": 175
+    },
+    {
+      "c": "form-control",
+      "n": 173
+    },
+    {
+      "c": "form-group",
+      "n": 148
+    },
+    {
+      "c": "hide",
+      "n": 134
+    },
+    {
+      "c": "om:flex",
+      "n": 97
+    },
+    {
+      "c": "btn",
+      "n": 93
+    },
+    {
+      "c": "om:items-center",
+      "n": 81
+    },
+    {
+      "c": "col-md-3",
+      "n": 75
+    },
+    {
+      "c": "fa",
+      "n": 73
+    },
+    {
+      "c": "fa-fw",
+      "n": 72
+    },
+    {
+      "c": "icon-badge",
+      "n": 72
+    },
+    {
+      "c": "has-tipsy",
+      "n": 66
+    },
+    {
+      "c": "nowrap",
+      "n": 66
+    },
+    {
+      "c": "ocultarColuna-tablet",
+      "n": 54
+    },
+    {
+      "c": "input-group",
+      "n": 52
+    },
+    {
+      "c": "om:justify-center",
+      "n": 51
+    },
+    {
+      "c": "disabled-placeholder",
+      "n": 50
+    },
+    {
+      "c": "btn-default",
+      "n": 41
+    },
+    {
+      "c": "om:w-full",
+      "n": 40
+    },
+    {
+      "c": "om:relative",
+      "n": 40
+    },
+    {
+      "c": "row",
+      "n": 36
+    },
+    {
+      "c": "input-group-addon",
+      "n": 35
+    },
+    {
+      "c": "om:cursor-pointer",
+      "n": 34
+    },
+    {
+      "c": "btn-link",
+      "n": 34
+    },
+    {
+      "c": "comp-placeholder",
+      "n": 33
+    },
+    {
+      "c": "om:rounded-lg",
+      "n": 32
+    },
+    {
+      "c": "ignore-config-coluna",
+      "n": 31
+    },
+    {
+      "c": "text-right",
+      "n": 31
+    },
+    {
+      "c": "icon-led",
+      "n": 29
+    },
+    {
+      "c": "footable-first-column",
+      "n": 27
+    },
+    {
+      "c": "js-check-label",
+      "n": 27
+    },
+    {
+      "c": "colunaToggle",
+      "n": 27
+    },
+    {
+      "c": "footable-last-column",
+      "n": 27
+    },
+    {
+      "c": "fal",
+      "n": 26
+    },
+    {
+      "c": "icon-led-dgrey",
+      "n": 26
+    },
+    {
+      "c": "tipo-cte-hide",
+      "n": 26
+    },
+    {
+      "c": "om:h-full",
+      "n": 25
+    },
+    {
+      "c": "om:flex-1",
+      "n": 25
+    },
+    {
+      "c": "tcheck",
+      "n": 25
+    },
+    {
+      "c": "button-navigate",
+      "n": 25
+    },
+    {
+      "c": "marcador",
+      "n": 25
+    },
+    {
+      "c": "entrada_mercadoria_lancada",
+      "n": 25
+    },
+    {
+      "c": "footable-toggle",
+      "n": 25
+    },
+    {
+      "c": "om:group",
+      "n": 24
+    },
+    {
+      "c": "om:w-10",
+      "n": 23
+    },
+    {
+      "c": "om:absolute",
+      "n": 23
+    },
+    {
+      "c": "om:w-4",
+      "n": 23
+    },
+    {
+      "c": "om:h-4",
+      "n": 23
+    },
+    {
+      "c": "om:flex-shrink-0",
+      "n": 22
+    },
+    {
+      "c": "om:w-9",
+      "n": 22
+    },
+    {
+      "c": "om:truncate",
+      "n": 22
+    },
+    {
+      "c": "om:text-[14px]",
+      "n": 22
+    },
+    {
+      "c": "om:text-left",
+      "n": 21
+    },
+    {
+      "c": "om:font-normal",
+      "n": 21
+    },
+    {
+      "c": "om:pointer-events-none",
+      "n": 20
+    },
+    {
+      "c": "om:gap-1.5",
+      "n": 20
+    },
+    {
+      "c": "om:py-2.5",
+      "n": 20
+    },
+    {
+      "c": "input-group-btn",
+      "n": 20
+    },
+    {
+      "c": "nfe",
+      "n": 19
+    }
+  ],
+  "bodyText": "AD\nTE\nERP\nInício\nCadastros\nSuprimentos\nVendas\nFinanças\nServiços\n\nCanal de ideias\n\nIndique e ganhe\n\nConfigurações\n\nFixar menu\nSuprimentos\n\nWMS\n\nNovo\n\nControle de Estoques\n\nOrdens de Compra\n\nServiços Tomados\n\nNotas de Entrada\n\nConferência de compra\n\nOrdens de Produção\n\nNecessidades de Compra\n\nGiro de Estoque\n\nFCI\n\nRelatórios\n\ninício\n suprimentos\nnotas de entrada\n buscador de notas\n importar xml\nincluir nota fiscal\nmais ações \nNotas Fiscais de Entrada\nÚltimos 30 dias\n data de emissão\n filtros\n limpar filtros\ntodas\n25\npendentes\nregistradas\n25\nemitidas\ncanceladas\n\t\tNº\tData emissão\tRemetente\tUF\tValor\tMarcadores\tIntegrações\t\t\n\n\t\t000206\t01/12/2026\tOFICINA DA ARTE COMERCIO DE ARTESANATO LTDA\tRJ\t174,31\t\tECPMCC\t\t\n\n\n\t\t001024\t30/11/2026\tVr Print Pioneira Evangelica Comercio E Confeccao\tRJ\t10,00\t\tMCC\t\t\n\n\n\t\t047200\t28/11/2026\tAROMA DAS AGUAS PERFUMARIA E COSMETICOS LTDA \tRJ\t715,51\t\tECPCC\t\t\n\n\n\t\t001012\t28/11/2026\tVr Print Pioneira Evangelica Comercio E Confeccao\tRJ\t10,00\t\tMCC\t\t\n\n\n\t\t3165936\t27/11/2026\tZAP GRAFICA ONLINE LTDA\tMG\t103,39\t\tMCC\t\t\n\n\n\t\t50055474\t25/11/2026\tNatura Cosméticos S/A\tMG\t460,50\t\tECPCC\t\t\n\n\n\t\t104915\t24/11/2026\tDRIVENEW COMERCIO LTDA \tSP\t60,25\t\tCC\t\t\n\n\n\t\t324028\t24/11/2026\tJ.M EMBALAGENS E BRINDES LTDA\tMG\t292,96\t\tMCC\t\t\n\n\n\t\t001002\t18/11/2026\tVr Print Pioneira Evangelica Comercio E Confeccao\tRJ\t868,20\t\tMCC\t\t\n\n\n\t\t3153431\t17/11/2026\tZAP GRAFICA ONLINE LTDA\tMG\t49,98\t\tECPMCC\t\t\n\n\n\t\t190620\t16/11/2026\tSTUDIO FOTOGRAFICO RAMIRES LTDA \tSP\t56,00\t\tCC\t\t\n\n\n\t\t057393\t16/11/2026\tCW SP - VOLTA REDONDA\tRJ\t240,00\t\tECPMCC\t\t\n\n\n\t\t033161\t13/11/2026\tMCA VIDAL EMBALAGENS LTDA FILIAL 5\tRJ\t567,88\t\tECPMCC\t\t\n\n\n\t\t251197\t13/11/2026\tZEIN IMPORTACAO E COMERCIO LTDA\tSC\t1.616,90\t\tECPMCC\t\t\n\n\n\t\t251200\t13/11/2026\tZEIN IMPORTACAO E COMERCIO LTDA\tSC\t397,64\t\tECPMCC\t\t\n\n\n\t\t017621\t12/11/2026\tMICHEL BERNARDES DE CARVALHO 42933988801 \tSP\t99,90\t\tCC\t\t\n\n\n\t\t033306\t12/11/2026\tPROFILM DO BRASIL COMERCIAL LTDA \tSP\t117,56\t\tCC\t\t\n\n\n\t\t028981\t12/11/2026\tA2 HERO LTDA \tSP\t2,30\t\tCC\t\t\n\n\n\t\t170648\t12/11/2026\tISSAM IMPORTACAO E EXPORTACAO LTDA\tSP\t951,14\t\tECPMCC\t\t\n\n\n\t\t000980\t12/11/2026\tVr Print Pioneira Evangelica Comercio E Confeccao\tRJ\t35,80\t\tECPMCC\t\t\n\n\n\t\t052699\t11/11/2026\tF. J. DE ALMEIDA MELO LTDA \tSP\t89,02\t\tCC\t\t\n\n\n\t\t035475\t10/11/2026\tLUKAPEL EMBALAGENS LTDA \tPR\t240,40\t\tCC\t\t\n\n\n\t\t058001\t10/11/2026\tZ4 COMERCIO DE SUPRIMENTOS PARA INFORMATICA \tPR\t135,38\t\tCC\t\t\n\n\n\t\t121366\t10/11/2026\tJ M DA SILVA COMERCIO E SERVICOS \tPR\t43,98\t\tCC\t\t\n\n\n\t\t010220\t10/11/2026\tLION MIX COMERCIO E IMPORTACAO DE MATERIAL DE ESCRITORIO LTD\tRJ\t900,32\t\tECPMCC\t\t\nquantidade\n25\nvalor total (R$)\n8.239,32",
+  "storage": {
+    "filters_page_notas_entrada": "[{\"id\":\"opc-per-ultimos-30\",\"tag\":\"button\"},{\"id\":\"ordenacao-data-emissao\",\"tag\":\"button\"},{\"id\":\"ordem-decrescente\",\"tag\":\"button\"},{\"id\":\"sit-\",\"tag\":\"nav\"}]",
+    "cond_filters_page_notas_entrada": "[{\"id\":\"sit-\",\"tag\":\"nav\"}]"
+  },
+  "meta": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "readyState": "complete"
+  }
+}

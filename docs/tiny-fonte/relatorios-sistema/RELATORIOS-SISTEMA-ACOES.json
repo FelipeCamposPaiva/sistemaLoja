@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-14T20:16:48.130Z",
+  "items": [
+    {
+      "text": "Início",
+      "href": "index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "estoques",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "contratos#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "ferramentas",
+      "href": "ferramentas_geral",
+      "onclick": "",
+      "class": "no-icon"
+    }
+  ],
+  "fns": [
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "atualizarTituloRelatorio",
+    "atualizarSubtituloRelatorio",
+    "imprimir",
+    "testeSinalizacaoRelatorios",
+    "abrirPopupFiltros",
+    "showPaginaRelatorio",
+    "abrirPopupUsuarioSuporte",
+    "ajustarRelatorioPorStatus",
+    "abrirConfigColunasVisiveis",
+    "displayWaitRelatorios",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao"
+  ]
+}

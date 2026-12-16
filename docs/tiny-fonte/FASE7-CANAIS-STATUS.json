@@ -1,0 +1,83 @@
+{
+  "certificadoA1": {
+    "path": "C:\\Projetos\\ERP-TemDeTudo\\Certificado\\temdetudo-a1.pfx",
+    "existe": true,
+    "senhaConfigurada": true,
+    "ambiente": "homologacao",
+    "tamanhoBytes": 9211,
+    "ok": true
+  },
+  "parametrosEcommerce": [
+    {
+      "chave": "loja_integrada_api_key",
+      "preenchido": false,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "loja_integrada_app_key",
+      "preenchido": false,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "loja_integrada_ativa",
+      "preenchido": true,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_access_token",
+      "preenchido": false,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_ativa",
+      "preenchido": true,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_partner_id",
+      "preenchido": false,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_partner_key",
+      "preenchido": false,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_shop_id",
+      "preenchido": true,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "shopee_shop_username",
+      "preenchido": true,
+      "modulo": "ecommerce"
+    },
+    {
+      "chave": "sincronizar_estoque_canais",
+      "preenchido": true,
+      "modulo": "ecommerce"
+    }
+  ],
+  "canais": {
+    "lojaIntegrada": {
+      "apiKey": false,
+      "appKey": false,
+      "pronta": false,
+      "pendencia": "Chave API do painel Loja Integrada"
+    },
+    "shopee": {
+      "partnerId": false,
+      "partnerKey": false,
+      "shopId": true,
+      "accessToken": false,
+      "pronta": false,
+      "pendencia": "Partner ID/Key Open Platform (shop_id conhecido: 1503625672)"
+    },
+    "mercadoLivre": {
+      "pronta": false,
+      "pendencia": "OAuth ML ainda nao provisionado"
+    }
+  },
+  "proximaAcao": "Obter LI apiKey + Shopee Partner ID/Key; SEFAZ continua com biblioteca de emissao"
+}

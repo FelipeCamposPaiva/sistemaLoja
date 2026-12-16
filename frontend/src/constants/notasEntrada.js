@@ -1,77 +1,59 @@
 import { sementeBloqueada } from "./dadosApagados";
+import notasEntradaOlist from "../data/notas-entrada-olist.json";
 
-export const NOTAS_ENTRADA_KEY = "erp-notas-entrada-v1";
+export const NOTAS_ENTRADA_KEY = "erp-notas-entrada-v2";
 export const XML_TERCEIROS_KEY = "erp-nfe-terceiros-v1";
 export const CONTINGENCIA_KEY = "erp-nfe-contingencia";
 
+/** Espelho Olist `/notas_entrada#list` (scrape 2026-12-09). */
 export const STATUS = [
     { id: "todas", nome: "todas" },
     { id: "pendente", nome: "pendentes", cor: "#eab308" },
-    { id: "registrada", nome: "registradas", cor: "#38bdf8" },
+    { id: "registrada", nome: "registradas", cor: "#a1a1a1" },
     { id: "emitida", nome: "emitidas", cor: "#22c55e" },
-    { id: "cancelada", nome: "canceladas", cor: "#ef4444" }
+    { id: "cancelada", nome: "canceladas", cor: "#737373" }
 ];
 
 export const PERIODOS = [
-    { id: "7", nome: "últimos 7 dias" },
-    { id: "30", nome: "últimos 30 dias" },
-    { id: "90", nome: "últimos 90 dias" },
+    { id: "7", nome: "Últimos 7 dias" },
+    { id: "30", nome: "Últimos 30 dias" },
+    { id: "90", nome: "Últimos 90 dias" },
     { id: "sem", nome: "sem filtro de data" }
 ];
 
 export const CAMPOS_DATA = [
-    { id: "emissao", nome: "1ª data de emissão" },
+    { id: "emissao", nome: "data de emissão" },
     { id: "entrada", nome: "data de entrada" }
 ];
 
+/** Colunas da listagem (config Olist footable). */
+export const COLUNAS_NOTAS_ENTRADA = [
+    { id: "numero", label: "Nº" },
+    { id: "data", label: "Data emissão" },
+    { id: "remetente", label: "Remetente" },
+    { id: "uf", label: "UF" },
+    { id: "valor", label: "Valor" },
+    { id: "marcadores", label: "Marcadores" },
+    { id: "integracoes", label: "Integrações" }
+];
+
+/** Badges Olist na coluna Integrações (scrape row HTML). */
 export const INTEGRACOES = {
-    M: { letra: "M", nome: "Mercado Livre", cor: "#7c3aed" },
-    CC: { letra: "CC", nome: "Contas a pagar", cor: "#6d28d9" },
-    E: { letra: "E", nome: "Estoque", cor: "#16a34a" },
+    E: { letra: "E", nome: "Estoque lançado pela Nota Fiscal", cor: "#16a34a" },
+    C: { letra: "C", nome: "Contas lançadas pela Nota Fiscal", cor: "#ea580c" },
+    P: { letra: "P", nome: "Preços atualizados", cor: "#0ea5e9" },
+    M: { letra: "M", nome: "Manifestação do destinatário", cor: "#7c3aed" },
+    CC: { letra: "CC", nome: "Conferência de compra lançada", cor: "#6d28d9" },
     D: { letra: "D", nome: "Devolução", cor: "#0ea5e9" },
-    P: { letra: "P", nome: "Financeiro", cor: "#ea580c" },
     S: { letra: "S", nome: "Shopee", cor: "#f97316" }
 };
 
-function nota(parcial) {
-    return {
-        serie: "1",
-        status: "registrada",
-        cnpj: "",
-        chave: "",
-        marcadores: [],
-        integracoes: ["E", "CC"],
-        xml: true,
-        natureza: "Compra de mercadorias",
-        observacao: "",
-        dataEntrada: parcial.dataEmissao,
-        ...parcial
-    };
-}
-
-export const NOTAS_INICIAIS = [
-    nota({ id: 21, numero: "000203", dataEmissao: "2026-08-21", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 71.93, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000002031234567890", integracoes: ["M", "CC", "E"] }),
-    nota({ id: 20, numero: "000202", dataEmissao: "2026-08-21", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 18.94, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000002021234567891", integracoes: ["CC", "E"] }),
-    nota({ id: 19, numero: "023878", dataEmissao: "2026-08-20", remetente: "PASCO COMERCIO E SERVICOS LTDA", uf: "SP", valor: 636.48, cnpj: "11.222.333/0001-44", chave: "35260811222333000144550010000238781234567892", integracoes: ["E", "P"] }),
-    nota({ id: 18, numero: "000204", dataEmissao: "2026-08-20", remetente: "MSK ARMARINHOS LTDA", uf: "PR", valor: 8.1, cnpj: "08.765.432/0001-11", chave: "41260808765432000111550010000002041234567893", integracoes: ["E"] }),
-    nota({ id: 17, numero: "000198", dataEmissao: "2026-08-20", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 16.95, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001981234567894", integracoes: ["M", "E"] }),
-    nota({ id: 16, numero: "000197", dataEmissao: "2026-08-20", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 47.9, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001971234567895", integracoes: ["CC", "E"] }),
-    nota({ id: 15, numero: "000196", dataEmissao: "2026-08-20", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 23.9, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001961234567896", integracoes: ["E"] }),
-    nota({ id: 14, numero: "49241967", dataEmissao: "2026-08-20", remetente: "MSK ARMARINHOS LTDA", uf: "PR", valor: 12.2, cnpj: "08.765.432/0001-11", chave: "41260808765432000111550014924196711234567897", integracoes: ["E", "S"] }),
-    nota({ id: 13, numero: "000193", dataEmissao: "2026-08-19", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 35.8, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001931234567898", integracoes: ["CC", "E"] }),
-    nota({ id: 12, numero: "000191", dataEmissao: "2026-08-19", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 71.7, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001911234567899", integracoes: ["M", "E"] }),
-    nota({ id: 11, numero: "000190", dataEmissao: "2026-08-19", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 47.8, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001901234567900", integracoes: ["E"] }),
-    nota({ id: 10, numero: "000188", dataEmissao: "2026-08-18", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 71.7, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001881234567901", integracoes: ["CC", "E", "P"] }),
-    nota({ id: 9, numero: "000186", dataEmissao: "2026-08-18", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 23.9, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001861234567902", integracoes: ["E"] }),
-    nota({ id: 8, numero: "000185", dataEmissao: "2026-08-18", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 59.7, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001851234567903", integracoes: ["E"] }),
-    nota({ id: 7, numero: "49241580", dataEmissao: "2026-08-18", remetente: "MSK ARMARINHOS LTDA", uf: "PR", valor: 32.8, cnpj: "08.765.432/0001-11", chave: "41260808765432000111550014924158011234567904", integracoes: ["E"] }),
-    nota({ id: 6, numero: "000181", dataEmissao: "2026-08-17", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 47.8, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001811234567905", integracoes: ["CC", "E"] }),
-    nota({ id: 5, numero: "000179", dataEmissao: "2026-08-17", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 35.8, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001791234567906", integracoes: ["E"] }),
-    nota({ id: 4, numero: "000176", dataEmissao: "2026-08-14", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 83.6, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001761234567907", integracoes: ["M", "E"] }),
-    nota({ id: 3, numero: "000174", dataEmissao: "2026-08-14", remetente: "OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA", uf: "RJ", valor: 23.9, cnpj: "12.345.678/0001-90", chave: "33260812345678000190550010000001741234567908", integracoes: ["E"] }),
-    nota({ id: 2, numero: "49242091", dataEmissao: "2026-08-08", remetente: "Natura Cosméticos S/A", uf: "MG", valor: 1697.64, cnpj: "71.673.990/0019-04", chave: "31260871673990001904550010492420911208598360", integracoes: ["E", "CC", "P"], marcadores: ["Natura"], natureza: "Venda merc terc ST" }),
-    nota({ id: 1, numero: "110204", dataEmissao: "2026-08-09", remetente: "CAMOL COMERCIO E DISTRIBUIDORA LIMITADA", uf: "MG", valor: 3900.8, cnpj: "04.321.098/0001-55", chave: "31260804321098000155550010001102041234567910", integracoes: ["E", "CC"] })
-];
+/** Espelho completo Olist (368 NFs) — docs/tiny-fonte/NOTAS-ENTRADA-SEED.json */
+export const NOTAS_INICIAIS = (notasEntradaOlist || []).map((item) => ({
+    ...item,
+    marcadores: [...(item.marcadores || [])],
+    integracoes: [...(item.integracoes || [])]
+}));
 
 export const XML_TERCEIROS_INICIAIS = [
     {
@@ -119,18 +101,39 @@ export function lerNotas() {
     if (sementeBloqueada(NOTAS_ENTRADA_KEY)) {
         return [];
     }
+    const semente = () =>
+        NOTAS_INICIAIS.map((item) => ({
+            ...item,
+            marcadores: [...(item.marcadores || [])],
+            integracoes: [...(item.integracoes || [])]
+        }));
     try {
         const bruto = localStorage.getItem(NOTAS_ENTRADA_KEY);
         if (bruto) {
             const lista = JSON.parse(bruto);
-            if (Array.isArray(lista) && lista.length) {
+            if (Array.isArray(lista) && lista.length >= NOTAS_INICIAIS.length) {
                 return lista;
+            }
+        }
+        // migra cache antigo (v1 / lista curta) para o espelho completo Olist
+        const legado = localStorage.getItem("erp-notas-entrada-v1");
+        if (legado) {
+            const antiga = JSON.parse(legado);
+            if (Array.isArray(antiga) && antiga.length >= NOTAS_INICIAIS.length) {
+                localStorage.setItem(NOTAS_ENTRADA_KEY, legado);
+                return antiga;
             }
         }
     } catch {
         /* ignore */
     }
-    return NOTAS_INICIAIS.map((item) => ({ ...item, marcadores: [...(item.marcadores || [])], integracoes: [...(item.integracoes || [])] }));
+    const completa = semente();
+    try {
+        localStorage.setItem(NOTAS_ENTRADA_KEY, JSON.stringify(completa));
+    } catch {
+        /* quota */
+    }
+    return completa;
 }
 
 export function gravarNotas(lista) {

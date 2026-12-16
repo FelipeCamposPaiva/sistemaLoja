@@ -1,0 +1,936 @@
+{
+  "capturedAt": "2026-12-14T16:26:41.066Z",
+  "schema": {
+    "url": "https://erp.olist.com/contratos#add",
+    "sits": [
+      "Todos",
+      "Ativos",
+      "Ativos c/ contas em atraso",
+      "Demonstração",
+      "Inativos",
+      "Isentos",
+      "Baixados",
+      "Encerrados"
+    ],
+    "rowCount": 0,
+    "rows": [],
+    "labels": [
+      "Vendedor",
+      "Marcador",
+      "Cliente",
+      "Descrição do contrato",
+      "Situação",
+      "Data do contrato",
+      "Valor",
+      "Vencimento",
+      "Dia",
+      "Periodicidade",
+      "Categoria",
+      "Forma de recebimento",
+      "Meio",
+      "Gateway",
+      "Banco",
+      "Bandeira",
+      "Emitir NF",
+      "ISS específico para este contrato",
+      "ISS Retido",
+      "Código da lista de serviços",
+      "Nomenclatura Brasileira de Serviços (NBS)",
+      "Produto / Serviço ao qual o contrato está vinculado",
+      "Texto para Nota Fiscal",
+      "Impressão do período de cobrança",
+      "Natureza de operação",
+      "CFOP",
+      "CNAE",
+      "Data renovação",
+      "Duração estimada",
+      "Tipo manutenção",
+      "Reajuste",
+      "Desconto - R$",
+      "Até",
+      "Mês 13º",
+      "Valor 13º",
+      "Observações",
+      "Término contrato (inclusive)",
+      "Carência (meses)",
+      "Descrição Detalhada",
+      "Nro. parcelas",
+      "% sobre parcelas",
+      "Marcadores"
+    ],
+    "inputs": [
+      {
+        "name": "idMarcacaoPsq",
+        "id": "idMarcacaoPsq",
+        "type": "select-one",
+        "value": "0",
+        "options": [
+          {
+            "value": "0",
+            "text": "Sem filtro por marcador"
+          },
+          {
+            "value": "182814",
+            "text": "Configuração de marcadores Contratos"
+          },
+          {
+            "value": "1",
+            "text": "Sem marcadores"
+          }
+        ]
+      },
+      {
+        "name": "id",
+        "id": "id",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "idContato",
+        "id": "idContato",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "contato",
+        "id": "contato",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "descricao",
+        "id": "descricao",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "situacao",
+        "id": "situacao",
+        "type": "select-one",
+        "value": "A",
+        "options": [
+          {
+            "value": "A",
+            "text": "Ativo"
+          },
+          {
+            "value": "I",
+            "text": "Inativo"
+          },
+          {
+            "value": "D",
+            "text": "Demonstração"
+          },
+          {
+            "value": "B",
+            "text": "Baixado"
+          },
+          {
+            "value": "S",
+            "text": "Isento"
+          },
+          {
+            "value": "E",
+            "text": "Encerrado"
+          }
+        ]
+      },
+      {
+        "name": "dataContrato",
+        "id": "dataContrato",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "valor",
+        "id": "valor",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "mesVencimento",
+        "id": "mesVencimento",
+        "type": "select-one",
+        "value": "C",
+        "options": [
+          {
+            "value": "C",
+            "text": "No mês corrente"
+          },
+          {
+            "value": "S",
+            "text": "No mês seguinte"
+          },
+          {
+            "value": "P",
+            "text": "Em dois meses"
+          }
+        ]
+      },
+      {
+        "name": "diaVencimento",
+        "id": "diaVencimento",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "periodicidadeCobranca",
+        "id": "periodicidadeCobranca",
+        "type": "select-one",
+        "value": "1",
+        "options": [
+          {
+            "value": "1",
+            "text": "Mensal"
+          },
+          {
+            "value": "2",
+            "text": "Bimestral"
+          },
+          {
+            "value": "3",
+            "text": "Trimestral"
+          },
+          {
+            "value": "6",
+            "text": "Semestral"
+          },
+          {
+            "value": "12",
+            "text": "Anual"
+          }
+        ]
+      },
+      {
+        "name": "idCategoria",
+        "id": "idCategoria",
+        "type": "select-one",
+        "value": "918183951",
+        "options": [
+          {
+            "value": "",
+            "text": "Selecione"
+          },
+          {
+            "value": "946506460",
+            "text": "13º"
+          },
+          {
+            "value": "946506427",
+            "text": "Contabilidade"
+          },
+          {
+            "value": "885842209",
+            "text": "Água"
+          },
+          {
+            "value": "885842210",
+            "text": "Aluguéis e Condomínio"
+          },
+          {
+            "value": "951893784",
+            "text": "Alvará"
+          },
+          {
+            "value": "946506295",
+            "text": "IPTU"
+          },
+          {
+            "value": "946506254",
+            "text": "Luz"
+          },
+          {
+            "value": "948606302",
+            "text": "Material de Limpeza"
+          },
+          {
+            "value": "946508117",
+            "text": "Sindicato"
+          },
+          {
+            "value": "951680450",
+            "text": "Sistema"
+          },
+          {
+            "value": "946506341",
+            "text": "Taxa de Incendio"
+          },
+          {
+            "value": "885842214",
+            "text": "Telecomunicação, Internet"
+          },
+          {
+            "value": "948608331",
+            "text": "Vale Alimentação"
+          },
+          {
+            "value": "948608505",
+            "text": "Vale Combustivel"
+          },
+          {
+            "value": "948608427",
+            "text": "Vale Refeição"
+          },
+          {
+            "value": "948608568",
+            "text": "Vale Transporte"
+          },
+          {
+            "value": "948609307",
+            "text": "13° - FGTS"
+          },
+          {
+            "value": "948609299",
+            "text": "13° - INSS"
+          },
+          {
+            "value": "946506323",
+            "text": "13º"
+          },
+          {
+            "value": "946507923",
+            "text": "Admissional"
+          },
+          {
+            "value": "948609331",
+            "text": "Ferias"
+          },
+          {
+            "value": "948609332",
+            "text": "Ferias - 1/3"
+          },
+          {
+            "value": "948609336",
+            "text": "Ferias - FGTS"
+          },
+          {
+            "value": "948609334",
+            "text": "Ferias - INSS"
+          },
+          {
+            "value": "918979689",
+            "text": "Folha Sálarial"
+          },
+          {
+            "value": "946506332",
+            "text": "Folha Sálarial - FGTS"
+          },
+          {
+            "value": "946506335",
+            "text": "Folha Sálarial - INSS"
+          },
+          {
+            "value": "946508104",
+            "text": "Recisão"
+          },
+          {
+            "value": "946508116",
+            "text": "Sindicato"
+          },
+          {
+            "value": "885842215",
+            "text": "Vale Combustivel"
+          },
+          {
+            "value": "948609327",
+            "text": "Vale Refeição"
+          },
+          {
+            "value": "948609337",
+            "text": "Vale Transporte"
+          },
+          {
+            "value": "918184923",
+            "text": "Comissão - Recarga Cartão"
+          },
+          {
+            "value": "948613648",
+            "text": "Compra - Imovel"
+          },
+          {
+            "value": "952062119",
+            "text": "Compra - Maquina"
+          },
+          {
+            "value": "948662689",
+            "text": "Compra - Reforma..."
+          },
+          {
+            "value": "951895389",
+            "text": "Compra - SP"
+          },
+          {
+            "value": "885842211",
+            "text": "Compras"
+          },
+          {
+            "value": "946506855",
+            "text": "Devolução"
+          },
+          {
+            "value": "946506888",
+            "text": "Emprestimo"
+          },
+          {
+            "value": "885842212",
+            "text": "Impostos"
+          },
+          {
+            "value": "918183951",
+            "text": "Receita"
+          },
+          {
+            "value": "919689991",
+            "text": "Rendimento Investimento"
+          },
+          {
+            "value": "946506646",
+            "text": "Seguro"
+          },
+          {
+            "value": "885842213",
+            "text": "Serviços gerais"
+          },
+          {
+            "value": "949911849",
+            "text": "Software/Sistema/Progama/Assinaturas"
+          },
+          {
+            "value": "952808741",
+            "text": "Taxa de Manutencao da Conta"
+          },
+          {
+            "value": "946506354",
+            "text": "Taxas de Cartao"
+          }
+        ]
+      },
+      {
+        "name": "idForma",
+        "id": "idForma",
+        "type": "select-one",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "meioBoleto",
+        "id": "meioBoleto",
+        "type": "select-one",
+        "value": "B",
+        "options": [
+          {
+            "value": "B",
+            "text": "Banco"
+          },
+          {
+            "value": "G",
+            "text": "Gateway"
+          }
+        ]
+      },
+      {
+        "name": "idMeioPagamento",
+        "id": "idMeioPagamento",
+        "type": "select-one",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "idBandeira",
+        "id": "idBandeira",
+        "type": "select-one",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "emiteNota",
+        "id": "emiteNota",
+        "type": "select-one",
+        "value": "N",
+        "options": [
+          {
+            "value": "N",
+            "text": "Não"
+          },
+          {
+            "value": "S",
+            "text": "Sim"
+          }
+        ]
+      },
+      {
+        "name": "codListaServico",
+        "id": "codListaServico",
+        "type": "hidden",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "percentualISS",
+        "id": "percentualISS",
+        "type": "text",
+        "value": "0,00",
+        "options": []
+      },
+      {
+        "name": "descISSTotalNota",
+        "id": "descISSTotalNota",
+        "type": "select-one",
+        "value": "N",
+        "options": [
+          {
+            "value": "N",
+            "text": "Não"
+          },
+          {
+            "value": "S",
+            "text": "Sim"
+          }
+        ]
+      },
+      {
+        "name": "lista_servico",
+        "id": "lista_servico",
+        "type": "hidden",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "lista_servico_placeholder",
+        "id": "lista_servico_placeholder",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "codigoNBS",
+        "id": "codigoNBS",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "idProdutoVinculado",
+        "id": "idProdutoVinculado",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "produto",
+        "id": "produto",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "textoNota",
+        "id": "textoNota",
+        "type": "textarea",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "mesNota",
+        "id": "mesNota",
+        "type": "select-one",
+        "value": "N",
+        "options": [
+          {
+            "value": "N",
+            "text": "Não imprime"
+          },
+          {
+            "value": "C",
+            "text": "Mês atual"
+          },
+          {
+            "value": "A",
+            "text": "Mês anterior"
+          }
+        ]
+      },
+      {
+        "name": "naturezaOperacao",
+        "id": "naturezaOperacao",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "cfop",
+        "id": "cfop",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "idCnae",
+        "id": "idCnae",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "dataRenovacao",
+        "id": "dataRenovacao",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "duracaoEstimada",
+        "id": "duracaoEstimada",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "tipoManutencao",
+        "id": "tipoManutencao",
+        "type": "select-one",
+        "value": "V",
+        "options": [
+          {
+            "value": "V",
+            "text": "Valor"
+          },
+          {
+            "value": "I",
+            "text": "Indexação"
+          }
+        ]
+      },
+      {
+        "name": "reajuste",
+        "id": "reajuste",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "desconto",
+        "id": "desconto",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "mesFimDesconto",
+        "id": "mesFimDesconto",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "anoFimDesconto",
+        "id": "anoFimDesconto",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "mes13",
+        "id": "mes13",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "valor13",
+        "id": "valor13",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "obs",
+        "id": "obs",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "mesTermino",
+        "id": "mesTermino",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "anoTermino",
+        "id": "anoTermino",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "carencia",
+        "id": "carencia",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "descricaoDetalhada",
+        "id": "descricaoDetalhada",
+        "type": "textarea",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "idVendedor",
+        "id": "idVendedor",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "vendedor",
+        "id": "vendedor",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "nroParcelasVendedor",
+        "id": "nroParcelasVendedor",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "percentualVendedor",
+        "id": "percentualVendedor",
+        "type": "text",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "Filedata",
+        "id": "fileuploadAnexo",
+        "type": "file",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "addOnNumber",
+        "id": "addOnNumber",
+        "type": "hidden",
+        "value": "0",
+        "options": []
+      },
+      {
+        "name": "campoMarcacoesObjeto",
+        "id": "campoMarcacoesObjeto",
+        "type": "hidden",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "espacoAnexosExcedido",
+        "id": "espacoAnexosExcedido",
+        "type": "hidden",
+        "value": "",
+        "options": []
+      },
+      {
+        "name": "msgEspacoAnexos",
+        "id": "msgEspacoAnexos",
+        "type": "hidden",
+        "value": "",
+        "options": []
+      }
+    ],
+    "mainHint": ""
+  },
+  "net": [
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://erp.olist.com/templates/form.contratos.js?v=3.93.39",
+      "preview": "var criterio = \"T\";\nvar contratoId = 0;\nvar idContratoTmp = 0;\n\nvar arrayAnexos = [];\nvar idEmpresa = \"\";\n\nvar itemBindings = {\n\t\"im_1\": function (t) {\n\t\tconsultarValoresAdicionais($(t).parent().parent().attr(\"idcontrato\"));\n\t},\n\t\"im_2\": function (t) {\n\t\tconsultarCobrancasContrato($(t).parent().parent().attr(\"idcontrato\"));\n\t},\n\t\"im_3\": function (t) {\n\t\tgerarCobrancasContrato($(t).parent().parent().attr(\"idcontrato\"));\n\t},\n\t\"im_4\": function (t) {\n\t\tmarcacoes.abrirTelaMarcacoes($(t).parent().parent().attr(\"idContrato\"), \"CO\");\n\t},\n\t\"im_5\": function (t) {\n\t\talterarCicloCobranca($(t).parent().parent().attr(\"idcontrato\"));\n\t}\n};\n\nvar idsSelectsFormaPagamentoContrato = {\n\tselectMeiosPagamento: \"idMeioPagamento\",\n\tselectMeioBoleto: \"meioBoleto\",\n\tselectBandeiras: \"idBandeira\"\n};\n\nfunction ocultarColunas() {\n\tvar tabela = \"#tabelaListagem\";\n\tocultarColuna(-3, tabela, \"desktop\"); // nro contas em aberto\n\tocultarColuna(-4, tabela, \"tablet\"); // ultimo pagamento\n\tocultarColuna(-5, tabela, \"tablet\"); // dia vencimento\n\tocultarColuna(5, tabela, \"mobile\"); // data contrato\n\tocultarColuna(-2, tabela, \"phone\"); // situacao\n}\n\nfunction initForm(_idEmpresa) {\n\tidEmpresa = _idEmpresa;\n\t$(document).history(function (e, currentHash, previousHash) {\n\t\tif (currentHash == \"list\") {\n\t\t\tdisplaySearch();\n\t\t} else if (currentHash == \"add\") {\n\t\t\tincluirContrato();\n\t\t} else if (currentHash.split(\"/\")[0] == \"edit\") {\n\t\t\tcontratoId = $.history.getCurrent().split(\"/\")[1];\n\t\t\teditarContrato(contratoId);\n\t\t}\n\t});\n\n\tif ($.history.getCurrent().split(\"/\")[0] == \"edit\") {\n\t\tcontratoId = $.history.getCurrent().split(\"/\")[1];\n\t\teditarContrato(contratoId);\n\t} else if ($.history.getCurrent() == \"add\") {\n\t\tincluirContrato();\n\t} else {\n\t\tdisplaySearch();\n\t}\n\n\t$(\".item-sit\").click(function () {\n\t\tvar $this = $(this);\n\t\t$this.closest(\".nav-filtros\").find(\"li.active\").removeClass(\"active\");\n\t\t$this.parent().addClass(\"active\").closest(\".dropdown.tabdrop\").addClass(\"active\");\n\n\t\tcriterio = $(this).attr(\"id\");\n\t\treturn false;\n\t});\n\n\t$(\".act-email\").click(function () {\n\t\tmontarListaParaEnvioEmail();\n\t\treturn false;\n\t});\n\n\t$(\".act-relatorio\").click(function () {\n\t\timprimirRelatorioContratos();\n\t});\n\n\t$(\".act-relatorio-inicio-termino\").click(function () {\n\t\twindow.location = \"relatorio_contrato_inicio_termino\";\n\t\treturn false;\n\t});\n\n\t$(\".act-relatorio-inicio-termino-mes\").click(function () {\n\t\twindow.location = \"relatorio_contrato_inicio_termino_agrupado_mes\";\n\t\treturn false;\n\t});\n\n\t$(\".act-excluir\").click(excluirContratos);\n\t$(\".act-bloquear\").click(function () {\n\t\tui.confirm(\"Confirma bloqueio das empresas selecionadas?\").then(function () {\n\t\t\txajax_bloquearEmpresasPorContrato(xajax.getFormValues(\"dataForm\"));\n\t\t});\n\t\treturn false;\n\t});\n\t$(\".act-cancelar-contas-inativas\").click(function () {\n\t\tui.confirm(\"Confirma cancelamento das contas a receber vinculadas a contratos inativos/baixados?\").then(function () {\n\t\t\txajax_cancelarContasVinculadasAContratosInativos();\n\t\t});\n\t\treturn false;\n\t});\n\n\tinitFormatters(\"2\", \"2\");\n\t$(\"#contato\").tipsy({ gravity: $.fn.tipsy.autoWE });\n\n\tautocompleteContatos.clientes.initAutocompleteListagem(\"#pesquisa-mini\", \"#idContatoPesquisa\");\n\n\t$(\"#nomeAddOn\").autocomplete({\n\t\tsource: \"services/addons.lookup.php\",\n\t\tselect: function (event, ui) {\n\t\t\tsetIdAddOnjQuery(ui[\"item\"]);\n\t\t},\n\t\tchange: function (event, ui) {\n\t\t\ttestCompleter($(this), $(\"#edIdAddOn\"), \"AddOn não encontrado no sistema\");\n\t\t},\n\t\tdelay: 250,\n\t\tminLength: 2,\n\t\tselectOnly: true\n\t});\n\t$(\"#nomeAddOn\").tipsy({ gravity: $.fn.tipsy.autoWE });\n\n\t$(\"#psqVendedor\").autocomplete({\n\t\tsource: viewSourceAutocomplete(xajax.vendedor.lookupVendedores),\n\t\tselect: function (event, ui) {\n\t\t\tsetIdVendedorPsq(ui[\"item\"]);\n\t\t},\n\t\tchange: function (event, ui) {\n\t\t\ttestCompleter($(this), $(\"#idPsqVendedor\"), \"Vendedor não encontrado no sistema\");\n\t\t},\n\t\tdelay: 250,\n\t\tminLength: 2,\n\t\tselectOnly: true\n\t});\n\n\t$(\"#vendedor\").autocomplete({\n\t\tsource: viewSourceAutocomplete(xajax.vendedor.lookupVendedores),\n\t\tselect: function (event, ui) {\n\t\t\tsetIdVendedorjQuery(ui[\"item\"]);\n\t\t},\n\t\tchange: function (event, ui) {\n\t\t\ttestCompleter($(this), $(\"#idVendedor\"), \"Vendedor não encontrado no sistema\");\n\t\t},\n\t\tdelay: 250,\n\t\tminLength: 2,\n\t\tselectOnly: true\n\t});\n\t$(\"#vendedor\").tipsy({ gravity: $.fn.tipsy.autoWE });\n\n\t$(\"#idForma\").html(recebimentoUtils.getHtmlOptionsFormaParcela());\n\tcriterio = \"A\";\n\t$(\"#psqVendedor\").tipsy({ gravity: $.fn.tipsy.autoWE });\n\n\tmarcacoes.setTagit(\"#ulMarcacoesObjeto\", \"#campoTagsObjeto\", \"CO\");\n\tmarcacoes.setTagit(\"#listaMarcacoesObjeto\", \"#campoMarcacoesObjeto\", \"CO\", true);\n\n\tloadPersistingFilters(\"contratos\");\n\n\tmontarSelectCnaes().finally(function () {\n\t\tlistar(true);\n\t});\n}\n\nfunction montarSelectCnaes() {\n\tdisplayWait(\"montarSelectCnaesWait\");\n\n\treturn actionDispatcher.dispatch(\"cnae.montarSelectCnaes\").finally(function () {\n\t\tcloseWait(\"montarSelectCnaesWait\");\n\t});\n}\n\nfunction obterIdsContatos() {\n\tvar idsContatos = [];\n\n\t$(\"#dataForm tbody tr.linhaSelecionada\").each(function (index, tr) {\n\t\tvar idContato = $(tr).attr(\"idContato\");\n\n\t\tif (idContato.length && idsContatos.indexOf(idContato) == -1) {\n\t\t\tidsContatos.push(idContato);\n\t\t}\n\t});\n\n\treturn idsContatos;\n}\n\nfunction montarListaParaEnvioEmail() {\n\tdisplayWait(\"montarListaParaEnvioEmail\");\n\n\txajax.email.montarListaParaEnvio(obterIdsContatos())\n\t\t.then(function (lista) {\n\t\t\tif (!lista.destinatarios.length) {\n\t\t\t\tthrow new Error(\"Nenhum dos cadastros selecionados possui um e-mail válido.\");\n\t\t\t}\n\n\t\t\tif (lista.destInvalidos.length) {\n\t\t\t\tui.alert({\n\t\t\t\t\tmessage: \"Os seguintes cadastros não tem um e-mail válido e não serão incluídos na lista de envio:<br><br><ul><li>\" + lista.destInvalidos.join(\"</li><li>\") + \"</li></ul>\",\n\t\t\t\t\thtml: true\n\t\t\t\t}).then(function () {\n\t\t\t\t\tredirectToEmails(lista.destinatarios.join(\",\"));\n\t\t\t\t});\n\n\t\t\t\treturn Promise.resolve();\n\t\t\t}\n\n\t\t\tredirectToEmails(lista.destinatarios.join(\",\"));\n\t\t})\n\t\t.catch(function (error) {\n\t\t\tui.alert(error.message, \"Atenção\");\n\t\t})\n\t\t.finall"
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&ae=g&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Contratos&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fcontratos&scrsrc=www.googletagmanager.com&rnd=1076680798.1797265590&navt=n&npa=0&ep.ads_data_redaction=0&gtm=45He6c91h1v843602597za200zd843602597xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119948854~120385422~121049589~123322203~124706729~124706737&tft=1797265589594&tfd=2107&fmt=8",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/18182972263/?random=1797265589964&cv=11&fst=1797265589964&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/701361423/?random=1797265590048&cv=11&fst=1797265590048&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/701361423/?random=1797265590048&cv=11&fst=1797265590048&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+      "preview": "(function(){var s = {};(function(){var l=typeof Object.create==\"function\"?Object.create:function(a){function c(){}c.prototype=a;return new c},n=typeof Object.defineProperties==\"function\"?Object.defineProperty:function(a,c,b){if(a==Array.prototype||a==Object.prototype)return a;a[c]=b.value;return a}; function p(a){a=[\"object\"==typeof globalThis&&globalThis,a,\"object\"==typeof window&&window,\"object\"==typeof self&&self,\"object\"==typeof global&&global];for(var c=0;c<a.length;++c){var b=a[c];if(b&&b.Math==Math)return b}throw Error(\"Cannot find global object\");}var q=p(this),r=typeof Symbol===\"function\"&&typeof Symbol(\"x\")===\"symbol\",t={},u={};function v(a,c,b){if(!b||a!=null){b=u[c];if(b==null)return a[c];b=a[b];return b!==void 0?b:a[c]}} function w(a,c,b){if(c)a:{var d=a.split(\".\");a=d.length===1;var e=d[0],f;!a&&e in t?f=t:f=q;for(e=0;e<d.length-1;e++){var g=d[e];if(!(g in f))break a;f=f[g]}d=d[d.length-1];b=r&&b===\"es6\"?f[d]:null;c=c(b);c!=null&&(a?n(t,d,{configurable:!0,writable:!0,value:c}):c!==b&&(u[d]===void 0&&(a=Math.random()*1E9>>>0,u[d]=r?q.Symbol(d):\"$jscp$\"+a+\"$\"+d),n(f,u[d],{configurable:!0,writable:!0,value:c})))}}function x(a){var c=0;return function(){return c<a.length?{done:!1,value:a[c++]}:{done:!0}}} function y(a){var c=typeof t.Symbol!=\"undefined\"&&v(t.Symbol,\"iterator\")&&a[v(t.Symbol,\"iterator\")];if(c)return c.call(a);if(typeof a.length==\"number\")return{next:x(a)};throw Error(String(a)+\" is not an iterable or ArrayLike\");}var z=r&&typeof Object.assign==\"function\"?Object.assign:function(a,c){if(a==null)throw new TypeError(\"No nullish arg\");a=Object(a);for(var b=1;b<arguments.length;b++){var d=arguments[b];if(d)for(var e in d)Object.prototype.hasOwnProperty.call(d,e)&&(a[e]=d[e])}return a}; function A(){for(var a=Number(this),c=[],b=a;b<arguments.length;b++)c[b-a]=arguments[b];return c}w(\"Symbol\",function(a){function c(f){if(this instanceof c)throw new TypeError(\"Symbol is not a constructor\");return new b(d+(f||\"\")+\"_\"+e++,f)}function b(f,g){this.j=f;n(this,\"description\",{configurable:!0,writable:!0,value:g})}if(a)return a;b.prototype.toString=function(){return this.j};var d=\"jscomp_symbol_\"+(Math.random()*1E9>>>0)+\"_\",e=0;return c},\"es6\"); w(\"Symbol.iterator\",function(a){if(a)return a;a=(0,t.Symbol)(\"Symbol.iterator\");n(Array.prototype,a,{configurable:!0,writable:!0,value:function(){return B(x(this))}});return a},\"es6\");function B(a){var c=(typeof Iterator!=\"undefined\"&&Iterator.prototype&&!Iterator.prototype.next?Iterator.prototype:null)||Object.prototype,b=l(c);b.next=a;c[v(t.Symbol,\"iterator\")]||(b[v(t.Symbol,\"iterator\")]=function(){return this});return b} function C(a,c){a instanceof String&&(a+=\"\");var b=0,d=!1;return B(function(){if(!d&&b<a.length){var e=b++;return{value:c(e,a[e]),done:!1}}d=!0;return{done:!0,value:void 0}})}w(\"Object.entries\",function(a){return a?a:function(c){var b=[],d;for(d in c)Object.prototype.hasOwnProperty.call(c,d)&&b.push([d,c[d]]);return b}},\"es8\");w(\"Array.prototype.entries\",function(a){return a?a:function(){return C(this,function(c,b){return[c,b]})}},\"es6\");/*  Copyright The Closure Library Authors. SPDX-License-Identifier: Apache-2.0 */ var D=this||self;var E={};var F=window,G=document,I=navigator;function J(a,c){var b={};if(c){c=y(v(Object,\"entries\").call(Object,c));var d=c.next();try{for(;!d.done;d=c.next()){var e=y(d.value),f=e.next().value,g=e.next().value,k=f,m=g;k=k.toLowerCase();b.hasOwnProperty(k)||a.setAttribute(k,m)}}finally{var h;d&&!d.done&&(h=c[\"return\"])&&h.call(c)}}}function K(){var a=L.i,c=a.apply,b=A.apply(0,arguments);if(!(b instanceof Array)){b=y(b);for(var d,e=[];!(d=b.next()).done;)e.push(d.value);b=e}c.call(a,L,b)} var M={cache:\"no-store\",credentials:\"include\",keepalive:!0,method:\"POST\",mode:\"no-cors\",redirect:\"follow\"};function N(a){if(typeof F.fetch===\"function\"){var c=z({},M);try{var b=F.fetch(a,c);if(b)return b.then(function(){}).catch(function(){}),!0}catch(d){}}L.l(a,void 0,void 0);return!0} var L={i:function(a,c,b,d){var e=new Image(1,1);J(e,d);e.onload=function(){e.onload=null;c&&c()};e.onerror=function(){e.onerror=null;b&&b()};e.src=a;return e},m:function(a){var c=G.getElementsByTagName(\"script\")[0]||G.body||G.head;c.parentNode.insertBefore(a,c)},l:function(a,c,b){try{var d=I.sendBeacon&&I.sendBeacon(a)}catch(f){var e=E.TAGGING;e||(e=E.TAGGING=[]);e[15]=!0}d?c==null||c():K(a,c,b)}};var O=/#|$/;function P(a){var c=a.search(O),b;a:{for(b=0;(b=a.indexOf(\"fmt\",b))>=0&&b<c;){var d=a.charCodeAt(b-1);if(d==38||d==63)if(d=a.charCodeAt(b+3),!d||d==61||d==38||d==35)break a;b+=4}b=-1}if(b<0)return null;d=a.indexOf(\"&\",b);if(d<0||d>c)d=c;return decodeURIComponent(a.slice(b+4,d!==-1?d:0).replace(/\\+/g,\" \"))};function Q(a,c,b,d){function e(){--f;if(f<=0){var h;(h=a.GooglebQhCsO)||(h={});var H=h[c];H&&(delete h[c],h=H[0],typeof h===\"function\"&&h())}}d=d===void 0?[]:d;for(var f=b.length+1,g={h:0};g.h<b.length;g={h:g.h},g.h++){var k=Number(P(b[g.h])),m=null;k!==1&&k!==2||!(k=a.document.getElementById(\"goog_conv_iframe\"))||k.src||(m=k);m||(m=new Image,d&&d[g.h]&&(m.onerror=function(h){return function(){N(d[h.h])&&e()}}(g)));m.onload=e;m.src=b[g.h]}e()} for(var R=[\"ss_\"],S=s||D,T;R.length&&(T=R.shift());)R.length||Q===void 0?S[T]&&S[T]!==Object.prototype[T]?S=S[T]:S=S[T]={}:S[T]=Q;}).call(this);;s.ss_(window,'OjE3OTcyNjU1OTAwNDg',['https://www.google.com/pagead/1p-user-list/701361423/?random\\x3d1797265590048\\x26cv\\x3d11\\x26fst\\x3d1797264000000\\x26bg\\x3dffffff\\x26guid\\x3dON\\x26async\\x3d1\\x26en\\x3dgtag.config\\x26gtm\\x3d45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1\\x26gcd\\x3d13l3l3R3l5l1\\x26dma\\x3d0\\x26tag_exp\\x3d115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737\\x26u_w\\x3d1440\\x26u_h\\x3d900\\x26url\\x3dhttps%3A%2F%2Ferp.olist.com%2Fcontratos\\x26rcb\\x3d12\\x26frm\\x3d0\\x26tiba\\x3dERP%20da%20Olist%20-%20Contratos\\x26hn\\x3dwww.googleadservices.com\\x26npa\\x3d0\\x26pscdl\\x3dnoapi\\x26auid\\x3d653758240.1796789434\\x26uaa\\x3dx86\\x26uab\\x3d64\\x26uafvl\\x3dMicrosoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Br"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/867214452/?random=1797265590111&cv=11&fst=1797265590111&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+      "preview": "(function(){var s = {};(function(){var l=typeof Object.create==\"function\"?Object.create:function(a){function c(){}c.prototype=a;return new c},n=typeof Object.defineProperties==\"function\"?Object.defineProperty:function(a,c,b){if(a==Array.prototype||a==Object.prototype)return a;a[c]=b.value;return a}; function p(a){a=[\"object\"==typeof globalThis&&globalThis,a,\"object\"==typeof window&&window,\"object\"==typeof self&&self,\"object\"==typeof global&&global];for(var c=0;c<a.length;++c){var b=a[c];if(b&&b.Math==Math)return b}throw Error(\"Cannot find global object\");}var q=p(this),r=typeof Symbol===\"function\"&&typeof Symbol(\"x\")===\"symbol\",t={},u={};function v(a,c,b){if(!b||a!=null){b=u[c];if(b==null)return a[c];b=a[b];return b!==void 0?b:a[c]}} function w(a,c,b){if(c)a:{var d=a.split(\".\");a=d.length===1;var e=d[0],f;!a&&e in t?f=t:f=q;for(e=0;e<d.length-1;e++){var g=d[e];if(!(g in f))break a;f=f[g]}d=d[d.length-1];b=r&&b===\"es6\"?f[d]:null;c=c(b);c!=null&&(a?n(t,d,{configurable:!0,writable:!0,value:c}):c!==b&&(u[d]===void 0&&(a=Math.random()*1E9>>>0,u[d]=r?q.Symbol(d):\"$jscp$\"+a+\"$\"+d),n(f,u[d],{configurable:!0,writable:!0,value:c})))}}function x(a){var c=0;return function(){return c<a.length?{done:!1,value:a[c++]}:{done:!0}}} function y(a){var c=typeof t.Symbol!=\"undefined\"&&v(t.Symbol,\"iterator\")&&a[v(t.Symbol,\"iterator\")];if(c)return c.call(a);if(typeof a.length==\"number\")return{next:x(a)};throw Error(String(a)+\" is not an iterable or ArrayLike\");}var z=r&&typeof Object.assign==\"function\"?Object.assign:function(a,c){if(a==null)throw new TypeError(\"No nullish arg\");a=Object(a);for(var b=1;b<arguments.length;b++){var d=arguments[b];if(d)for(var e in d)Object.prototype.hasOwnProperty.call(d,e)&&(a[e]=d[e])}return a}; function A(){for(var a=Number(this),c=[],b=a;b<arguments.length;b++)c[b-a]=arguments[b];return c}w(\"Symbol\",function(a){function c(f){if(this instanceof c)throw new TypeError(\"Symbol is not a constructor\");return new b(d+(f||\"\")+\"_\"+e++,f)}function b(f,g){this.j=f;n(this,\"description\",{configurable:!0,writable:!0,value:g})}if(a)return a;b.prototype.toString=function(){return this.j};var d=\"jscomp_symbol_\"+(Math.random()*1E9>>>0)+\"_\",e=0;return c},\"es6\"); w(\"Symbol.iterator\",function(a){if(a)return a;a=(0,t.Symbol)(\"Symbol.iterator\");n(Array.prototype,a,{configurable:!0,writable:!0,value:function(){return B(x(this))}});return a},\"es6\");function B(a){var c=(typeof Iterator!=\"undefined\"&&Iterator.prototype&&!Iterator.prototype.next?Iterator.prototype:null)||Object.prototype,b=l(c);b.next=a;c[v(t.Symbol,\"iterator\")]||(b[v(t.Symbol,\"iterator\")]=function(){return this});return b} function C(a,c){a instanceof String&&(a+=\"\");var b=0,d=!1;return B(function(){if(!d&&b<a.length){var e=b++;return{value:c(e,a[e]),done:!1}}d=!0;return{done:!0,value:void 0}})}w(\"Object.entries\",function(a){return a?a:function(c){var b=[],d;for(d in c)Object.prototype.hasOwnProperty.call(c,d)&&b.push([d,c[d]]);return b}},\"es8\");w(\"Array.prototype.entries\",function(a){return a?a:function(){return C(this,function(c,b){return[c,b]})}},\"es6\");/*  Copyright The Closure Library Authors. SPDX-License-Identifier: Apache-2.0 */ var D=this||self;var E={};var F=window,G=document,I=navigator;function J(a,c){var b={};if(c){c=y(v(Object,\"entries\").call(Object,c));var d=c.next();try{for(;!d.done;d=c.next()){var e=y(d.value),f=e.next().value,g=e.next().value,k=f,m=g;k=k.toLowerCase();b.hasOwnProperty(k)||a.setAttribute(k,m)}}finally{var h;d&&!d.done&&(h=c[\"return\"])&&h.call(c)}}}function K(){var a=L.i,c=a.apply,b=A.apply(0,arguments);if(!(b instanceof Array)){b=y(b);for(var d,e=[];!(d=b.next()).done;)e.push(d.value);b=e}c.call(a,L,b)} var M={cache:\"no-store\",credentials:\"include\",keepalive:!0,method:\"POST\",mode:\"no-cors\",redirect:\"follow\"};function N(a){if(typeof F.fetch===\"function\"){var c=z({},M);try{var b=F.fetch(a,c);if(b)return b.then(function(){}).catch(function(){}),!0}catch(d){}}L.l(a,void 0,void 0);return!0} var L={i:function(a,c,b,d){var e=new Image(1,1);J(e,d);e.onload=function(){e.onload=null;c&&c()};e.onerror=function(){e.onerror=null;b&&b()};e.src=a;return e},m:function(a){var c=G.getElementsByTagName(\"script\")[0]||G.body||G.head;c.parentNode.insertBefore(a,c)},l:function(a,c,b){try{var d=I.sendBeacon&&I.sendBeacon(a)}catch(f){var e=E.TAGGING;e||(e=E.TAGGING=[]);e[15]=!0}d?c==null||c():K(a,c,b)}};var O=/#|$/;function P(a){var c=a.search(O),b;a:{for(b=0;(b=a.indexOf(\"fmt\",b))>=0&&b<c;){var d=a.charCodeAt(b-1);if(d==38||d==63)if(d=a.charCodeAt(b+3),!d||d==61||d==38||d==35)break a;b+=4}b=-1}if(b<0)return null;d=a.indexOf(\"&\",b);if(d<0||d>c)d=c;return decodeURIComponent(a.slice(b+4,d!==-1?d:0).replace(/\\+/g,\" \"))};function Q(a,c,b,d){function e(){--f;if(f<=0){var h;(h=a.GooglebQhCsO)||(h={});var H=h[c];H&&(delete h[c],h=H[0],typeof h===\"function\"&&h())}}d=d===void 0?[]:d;for(var f=b.length+1,g={h:0};g.h<b.length;g={h:g.h},g.h++){var k=Number(P(b[g.h])),m=null;k!==1&&k!==2||!(k=a.document.getElementById(\"goog_conv_iframe\"))||k.src||(m=k);m||(m=new Image,d&&d[g.h]&&(m.onerror=function(h){return function(){N(d[h.h])&&e()}}(g)));m.onload=e;m.src=b[g.h]}e()} for(var R=[\"ss_\"],S=s||D,T;R.length&&(T=R.shift());)R.length||Q===void 0?S[T]&&S[T]!==Object.prototype[T]?S=S[T]:S=S[T]={}:S[T]=Q;}).call(this);;s.ss_(window,'OjE3OTcyNjU1OTAxMTE',['https://www.google.com/pagead/1p-user-list/867214452/?random\\x3d1797265590111\\x26cv\\x3d11\\x26fst\\x3d1797264000000\\x26bg\\x3dffffff\\x26guid\\x3dON\\x26async\\x3d1\\x26en\\x3dgtag.config\\x26gtm\\x3d45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1\\x26gcd\\x3d13l3l3R3l5l1\\x26dma\\x3d0\\x26tag_exp\\x3d115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737\\x26u_w\\x3d1440\\x26u_h\\x3d900\\x26url\\x3dhttps%3A%2F%2Ferp.olist.com%2Fcontratos\\x26rcb\\x3d12\\x26frm\\x3d0\\x26tiba\\x3dERP%20da%20Olist%20-%20Contratos\\x26hn\\x3dwww.googleadservices.com\\x26npa\\x3d0\\x26pscdl\\x3dnoapi\\x26auid\\x3d653758240.1796789434\\x26uaa\\x3dx86\\x26uab\\x3d64\\x26uafvl\\x3dMicrosoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Br"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17730655720/?random=1797265590073&cv=11&fst=1797265590073&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+      "preview": "(function(){var s = {};(function(){var l=typeof Object.create==\"function\"?Object.create:function(a){function c(){}c.prototype=a;return new c},n=typeof Object.defineProperties==\"function\"?Object.defineProperty:function(a,c,b){if(a==Array.prototype||a==Object.prototype)return a;a[c]=b.value;return a}; function p(a){a=[\"object\"==typeof globalThis&&globalThis,a,\"object\"==typeof window&&window,\"object\"==typeof self&&self,\"object\"==typeof global&&global];for(var c=0;c<a.length;++c){var b=a[c];if(b&&b.Math==Math)return b}throw Error(\"Cannot find global object\");}var q=p(this),r=typeof Symbol===\"function\"&&typeof Symbol(\"x\")===\"symbol\",t={},u={};function v(a,c,b){if(!b||a!=null){b=u[c];if(b==null)return a[c];b=a[b];return b!==void 0?b:a[c]}} function w(a,c,b){if(c)a:{var d=a.split(\".\");a=d.length===1;var e=d[0],f;!a&&e in t?f=t:f=q;for(e=0;e<d.length-1;e++){var g=d[e];if(!(g in f))break a;f=f[g]}d=d[d.length-1];b=r&&b===\"es6\"?f[d]:null;c=c(b);c!=null&&(a?n(t,d,{configurable:!0,writable:!0,value:c}):c!==b&&(u[d]===void 0&&(a=Math.random()*1E9>>>0,u[d]=r?q.Symbol(d):\"$jscp$\"+a+\"$\"+d),n(f,u[d],{configurable:!0,writable:!0,value:c})))}}function x(a){var c=0;return function(){return c<a.length?{done:!1,value:a[c++]}:{done:!0}}} function y(a){var c=typeof t.Symbol!=\"undefined\"&&v(t.Symbol,\"iterator\")&&a[v(t.Symbol,\"iterator\")];if(c)return c.call(a);if(typeof a.length==\"number\")return{next:x(a)};throw Error(String(a)+\" is not an iterable or ArrayLike\");}var z=r&&typeof Object.assign==\"function\"?Object.assign:function(a,c){if(a==null)throw new TypeError(\"No nullish arg\");a=Object(a);for(var b=1;b<arguments.length;b++){var d=arguments[b];if(d)for(var e in d)Object.prototype.hasOwnProperty.call(d,e)&&(a[e]=d[e])}return a}; function A(){for(var a=Number(this),c=[],b=a;b<arguments.length;b++)c[b-a]=arguments[b];return c}w(\"Symbol\",function(a){function c(f){if(this instanceof c)throw new TypeError(\"Symbol is not a constructor\");return new b(d+(f||\"\")+\"_\"+e++,f)}function b(f,g){this.j=f;n(this,\"description\",{configurable:!0,writable:!0,value:g})}if(a)return a;b.prototype.toString=function(){return this.j};var d=\"jscomp_symbol_\"+(Math.random()*1E9>>>0)+\"_\",e=0;return c},\"es6\"); w(\"Symbol.iterator\",function(a){if(a)return a;a=(0,t.Symbol)(\"Symbol.iterator\");n(Array.prototype,a,{configurable:!0,writable:!0,value:function(){return B(x(this))}});return a},\"es6\");function B(a){var c=(typeof Iterator!=\"undefined\"&&Iterator.prototype&&!Iterator.prototype.next?Iterator.prototype:null)||Object.prototype,b=l(c);b.next=a;c[v(t.Symbol,\"iterator\")]||(b[v(t.Symbol,\"iterator\")]=function(){return this});return b} function C(a,c){a instanceof String&&(a+=\"\");var b=0,d=!1;return B(function(){if(!d&&b<a.length){var e=b++;return{value:c(e,a[e]),done:!1}}d=!0;return{done:!0,value:void 0}})}w(\"Object.entries\",function(a){return a?a:function(c){var b=[],d;for(d in c)Object.prototype.hasOwnProperty.call(c,d)&&b.push([d,c[d]]);return b}},\"es8\");w(\"Array.prototype.entries\",function(a){return a?a:function(){return C(this,function(c,b){return[c,b]})}},\"es6\");/*  Copyright The Closure Library Authors. SPDX-License-Identifier: Apache-2.0 */ var D=this||self;var E={};var F=window,G=document,I=navigator;function J(a,c){var b={};if(c){c=y(v(Object,\"entries\").call(Object,c));var d=c.next();try{for(;!d.done;d=c.next()){var e=y(d.value),f=e.next().value,g=e.next().value,k=f,m=g;k=k.toLowerCase();b.hasOwnProperty(k)||a.setAttribute(k,m)}}finally{var h;d&&!d.done&&(h=c[\"return\"])&&h.call(c)}}}function K(){var a=L.i,c=a.apply,b=A.apply(0,arguments);if(!(b instanceof Array)){b=y(b);for(var d,e=[];!(d=b.next()).done;)e.push(d.value);b=e}c.call(a,L,b)} var M={cache:\"no-store\",credentials:\"include\",keepalive:!0,method:\"POST\",mode:\"no-cors\",redirect:\"follow\"};function N(a){if(typeof F.fetch===\"function\"){var c=z({},M);try{var b=F.fetch(a,c);if(b)return b.then(function(){}).catch(function(){}),!0}catch(d){}}L.l(a,void 0,void 0);return!0} var L={i:function(a,c,b,d){var e=new Image(1,1);J(e,d);e.onload=function(){e.onload=null;c&&c()};e.onerror=function(){e.onerror=null;b&&b()};e.src=a;return e},m:function(a){var c=G.getElementsByTagName(\"script\")[0]||G.body||G.head;c.parentNode.insertBefore(a,c)},l:function(a,c,b){try{var d=I.sendBeacon&&I.sendBeacon(a)}catch(f){var e=E.TAGGING;e||(e=E.TAGGING=[]);e[15]=!0}d?c==null||c():K(a,c,b)}};var O=/#|$/;function P(a){var c=a.search(O),b;a:{for(b=0;(b=a.indexOf(\"fmt\",b))>=0&&b<c;){var d=a.charCodeAt(b-1);if(d==38||d==63)if(d=a.charCodeAt(b+3),!d||d==61||d==38||d==35)break a;b+=4}b=-1}if(b<0)return null;d=a.indexOf(\"&\",b);if(d<0||d>c)d=c;return decodeURIComponent(a.slice(b+4,d!==-1?d:0).replace(/\\+/g,\" \"))};function Q(a,c,b,d){function e(){--f;if(f<=0){var h;(h=a.GooglebQhCsO)||(h={});var H=h[c];H&&(delete h[c],h=H[0],typeof h===\"function\"&&h())}}d=d===void 0?[]:d;for(var f=b.length+1,g={h:0};g.h<b.length;g={h:g.h},g.h++){var k=Number(P(b[g.h])),m=null;k!==1&&k!==2||!(k=a.document.getElementById(\"goog_conv_iframe\"))||k.src||(m=k);m||(m=new Image,d&&d[g.h]&&(m.onerror=function(h){return function(){N(d[h.h])&&e()}}(g)));m.onload=e;m.src=b[g.h]}e()} for(var R=[\"ss_\"],S=s||D,T;R.length&&(T=R.shift());)R.length||Q===void 0?S[T]&&S[T]!==Object.prototype[T]?S=S[T]:S=S[T]={}:S[T]=Q;}).call(this);;s.ss_(window,'OjE3OTcyNjU1OTAwNzM',['https://www.google.com/pagead/1p-user-list/17730655720/?random\\x3d1797265590073\\x26cv\\x3d11\\x26fst\\x3d1797264000000\\x26bg\\x3dffffff\\x26guid\\x3dON\\x26async\\x3d1\\x26en\\x3dgtag.config\\x26gtm\\x3d45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1\\x26gcd\\x3d13l3l3R3l5l1\\x26dma\\x3d0\\x26tag_exp\\x3d115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737\\x26u_w\\x3d1440\\x26u_h\\x3d900\\x26url\\x3dhttps%3A%2F%2Ferp.olist.com%2Fcontratos\\x26rcb\\x3d12\\x26frm\\x3d0\\x26tiba\\x3dERP%20da%20Olist%20-%20Contratos\\x26hn\\x3dwww.googleadservices.com\\x26npa\\x3d0\\x26pscdl\\x3dnoapi\\x26auid\\x3d653758240.1796789434\\x26uaa\\x3dx86\\x26uab\\x3d64\\x26uafvl\\x3dMicrosoft%2520Edge%3B159.0.4402.55%7CNot%252FA)"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18182972263/?random=1797265589964&cv=11&fst=1797265589964&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+      "preview": "(function(){var s = {};(function(){var l=typeof Object.create==\"function\"?Object.create:function(a){function c(){}c.prototype=a;return new c},n=typeof Object.defineProperties==\"function\"?Object.defineProperty:function(a,c,b){if(a==Array.prototype||a==Object.prototype)return a;a[c]=b.value;return a}; function p(a){a=[\"object\"==typeof globalThis&&globalThis,a,\"object\"==typeof window&&window,\"object\"==typeof self&&self,\"object\"==typeof global&&global];for(var c=0;c<a.length;++c){var b=a[c];if(b&&b.Math==Math)return b}throw Error(\"Cannot find global object\");}var q=p(this),r=typeof Symbol===\"function\"&&typeof Symbol(\"x\")===\"symbol\",t={},u={};function v(a,c,b){if(!b||a!=null){b=u[c];if(b==null)return a[c];b=a[b];return b!==void 0?b:a[c]}} function w(a,c,b){if(c)a:{var d=a.split(\".\");a=d.length===1;var e=d[0],f;!a&&e in t?f=t:f=q;for(e=0;e<d.length-1;e++){var g=d[e];if(!(g in f))break a;f=f[g]}d=d[d.length-1];b=r&&b===\"es6\"?f[d]:null;c=c(b);c!=null&&(a?n(t,d,{configurable:!0,writable:!0,value:c}):c!==b&&(u[d]===void 0&&(a=Math.random()*1E9>>>0,u[d]=r?q.Symbol(d):\"$jscp$\"+a+\"$\"+d),n(f,u[d],{configurable:!0,writable:!0,value:c})))}}function x(a){var c=0;return function(){return c<a.length?{done:!1,value:a[c++]}:{done:!0}}} function y(a){var c=typeof t.Symbol!=\"undefined\"&&v(t.Symbol,\"iterator\")&&a[v(t.Symbol,\"iterator\")];if(c)return c.call(a);if(typeof a.length==\"number\")return{next:x(a)};throw Error(String(a)+\" is not an iterable or ArrayLike\");}var z=r&&typeof Object.assign==\"function\"?Object.assign:function(a,c){if(a==null)throw new TypeError(\"No nullish arg\");a=Object(a);for(var b=1;b<arguments.length;b++){var d=arguments[b];if(d)for(var e in d)Object.prototype.hasOwnProperty.call(d,e)&&(a[e]=d[e])}return a}; function A(){for(var a=Number(this),c=[],b=a;b<arguments.length;b++)c[b-a]=arguments[b];return c}w(\"Symbol\",function(a){function c(f){if(this instanceof c)throw new TypeError(\"Symbol is not a constructor\");return new b(d+(f||\"\")+\"_\"+e++,f)}function b(f,g){this.j=f;n(this,\"description\",{configurable:!0,writable:!0,value:g})}if(a)return a;b.prototype.toString=function(){return this.j};var d=\"jscomp_symbol_\"+(Math.random()*1E9>>>0)+\"_\",e=0;return c},\"es6\"); w(\"Symbol.iterator\",function(a){if(a)return a;a=(0,t.Symbol)(\"Symbol.iterator\");n(Array.prototype,a,{configurable:!0,writable:!0,value:function(){return B(x(this))}});return a},\"es6\");function B(a){var c=(typeof Iterator!=\"undefined\"&&Iterator.prototype&&!Iterator.prototype.next?Iterator.prototype:null)||Object.prototype,b=l(c);b.next=a;c[v(t.Symbol,\"iterator\")]||(b[v(t.Symbol,\"iterator\")]=function(){return this});return b} function C(a,c){a instanceof String&&(a+=\"\");var b=0,d=!1;return B(function(){if(!d&&b<a.length){var e=b++;return{value:c(e,a[e]),done:!1}}d=!0;return{done:!0,value:void 0}})}w(\"Object.entries\",function(a){return a?a:function(c){var b=[],d;for(d in c)Object.prototype.hasOwnProperty.call(c,d)&&b.push([d,c[d]]);return b}},\"es8\");w(\"Array.prototype.entries\",function(a){return a?a:function(){return C(this,function(c,b){return[c,b]})}},\"es6\");/*  Copyright The Closure Library Authors. SPDX-License-Identifier: Apache-2.0 */ var D=this||self;var E={};var F=window,G=document,I=navigator;function J(a,c){var b={};if(c){c=y(v(Object,\"entries\").call(Object,c));var d=c.next();try{for(;!d.done;d=c.next()){var e=y(d.value),f=e.next().value,g=e.next().value,k=f,m=g;k=k.toLowerCase();b.hasOwnProperty(k)||a.setAttribute(k,m)}}finally{var h;d&&!d.done&&(h=c[\"return\"])&&h.call(c)}}}function K(){var a=L.i,c=a.apply,b=A.apply(0,arguments);if(!(b instanceof Array)){b=y(b);for(var d,e=[];!(d=b.next()).done;)e.push(d.value);b=e}c.call(a,L,b)} var M={cache:\"no-store\",credentials:\"include\",keepalive:!0,method:\"POST\",mode:\"no-cors\",redirect:\"follow\"};function N(a){if(typeof F.fetch===\"function\"){var c=z({},M);try{var b=F.fetch(a,c);if(b)return b.then(function(){}).catch(function(){}),!0}catch(d){}}L.l(a,void 0,void 0);return!0} var L={i:function(a,c,b,d){var e=new Image(1,1);J(e,d);e.onload=function(){e.onload=null;c&&c()};e.onerror=function(){e.onerror=null;b&&b()};e.src=a;return e},m:function(a){var c=G.getElementsByTagName(\"script\")[0]||G.body||G.head;c.parentNode.insertBefore(a,c)},l:function(a,c,b){try{var d=I.sendBeacon&&I.sendBeacon(a)}catch(f){var e=E.TAGGING;e||(e=E.TAGGING=[]);e[15]=!0}d?c==null||c():K(a,c,b)}};var O=/#|$/;function P(a){var c=a.search(O),b;a:{for(b=0;(b=a.indexOf(\"fmt\",b))>=0&&b<c;){var d=a.charCodeAt(b-1);if(d==38||d==63)if(d=a.charCodeAt(b+3),!d||d==61||d==38||d==35)break a;b+=4}b=-1}if(b<0)return null;d=a.indexOf(\"&\",b);if(d<0||d>c)d=c;return decodeURIComponent(a.slice(b+4,d!==-1?d:0).replace(/\\+/g,\" \"))};function Q(a,c,b,d){function e(){--f;if(f<=0){var h;(h=a.GooglebQhCsO)||(h={});var H=h[c];H&&(delete h[c],h=H[0],typeof h===\"function\"&&h())}}d=d===void 0?[]:d;for(var f=b.length+1,g={h:0};g.h<b.length;g={h:g.h},g.h++){var k=Number(P(b[g.h])),m=null;k!==1&&k!==2||!(k=a.document.getElementById(\"goog_conv_iframe\"))||k.src||(m=k);m||(m=new Image,d&&d[g.h]&&(m.onerror=function(h){return function(){N(d[h.h])&&e()}}(g)));m.onload=e;m.src=b[g.h]}e()} for(var R=[\"ss_\"],S=s||D,T;R.length&&(T=R.shift());)R.length||Q===void 0?S[T]&&S[T]!==Object.prototype[T]?S=S[T]:S=S[T]={}:S[T]=Q;}).call(this);;s.ss_(window,'OjE3OTcyNjU1ODk5NjQ',['https://www.google.com/pagead/1p-user-list/18182972263/?random\\x3d1797265589964\\x26cv\\x3d11\\x26fst\\x3d1797264000000\\x26bg\\x3dffffff\\x26guid\\x3dON\\x26async\\x3d1\\x26en\\x3dgtag.config\\x26gtm\\x3d45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1\\x26gcd\\x3d13l3l3R3l5l1\\x26dma\\x3d0\\x26tag_exp\\x3d115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737\\x26u_w\\x3d1440\\x26u_h\\x3d900\\x26url\\x3dhttps%3A%2F%2Ferp.olist.com%2Fcontratos\\x26rcb\\x3d12\\x26frm\\x3d0\\x26tiba\\x3dERP%20da%20Olist%20-%20Contratos\\x26hn\\x3dwww.googleadservices.com\\x26npa\\x3d0\\x26pscdl\\x3dnoapi\\x26auid\\x3d653758240.1796789434\\x26uaa\\x3dx86\\x26uab\\x3d64\\x26uafvl\\x3dMicrosoft%2520Edge%3B159.0.4402.55%7CNot%252FA)"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17409902953/?random=1797265590143&cv=11&fst=1797265590143&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+      "preview": "(function(){var s = {};(function(){var l=typeof Object.create==\"function\"?Object.create:function(a){function c(){}c.prototype=a;return new c},n=typeof Object.defineProperties==\"function\"?Object.defineProperty:function(a,c,b){if(a==Array.prototype||a==Object.prototype)return a;a[c]=b.value;return a}; function p(a){a=[\"object\"==typeof globalThis&&globalThis,a,\"object\"==typeof window&&window,\"object\"==typeof self&&self,\"object\"==typeof global&&global];for(var c=0;c<a.length;++c){var b=a[c];if(b&&b.Math==Math)return b}throw Error(\"Cannot find global object\");}var q=p(this),r=typeof Symbol===\"function\"&&typeof Symbol(\"x\")===\"symbol\",t={},u={};function v(a,c,b){if(!b||a!=null){b=u[c];if(b==null)return a[c];b=a[b];return b!==void 0?b:a[c]}} function w(a,c,b){if(c)a:{var d=a.split(\".\");a=d.length===1;var e=d[0],f;!a&&e in t?f=t:f=q;for(e=0;e<d.length-1;e++){var g=d[e];if(!(g in f))break a;f=f[g]}d=d[d.length-1];b=r&&b===\"es6\"?f[d]:null;c=c(b);c!=null&&(a?n(t,d,{configurable:!0,writable:!0,value:c}):c!==b&&(u[d]===void 0&&(a=Math.random()*1E9>>>0,u[d]=r?q.Symbol(d):\"$jscp$\"+a+\"$\"+d),n(f,u[d],{configurable:!0,writable:!0,value:c})))}}function x(a){var c=0;return function(){return c<a.length?{done:!1,value:a[c++]}:{done:!0}}} function y(a){var c=typeof t.Symbol!=\"undefined\"&&v(t.Symbol,\"iterator\")&&a[v(t.Symbol,\"iterator\")];if(c)return c.call(a);if(typeof a.length==\"number\")return{next:x(a)};throw Error(String(a)+\" is not an iterable or ArrayLike\");}var z=r&&typeof Object.assign==\"function\"?Object.assign:function(a,c){if(a==null)throw new TypeError(\"No nullish arg\");a=Object(a);for(var b=1;b<arguments.length;b++){var d=arguments[b];if(d)for(var e in d)Object.prototype.hasOwnProperty.call(d,e)&&(a[e]=d[e])}return a}; function A(){for(var a=Number(this),c=[],b=a;b<arguments.length;b++)c[b-a]=arguments[b];return c}w(\"Symbol\",function(a){function c(f){if(this instanceof c)throw new TypeError(\"Symbol is not a constructor\");return new b(d+(f||\"\")+\"_\"+e++,f)}function b(f,g){this.j=f;n(this,\"description\",{configurable:!0,writable:!0,value:g})}if(a)return a;b.prototype.toString=function(){return this.j};var d=\"jscomp_symbol_\"+(Math.random()*1E9>>>0)+\"_\",e=0;return c},\"es6\"); w(\"Symbol.iterator\",function(a){if(a)return a;a=(0,t.Symbol)(\"Symbol.iterator\");n(Array.prototype,a,{configurable:!0,writable:!0,value:function(){return B(x(this))}});return a},\"es6\");function B(a){var c=(typeof Iterator!=\"undefined\"&&Iterator.prototype&&!Iterator.prototype.next?Iterator.prototype:null)||Object.prototype,b=l(c);b.next=a;c[v(t.Symbol,\"iterator\")]||(b[v(t.Symbol,\"iterator\")]=function(){return this});return b} function C(a,c){a instanceof String&&(a+=\"\");var b=0,d=!1;return B(function(){if(!d&&b<a.length){var e=b++;return{value:c(e,a[e]),done:!1}}d=!0;return{done:!0,value:void 0}})}w(\"Object.entries\",function(a){return a?a:function(c){var b=[],d;for(d in c)Object.prototype.hasOwnProperty.call(c,d)&&b.push([d,c[d]]);return b}},\"es8\");w(\"Array.prototype.entries\",function(a){return a?a:function(){return C(this,function(c,b){return[c,b]})}},\"es6\");/*  Copyright The Closure Library Authors. SPDX-License-Identifier: Apache-2.0 */ var D=this||self;var E={};var F=window,G=document,I=navigator;function J(a,c){var b={};if(c){c=y(v(Object,\"entries\").call(Object,c));var d=c.next();try{for(;!d.done;d=c.next()){var e=y(d.value),f=e.next().value,g=e.next().value,k=f,m=g;k=k.toLowerCase();b.hasOwnProperty(k)||a.setAttribute(k,m)}}finally{var h;d&&!d.done&&(h=c[\"return\"])&&h.call(c)}}}function K(){var a=L.i,c=a.apply,b=A.apply(0,arguments);if(!(b instanceof Array)){b=y(b);for(var d,e=[];!(d=b.next()).done;)e.push(d.value);b=e}c.call(a,L,b)} var M={cache:\"no-store\",credentials:\"include\",keepalive:!0,method:\"POST\",mode:\"no-cors\",redirect:\"follow\"};function N(a){if(typeof F.fetch===\"function\"){var c=z({},M);try{var b=F.fetch(a,c);if(b)return b.then(function(){}).catch(function(){}),!0}catch(d){}}L.l(a,void 0,void 0);return!0} var L={i:function(a,c,b,d){var e=new Image(1,1);J(e,d);e.onload=function(){e.onload=null;c&&c()};e.onerror=function(){e.onerror=null;b&&b()};e.src=a;return e},m:function(a){var c=G.getElementsByTagName(\"script\")[0]||G.body||G.head;c.parentNode.insertBefore(a,c)},l:function(a,c,b){try{var d=I.sendBeacon&&I.sendBeacon(a)}catch(f){var e=E.TAGGING;e||(e=E.TAGGING=[]);e[15]=!0}d?c==null||c():K(a,c,b)}};var O=/#|$/;function P(a){var c=a.search(O),b;a:{for(b=0;(b=a.indexOf(\"fmt\",b))>=0&&b<c;){var d=a.charCodeAt(b-1);if(d==38||d==63)if(d=a.charCodeAt(b+3),!d||d==61||d==38||d==35)break a;b+=4}b=-1}if(b<0)return null;d=a.indexOf(\"&\",b);if(d<0||d>c)d=c;return decodeURIComponent(a.slice(b+4,d!==-1?d:0).replace(/\\+/g,\" \"))};function Q(a,c,b,d){function e(){--f;if(f<=0){var h;(h=a.GooglebQhCsO)||(h={});var H=h[c];H&&(delete h[c],h=H[0],typeof h===\"function\"&&h())}}d=d===void 0?[]:d;for(var f=b.length+1,g={h:0};g.h<b.length;g={h:g.h},g.h++){var k=Number(P(b[g.h])),m=null;k!==1&&k!==2||!(k=a.document.getElementById(\"goog_conv_iframe\"))||k.src||(m=k);m||(m=new Image,d&&d[g.h]&&(m.onerror=function(h){return function(){N(d[h.h])&&e()}}(g)));m.onload=e;m.src=b[g.h]}e()} for(var R=[\"ss_\"],S=s||D,T;R.length&&(T=R.shift());)R.length||Q===void 0?S[T]&&S[T]!==Object.prototype[T]?S=S[T]:S=S[T]={}:S[T]=Q;}).call(this);;s.ss_(window,'OjE3OTcyNjU1OTAxNDM',['https://www.google.com/pagead/1p-user-list/17409902953/?random\\x3d1797265590143\\x26cv\\x3d11\\x26fst\\x3d1797264000000\\x26bg\\x3dffffff\\x26guid\\x3dON\\x26async\\x3d1\\x26en\\x3dgtag.config\\x26gtm\\x3d45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1\\x26gcd\\x3d13l3l3R3l5l1\\x26dma\\x3d0\\x26tag_exp\\x3d115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737\\x26u_w\\x3d1440\\x26u_h\\x3d900\\x26url\\x3dhttps%3A%2F%2Ferp.olist.com%2Fcontratos\\x26rcb\\x3d12\\x26frm\\x3d0\\x26tiba\\x3dERP%20da%20Olist%20-%20Contratos\\x26hn\\x3dwww.googleadservices.com\\x26npa\\x3d0\\x26pscdl\\x3dnoapi\\x26auid\\x3d653758240.1796789434\\x26uaa\\x3dx86\\x26uab\\x3d64\\x26uafvl\\x3dMicrosoft%2520Edge%3B159.0.4402.55%7CNot%252FA)"
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/17730655720/?random=1797265590073&cv=11&fst=1797265590073&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/867214452/?random=1797265590111&cv=11&fst=1797265590111&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/17409902953/?random=1797265590143&cv=11&fst=1797265590143&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Contratos&tid=AW-18182972263&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fcontratos&scrsrc=www.googletagmanager.com&rnd=1076680798.1797265590&navt=n&npa=0&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcs=G1--&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&tft=1797265590179&tfd=2692&tids=AW-18182972263~AW-701361423~AW-17730655720~AW-867214452~AW-17409902953&fmt=8",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://erp.olist.com/services/contratos.server/2/Stockfy%5CAceiteTermosStockfy/obterEstado",
+      "preview": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"deveExibir\":false,\"versao\":\"20261126\",\"urlTermos\":\"https:\\/\\/erp.olist.com\\/termos_uso_wms_stockfy?versao=20261126\"}}]}"
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://erp.olist.com/services/contratos.server/2/Autorizar2FA%5CConfirmacaoDados2FA/obterEstadoConfirmacao",
+      "preview": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"deveExibir\":false}}]}"
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://erp.olist.com/services/contratos.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+      "preview": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"accessToken\":\"[REDACTED_JWT]\",\"refetchInSeconds\":1560}}]}"
+    },
+    {
+      "status": 204,
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-K95LQFJ49W&gtm=45je6c91h1v9256563519z8843602597za20gzb843602597zd843602597xf1&_p=1797265588716&em=tv.1~em.nE2zxTs-qR1kE2iZvBWx8YMsNV-kQNQVGnUyKSvPo_M&emd=tvd.1~i1.fem.ma.r29.n27.lINPUT.s!b64!I2pzUGFyYW1zX19fc2Vzc2lvblBhcmFtZXRlcnM&gcs=G100&gcd=13l3l3R3l5G6&npa=1&dma_cps=-&dma=0&ecid=179021484&_eu=AAAAAGAC&cid=1237052060.1797265591&ec_mode=a&frm=0&pscdl=denied&rcb=10&sr=1440x900&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=pt-br&gaf=2&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737&sid=1797265591&sct=1&seg=0&dl=https%3A%2F%2Ferp.olist.com%2Fcontratos&dt=ERP%20da%20Olist%20-%20Contratos&en=page_view&_fv=1&_nsi=1&_ss=1&ep.gtm_container=GTM-T2S5NS5&ep.gtm_version=43&up.custom_client_id=&up.id_empresa=01a868b2-ea8a-4e97-a3ab-7295fdf88e04&tfd=3561",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fcontratos%23list&rl=&if=false&ts=1797265591337&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.447&r=stable&ec=0&o=6174&aems=0%3B0&fbp=fb.1.1796789444174.136352153468268722&eid=ob3_plugin-set_314c0cbc8ab6f2a9e21dd6662bfb9ee0d2242c2d7ef3683cbc537a420517fc98&cs_est=true&ler=empty&pmd[title]=ERP%20da%20Olist%20-%20Contratos&pmd[locale]=pt-br&pmd[description]=Sistema%20de%20gest%C3%A3o%20online%20para%20pequenas%20empresas&plt=3102.800000000745&iss=1&imft=1&tz=-180&it=1797265590824&coo=false&cf=1&expv2[0]=pl0&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra2&expv2[4]=rp2&expv2[5]=im1&expv2[6]=hf1&expv2[7]=pt1&expv2[8]=md0&expv2[9]=ot1&expv2[10]=hv1&expv2[11]=rh0&expv2[12]=ah0&expv2[13]=nv1&rqm=GET",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-user-list/867214452/?random=1797265590111&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dUMbERFyIJBjeK7fkfIzmSjXboY2o2R_U_jk8w40f9unb2H_DNtUws6z1KMdS3_BnFVWX7B0uzwtCkZVJdNoiKah2EE0EGcMQMPmVhuG_6fW43wDzVCQWr17u31XiebUMK1Xewb0NMS4CVCHEUwYH4VQiFVxRQKSpq1ZM5ugIJVIqb5HO2ki9npyMlmbhe6c0UvDOpEZNIk-3NPymJ-sTaEluOZBOSmx0E1qtGM4OdVFQjnymB5rWZewrG53ihTQA6Tjr_PRMY-kpQIpH3edt4VCgr38vaR641TqdxPhwW_kWnr4KsMc6jz7xPS_TcHF7tJpqdE&random=3480093288&rmt_tld=0&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-user-list/17409902953/?random=1797265590143&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4ddr7vDeSxfW0pYavscPef0zzlwtm-hbQPmfDPNbkf338dtSjrTWHpvRpNYAA0tHzAAWpZRsuZefNCPaslvmLOD1xoCtsb3xmF0nBqGJe33JUPASA1ZXPg76W9FXC4ABzzQRqmEbePfbrcxqGACa--5on_2RSEtzSlRy4uU0wa7f56SX1hepuNHecXnr1lPcvxqUYC_LcdDe-CZDRSfBsPigsqHctGGBWr6Tp2whEaPDVe6vf_3AszxzAZftUghuf7G6KiDHikVSvJOZsEVTOwxg6AP2_TYwrADBe5XUKx4CAR_V_ACC_MH7mQq-qyA7CuyhmGZY&random=809466572&rmt_tld=0&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-user-list/17730655720/?random=1797265590073&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dSQRgRwvmRsaT-oNWAp_gxQr4FEdBgJdUSQ5j_xANjwFbtC-d1xUG126QCjTbx1BDJVF4JiG2ejTgiZ9iJ3a8iw29rpGphiOmtgqbv9LGEy7qLdfclRQ6zadyWbwPN1A4QtxN8n4xI63uYBDMcB07PjM_cRSyl6Z4Z8SbmV28n3Y7HIz1SpfLRAPpzfSnLBdj15xAnrT4xITxNk8p7hExUkpTcsWITTgJzJWbg0f6a-Fth9XdfKnLgT3vCBsXyLVhJCt2XTqyxaMSUsm8TcWhOpffbWSM7tuVji6uClb9iPf1WIC-RdlX7NE_Ln_PWnDwszACLY&random=984566560&rmt_tld=0&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-user-list/18182972263/?random=1797265589964&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dU4fn1TG_XKOJjKimADotDeN79fdav_unYLNqOuPihS0yOup48xZ2kbwzVAYWSvfYvDYymuvjA4LwcsbiUO2aY4NPwuEx2mF5nTGn5Nq3QUEJlJFGlqujbwuY3xwKeVxgUE6POdAt8VJcpS_JaB24QRIDn8l5YqA04_vbtpJjCGAlcOV-BzPbNju3OL_CUmM5j-MZPBTXRrEHeaXO-5nUH23OhAWDx9rp1RFGkk4LDwpTjBwdFu0FghitV0unabO1FZbTiktqx-7ArQxqZ1sdQLIYvkpcno8ifZ96bwJJeUrovq8QKjIGIkCAFln0KQTTf7AXqs&random=3253730666&rmt_tld=0&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-user-list/701361423/?random=1797265590048&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dT4daiyTD1SJDaI54Q1d4wL-LVvMcwm1DcpmS7EmZpDhdAxU2cj4zBw1AP1mkXBsnI1KQVh8cREwUP9T-Le7XdRPR73I4ERrj7REw-R2b4AVhnQBdiJhHB6Reqzm8anse1WshsjnGgObMbvvbbXdPiLLD7ZBIJe2l2XWj9pNTO48pPCYhEUXaCgkmFBQeoKKSu-Z0ZY3Op0RUbMc9mYXaAZcgebkurKstpP9jM-P-hTR75KZU6NJhPLApOS31sQgBUOt9Fflt475idq-nPIenf7symETwviQOzfpfDh5fVbQqhQdzOQA7YVevXdsjBldW-sxAE8&random=474528028&rmt_tld=0&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com.br/pagead/1p-user-list/17730655720/?random=1797265590073&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dSQRgRwvmRsaT-oNWAp_gxQr4FEdBgJdUSQ5j_xANjwFbtC-d1xUG126QCjTbx1BDJVF4JiG2ejTgiZ9iJ3a8iw29rpGphiOmtgqbv9LGEy7qLdfclRQ6zadyWbwPN1A4QtxN8n4xI63uYBDMcB07PjM_cRSyl6Z4Z8SbmV28n3Y7HIz1SpfLRAPpzfSnLBdj15xAnrT4xITxNk8p7hExUkpTcsWITTgJzJWbg0f6a-Fth9XdfKnLgT3vCBsXyLVhJCt2XTqyxaMSUsm8TcWhOpffbWSM7tuVji6uClb9iPf1WIC-RdlX7NE_Ln_PWnDwszACLY&random=984566560&rmt_tld=1&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com.br/pagead/1p-user-list/701361423/?random=1797265590048&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dT4daiyTD1SJDaI54Q1d4wL-LVvMcwm1DcpmS7EmZpDhdAxU2cj4zBw1AP1mkXBsnI1KQVh8cREwUP9T-Le7XdRPR73I4ERrj7REw-R2b4AVhnQBdiJhHB6Reqzm8anse1WshsjnGgObMbvvbbXdPiLLD7ZBIJe2l2XWj9pNTO48pPCYhEUXaCgkmFBQeoKKSu-Z0ZY3Op0RUbMc9mYXaAZcgebkurKstpP9jM-P-hTR75KZU6NJhPLApOS31sQgBUOt9Fflt475idq-nPIenf7symETwviQOzfpfDh5fVbQqhQdzOQA7YVevXdsjBldW-sxAE8&random=474528028&rmt_tld=1&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com.br/pagead/1p-user-list/867214452/?random=1797265590111&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dUMbERFyIJBjeK7fkfIzmSjXboY2o2R_U_jk8w40f9unb2H_DNtUws6z1KMdS3_BnFVWX7B0uzwtCkZVJdNoiKah2EE0EGcMQMPmVhuG_6fW43wDzVCQWr17u31XiebUMK1Xewb0NMS4CVCHEUwYH4VQiFVxRQKSpq1ZM5ugIJVIqb5HO2ki9npyMlmbhe6c0UvDOpEZNIk-3NPymJ-sTaEluOZBOSmx0E1qtGM4OdVFQjnymB5rWZewrG53ihTQA6Tjr_PRMY-kpQIpH3edt4VCgr38vaR641TqdxPhwW_kWnr4KsMc6jz7xPS_TcHF7tJpqdE&random=3480093288&rmt_tld=1&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com.br/pagead/1p-user-list/18182972263/?random=1797265589964&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4dU4fn1TG_XKOJjKimADotDeN79fdav_unYLNqOuPihS0yOup48xZ2kbwzVAYWSvfYvDYymuvjA4LwcsbiUO2aY4NPwuEx2mF5nTGn5Nq3QUEJlJFGlqujbwuY3xwKeVxgUE6POdAt8VJcpS_JaB24QRIDn8l5YqA04_vbtpJjCGAlcOV-BzPbNju3OL_CUmM5j-MZPBTXRrEHeaXO-5nUH23OhAWDx9rp1RFGkk4LDwpTjBwdFu0FghitV0unabO1FZbTiktqx-7ArQxqZ1sdQLIYvkpcno8ifZ96bwJJeUrovq8QKjIGIkCAFln0KQTTf7AXqs&random=3253730666&rmt_tld=1&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.google.com.br/pagead/1p-user-list/17409902953/?random=1797265590143&cv=11&fst=1797264000000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91h1v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706729~124706737&u_w=1440&u_h=900&url=https%3A%2F%2Ferp.olist.com%2Fcontratos&rcb=12&frm=0&tiba=ERP%20da%20Olist%20-%20Contratos&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=653758240.1796789434&uaa=x86&uab=64&uafvl=Microsoft%2520Edge%3B159.0.4402.55%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.59&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS-QEAogo4ddr7vDeSxfW0pYavscPef0zzlwtm-hbQPmfDPNbkf338dtSjrTWHpvRpNYAA0tHzAAWpZRsuZefNCPaslvmLOD1xoCtsb3xmF0nBqGJe33JUPASA1ZXPg76W9FXC4ABzzQRqmEbePfbrcxqGACa--5on_2RSEtzSlRy4uU0wa7f56SX1hepuNHecXnr1lPcvxqUYC_LcdDe-CZDRSfBsPigsqHctGGBWr6Tp2whEaPDVe6vf_3AszxzAZftUghuf7G6KiDHikVSvJOZsEVTOwxg6AP2_TYwrADBe5XUKx4CAR_V_ACC_MH7mQq-qyA7CuyhmGZY&random=809466572&rmt_tld=1&ipr=y",
+      "preview": "GIF89a\u0001\u0000\u0001\u0000�\u0000\u0000\u0000\u0000\u0000���!�\u0004\u0001\u0000\u0000\u0000\u0000,\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0002\u0001D\u0000;"
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fcontratos%23add&rl=&if=false&ts=1797265596729&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.447&r=stable&ec=1&o=6174&aems=0%3B0&fbp=fb.1.1796789444174.136352153468268722&obcsp=1&eid=ob3_plugin-set_2b7d51745a98287aad2485ff20c3bf8aa9da002922b1f47a6c1cf3696d7ab3dc&cs_est=true&ler=empty&pmd[title]=ERP%20da%20Olist%20-%20Contratos&pmd[locale]=pt-br&pmd[description]=Sistema%20de%20gest%C3%A3o%20online%20para%20pequenas%20empresas&plt=3102.800000000745&iss=1&imft=1&tz=-180&it=1797265596720&coo=false&cf=1&expv2[0]=pl0&expv2[1]=el3&expv2[2]=bc1&expv2[3]=ra2&expv2[4]=rp2&expv2[5]=im1&expv2[6]=hf1&expv2[7]=md0&expv2[8]=ot1&expv2[9]=hv1&expv2[10]=rh0&expv2[11]=ah0&expv2[12]=nv1&rqm=GET",
+      "preview": ""
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "https://erp.olist.com/services/contratos.server/1/selecionarCategoriaPadrao",
+      "preview": "{\"response\":[{\"cmd\":\"sc\",\"src\":\"setarCategoria(918183951)\"}]}"
+    }
+  ]
+}

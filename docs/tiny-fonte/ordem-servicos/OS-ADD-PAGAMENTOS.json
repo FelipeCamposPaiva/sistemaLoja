@@ -1,0 +1,78 @@
+{
+  "Pix": [
+    "Forma de recebimento",
+    "Meio",
+    "Conta bancária",
+    "Vencimento",
+    "Categoria",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Dinheiro": [
+    "Forma de recebimento",
+    "Categoria",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Cartão de crédito": [
+    "Forma de recebimento",
+    "Gateway",
+    "Bandeira",
+    "Categoria",
+    "Condição de pagamento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Boleto": [
+    "Forma de recebimento",
+    "Meio",
+    "Conta bancária",
+    "Categoria",
+    "Condição de pagamento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Crediário": [
+    "Forma de recebimento",
+    "Categoria",
+    "Condição de pagamento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Múltiplas": [
+    "Forma de recebimento",
+    "Categoria",
+    "Condição de pagamento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Cheque": [
+    "Forma de recebimento",
+    "Categoria",
+    "Condição de pagamento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Depósito": [
+    "Forma de recebimento",
+    "Conta bancária",
+    "Categoria",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Vale-troca": [
+    "Forma de recebimento",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ],
+  "Link de pagamento": [
+    "Forma de recebimento",
+    "Condição de pagamento de cartão",
+    "Vencimento",
+    "Categoria",
+    "Permitir pagamento com Boleto e Pix",
+    "Enviar notificações de cobrança beta",
+    "Campos adicionais para ordens",
+    "Marcadores"
+  ]
+}

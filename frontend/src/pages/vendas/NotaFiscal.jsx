@@ -13,11 +13,11 @@ import {
     dentroDoMes,
     formatarData,
     formatarMoeda,
-    gravarNotasFiscais,
-    lerNotasFiscais,
     mesAtual,
     proximoNumeroNf
 } from "../../constants/notasFiscais";
+
+import { detalharNotaFiscal, listarNotasFiscais } from "../../services/notasFiscais.service";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -93,10 +93,14 @@ export default function NotaFiscal() {
     const { hash } = useLocation();
     const [params] = useSearchParams();
     const raiz = useRef(null);
-    const [lista, setLista] = useState(lerNotasFiscais);
+    const [lista, setLista] = useState([]);
+    const [totalRemoto, setTotalRemoto] = useState(0);
+    const [carregando, setCarregando] = useState(true);
+    const [detalhe, setDetalhe] = useState(null);
     const [busca, setBusca] = useState("");
-    const [aba, setAba] = useState("pendente");
-    const [periodo, setPeriodo] = useState(mesAtual);
+    const [aba, setAba] = useState("emitida");
+    const [periodo, setPeriodo] = useState(null);
+    const [periodoPronto, setPeriodoPronto] = useState(false);
     const [campoData, setCampoData] = useState("emissao");
     const [clienteFiltro, setClienteFiltro] = useState("");
     const [filtros, setFiltros] = useState({ uf: "", marcador: "", erro: false });
@@ -111,11 +115,64 @@ export default function NotaFiscal() {
 
     const incluindo = hash === "#add" || hash === "#/add";
     const viewId = hash.startsWith("#/view/") ? decodeURIComponent(hash.slice("#/view/".length)) : "";
-    const notaAberta = viewId ? lista.find((n) => String(n.id) === String(viewId)) : null;
+    const notaLista = viewId ? lista.find((n) => String(n.id) === String(viewId)) : null;
+    const notaAberta = notaLista && detalhe && String(detalhe.id) === String(viewId)
+        ? { ...notaLista, ...detalhe }
+        : notaLista;
 
     useEffect(() => {
-        gravarNotasFiscais(lista);
-    }, [lista]);
+        let vivo = true;
+        setCarregando(true);
+        const timer = setTimeout(() => {
+            listarNotasFiscais({
+                modelo: "55",
+                ano: periodo?.ano,
+                mes: periodo ? periodo.mes + 1 : undefined,
+                q: busca.trim(),
+                limit: 2000
+            }).then((data) => {
+                if (!vivo) {
+                    return;
+                }
+                setLista(data.itens);
+                setTotalRemoto(data.total);
+                if (!periodoPronto) {
+                    if (data.ultimo) {
+                        setPeriodo(data.ultimo);
+                    }
+                    setPeriodoPronto(true);
+                }
+            }).catch(() => {
+                if (vivo) {
+                    setAviso("warn:Não foi possível carregar as notas fiscais.");
+                }
+            }).finally(() => {
+                if (vivo) {
+                    setCarregando(false);
+                }
+            });
+        }, periodoPronto ? 250 : 0);
+        return () => {
+            vivo = false;
+            clearTimeout(timer);
+        };
+    }, [periodo, busca, periodoPronto]);
+
+    useEffect(() => {
+        if (!viewId) {
+            setDetalhe(null);
+            return;
+        }
+        let vivo = true;
+        detalharNotaFiscal(viewId).then((data) => {
+            if (vivo && data?.encontrada) {
+                setDetalhe(data);
+            }
+        }).catch(() => {});
+        return () => {
+            vivo = false;
+        };
+    }, [viewId]);
 
     useEffect(() => {
         const id = params.get("contato");
@@ -214,10 +271,10 @@ export default function NotaFiscal() {
     function limparFiltros() {
         setBusca("");
         setClienteFiltro("");
-        setPeriodo(mesAtual());
         setCampoData("emissao");
         setFiltros({ uf: "", marcador: "", erro: false });
-        setAba("pendente");
+        setAba("emitida");
+        setPeriodo(null);
         setAberto(null);
     }
 
@@ -625,7 +682,7 @@ export default function NotaFiscal() {
                 </table>
 
                 <footer className="nfs-foot">
-                    <span><strong>{visiveis.length}</strong><small>quantidade</small></span>
+                    <span><strong>{visiveis.length}</strong><small>{carregando ? "carregando" : totalRemoto > lista.length ? `de ${totalRemoto} no período` : "quantidade"}</small></span>
                     <span><strong>{formatarMoeda(total)}</strong><small>valor total (R$)</small></span>
                 </footer>
             </div>
@@ -681,7 +738,15 @@ export default function NotaFiscal() {
                         <button type="button" className="idx-text" onClick={() => ir("list")}>fechar x</button>
                     </header>
                     <p>{notaAberta.cliente}{notaAberta.uf ? ` · ${notaAberta.uf}` : ""}</p>
-                    <p>Emissão {formatarData(notaAberta.dataEmissao)} · R$ {formatarMoeda(notaAberta.valor)}</p>
+                    <p>Emissão {formatarData(notaAberta.dataEmissao)} · R$ {formatarMoeda(notaAberta.valor)} · modelo {notaAberta.modelo || "55"}</p>
+                    {notaAberta.chave ? <p>Chave {notaAberta.chave}</p> : null}
+                    {Array.isArray(notaAberta.itens) && notaAberta.itens.length ? (
+                        <ul>
+                            {notaAberta.itens.slice(0, 8).map((item, idx) => (
+                                <li key={`${item.descricao}-${idx}`}>{item.descricao} · {formatarMoeda(item.valorTotal)}</li>
+                            ))}
+                        </ul>
+                    ) : null}
                     {notaAberta.erro ? <p className="nfs-erro">ERRO na última tentativa de autorização</p> : null}
                     <div className="idx-drawer-actions">
                         {notaAberta.status === "pendente" ? <button type="button" className="idx-pill int-add" onClick={() => autorizar([notaAberta.id])}>autorizar</button> : null}

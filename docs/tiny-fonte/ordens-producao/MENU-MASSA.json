@@ -1,0 +1,21 @@
+{
+  "massa": [
+    "InícioCadastrosSuprimentosVendasFinançasServiços",
+    "Imprimir relatório",
+    "Lançar estoque\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t Estornar estoque\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t Imprimir detalhe\n\t\t\t\t\t\t Imprimir estrutura\n\t\t\t\t\t\t Imprimir etiquetas dos produtos\n\t\t\t\t\t\t Imprimir Necessidade materiais\n\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t Gerar ordens relacionadas\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t Gerar ordens de compra\n\t\t\t\t\t\t\t\t\t\t\t\t Visualizar tarefas\n\t\t\t\t\t\t Ocorrências\n\t\t\t\t\t\t\t\t\t\t\t\t\t Alterar situação\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t Clonar\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t Marcadores",
+    "imprimir\nlançar estoque\nalterar marcadores\nalterar situação\nimprimir etiquetas dos produtos\nexcluir ordens de produção\nimprimir necessidade materiais",
+    "imprimir\nlançar estoque\nalterar marcadores\nalterar situação\nimprimir etiquetas dos produtos\nexcluir ordens de produção\nimprimir necessidade materiais",
+    "InícioCadastrosSuprimentosVendasFinançasServiços"
+  ],
+  "periodoDia": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período Período sem filtro do dia do mês do intervalo previstos para aplicar cancelar filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações Período",
+  "modelos": [
+    [
+      "Produtos"
+    ],
+    [],
+    [
+      "Pimaco"
+    ]
+  ],
+  "folha": "IS) Número de etiquetas a serem ignoradas imprimir cancelar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações "
+}

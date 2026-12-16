@@ -1,5 +1,5 @@
 import * as XLSX from "xlsx";
-import { osVazia, codigoStatus, dataBr, rotuloSituacao } from "../constants/ordensServico";
+import { osVazia, codigoStatus, dataBr, rotuloSituacao, totalLiquido, totalServicos as somaServicos } from "../constants/ordensServico";
 
 export const COLUNAS_LAYOUT_OS = [
     "ID",
@@ -133,6 +133,29 @@ function baixarWorkbook(wb, nome) {
     XLSX.writeFile(wb, nome);
 }
 
+function numBr(valor, casas = 5) {
+    return Number(valor || 0).toLocaleString("pt-BR", {
+        minimumFractionDigits: casas,
+        maximumFractionDigits: casas
+    });
+}
+
+function situacaoExport(status) {
+    const label = rotuloSituacao(status);
+    if (/^finalizadas$/i.test(label)) return "Finalizada";
+    if (/^orçadas$/i.test(label)) return "Orçada";
+    if (/^aprovadas$/i.test(label)) return "Aprovada";
+    if (/^não aprovadas$/i.test(label)) return "Não aprovada";
+    if (/^canceladas$/i.test(label)) return "Cancelada";
+    return label;
+}
+
+function nomeArquivoExportOS(ext) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `ordens_servico_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}.${ext}`;
+}
+
 export function mesclarLeiturasOS(leituras) {
     const mapa = new Map();
     (leituras || []).forEach((lido) => {
@@ -224,30 +247,45 @@ export async function lerPlanilhaOS(arquivo) {
 export function exportarPlanilhaOS(lista, formato = "xls") {
     const linhas = [];
     (lista || []).forEach((os) => {
-        const itens = os.itens?.length ? os.itens : [{ descricao: os.descricao || "", quantidade: "0", preco: "0", desconto: "0", codigo: "" }];
+        const itens = os.itens?.length
+            ? os.itens
+            : [{ descricao: os.descricao || "", quantidade: 0, preco: 0, desconto: 0, codigo: "0", tipo: "S", total: 0 }];
+        const totalPecas = itens
+            .filter((it) => String(it.tipo || "").toUpperCase() === "P" || it.tipo === "peca")
+            .reduce((acc, it) => acc + Number(it.total ?? (Number(it.quantidade || 0) * Number(it.preco || 0))), 0);
+        const totalServicos = itens
+            .filter((it) => String(it.tipo || "").toUpperCase() !== "P" && it.tipo !== "peca")
+            .reduce((acc, it) => acc + Number(it.total ?? (Number(it.quantidade || 0) * Number(it.preco || 0))), 0);
+        const totalOs = Number(os.valor || totalPecas + totalServicos || 0);
         itens.forEach((item) => {
+            const qtd = Number(String(item.quantidade ?? 0).replace(",", ".")) || 0;
+            const preco = Number(String(item.preco ?? 0).replace(",", ".")) || 0;
+            const desc = Number(String(item.desconto ?? 0).replace(",", ".")) || 0;
+            const totalItem = Number(item.total ?? Math.max(0, qtd * preco - (qtd * preco * desc) / 100));
+            const tipoRaw = String(item.tipo || "S").toUpperCase();
+            const tipo = tipoRaw === "P" || tipoRaw === "PECA" || tipoRaw === "PEÇA" ? "P" : "S";
             linhas.push({
-                ID: os.olistId || os.id || "",
-                "Número da Ordem de Serviço": os.numero || "",
+                ID: String(os.olistId || os.tinyId || os.id || ""),
+                "Número da Ordem de Serviço": String(os.numero || ""),
                 Data: dataBr(os.dataAbertura),
                 "Data prevista": dataBr(os.dataPrevisao),
-                "Total peças": 0,
-                "Total serviços": Number(os.valor || 0),
-                Total: Number(os.valor || 0),
-                "ID contato": os.contatoOlistId || os.clienteId || "",
+                "Total peças": numBr(totalPecas, 5),
+                "Total serviços": numBr(totalServicos || (tipo === "S" ? totalOs : 0), 5),
+                Total: numBr(totalOs, 5),
+                "ID contato": String(os.contatoOlistId || os.clienteId || ""),
                 "Nome do contato": os.cliente || "",
-                Situação: rotuloSituacao(os.status),
-                Vendedor: os.vendedor || "",
-                "ID produto": item.codigo || "",
+                Situação: situacaoExport(os.status),
+                Vendedor: os.vendedor || nomesTecnicosFallback(os),
+                "ID produto": String(item.codigo || item.produtoId || "0"),
                 Descrição: item.descricao || os.descricao || "",
-                Quantidade: item.quantidade || "",
+                Quantidade: numBr(qtd, 4),
                 Unidade: item.unidade || "",
-                "Valor unitário": item.preco || "",
-                Tipo: item.tipo || "S",
-                "Total item": item.total || "",
-                "Desconto item": item.desconto || "0",
-                "Desconto serviço": "0",
-                "Desconto geral": os.desconto || "0"
+                "Valor unitário": numBr(preco, 5),
+                Tipo: tipo,
+                "Total item": numBr(totalItem, 5),
+                "Desconto item": numBr(desc, 5),
+                "Desconto serviço": numBr(0, 5),
+                "Desconto geral": numBr(Math.max(0, somaServicos(os.itens) - totalLiquido(os)), 2)
             });
         });
     });
@@ -255,7 +293,16 @@ export function exportarPlanilhaOS(lista, formato = "xls") {
     const ws = XLSX.utils.json_to_sheet(linhas, { header: COLUNAS_LAYOUT_OS });
     XLSX.utils.book_append_sheet(wb, ws, "Ordens de Serviço");
     const ext = formato === "csv" ? "csv" : "xls";
-    baixarWorkbook(wb, `ordens_servico.${ext}`);
+    const bookType = formato === "csv" ? "csv" : "xls";
+    XLSX.writeFile(wb, nomeArquivoExportOS(ext), { bookType });
+}
+
+function nomesTecnicosFallback(os) {
+    if (os?.vendedor) return os.vendedor;
+    if (Array.isArray(os?.tecnicos) && os.tecnicos.length) {
+        return os.tecnicos.map((t) => (typeof t === "string" ? t : t?.nome)).filter(Boolean).join(", ");
+    }
+    return "";
 }
 
 export function baixarLayoutOS(formato = "xls") {

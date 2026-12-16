@@ -1,0 +1,29 @@
+{
+  "url": "https://erp.olist.com/ordem_servicos#list",
+  "itens": [
+    {
+      "tag": "A",
+      "text": "Ordens de Serviço",
+      "html": "<a href=\"ordem_servicos\" data-olist-menu-item=\"true\" data-olist-menu-active=\"true\" custom=\"1\" initial=\"hidden\" animate=\"visible\" variants=\"[object Object]\" aria-disabled=\"false\" class=\"om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043FBE]\"><div data-olist-menu-item-icon",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043FBE]"
+    },
+    {
+      "tag": "DIV",
+      "text": "Ordens de Serviço",
+      "html": "<div class=\"om:flex-1 om:min-w-0\"><p data-olist-menu-item-label=\"true\" class=\"om:text-[14px] om:font-normal om:truncate\">Ordens de Serviço</p></div>",
+      "cls": "om:flex-1 om:min-w-0"
+    },
+    {
+      "tag": "DIV",
+      "text": "Ordens de serviço",
+      "html": "<div class=\"head-title\">Ordens de serviço</div>",
+      "cls": "head-title"
+    },
+    {
+      "tag": "A",
+      "text": "Excluir ordens de serviço",
+      "html": "<a href=\"#\" class=\"act-excluir\" onclick=\"return false;\"><i class=\"fa fa-fw fa-trash-o\"></i> Excluir ordens de serviço</a>",
+      "cls": "act-excluir"
+    }
+  ]
+}

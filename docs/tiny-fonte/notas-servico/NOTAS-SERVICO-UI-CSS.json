@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-14T16:53:56.892Z",
+  "snippets": [
+    {
+      "href": "https://erp.olist.com/build/assets/styles.BkLI3h5N.css",
+      "rules": [
+        "@media print {\n  *, ::before, ::after { color: rgb(0, 0, 0) !important; text-shadow: none !important; box-shadow: none !important; background: 0px 0px !important; }\n  a, a:visited { text-decoration: underline; }\n  a[href]::after { content: \" (\" attr(href) \")\"; }\n  abbr[title]::after { content: \" (\" attr(title) \")\"; }\n  a[href^=\"#\"]::after, a[href^=\"javascript:\"]::after { content: \"\"; }\n  pre, blockquote { break-inside: avoid; border: 1px solid rgb(153, 153, 153); }\n  thead { display: table-header-group; }\n  tr, img { break-inside: avoid; }\n  img { max-width: 100% !important; }\n  p, h2, h3 { orphans: 3; widows: 3; }\n  h2, h3 { break-after: avoid; }\n  .navbar { display: none; }\n  .btn > .caret, .banner-simular-button > .caret, .banner-credito-button--disabled > .caret, .banner-credito-button--ghost > .caret, .banner-credito-button--secondary > .caret, .banner-credito-button--primary > .caret, .dropup > .btn > .caret { border-top-color: rgb(0, 0, 0) !important; }\n  .label { border: 1px solid rgb(0, 0, 0); }\n  .table { border-collapse: collapse !important; }\n  .table td, .table th { background-color: rgb(255, 255, 255) !important; }\n  .table-bordered th, .table-bordered td { border: 1px solid rgb(221, 221, 221) !important; }\n}"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles-dark.CQLyefFu.css",
+      "rules": [
+        "@media print {\n  *, ::before, ::after { color: rgb(0, 0, 0) !important; text-shadow: none !important; box-shadow: none !important; background: 0px 0px !important; }\n  a, a:visited { text-decoration: underline; }\n  a[href]::after { content: \" (\" attr(href) \")\"; }\n  abbr[title]::after { content: \" (\" attr(title) \")\"; }\n  a[href^=\"#\"]::after, a[href^=\"javascript:\"]::after { content: \"\"; }\n  pre, blockquote { break-inside: avoid; border: 1px solid rgb(153, 153, 153); }\n  thead { display: table-header-group; }\n  tr, img { break-inside: avoid; }\n  img { max-width: 100% !important; }\n  p, h2, h3 { orphans: 3; widows: 3; }\n  h2, h3 { break-after: avoid; }\n  .navbar { display: none; }\n  .btn > .caret, .banner-simular-button > .caret, .banner-credito-button--disabled > .caret, .banner-credito-button--ghost > .caret, .banner-credito-button--secondary > .caret, .banner-credito-button--primary > .caret, .dropup > .btn > .caret { border-top-color: rgb(0, 0, 0) !important; }\n  .label { border: 1px solid rgb(0, 0, 0); }\n  .table { border-collapse: collapse !important; }\n  .table td, .table th { background-color: rgb(255, 255, 255) !important; }\n  .table-bordered th, .table-bordered td { border: 1px solid rgb(221, 221, 221) !important; }\n}"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/libs/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css?v=3.93.41",
+      "rules": [
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"incrementHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Increment Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"incrementMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Increment Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"decrementHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Decrement Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"decrementMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Decrement Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"showHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Show Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"showMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Show Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"togglePeriod\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Toggle AM/PM\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"clear\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Clear the picker\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"today\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Set the date to today\"; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/styles/styles.css?v=3.93.41",
+      "rules": [
+        ".bg-servicos { background-color: rgb(147, 101, 184); }",
+        ".fg-servicos { color: rgb(147, 101, 184); }",
+        ".btn-link.first { padding-left: 0px; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/styles/print.css?v=3.93.41",
+      "rules": [
+        ".btn { display: none !important; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/libs/plugins/bootstrap-multiselect/bootstrap-multiselect.css?v=3.93.41",
+      "rules": [
+        ".btn-group > .btn-group:nth-child(2) > .multiselect.btn { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "antes": {
+    "id": 1,
+    "cnpj": "10588201000105",
+    "razao": "ZAP GRAFICA ONLINE LTDA",
+    "ie": "0011182040063",
+    "endereco": "Av HEGEL RAYMUNDO DE CASTRO LIMA 250 DISTRITO INDUSTRIAL DOUTOR HELIO PENTAGNA GUIMARAE",
+    "cidade": "CONTAGEM",
+    "uf": "MG",
+    "cep": "32113485",
+    "crt": 3
+  },
+  "depois": {
+    "id": 1,
+    "razao": "TEM DE TUDO PAPELARIA, PRESENTES E PERSONALIZADOS LTDA",
+    "cnpj": "40424076000169",
+    "ie": "14373667",
+    "endereco": "Avenida Visconde do Rio Branco 394, Agua Limpa",
+    "cidade": "Volta Redonda",
+    "uf": "RJ",
+    "cep": "27250250",
+    "crt": 1
+  },
+  "emitenteXml": {
+    "cnpj": "40424076000169",
+    "razao": "TEM DE TUDO PAPELARIA, PRESENTES E PERSONALIZADOS LTDA",
+    "fantasia": "Tem de Tudo",
+    "ie": "14373667",
+    "crt": "1",
+    "logradouro": "Avenida Visconde do Rio Branco",
+    "numero": "394,",
+    "complemento": "392 Cond D E",
+    "bairro": "Agua Limpa",
+    "cidade": "Volta Redonda",
+    "cMun": "3306305",
+    "uf": "RJ",
+    "cep": "27250250",
+    "fone": "2433431575",
+    "xml": "Olist/_extract/nfes/33250340424076000169550010000000011230240467.xml"
+  },
+  "parametros": {
+    "nfe_codigo_municipio": "3306305",
+    "nfe_serie_55": "1",
+    "nfce_serie_65": "1",
+    "nfe_proximo_numero_55": "1230",
+    "nfce_proximo_numero_65": "22233"
+  }
+}

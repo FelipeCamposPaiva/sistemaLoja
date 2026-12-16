@@ -1,5 +1,16 @@
+/* Espelho visual Olist `/notas_entrada#list` (Plus Jakarta / dark #202020) */
 .nfe-page {
+    --nfe-bg: #202020;
+    --nfe-text: #f5f5f5;
+    --nfe-muted: #a1a1a1;
+    --nfe-line: #3d3d3d;
+    --nfe-primary: #0a4ee4;
+    --nfe-btn-bg: #242424;
+    --nfe-btn-border: #454545;
+    --nfe-link: #60a5fa;
     padding-bottom: 48px;
+    color: var(--nfe-text);
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
 }
 
 .nfe-page .idx-pill {
@@ -17,6 +28,19 @@
     min-width: 0;
 }
 
+.nfe-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.nfe-topo .dash-crumb {
+    margin: 0;
+}
+
 .nfe-head {
     display: flex;
     justify-content: space-between;
@@ -26,33 +50,106 @@
     margin-bottom: 14px;
 }
 
-.nfe-head h2 {
-    margin: 8px 0 0;
-    font-size: 28px;
+.nfe-head h2,
+.nfe-titulo {
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fcfbf8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nfe-acoes {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     align-items: center;
 }
 
+/* Botões Olist: pill 32px / radius 19px */
+.nfe-page .nfe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 32px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: 19px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #fafafa;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.nfe-page .nfe-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nfe-page .nfe-btn-primary {
+    background: var(--nfe-primary);
+    border-color: var(--nfe-primary);
+    color: #fafafa;
+    padding: 5px 20px;
+}
+
+.nfe-page .nfe-btn-primary:hover {
+    filter: brightness(1.08);
+    background: var(--nfe-primary);
+}
+
+.nfe-page .nfe-btn-menu {
+    background: var(--nfe-btn-bg);
+    border-color: var(--nfe-btn-border);
+}
+
+.nfe-page .nfe-btn-menu.is-on,
+.nfe-page .nfe-btn.is-on {
+    border-color: var(--nfe-primary);
+}
+
+.nfe-page .fer-filtros {
+    margin-bottom: 4px;
+}
+
+.nfe-page .fer-chip {
+    color: var(--nfe-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nfe-page .fer-chip.is-active {
+    color: var(--nfe-text);
+}
+
 .nfe-tabs {
     display: flex;
-    gap: 18px;
+    gap: 0;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--nfe-line);
     margin: 4px 0 8px;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
 }
 
 .nfe-tabs button {
     border: 0;
     background: transparent;
-    color: var(--muted);
-    padding: 10px 2px 12px;
+    color: var(--nfe-muted);
+    padding: 10px 20px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     display: inline-flex;
@@ -62,12 +159,17 @@
 
 .nfe-tabs button em {
     font-style: normal;
-    color: var(--muted);
+    color: var(--nfe-muted);
+    font-weight: 500;
 }
 
 .nfe-tabs button.is-active {
     color: #fff;
-    border-bottom-color: var(--accent);
+    border-bottom-color: #fff;
+}
+
+.nfe-tabs button.is-active em {
+    color: #fff;
 }
 
 .nfe-dot {
@@ -75,11 +177,52 @@
     height: 8px;
     border-radius: 50%;
     display: inline-block;
+    flex-shrink: 0;
+}
+
+.nfe-page .nfe-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    color: #cfcfcf;
+}
+
+.nfe-page .nfe-table thead th {
+    color: var(--nfe-muted);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--nfe-line);
+    background: transparent;
+    white-space: nowrap;
+}
+
+.nfe-page .nfe-table tbody td {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--nfe-line);
+    vertical-align: middle;
+    font-size: 15px;
+    color: #cfcfcf;
+}
+
+.nfe-page .nfe-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.nfe-page .nfe-table tbody tr.is-sel {
+    background: rgba(10, 78, 228, 0.08);
+}
+
+.nfe-page .nfe-table .ctt-check,
+.nfe-page .nfe-table .nfe-opcoes {
+    width: 36px;
+    text-align: center;
 }
 
 .nfe-table .nfe-num {
     font-weight: 600;
-    color: #60a5fa;
+    color: var(--nfe-link);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -87,7 +230,22 @@
 }
 
 .nfe-table .nfe-num:hover {
-    color: var(--accent);
+    color: #93c5fd;
+}
+
+.nfe-page .nfe-opcoes button {
+    border: 0;
+    background: transparent;
+    color: var(--nfe-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    display: inline-flex;
+}
+
+.nfe-page .nfe-opcoes button:hover {
+    color: var(--nfe-text);
+    background: rgba(255, 255, 255, 0.06);
 }
 
 .nfe-remetente {
@@ -130,15 +288,29 @@
 .nfe-foot {
     display: flex;
     justify-content: flex-end;
-    gap: 28px;
+    gap: 36px;
     margin-top: 16px;
-    color: var(--muted);
+    color: var(--nfe-muted);
     font-size: 13px;
+    text-align: right;
+}
+
+.nfe-foot span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.nfe-foot small {
+    color: var(--nfe-muted);
+    font-size: 12px;
 }
 
 .nfe-foot strong {
-    color: var(--text);
-    font-weight: 600;
+    color: var(--nfe-text);
+    font-size: 16px;
+    font-weight: 650;
 }
 
 .nfe-drawer {
@@ -458,11 +630,6 @@
     font-size: 13px;
     line-height: 1.5;
     color: var(--text);
-}
-
-.nfe-head .prd-btn,
-.nfe-acoes .prd-btn {
-    font: inherit;
 }
 
 .nfe-modal-bg {

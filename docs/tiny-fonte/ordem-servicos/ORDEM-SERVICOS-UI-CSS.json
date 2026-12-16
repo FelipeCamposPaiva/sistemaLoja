@@ -1,0 +1,101 @@
+{
+  "capturedAt": "2026-12-14T21:19:48.189Z",
+  "snippets": [
+    {
+      "href": "https://erp.olist.com/build/assets/styles.BkLI3h5N.css",
+      "rules": [
+        "@media print {\n  *, ::before, ::after { color: rgb(0, 0, 0) !important; text-shadow: none !important; box-shadow: none !important; background: 0px 0px !important; }\n  a, a:visited { text-decoration: underline; }\n  a[href]::after { content: \" (\" attr(href) \")\"; }\n  abbr[title]::after { content: \" (\" attr(title) \")\"; }\n  a[href^=\"#\"]::after, a[href^=\"javascript:\"]::after { content: \"\"; }\n  pre, blockquote { break-inside: avoid; border: 1px solid rgb(153, 153, 153); }\n  thead { display: table-header-group; }\n  tr, img { break-inside: avoid; }\n  img { max-width: 100% !important; }\n  p, h2, h3 { orphans: 3; widows: 3; }\n  h2, h3 { break-after: avoid; }\n  .navbar { display: none; }\n  .btn > .caret, .banner-simular-button > .caret, .banner-credito-button--disabled > .caret, .banner-credito-button--ghost > .caret, .banner-credito-button--secondary > .caret, .banner-credito-button--primary > .caret, .dropup > .btn > .caret { border-top-color: rgb(0, 0, 0) !important; }\n  .label { border: 1px solid rgb(0, 0, 0); }\n  .table { border-collapse: collapse !important; }\n  .table td, .table th { background-color: rgb(255, 255, 255) !important; }\n  .table-bordered th, .table-bordered td { border: 1px solid rgb(221, 221, 221) !important; }\n}"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles-dark.CQLyefFu.css",
+      "rules": [
+        "@media print {\n  *, ::before, ::after { color: rgb(0, 0, 0) !important; text-shadow: none !important; box-shadow: none !important; background: 0px 0px !important; }\n  a, a:visited { text-decoration: underline; }\n  a[href]::after { content: \" (\" attr(href) \")\"; }\n  abbr[title]::after { content: \" (\" attr(title) \")\"; }\n  a[href^=\"#\"]::after, a[href^=\"javascript:\"]::after { content: \"\"; }\n  pre, blockquote { break-inside: avoid; border: 1px solid rgb(153, 153, 153); }\n  thead { display: table-header-group; }\n  tr, img { break-inside: avoid; }\n  img { max-width: 100% !important; }\n  p, h2, h3 { orphans: 3; widows: 3; }\n  h2, h3 { break-after: avoid; }\n  .navbar { display: none; }\n  .btn > .caret, .banner-simular-button > .caret, .banner-credito-button--disabled > .caret, .banner-credito-button--ghost > .caret, .banner-credito-button--secondary > .caret, .banner-credito-button--primary > .caret, .dropup > .btn > .caret { border-top-color: rgb(0, 0, 0) !important; }\n  .label { border: 1px solid rgb(0, 0, 0); }\n  .table { border-collapse: collapse !important; }\n  .table td, .table th { background-color: rgb(255, 255, 255) !important; }\n  .table-bordered th, .table-bordered td { border: 1px solid rgb(221, 221, 221) !important; }\n}"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/libs/plugins/foo-table/css/footable.core.min.css?v=3.93.46",
+      "rules": [
+        "@font-face { font-family: footable; src: url(\"fonts/footable.woff\") format(\"woff\"), url(\"fonts/footable.ttf\") format(\"truetype\"); font-weight: normal; font-style: normal; }",
+        "@media screen and (-webkit-min-device-pixel-ratio: 0) {\n  @font-face { font-family: footable; font-weight: normal; font-style: normal; }\n}",
+        ".footable { width: 100%; }",
+        ".footable.breakpoint > tbody > tr.footable-detail-show > td { border-bottom: 0px; }",
+        ".footable.breakpoint > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint > tbody > tr:hover:not(.footable-row-detail) { cursor: pointer; }",
+        ".footable.breakpoint > tbody > tr > td.footable-cell-detail { background: rgb(238, 238, 238); border-top: 0px; }",
+        ".footable.breakpoint > tbody > tr > td > span.footable-toggle { display: inline-block; font-family: footable; speak: none; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; -webkit-font-smoothing: antialiased; padding-right: 5px; font-size: 14px; color: rgb(136, 136, 136); }",
+        ".footable.breakpoint > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-circle > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-circle > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-circle-filled > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-circle-filled > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-square > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-square > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-square-filled > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-square-filled > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-small > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-small > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-circle > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-circle > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-circle-filled > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-circle-filled > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-tiny > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-tiny > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-alt > tbody > tr.footable-detail-show > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-arrow-alt > tbody > tr > td > span.footable-toggle::before { content: \"\"; }",
+        ".footable.breakpoint.toggle-medium > tbody > tr > td > span.footable-toggle { font-size: 18px; }",
+        ".footable.breakpoint.toggle-large > tbody > tr > td > span.footable-toggle { font-size: 24px; }",
+        ".footable > thead > tr > th { user-select: none; }",
+        ".footable > thead > tr > th.footable-sortable:hover { cursor: pointer; }",
+        ".footable > thead > tr > th.footable-sorted > span.footable-sort-indicator::before { content: \"\"; }",
+        ".footable > thead > tr > th.footable-sorted-desc > span.footable-sort-indicator::before { content: \"\"; }",
+        ".footable > thead > tr > th > span.footable-sort-indicator { display: inline-block; font-family: footable; speak: none; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; -webkit-font-smoothing: antialiased; padding-left: 5px; }",
+        ".footable > thead > tr > th > span.footable-sort-indicator::before { content: \"\"; }",
+        ".footable > tfoot .pagination { margin: 0px; }",
+        ".footable.no-paging .hide-if-no-paging { display: none; }",
+        ".footable-row-detail-inner { display: table; }",
+        ".footable-row-detail-row { display: table-row; line-height: 1.5em; }",
+        ".footable-row-detail-group { display: block; line-height: 2em; font-size: 1.2em; font-weight: bold; }",
+        ".footable-row-detail-name { display: table-cell; font-weight: bold; padding-right: 0.5em; }",
+        ".footable-row-detail-value { display: table-cell; }",
+        ".footable-odd { background-color: rgb(247, 247, 247); }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/libs/plugins/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css?v=3.93.46",
+      "rules": [
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"incrementHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Increment Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"incrementMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Increment Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"decrementHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Decrement Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"decrementMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Decrement Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"showHours\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Show Hours\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"showMinutes\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Show Minutes\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"togglePeriod\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Toggle AM/PM\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"clear\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Clear the picker\"; }",
+        ".bootstrap-datetimepicker-widget .btn[data-action=\"today\"]::after { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); border: 0px; content: \"Set the date to today\"; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/styles/styles.css?v=3.93.46",
+      "rules": [
+        ".bg-servicos { background-color: rgb(147, 101, 184); }",
+        ".fg-servicos { color: rgb(147, 101, 184); }",
+        ".btn-link.first { padding-left: 0px; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/styles/print.css?v=3.93.46",
+      "rules": [
+        ".btn { display: none !important; }"
+      ]
+    },
+    {
+      "href": "https://erp.olist.com/libs/plugins/bootstrap-multiselect/bootstrap-multiselect.css?v=3.93.46",
+      "rules": [
+        ".btn-group > .btn-group:nth-child(2) > .multiselect.btn { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }"
+      ]
+    }
+  ]
+}

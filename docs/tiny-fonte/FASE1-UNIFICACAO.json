@@ -1,0 +1,35 @@
+{
+  "antes": {
+    "contatos": 829,
+    "clientes": 807,
+    "clientes_sem_contato": 133,
+    "pedidos_sem_cliente": 57,
+    "legado_nn": 0,
+    "contato_id_nn": 0,
+    "eh_cliente": 599,
+    "eh_fornecedor": 82,
+    "eh_transportador": 46
+  },
+  "depois": {
+    "contatos": 955,
+    "clientes": 827,
+    "clientes_sem_contato": 0,
+    "pedidos_sem_cliente": 0,
+    "legado_nn": 827,
+    "contato_id_nn": 827,
+    "eh_cliente": 930,
+    "eh_fornecedor": 82,
+    "eh_transportador": 46
+  },
+  "stats": {
+    "vinculos_tiny": 19,
+    "vinculos_doc": 0,
+    "vinculos_nome": 0,
+    "vinculos_id": 674,
+    "contatos_criados": 126,
+    "clientes_criados": 20,
+    "pedidos_relink": 57,
+    "consumidor_final_id": 795,
+    "flags_eh_cliente": 0
+  }
+}

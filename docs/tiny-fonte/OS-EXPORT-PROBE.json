@@ -1,0 +1,247 @@
+{
+  "url": "https://erp.olist.com/exportacao_ordens_servico",
+  "title": "ERP da Olist - Exportação de Ordens de Serviço",
+  "texto": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Início Índice Dashboard Agenda 1 Minha conta Integrações Upgrade de plano Sobre a versão Ajuda do ERP Ferramentas Loja de extensões Shopping de Serviços voltar início serviços exportação Exportação de Ordens de Serviço Exportar no formato Excel (.xls) Exportar no formato texto (.csv) Período download",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "hidden",
+      "text": "S",
+      "name": "novo-menu-habilitado"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Notificações",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "AD",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "AD TE",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Início",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Cadastros",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Suprimentos",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Vendas",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Finanças",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Serviços",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Canal de ideias",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Indique e ganhe",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Configurações",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Início",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Índice",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Dashboard",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Agenda 1",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Minha conta",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Integrações",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Upgrade de plano",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Sobre a versão",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Ajuda do ERP",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Ferramentas",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Loja de extensões",
+      "name": ""
+    },
+    {
+      "tag": "A",
+      "type": "",
+      "text": "Shopping de Serviços",
+      "name": ""
+    }
+  ]
+}

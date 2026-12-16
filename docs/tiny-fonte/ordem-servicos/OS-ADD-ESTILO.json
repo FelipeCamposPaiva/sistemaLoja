@@ -1,0 +1,299 @@
+{
+  "estilo": {
+    "bodyBg": "rgb(32, 32, 32)",
+    "bodyFont": "\"Plus Jakarta Sans\"",
+    "bodySize": "16px",
+    "h1": {
+      "tag": "DIV",
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "border": "0px none rgb(250, 250, 250)",
+      "radius": "0px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "20px",
+      "weight": "600",
+      "pad": "0px",
+      "transform": "none"
+    },
+    "input": {
+      "tag": "INPUT",
+      "w": 626,
+      "h": 40,
+      "bg": "rgb(24, 24, 24)",
+      "color": "rgb(250, 250, 250)",
+      "border": "0px none rgb(250, 250, 250)",
+      "radius": "6px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "16px",
+      "weight": "400",
+      "pad": "9px 5px 9px 16px",
+      "transform": "none"
+    },
+    "label": {
+      "tag": "LABEL",
+      "w": 53,
+      "h": 20,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(161, 161, 161)",
+      "border": "0px none rgb(161, 161, 161)",
+      "radius": "0px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "14px",
+      "weight": "300",
+      "pad": "0px",
+      "transform": "none"
+    },
+    "salvar": {
+      "tag": "BUTTON",
+      "w": 81,
+      "h": 32,
+      "bg": "rgb(10, 78, 228)",
+      "color": "rgb(250, 250, 250)",
+      "border": "1px solid rgb(10, 78, 228)",
+      "radius": "19px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "14px",
+      "weight": "500",
+      "pad": "5px 20px",
+      "transform": "lowercase"
+    },
+    "cancelar": {
+      "tag": "BUTTON",
+      "w": 80,
+      "h": 32,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "border": "1px solid rgba(0, 0, 0, 0)",
+      "radius": "19px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "14px",
+      "weight": "500",
+      "pad": "5px 10px",
+      "transform": "lowercase"
+    },
+    "salvarTexto": "salvar",
+    "cancelarCls": "btn btn-default",
+    "ordem": [
+      {
+        "t": "Número",
+        "y": 173
+      },
+      {
+        "t": "Cliente",
+        "y": 258
+      },
+      {
+        "t": "Lista de preço",
+        "y": 258
+      },
+      {
+        "t": "Descrição do serviço",
+        "y": 376
+      },
+      {
+        "t": "Considerações finais",
+        "y": 499
+      },
+      {
+        "t": "Informar município de prestação do servi",
+        "y": 630
+      },
+      {
+        "t": "Serviços",
+        "y": 705
+      },
+      {
+        "t": "Detalhes da ordem de serviço",
+        "y": 913
+      },
+      {
+        "t": "Data de início",
+        "y": 950
+      },
+      {
+        "t": "Data prevista",
+        "y": 950
+      },
+      {
+        "t": "Hora",
+        "y": 950
+      },
+      {
+        "t": "Data de conclusão",
+        "y": 950
+      },
+      {
+        "t": "Total serviços",
+        "y": 1035
+      },
+      {
+        "t": "Desconto",
+        "y": 1035
+      },
+      {
+        "t": "Observações do serviço",
+        "y": 1140
+      },
+      {
+        "t": "Observações internas",
+        "y": 1263
+      },
+      {
+        "t": "Vendedor",
+        "y": 1386
+      },
+      {
+        "t": "Comissão %",
+        "y": 1386
+      },
+      {
+        "t": "Valor comissão",
+        "y": 1386
+      },
+      {
+        "t": "Técnico",
+        "y": 1471
+      },
+      {
+        "t": "Orçar",
+        "y": 1564
+      },
+      {
+        "t": "Pagamento",
+        "y": 1639
+      },
+      {
+        "t": "Forma de recebimento",
+        "y": 1677
+      },
+      {
+        "t": "Dados adicionais",
+        "y": 1802
+      },
+      {
+        "t": "Dados adicionais",
+        "y": 1875
+      },
+      {
+        "t": "Campos adicionais para ordens",
+        "y": 1913
+      },
+      {
+        "t": "Anexos",
+        "y": 2025
+      },
+      {
+        "t": "Marcadores",
+        "y": 2177
+      },
+      {
+        "t": "salvar",
+        "y": 1044
+      },
+      {
+        "t": "cancelar",
+        "y": 1044
+      }
+    ]
+  },
+  "cliente": {
+    "nome": "ELEN LACERDA CLARO",
+    "transform": "none",
+    "desconto": "",
+    "comissao": "",
+    "campos": [
+      {
+        "name": "numeroOrdemServico",
+        "label": "Número",
+        "value": "725"
+      },
+      {
+        "name": "nomeContato",
+        "label": "Cliente",
+        "value": "ELEN LACERDA CLARO"
+      },
+      {
+        "name": "contato[tipo]",
+        "label": "Tipo de Pessoa",
+        "value": "Física"
+      },
+      {
+        "name": "contato[cnpj]",
+        "label": "CPF",
+        "value": "120.630.917-22"
+      },
+      {
+        "name": "contato[indIEDest]",
+        "label": "Contribuinte",
+        "value": "Não informado"
+      },
+      {
+        "name": "contato[ie]",
+        "label": "Inscrição Estadual",
+        "value": ""
+      },
+      {
+        "name": "contato[rg]",
+        "label": "RG",
+        "value": ""
+      },
+      {
+        "name": "contato[dataNascimento]",
+        "label": "Data Nascimento",
+        "value": ""
+      },
+      {
+        "name": "contato[cep]",
+        "label": "CEP",
+        "value": "27.250-005"
+      },
+      {
+        "name": "contato[cidade]",
+        "label": "Cidade",
+        "value": "Volta Redonda"
+      },
+      {
+        "name": "contato[uf]",
+        "label": "UF",
+        "value": "RJ"
+      },
+      {
+        "name": "contato[endereco]",
+        "label": "Endereço",
+        "value": "Rua Eloy Pereira Pimentel"
+      },
+      {
+        "name": "contato[bairro]",
+        "label": "Bairro",
+        "value": "Água Limpa"
+      },
+      {
+        "name": "contato[enderecoNro]",
+        "label": "Número",
+        "value": "705"
+      },
+      {
+        "name": "contato[complemento]",
+        "label": "Complemento",
+        "value": "CASA 1"
+      },
+      {
+        "name": "contato[fone]",
+        "label": "Telefone",
+        "value": ""
+      },
+      {
+        "name": "contato[celular]",
+        "label": "Celular",
+        "value": "(24) 99984-6374"
+      },
+      {
+        "name": "contato[email]",
+        "label": "Email",
+        "value": ""
+      }
+    ]
+  }
+}

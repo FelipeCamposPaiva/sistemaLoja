@@ -58,11 +58,11 @@ const EXTRAS = {
         empty: "Nenhum orçamento.",
         seed: [item("ORC-90", "Kit escolar 40 unidades", "Aberto")]
     },
-    "/contratos_servicos": {
+    "/contratos": {
         incluir: "Incluir contrato",
         empty: "Nenhum contrato de serviço."
     },
-    "/cobrancas_servicos": {
+    "/cobrancas": {
         incluir: "Incluir cobrança",
         empty: "Nenhuma cobrança de serviço."
     },

@@ -54,4 +54,21 @@ public class OsConsumoController {
             );
         }
     }
+
+    @PutMapping("/estornar/{osId}")
+    @Transactional
+    public void estornar(@PathVariable Long osId) {
+        List<OsConsumo> consumos = repository.findByOsId(osId);
+
+        for (OsConsumo item : consumos) {
+            auditoriaService.registrarEntrada(
+                    item.getProdutoId(),
+                    item.getQuantidade(),
+                    EstoqueOrigem.OS,
+                    osId,
+                    "OS #" + osId,
+                    "Estorno consumo OS #" + osId
+            );
+        }
+    }
 }

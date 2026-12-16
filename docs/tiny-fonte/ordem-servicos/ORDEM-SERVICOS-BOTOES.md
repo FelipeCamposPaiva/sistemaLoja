@@ -1,0 +1,163 @@
+# Ordens de Serviço — botões / ações (Olist)
+
+Fonte: `https://erp.olist.com/ordem_servicos#list` · captura 2026-12-14
+
+## Topo
+- **Olist** · `button` · (ui)
+- **** · `button` · (ui)
+- **** · `a` · https://erp.olist.com/
+- **** · `a` · pdv
+- **Início** · `a` · index
+- **Cadastros** · `a` · contatos
+- **Serviços** · `button` · (ui)
+- **Contratos** · `a` · contratos#list
+- **Ordens de Serviço** · `a` · ordem_servicos
+- **Notas de Serviço** · `a` · notas_servico#list
+- **Cobranças** · `a` · cobrancas
+- **início** · `a` · https://erp.olist.com/
+- **serviços** · `a` · return false;
+- **imprimir** · `button` · (ui)
+- **incluir ordem de serviço** · `a` · incluirOrdemServico(); return false;
+- **mais ações** · `button` · (ui)
+- **por período** · `a` · #
+- **filtros** · `a` · #
+- **todas 718** · `a` · ativarTabSituacao('', this); return false;
+- **em aberto 02** · `a` · ativarTabSituacao('0', this); return false;
+- **orçadas** · `a` · ativarTabSituacao('1', this); return false;
+- **aprovadas** · `a` · ativarTabSituacao('5', this); return false;
+- **não aprovadas** · `a` · ativarTabSituacao('4', this); return false;
+- **em andamento 01** · `a` · ativarTabSituacao('6', this); return false;
+- **mais** · `a` · #
+- **voltar** · `a` · cancelarOrdemServico();
+
+## Menu ações
+- Início
+- Cadastros
+- Suprimentos
+- Vendas
+- Finanças
+- Serviços
+- imprimir relatório
+- exportar ordens de serviço para planilha
+- importar ordens de serviço de uma planilha
+- Serviço concluído
+- Canceladas 04
+- Finalizadas 711
+- Gerar nota fiscal
+- Gerar nota de serviço
+- Estornar contas
+- Lançar contas
+- Estornar estoque
+- Lançar estoque
+- Clonar ordem de serviço
+- Compartilhar
+- Imprimir
+- Salvar em PDF
+- Imprimir para o técnico
+- Alterar situação
+- Marcadores
+- Finalizar
+- Excluir
+- Gerar Nota Fiscal
+- Excluir ordens de serviço
+- Alterar marcadores
+- Consultar na receita federal
+- Parcelado em 1x
+- Parcelado em 2x
+- Parcelado em 3x
+- Parcelado em 4x
+- Parcelado em 5x
+- Parcelado em 6x
+- Parcelado em 7x
+- Parcelado em 8x
+- Parcelado em 9x
+- Parcelado em 10x
+- Parcelado em 11x
+- Parcelado em 12x
+- Parcelado em 13x
+- Parcelado em 14x
+- Parcelado em 15x
+- Parcelado em 16x
+- Parcelado em 17x
+- Parcelado em 18x
+- Parcelado em 19x
+- Parcelado em 20x
+- Parcelado em 21x
+- Parcelado em 22x
+- Parcelado em 23x
+- Parcelado em 24x
+
+## Abas
+- todas 718
+- em aberto 02
+- orçadas
+- aprovadas
+- não aprovadas
+- em andamento 01
+- mais
+- Serviço concluído
+- Canceladas 04
+- Finalizadas 711
+- Parcelas
+- Vales-troca
+- mais mais
+
+## Colunas
+- 
+- 
+- Número
+- Data
+- Data Prevista
+- Data de conclusão
+- Cliente
+- Nome Fantasia
+- Total
+- Equipamento
+- Marcadores
+- Integrações
+- 
+- 
+- 
+- 
+- Número
+- Data
+- Data Prevista
+- Data de conclusão
+- Cliente
+- Nome Fantasia
+- Total
+- Equipamento
+- Marcadores
+- Integrações
+- 
+- 
+- Descrição
+- Código (SKU)
+- Qtd
+- UN
+- Preço unitário
+- Desconto %
+- Preço total
+- Ações
+- 
+- Descrição
+- Cód
+- Quantidade
+- Preço
+- Desconto %
+- Valor total
+- Orçar
+- OK
+- Ações
+- Nº
+- Dias
+- Data
+- Valor
+- Forma
+- Detalhes
+- 
+- Nº
+- Código
+- Valor
+- Observações
+- 

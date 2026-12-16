@@ -1,201 +1,136 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Calendar, ClipboardList, Copy, FileText, Hash, Minus, Paperclip, Plus, Search, Tag, Trash2, UserRound, X } from "lucide-react";
+import {
+    Box,
+    CalendarDays,
+    ChevronLeft,
+    ChevronRight,
+    ClipboardList,
+    Copy,
+    Filter,
+    Layers,
+    MoreHorizontal,
+    Package,
+    Printer,
+    RefreshCw,
+    ScrollText,
+    Search,
+    Tag,
+    Trash2,
+    X
+} from "lucide-react";
 
+import GatoPlug from "../ferramentas/GatoPlug";
 import ROTAS from "../../constants/rotas";
-import { equipeAtiva, supervisorDe } from "../../constants/rh";
+import {
+    ACOES_LINHA_OP,
+    ACOES_MASSA_OP,
+    SITUACOES_OP,
+    dataBrOp,
+    faixaOp,
+    hojeIsoOp,
+    isoDeBrOp,
+    mesAtualOp,
+    numeroOp,
+    qtdOp,
+    situacaoOp
+} from "../../constants/ordensProducao";
 import { componentesDoProduto } from "../../services/kitComposicao";
-import { enviarAnexoProducao, excluirOrdemProducao, listarOrdensProducao, salvarOrdemProducao } from "../../services/producao.service";
 import { buscarProdutos } from "../../services/produto.service";
-import { urlMidia } from "../../services/produtoMidia.service";
+import {
+    atualizarStatusOrdemProducao,
+    excluirOrdemProducao,
+    lancarMovimentoEstoque,
+    listarOrdensProducao,
+    salvarOrdemProducao
+} from "../../services/producao.service";
+import { listarLocaisEstoque, saldosProduto } from "../../services/estoqueLocais";
+import {
+    htmlDetalheOp,
+    htmlEstruturaOp,
+    htmlEtiquetasOp,
+    htmlListaOp,
+    htmlNecessidadeOp
+} from "./OP/opPrint";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
 import "../../styles/pages/ordens-producao.css";
 
-const FAIXAS = [
-    { id: "todas", nome: "todas" },
-    { id: "em_aberto", nome: "em aberto" },
-    { id: "em_andamento", nome: "em andamento" },
-    { id: "finalizada", nome: "finalizada" },
-    { id: "cancelada", nome: "cancelada" }
-];
-
-const STATUS = [
-    { id: "EM_ABERTO", nome: "pendente" },
-    { id: "EM_ANDAMENTO", nome: "em andamento" },
-    { id: "FINALIZADA", nome: "finalizada" },
-    { id: "CANCELADA", nome: "cancelada" }
-];
-
-const STATUS_ETAPA = [
-    ["EM_ABERTO", "Em aberto"],
-    ["EM_ANDAMENTO", "Em andamento"],
-    ["FINALIZADA", "Finalizada"],
-    ["CANCELADA", "Cancelada"]
-];
-
-function faixaDe(status) {
-    const valor = String(status || "").toUpperCase();
-    if (valor.includes("CANCEL")) {
-        return "cancelada";
-    }
-    if (valor === "FINALIZADA" || valor === "PRONTO" || valor === "ENTREGUE") {
-        return "finalizada";
-    }
-    if (valor === "EM_ANDAMENTO" || valor === "PRODUCAO" || valor === "ACABAMENTO" || valor === "ARTE") {
-        return "em_andamento";
-    }
-    return "em_aberto";
-}
-
-function nomeStatus(status) {
-    return STATUS.find((item) => item.id === statusEditavel(status))?.nome || status;
-}
-
-function dataBr(iso) {
-    if (!iso) {
-        return "—";
-    }
-    const [y, m, d] = String(iso).slice(0, 10).split("-");
-    return d && m && y ? `${d}/${m}/${y}` : iso;
-}
-
-function agoraLocal() {
-    const data = new Date();
-    const p = (n) => String(n).padStart(2, "0");
-    return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}T${p(data.getHours())}:${p(data.getMinutes())}:${p(data.getSeconds())}`;
-}
-
-function mesmoInstante(a, b) {
-    const na = String(a || "").slice(0, 19);
-    const nb = String(b || "").slice(0, 19);
-    if (na === nb) {
-        return true;
-    }
-    if (na.length === 16 && nb.startsWith(na)) {
-        return true;
-    }
-    if (nb.length === 16 && na.startsWith(nb)) {
-        return true;
-    }
-    return false;
-}
-
-function instanteBr(valor) {
-    if (!valor) {
-        return "";
-    }
-    const [data, hora] = String(valor).split("T");
-    return `${dataBr(data)} ${hora || ""}`.trim();
-}
-
-function hojeIso() {
-    const agora = new Date();
-    const m = String(agora.getMonth() + 1).padStart(2, "0");
-    const d = String(agora.getDate()).padStart(2, "0");
-    return `${agora.getFullYear()}-${m}-${d}`;
-}
-
-function statusEditavel(status) {
-    const faixa = faixaDe(status);
-    if (faixa === "cancelada") {
-        return "CANCELADA";
-    }
-    if (faixa === "finalizada") {
-        return "FINALIZADA";
-    }
-    if (faixa === "em_andamento") {
-        return "EM_ANDAMENTO";
-    }
-    return "EM_ABERTO";
-}
+const POR_PAGINA = 50;
+const CLONE_KEY = "erp-op-clone";
+const ICONES_LINHA = {
+    estoque: Package,
+    detalhe: Printer,
+    estrutura: Layers,
+    etiquetas: Tag,
+    necessidade: ScrollText,
+    tarefas: ClipboardList,
+    ocorrencias: RefreshCw,
+    clonar: Copy,
+    marcadores: Tag
+};
 
 function novoId(prefixo) {
     return `${prefixo}-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`;
 }
 
-function unidadeDoProduto(produto) {
-    return String(produto?.unidade || "").trim();
-}
-
-function fotoDoProduto(produto) {
-    return produto?.imagem || produto?.fotos?.[0]?.url || "";
-}
-
-function linhaComposicao() {
-    return { id: novoId("cp"), produto: "", sku: "", quantidade: "0,00", unidade: "", custo: "0,00" };
-}
-
-function situacaoEtapa(valor) {
-    const texto = String(valor || "").toLowerCase();
-    if (texto === "andamento" || texto === "em_andamento" || texto === "em andamento") {
-        return "EM_ANDAMENTO";
-    }
-    if (texto === "concluida" || texto === "finalizada") {
-        return "FINALIZADA";
-    }
-    if (texto.includes("cancel")) {
-        return "CANCELADA";
-    }
-    return "EM_ABERTO";
-}
-
-function linhaEtapa() {
+function formVazio() {
     return {
-        id: novoId("et"),
-        nome: "",
-        inicio: "",
-        fim: "",
-        inicioBase: "",
-        fimBase: "",
-        inicioManual: false,
-        fimManual: false,
-        situacao: "EM_ABERTO"
+        id: null,
+        produto: "",
+        cliente: "",
+        quantidade: "",
+        unidade: "UN",
+        data: "",
+        dataPrevista: "",
+        hora: "09:00",
+        numero: "",
+        foto: "",
+        sku: "",
+        produtoId: "",
+        categoria: "",
+        pedido: "",
+        vendaId: "",
+        responsavel: "",
+        supervisor: "",
+        status: "EM_ABERTO",
+        observacao: "",
+        marcadores: "",
+        composicao: [],
+        etapas: [],
+        anexos: [],
+        estoqueLancado: false,
+        deposito: "",
+        ocorrencias: []
     };
 }
 
-function normalizarEtapa(linha) {
+function abrirOrdem(item) {
     return {
-        ...linhaEtapa(),
-        ...linha,
-        id: linha?.id || novoId("et"),
-        situacao: situacaoEtapa(linha?.situacao),
-        inicioBase: linha?.inicioBase || linha?.inicio || "",
-        fimBase: linha?.fimBase || linha?.fim || ""
+        ...formVazio(),
+        ...item,
+        quantidade: qtdOp(item.quantidade),
+        data: dataBrOp(item.data),
+        dataPrevista: dataBrOp(item.dataPrevista),
+        composicao: Array.isArray(item.composicao) ? item.composicao : [],
+        etapas: Array.isArray(item.etapas) ? item.etapas : [],
+        ocorrencias: Array.isArray(item.ocorrencias) ? item.ocorrencias : []
     };
 }
 
-function statusDasEtapas(etapas) {
-    const lista = (etapas || []).map((linha) => situacaoEtapa(linha.situacao));
-    if (!lista.length || lista.every((item) => item === "EM_ABERTO")) {
-        return "EM_ABERTO";
-    }
-    if (lista.every((item) => item === "CANCELADA")) {
-        return "CANCELADA";
-    }
-    if (lista.every((item) => item === "FINALIZADA" || item === "CANCELADA")) {
-        return "FINALIZADA";
-    }
-    return "EM_ANDAMENTO";
+function composicaoDoProduto(produto) {
+    return componentesDoProduto(produto).map((item) => ({
+        id: novoId("cp"),
+        produto: item.nome || item.sku || "",
+        sku: item.sku || "",
+        quantidade: qtdOp(item.quantidade || 1),
+        unidade: item.unidade || "",
+        produtoId: item.id || item.produtoId || ""
+    }));
 }
 
-function numeroDe(valor) {
-    const texto = String(valor ?? "").trim();
-    if (!texto) {
-        return 0;
-    }
-    if (texto.includes(",")) {
-        return Number(texto.replace(/\./g, "").replace(",", ".")) || 0;
-    }
-    return Number(texto) || 0;
-}
-
-function dinheiro(valor) {
-    return numeroDe(valor).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function BuscaProduto({ value, onChange, onPick, onClear, placeholder, required = false }) {
+function BuscaProduto({ value, onPick, onChange }) {
     const [aberto, setAberto] = useState(false);
     const [opcoes, setOpcoes] = useState([]);
 
@@ -218,7 +153,7 @@ function BuscaProduto({ value, onChange, onPick, onClear, placeholder, required 
                         setOpcoes([]);
                     }
                 });
-        }, 250);
+        }, 220);
         return () => {
             vivo = false;
             clearTimeout(timer);
@@ -226,22 +161,15 @@ function BuscaProduto({ value, onChange, onPick, onClear, placeholder, required 
     }, [aberto, value]);
 
     return (
-        <div className="op-busca">
-            <Search size={16} />
+        <div className="opf-busca">
             <input
                 value={value}
-                required={required}
-                placeholder={placeholder}
+                placeholder="Pesquise por descrição, código (SKU) ou GTIN"
                 onFocus={() => setAberto(true)}
                 onBlur={() => setTimeout(() => setAberto(false), 180)}
                 onChange={(e) => onChange(e.target.value)}
             />
-            {onClear && value ? (
-                <button type="button" className="op-limpar" aria-label="Limpar" onMouseDown={(e) => { e.preventDefault(); onClear(); }}>
-                    <X size={14} />
-                </button>
-            ) : null}
-            {aberto && opcoes.length > 0 ? (
+            {aberto && opcoes.length ? (
                 <ul>
                     {opcoes.map((produto) => (
                         <li key={produto.id}>
@@ -254,7 +182,7 @@ function BuscaProduto({ value, onChange, onPick, onClear, placeholder, required 
                                 }}
                             >
                                 <strong>{produto.nome}</strong>
-                                <span>{[produto.sku || produto.gtin || "sem código", unidadeDoProduto(produto)].filter(Boolean).join(" · ")}</span>
+                                <span>{produto.sku || produto.gtin || "sem código"}</span>
                             </button>
                         </li>
                     ))}
@@ -264,78 +192,70 @@ function BuscaProduto({ value, onChange, onPick, onClear, placeholder, required 
     );
 }
 
-function formVazio() {
-    return {
-        id: null,
-        produto: "",
-        cliente: "",
-        quantidade: 1,
-        unidade: "",
-        data: "",
-        dataPrevista: "",
-        hora: "09:00",
-        numero: "",
-        foto: "",
-        sku: "",
-        produtoId: "",
-        categoria: "",
-        criadoEm: "",
-        anexos: [],
-        pedido: "",
-        responsavel: "",
-        supervisor: "",
-        status: "EM_ABERTO",
-        inicio: "",
-        termino: "",
-        inicioBase: "",
-        terminoBase: "",
-        inicioManual: false,
-        terminoManual: false,
-        alteracoes: [],
-        observacao: "",
-        marcadores: "",
-        composicao: [linhaComposicao()],
-        etapas: [linhaEtapa()]
-    };
-}
-
-function abrirOrdem(item) {
-    return {
-        ...formVazio(),
-        ...item,
-        status: statusEditavel(item.status),
-        hora: item.hora || "09:00",
-        unidade: String(item.unidade || "").trim(),
-        composicao: item.composicao?.length ? item.composicao : formVazio().composicao,
-        etapas: item.etapas?.length ? item.etapas.map(normalizarEtapa) : formVazio().etapas,
-        inicioBase: item.inicio || "",
-        terminoBase: item.termino || ""
-    };
+function CampoData({ label, hint, value, onChange }) {
+    const nativo = useRef(null);
+    return (
+        <label className="opf-campo">
+            <span>{label}</span>
+            <span className="opf-data">
+                <input
+                    value={value}
+                    placeholder="(dd/mm/aaaa)"
+                    onChange={(e) => onChange(e.target.value)}
+                    onBlur={(e) => {
+                        const iso = isoDeBrOp(e.target.value);
+                        if (iso) {
+                            onChange(dataBrOp(iso));
+                        }
+                    }}
+                />
+                <button type="button" aria-label={`Calendário ${label}`} onClick={() => nativo.current?.showPicker?.() || nativo.current?.click()}>
+                    <CalendarDays size={16} />
+                </button>
+                <input
+                    ref={nativo}
+                    className="opf-data-nativo"
+                    type="date"
+                    value={isoDeBrOp(value)}
+                    onChange={(e) => onChange(dataBrOp(e.target.value))}
+                    tabIndex={-1}
+                />
+            </span>
+            {hint ? <small>{hint}</small> : null}
+        </label>
+    );
 }
 
 export default function OrdensProducao() {
     const location = useLocation();
     const navigate = useNavigate();
+    const buscaRef = useRef(null);
+    const formChave = useRef("");
+    const baseLista = location.pathname.startsWith("/ordens_producao") ? "/ordens_producao" : ROTAS.PRODUCAO;
     const [ordens, setOrdens] = useState([]);
     const [busca, setBusca] = useState("");
-    const [faixa, setFaixa] = useState("todas");
-    const [de, setDe] = useState("");
-    const [ate, setAte] = useState("");
+    const [buscaAplicada, setBuscaAplicada] = useState("");
+    const [faixa, setFaixa] = useState("em-aberto");
+    const [pedidoFiltro, setPedidoFiltro] = useState("");
+    const [rascunhoPedido, setRascunhoPedido] = useState("");
+    const [periodo, setPeriodo] = useState({ modo: "sem", dia: hojeIsoOp(), mes: mesAtualOp(), de: "", ate: "", previsto: "" });
+    const [rascunhoPeriodo, setRascunhoPeriodo] = useState(periodo);
+    const [aberto, setAberto] = useState(null);
+    const [marcados, setMarcados] = useState([]);
+    const [ordem, setOrdem] = useState({ campo: "numero", dir: "desc" });
+    const [pagina, setPagina] = useState(1);
     const [form, setForm] = useState(null);
     const [aviso, setAviso] = useState("");
     const [erro, setErro] = useState("");
     const [carregando, setCarregando] = useState(true);
-    const anexoPendente = useRef(null);
-    const [nomeAnexo, setNomeAnexo] = useState("");
-
-    const equipe = useMemo(() => {
-        return [...equipeAtiva()].sort((a, b) => Number(b.producao) - Number(a.producao) || a.nome.localeCompare(b.nome, "pt-BR"));
-    }, []);
-
-    const supervisores = useMemo(() => {
-        const nomes = equipe.map((p) => p.nome);
-        return nomes.includes("Administrador") ? nomes : ["Administrador", ...nomes];
-    }, [equipe]);
+    const [salvando, setSalvando] = useState(false);
+    const [painel, setPainel] = useState(null);
+    const [menuLinha, setMenuLinha] = useState(null);
+    const [depositos, setDepositos] = useState([]);
+    const [deposito, setDeposito] = useState("");
+    const [marcadoresDraft, setMarcadoresDraft] = useState("");
+    const [etiquetas, setEtiquetas] = useState({ modelo: "Pimaco", estoqueAtual: false, quantidade: 1, ignorar: 0, reutilizar: false });
+    const [preview, setPreview] = useState(null);
 
     useEffect(() => {
         let vivo = true;
@@ -355,6 +275,12 @@ export default function OrdensProducao() {
                     setCarregando(false);
                 }
             });
+        listarLocaisEstoque().then((lista) => {
+            if (vivo) {
+                setDepositos(lista);
+                setDeposito(lista[0]?.nome || "");
+            }
+        }).catch(() => {});
         return () => {
             vivo = false;
         };
@@ -363,27 +289,44 @@ export default function OrdensProducao() {
     useEffect(() => {
         const hash = location.hash;
         if (hash === "#add") {
+            if (carregando) {
+                return;
+            }
+            const chave = `add:${location.search}`;
+            if (formChave.current === chave) {
+                return;
+            }
+            formChave.current = chave;
             const params = new URLSearchParams(location.search);
-            setForm((atual) => {
-                const nums = ordens.map((item) => Number(item.numero || item.id) || 0);
-                const proximo = String(Math.max(0, ...nums) + 1);
-                if (atual && !atual.id) {
-                    return { ...atual, numero: proximo };
-                }
-                return {
-                    ...formVazio(),
-                    numero: proximo,
-                    data: params.get("produto") ? hojeIso() : "",
-                    produto: params.get("produto") || "",
-                    cliente: params.get("cliente") || "",
-                    pedido: params.get("pedido") || "",
-                    sku: params.get("sku") || "",
-                    unidade: params.get("unidade") || "",
-                    quantidade: params.get("quantidade") || 1
-                };
+            let clone = null;
+            try {
+                clone = JSON.parse(sessionStorage.getItem(CLONE_KEY) || "null");
+            } catch {
+                clone = null;
+            }
+            sessionStorage.removeItem(CLONE_KEY);
+            const nums = ordens.map((item) => Number(item.numero || item.id) || 0);
+            const proximo = String(Math.max(0, ...nums, 0) + 1);
+            const quantidadeBruta = clone?.quantidade || params.get("quantidade") || "";
+            setForm({
+                ...formVazio(),
+                ...(clone || {}),
+                id: null,
+                numero: proximo,
+                status: "EM_ABERTO",
+                estoqueLancado: false,
+                data: clone?.data ? dataBrOp(clone.data) : (params.get("produto") ? dataBrOp(hojeIsoOp()) : ""),
+                dataPrevista: clone?.dataPrevista ? dataBrOp(clone.dataPrevista) : "",
+                produto: clone?.produto || params.get("produto") || "",
+                cliente: clone?.cliente || params.get("cliente") || "",
+                pedido: clone?.pedido || params.get("pedido") || "",
+                sku: clone?.sku || params.get("sku") || "",
+                unidade: clone?.unidade || params.get("unidade") || "UN",
+                quantidade: quantidadeBruta ? qtdOp(quantidadeBruta) : ""
             });
             return;
         }
+        formChave.current = "";
         const editar = hash.match(/^#(?:edit\/)?(\d+)$/);
         if (!editar) {
             setForm(null);
@@ -393,708 +336,575 @@ export default function OrdensProducao() {
         if (achada) {
             setForm((atual) => (atual && String(atual.id) === editar[1] ? atual : abrirOrdem(achada)));
         }
-    }, [location.hash, location.search, ordens]);
+    }, [location.hash, location.search, ordens, carregando]);
 
     useEffect(() => {
-        const produto = new URLSearchParams(location.search).get("produto");
-        if (produto && location.hash !== "#add" && !location.hash.startsWith("#edit")) {
-            setBusca(produto);
+        function fechar(ev) {
+            if (ev.key === "Escape") {
+                setAberto(null);
+                setMenuLinha(null);
+                setPreview(null);
+                setPainel(null);
+            }
+            if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter" && preview) {
+                ev.preventDefault();
+                window.print();
+            }
         }
-    }, [location.hash, location.search]);
+        window.addEventListener("keydown", fechar);
+        return () => window.removeEventListener("keydown", fechar);
+    }, [preview]);
 
-    useEffect(() => {
-        const nome = String(form?.produto || "").trim();
-        if (!form || !nome || (form.foto && form.unidade && form.sku && form.categoria)) {
-            return undefined;
-        }
-        let vivo = true;
-        buscarProdutos(nome)
-            .then((lista) => {
-                if (!vivo) {
-                    return;
-                }
-                const produto = lista.find((item) => String(item.nome || "").trim().toLowerCase() === nome.toLowerCase());
-                if (!produto) {
-                    return;
-                }
-                const foto = fotoDoProduto(produto);
-                setForm((atual) => {
-                    if (!atual || String(atual.produto || "").trim().toLowerCase() !== nome.toLowerCase()) {
-                        return atual;
-                    }
-                    const proxima = {
-                        foto: atual.foto || foto,
-                        unidade: atual.unidade || unidadeDoProduto(produto),
-                        sku: atual.sku || produto.sku || produto.gtin || "",
-                        produtoId: atual.produtoId || produto.id || "",
-                        categoria: atual.categoria || produto.categoria || produto.grupo || ""
-                    };
-                    if (
-                        atual.foto === proxima.foto
-                        && atual.unidade === proxima.unidade
-                        && atual.sku === proxima.sku
-                        && atual.categoria === proxima.categoria
-                        && String(atual.produtoId || "") === String(proxima.produtoId || "")
-                    ) {
-                        return atual;
-                    }
-                    return { ...atual, ...proxima };
-                });
-            })
-            .catch(() => {});
-        return () => {
-            vivo = false;
-        };
-    }, [form?.id, form?.produto, form?.foto, form?.unidade, form?.sku, form?.categoria]);
-
-    const texto = busca.trim().toLowerCase();
-    const visiveis = useMemo(() => {
+    const filtradas = useMemo(() => {
+        const termo = buscaAplicada.trim().toLowerCase();
         return ordens.filter((item) => {
-            if (faixa !== "todas" && faixaDe(item.status) !== faixa) {
+            if (faixa !== "todas" && faixaOp(item.status) !== faixa) {
                 return false;
             }
-            if (de && item.data && item.data < de) {
+            if (pedidoFiltro && String(item.pedido || "") !== String(pedidoFiltro)) {
                 return false;
             }
-            if (ate && item.data && item.data > ate) {
+            const data = String(item.data || "").slice(0, 10);
+            const prevista = String(item.dataPrevista || "").slice(0, 10);
+            if (periodo.modo === "dia" && data !== periodo.dia) {
                 return false;
             }
-            if (!texto) {
+            if (periodo.modo === "mes" && !data.startsWith(periodo.mes)) {
+                return false;
+            }
+            if (periodo.modo === "intervalo") {
+                if (periodo.de && data && data < periodo.de) {
+                    return false;
+                }
+                if (periodo.ate && data && data > periodo.ate) {
+                    return false;
+                }
+            }
+            if (periodo.modo === "previsto" && prevista !== periodo.previsto) {
+                return false;
+            }
+            if (!termo) {
                 return true;
             }
-            return [item.id, item.numero, item.produto, item.cliente, item.pedido, item.responsavel, item.marcadores]
+            return [item.numero, item.id, item.produto, item.sku, item.pedido]
                 .filter(Boolean)
                 .join(" ")
                 .toLowerCase()
-                .includes(texto);
+                .includes(termo);
         });
-    }, [ordens, faixa, de, ate, texto]);
+    }, [ordens, faixa, pedidoFiltro, periodo, buscaAplicada]);
+
+    const ordenadas = useMemo(() => {
+        const lista = [...filtradas];
+        const dir = ordem.dir === "asc" ? 1 : -1;
+        lista.sort((a, b) => {
+            const va = valorOrdem(a, ordem.campo);
+            const vb = valorOrdem(b, ordem.campo);
+            if (va < vb) {
+                return -1 * dir;
+            }
+            if (va > vb) {
+                return 1 * dir;
+            }
+            return 0;
+        });
+        return lista;
+    }, [filtradas, ordem]);
+
+    const paginas = Math.max(1, Math.ceil(ordenadas.length / POR_PAGINA));
+    const paginaAtual = Math.min(pagina, paginas);
+    const fatia = ordenadas.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);
+    const selecionadas = ordenadas.filter((item) => marcados.includes(item.id));
+
+    function valorOrdem(item, campo) {
+        if (campo === "numero") {
+            return Number(item.numero || item.id) || 0;
+        }
+        if (campo === "quantidade") {
+            return Number(item.quantidade) || 0;
+        }
+        if (campo === "data" || campo === "dataPrevista") {
+            return String(item[campo] || "");
+        }
+        return String(item[campo] || "").toLowerCase();
+    }
+
+    function alternarOrdem(campo) {
+        setOrdem((atual) => ({
+            campo,
+            dir: atual.campo === campo && atual.dir === "asc" ? "desc" : "asc"
+        }));
+    }
+
+    function contagem(id) {
+        return ordens.filter((item) => id === "todas" || faixaOp(item.status) === id).length;
+    }
+
+    function limparFiltros() {
+        setBusca("");
+        setBuscaAplicada("");
+        setPedidoFiltro("");
+        setRascunhoPedido("");
+        setPeriodo({ modo: "sem", dia: hojeIsoOp(), mes: mesAtualOp(), de: "", ate: "", previsto: "" });
+        setFaixa("todas");
+        setAberto(null);
+        setPagina(1);
+    }
+
+    function fecharForm() {
+        setForm(null);
+        navigate(`${baseLista}#list`);
+    }
 
     function abrirNova() {
-        setAviso("");
         setErro("");
-        navigate(`${ROTAS.PRODUCAO}#add`);
+        navigate(`${baseLista}#add`);
     }
 
-    function abrir(item) {
-        setAviso("");
-        setErro("");
-        navigate(`${ROTAS.PRODUCAO}#edit/${item.id}`);
+    function abrirEdicao(item) {
+        navigate(`${baseLista}#edit/${item.id}`);
     }
 
-    function fechar() {
-        setForm(null);
-        navigate(ROTAS.PRODUCAO);
+    function registrarOcorrencia(item, texto) {
+        return [
+            ...(item.ocorrencias || []),
+            { em: new Date().toISOString(), texto }
+        ];
     }
 
-    function escolherExecutor(nome) {
-        setForm((atual) => ({
-            ...atual,
-            responsavel: nome,
-            supervisor: atual.supervisor && atual.supervisor !== supervisorDe(atual.responsavel)
-                ? atual.supervisor
-                : supervisorDe(nome)
-        }));
+    async function gravar(item) {
+        const salva = await salvarOrdemProducao({
+            ...item,
+            quantidade: numeroOp(item.quantidade) || 1,
+            data: isoDeBrOp(item.data) || item.data,
+            dataPrevista: isoDeBrOp(item.dataPrevista) || item.dataPrevista
+        });
+        setOrdens((atual) => [salva, ...atual.filter((linha) => linha.id !== salva.id)]);
+        return salva;
     }
 
-    function atualizarLista(lista, id, campo, valor) {
-        setForm((atual) => ({
-            ...atual,
-            [lista]: atual[lista].map((linha) => (linha.id === id ? { ...linha, [campo]: valor } : linha))
-        }));
-    }
-
-    async function salvar(event) {
+    async function salvarForm(event) {
         event.preventDefault();
-        if (!form.produto.trim() || !form.responsavel || !form.data) {
-            setErro("Informe o produto, a data e quem executa o serviço.");
+        if (!String(form.produto || "").trim()) {
+            setErro("Informe o produto a ser produzido.");
             return;
         }
+        if (!(numeroOp(form.quantidade) > 0)) {
+            setErro("Informe a quantidade.");
+            return;
+        }
+        setSalvando(true);
         setErro("");
         try {
-            let salva = await salvarOrdemProducao({
+            await gravar({
                 ...form,
-                numero: form.numero,
                 produto: form.produto.trim(),
-                cliente: form.cliente.trim(),
-                supervisor: form.supervisor || supervisorDe(form.responsavel)
+                data: isoDeBrOp(form.data) || hojeIsoOp(),
+                dataPrevista: isoDeBrOp(form.dataPrevista),
+                ocorrencias: form.id
+                    ? form.ocorrencias
+                    : registrarOcorrencia(form, "Ordem de produção incluída.")
             });
-            if (anexoPendente.current && salva.id) {
-                try {
-                    const enviado = await enviarAnexoProducao(salva.id, anexoPendente.current);
-                    salva = await salvarOrdemProducao({
-                        ...salva,
-                        anexos: [...(salva.anexos || []), enviado]
-                    });
-                    anexoPendente.current = null;
-                    setNomeAnexo("");
-                } catch {
-                    setErro("A ordem foi salva, mas o anexo não foi gravado.");
-                }
-            }
-            setOrdens((atual) => {
-                const resto = atual.filter((item) => item.id !== salva.id);
-                return [salva, ...resto];
-            });
-            const pessoas = [salva.responsavel, salva.supervisor].filter(Boolean);
-            const unicas = [...new Set(pessoas)];
-            setAviso(
-                salva.agendaEventoId
-                    ? `Na agenda de ${unicas.join(" e ")} em ${dataBr(salva.data)} às ${salva.hora || "09:00"}.`
-                    : "Ordem salva. A agenda não foi atualizada; salve de novo para tentar."
-            );
-            setForm(null);
-            const fila = JSON.parse(sessionStorage.getItem("erp-op-fila") || "[]");
-            if (Array.isArray(fila) && fila.length) {
-                const [proxima, ...resto] = fila;
-                sessionStorage.setItem("erp-op-fila", JSON.stringify(resto));
-                navigate(proxima);
-                return;
-            }
-            sessionStorage.removeItem("erp-op-fila");
-            navigate(ROTAS.PRODUCAO);
+            setAviso("Ordem de produção salva.");
+            fecharForm();
         } catch {
             setErro("Não foi possível salvar a ordem de produção.");
+        } finally {
+            setSalvando(false);
         }
     }
 
-    async function excluir() {
-        if (!form?.id || !window.confirm("Excluir esta ordem e o compromisso na agenda?")) {
+    function alvos(ids) {
+        const lista = ids?.length ? ordens.filter((item) => ids.includes(item.id)) : selecionadas;
+        return lista;
+    }
+
+    async function mudarSituacao(ids, status) {
+        setErro("");
+        try {
+            for (const item of alvos(ids)) {
+                const atualizada = await atualizarStatusOrdemProducao(item.id, status);
+                const comLog = await gravar({
+                    ...item,
+                    ...atualizada,
+                    status,
+                    ocorrencias: registrarOcorrencia(item, `Situação alterada para ${situacaoOp(status).formulario}.`)
+                });
+                setOrdens((atual) => atual.map((linha) => (linha.id === comLog.id ? comLog : linha)));
+            }
+            setAviso("Situação alterada.");
+            setPainel(null);
+            setMenuLinha(null);
+        } catch {
+            setErro("Não foi possível alterar a situação.");
+        }
+    }
+
+    async function salvarMarcadores(ids) {
+        setErro("");
+        try {
+            for (const item of alvos(ids)) {
+                await gravar({ ...item, marcadores: marcadoresDraft });
+            }
+            setAviso("Marcadores salvos.");
+            setPainel(null);
+        } catch {
+            setErro("Não foi possível salvar os marcadores.");
+        }
+    }
+
+    async function confirmarExclusao() {
+        const ids = painel?.ids || [];
+        setSalvando(true);
+        setErro("");
+        try {
+            for (const id of ids) {
+                await excluirOrdemProducao(id);
+            }
+            setOrdens((atual) => atual.filter((item) => !ids.includes(item.id)));
+            setMarcados([]);
+            setPainel(null);
+            setAviso(ids.length > 1 ? "Ordens de produção excluídas." : "Ordem de produção excluída.");
+        } catch {
+            setErro("Não foi possível excluir as ordens de produção.");
+        } finally {
+            setSalvando(false);
+        }
+    }
+
+    async function produtoPorSkuOuNome(sku, nome) {
+        const termo = String(sku || nome || "").trim();
+        if (!termo) {
+            return null;
+        }
+        const lista = await buscarProdutos(termo);
+        return lista.find((item) => sku && String(item.sku || "") === String(sku))
+            || lista.find((item) => String(item.nome || "").toLowerCase() === String(nome || "").toLowerCase())
+            || null;
+    }
+
+    async function confirmarEstoque() {
+        const ids = painel?.ids || [];
+        const local = depositos.find((item) => item.nome === deposito) || depositos[0];
+        if (!local) {
+            setErro("Selecione o depósito.");
             return;
         }
+        setSalvando(true);
+        setErro("");
         try {
-            await excluirOrdemProducao(form.id);
-            setOrdens((atual) => atual.filter((item) => item.id !== form.id));
-            setAviso("Ordem e compromisso removidos da agenda.");
-            fechar();
-        } catch {
-            setErro("Não foi possível excluir a ordem.");
+            for (const item of alvos(ids)) {
+                if (item.estoqueLancado) {
+                    throw new Error(`A ordem ${item.numero || item.id} já teve o estoque lançado.`);
+                }
+                const acabado = item.produtoId
+                    ? { id: Number(item.produtoId) }
+                    : await produtoPorSkuOuNome(item.sku, item.produto);
+                if (!acabado?.id) {
+                    throw new Error(`Produto da ordem ${item.numero || item.id} não encontrado no estoque.`);
+                }
+                for (const linha of item.composicao || []) {
+                    const componente = linha.produtoId
+                        ? { id: Number(linha.produtoId) }
+                        : await produtoPorSkuOuNome(linha.sku, linha.produto);
+                    if (!componente?.id) {
+                        throw new Error(`Componente ${linha.produto || linha.sku} não encontrado no estoque.`);
+                    }
+                    await lancarMovimentoEstoque({
+                        produtoId: componente.id,
+                        tipo: "SAIDA",
+                        quantidade: (numeroOp(linha.quantidade) || 0) * (Number(item.quantidade) || 0),
+                        localOrigem: local.id,
+                        origem: "MANUAL",
+                        origemId: item.id,
+                        origemRef: `OP ${item.numero || item.id}`,
+                        observacao: `Consumo da ordem de produção ${item.numero || item.id}`
+                    });
+                }
+                await lancarMovimentoEstoque({
+                    produtoId: acabado.id,
+                    tipo: "PRODUCAO",
+                    quantidade: Number(item.quantidade) || 0,
+                    localDestino: local.id,
+                    origem: "MANUAL",
+                    origemId: item.id,
+                    origemRef: `OP ${item.numero || item.id}`,
+                    observacao: `Entrada da ordem de produção ${item.numero || item.id} em ${local.nome}`
+                });
+                await gravar({
+                    ...item,
+                    estoqueLancado: true,
+                    deposito: local.nome,
+                    ocorrencias: registrarOcorrencia(item, `Estoque lançado no depósito ${local.nome}.`)
+                });
+            }
+            setPainel(null);
+            setAviso("Estoque lançado.");
+        } catch (falha) {
+            setErro(falha?.response?.data?.message || falha?.message || "Não foi possível lançar o estoque.");
+        } finally {
+            setSalvando(false);
         }
     }
 
-    const agendaDe = form
-        ? [...new Set([form.responsavel, form.supervisor || (form.responsavel ? supervisorDe(form.responsavel) : "")].filter(Boolean))]
-        : [];
-
-    function resumirOrdem(atual, etapas, registros) {
-        const status = statusDasEtapas(etapas);
-        const inicios = etapas.map((linha) => linha.inicio).filter(Boolean).sort();
-        const fins = etapas.map((linha) => linha.fim).filter(Boolean).sort();
-        const inicio = inicios[0] || (status === "EM_ABERTO" ? "" : atual.inicio || "");
-        const termino = status === "FINALIZADA" ? (fins[fins.length - 1] || atual.termino || "") : (atual.termino || "");
-        return {
-            ...atual,
-            etapas,
-            status,
-            inicio,
-            termino,
-            inicioBase: inicio || atual.inicioBase || "",
-            terminoBase: termino || atual.terminoBase || "",
-            alteracoes: [...(atual.alteracoes || []), ...(registros || [])]
-        };
+    async function abrirImpressao(tipo, ids) {
+        const lista = alvos(ids);
+        if (!lista.length) {
+            setErro("Selecione ao menos uma ordem de produção.");
+            return;
+        }
+        if (tipo === "lista") {
+            const titulo = faixa === "todas"
+                ? "Últimas ordens de produção"
+                : `Últimas ordens de produção - ${situacaoOp(SITUACOES_OP.find((s) => s.id === faixa)?.status).label}`;
+            setPreview({ titulo: "Impressão", html: htmlListaOp(lista, titulo.replace("em aberto", "Em aberto")) });
+            return;
+        }
+        if (tipo === "detalhe") {
+            setPreview({ titulo: "Impressão", html: lista.map(htmlDetalheOp).join("<hr />") });
+            return;
+        }
+        if (tipo === "estrutura") {
+            setPreview({ titulo: "Impressão", html: lista.map(htmlEstruturaOp).join("<hr />") });
+            return;
+        }
+        if (tipo === "necessidade") {
+            const saldos = {};
+            for (const item of lista) {
+                for (const linha of item.composicao || []) {
+                    const produto = await produtoPorSkuOuNome(linha.sku, linha.produto);
+                    saldos[String(linha.sku || linha.produto || "")] = produto ? Number(produto.estoque || 0) : null;
+                }
+            }
+            setPreview({ titulo: "Impressão", html: htmlNecessidadeOp(lista, saldos) });
+            return;
+        }
+        if (tipo === "etiquetas") {
+            setEtiquetas({
+                modelo: "Pimaco",
+                estoqueAtual: false,
+                quantidade: Number(lista[0]?.quantidade) || 1,
+                ignorar: 0,
+                reutilizar: false,
+                ids: lista.map((item) => item.id)
+            });
+            setPainel({ tipo: "etiquetas", ids: lista.map((item) => item.id) });
+        }
     }
 
-    function mudarSituacaoEtapa(id, novo) {
-        setForm((atual) => {
-            const agora = agoraLocal();
-            const registros = [];
-            const etapas = atual.etapas.map((linha) => {
-                if (linha.id !== id) {
-                    return linha;
-                }
-                const anterior = situacaoEtapa(linha.situacao);
-                if (anterior === novo) {
-                    return linha;
-                }
-                const nome = linha.nome || "Etapa";
-                let inicio = linha.inicio || "";
-                let fim = linha.fim || "";
-                let inicioBase = linha.inicioBase || "";
-                let fimBase = linha.fimBase || "";
-                let inicioManual = linha.inicioManual;
-                let fimManual = linha.fimManual;
-                if (anterior === "EM_ABERTO" && (novo === "EM_ANDAMENTO" || novo === "FINALIZADA")) {
-                    inicio = agora;
-                    inicioBase = agora;
-                    inicioManual = false;
-                    registros.push({
-                        campo: "inicio",
-                        de: linha.inicio || "",
-                        para: agora,
-                        em: agora,
-                        manual: false,
-                        texto: `${nome}: saiu de em aberto`
-                    });
-                }
-                if (novo === "FINALIZADA" && anterior !== "FINALIZADA") {
-                    fim = agora;
-                    fimBase = agora;
-                    fimManual = false;
-                    registros.push({
-                        campo: "fim",
-                        de: linha.fim || "",
-                        para: agora,
-                        em: agora,
-                        manual: false,
-                        texto: `${nome}: etapa finalizada`
-                    });
-                }
-                return {
-                    ...linha,
-                    situacao: novo,
-                    inicio,
-                    fim,
-                    inicioBase,
-                    fimBase,
-                    inicioManual,
-                    fimManual
-                };
+    async function quantidadeEtiqueta(item) {
+        if (!etiquetas.estoqueAtual) {
+            return Number(etiquetas.quantidade) || Number(item.quantidade) || 1;
+        }
+        const produto = item.produtoId ? { id: item.produtoId, estoque: 0 } : await produtoPorSkuOuNome(item.sku, item.produto);
+        if (!produto?.id) {
+            return 0;
+        }
+        const saldos = await saldosProduto(produto);
+        return saldos.reduce((acc, linha) => acc + (Number(linha.quantidade) || 0), 0);
+    }
+
+    async function imprimirEtiquetas() {
+        const lista = alvos(painel?.ids);
+        const itens = [];
+        for (const item of lista) {
+            itens.push({
+                produto: item.produto,
+                sku: item.sku,
+                numero: item.numero || item.id,
+                quantidade: await quantidadeEtiqueta(item)
             });
-            return resumirOrdem(atual, etapas, registros);
+        }
+        setPainel(null);
+        setPreview({
+            titulo: "Etiquetas",
+            html: htmlEtiquetasOp(itens, etiquetas.reutilizar ? etiquetas.ignorar : 0)
         });
     }
 
-    function confirmarInstanteEtapa(id, campo, valor) {
-        setForm((atual) => {
-            const agora = agoraLocal();
-            let registro = null;
-            const etapas = atual.etapas.map((linha) => {
-                if (linha.id !== id) {
-                    return linha;
-                }
-                const baseKey = campo === "inicio" ? "inicioBase" : "fimBase";
-                const manualKey = campo === "inicio" ? "inicioManual" : "fimManual";
-                const base = linha[baseKey] || "";
-                const cheio = valor.length === 16 ? `${valor}:00` : valor;
-                if (mesmoInstante(valor, base)) {
-                    return { ...linha, [campo]: base || cheio, [manualKey]: false };
-                }
-                registro = {
-                    campo,
-                    de: base,
-                    para: cheio,
-                    em: agora,
-                    manual: true,
-                    texto: `${linha.nome || "Etapa"}: ${campo === "inicio" ? "Início" : "Término"} alterado manualmente`
-                };
-                return { ...linha, [campo]: cheio, [baseKey]: cheio, [manualKey]: true };
-            });
-            return resumirOrdem(atual, etapas, registro ? [registro] : []);
-        });
+    function clonar(item) {
+        sessionStorage.setItem(CLONE_KEY, JSON.stringify({
+            ...item,
+            id: null,
+            numero: "",
+            status: "EM_ABERTO",
+            estoqueLancado: false,
+            ocorrencias: []
+        }));
+        navigate(`${baseLista}#add`);
     }
 
-    function mudarQuantidade(delta) {
+    function executar(acao, ids) {
+        const lista = alvos(ids);
+        setMenuLinha(null);
+        setAberto(null);
+        if (!lista.length && acao !== "imprimir") {
+            setErro("Selecione ao menos uma ordem de produção.");
+            return;
+        }
+        if (acao === "imprimir" || acao === "lista") {
+            abrirImpressao("lista", lista.map((item) => item.id));
+            return;
+        }
+        if (acao === "detalhe" || acao === "estrutura" || acao === "necessidade" || acao === "etiquetas") {
+            abrirImpressao(acao, lista.map((item) => item.id));
+            return;
+        }
+        if (acao === "estoque") {
+            setPainel({ tipo: "estoque", ids: lista.map((item) => item.id) });
+            return;
+        }
+        if (acao === "marcadores") {
+            setMarcadoresDraft(lista.length === 1 ? (lista[0].marcadores || "") : "");
+            setPainel({ tipo: "marcadores", ids: lista.map((item) => item.id) });
+            return;
+        }
+        if (acao === "situacao") {
+            setPainel({ tipo: "situacao", ids: lista.map((item) => item.id) });
+            return;
+        }
+        if (acao === "tarefas") {
+            setPainel({ tipo: "tarefas", ids: [lista[0].id] });
+            return;
+        }
+        if (acao === "ocorrencias") {
+            setPainel({ tipo: "ocorrencias", ids: [lista[0].id] });
+            return;
+        }
+        if (acao === "clonar") {
+            clonar(lista[0]);
+            return;
+        }
+        if (acao === "excluir") {
+            setPainel({ tipo: "excluir", ids: lista.map((item) => item.id) });
+        }
+    }
+
+    function escolherProduto(produto) {
+        setErro("");
         setForm((atual) => ({
             ...atual,
-            quantidade: Math.max(0, numeroDe(atual.quantidade) + delta)
+            produto: produto.nome,
+            sku: produto.sku || produto.gtin || "",
+            produtoId: produto.id || "",
+            unidade: produto.unidade || atual.unidade || "UN",
+            categoria: produto.categoria || produto.grupo || "",
+            composicao: composicaoDoProduto(produto)
         }));
     }
 
-    function escolherInsumo(id, produto) {
-        setForm((atual) => ({
-            ...atual,
-            composicao: atual.composicao.map((linha) => (
-                linha.id === id
-                    ? {
-                        ...linha,
-                        produto: produto.nome,
-                        sku: produto.sku || produto.gtin || "",
-                        unidade: unidadeDoProduto(produto),
-                        custo: dinheiro(produto.custo || produto.custoCompra || 0)
-                    }
-                    : linha
-            ))
-        }));
-    }
+    const painelOrdem = painel?.ids?.length === 1 ? ordens.find((item) => item.id === painel.ids[0]) : null;
 
     if (form) {
+        const sit = situacaoOp(form.status);
+        const qtdForm = numeroOp(form.quantidade) || 0;
         return (
-            <div className="op-page op-nova">
-                <nav className="op-trilha" aria-label="Trilha">
-                    <button type="button" className="op-voltar" onClick={fechar} aria-label="Voltar"><ArrowLeft size={16} /></button>
-                    <Link to={ROTAS.INDICE}>Início</Link>
-                    <span>›</span>
-                    <button type="button" onClick={fechar}>Suprimentos</button>
-                    <span>›</span>
-                    <button type="button" onClick={fechar}>Ordens de Produção</button>
-                    <span>›</span>
-                    <strong>{form.id ? `Ordem ${form.numero || form.id}` : "Nova Ordem"}</strong>
-                </nav>
-                <form className="op-ficha" onSubmit={salvar}>
-                    <header className="op-topo">
-                        <figure className="op-foto">
-                            {form.foto ? (
-                                <img src={urlMidia(form.foto)} alt={form.produto || "Foto do produto"} />
-                            ) : (
-                                <span>Foto do produto</span>
-                            )}
-                        </figure>
-                        <div className="op-topo-texto">
-                            <span className="op-hero-ico" aria-hidden="true"><ClipboardList size={22} /></span>
-                            <div>
-                                <h2>Ordem de Produção {form.numero ? `#${form.numero}` : ""}</h2>
-                                <p>{form.produto || "Escolha o produto para puxar a foto, a unidade e a composição."}</p>
-                                <div className="op-ligacoes">
-                                    {form.pedido ? (
-                                        <Link to={`${ROTAS.PEDIDO_VENDA}#edit/${encodeURIComponent(form.pedido)}`}>Pedido {form.pedido}</Link>
-                                    ) : null}
-                                    {form.produto ? (
-                                        <Link to={`${ROTAS.PRODUTOS}?q=${encodeURIComponent(form.sku || form.produto)}#list`}>Cadastro do produto</Link>
-                                    ) : null}
-                                    {form.data ? (
-                                        <Link to={`${ROTAS.AGENDA}?data=${form.data}`}>Agenda em {dataBr(form.data)}</Link>
-                                    ) : null}
-                                    <Link to={ROTAS.PAINEL_PRODUCAO}>Painel de produção</Link>
-                                </div>
-                            </div>
+            <div className="opf-page">
+                <div className="opf-topo">
+                    <button type="button" className="opf-voltar" onClick={fecharForm}>
+                        <ChevronLeft size={16} /> voltar
+                    </button>
+                    <nav aria-label="Trilha">
+                        <Link to={ROTAS.INDICE}>início</Link>
+                        <span>»</span>
+                        <Link to="/ordens_producao#list">suprimentos</Link>
+                        <span>»</span>
+                        <Link to={`${baseLista}#list`}>ordens de produção</Link>
+                    </nav>
+                </div>
+                <header className="opf-head">
+                    <h1>Ordem de Produção</h1>
+                    {form.id ? (
+                        <div className="opf-meta">
+                            {form.pedido || form.vendaId ? (
+                                <Link className="opf-venda" to={`${ROTAS.PEDIDO_VENDA}#edit/${encodeURIComponent(form.vendaId || form.pedido)}`} title="Gerada pela Venda">V</Link>
+                            ) : null}
+                            <span><i style={{ background: sit.cor }} />{sit.formulario}</span>
                         </div>
-                        <aside className="op-resumo">
-                            <label className={`op-status-sel is-${faixaDe(form.status)}`}>
-                                <select
-                                    value={statusEditavel(form.status)}
-                                    onChange={(e) => setForm({ ...form, status: e.target.value })}
-                                    aria-label="Situação da ordem"
-                                >
-                                    {STATUS_ETAPA.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
-                                </select>
-                            </label>
-                            <ul>
-                                <li><Hash size={14} /> <span>Código/SKU</span> <strong>{form.sku || "—"}</strong></li>
-                                <li><Tag size={14} /> <span>Categoria</span> <strong>{form.categoria || "—"}</strong></li>
-                                <li><UserRound size={14} /> <span>Cliente</span> <strong>{form.cliente || "Não informado"}</strong></li>
-                                <li><Calendar size={14} /> <span>Criado em</span> <strong>{form.criadoEm ? instanteBr(form.criadoEm) : form.data ? `${dataBr(form.data)} ${form.hora || ""}`.trim() : "—"}</strong></li>
-                            </ul>
-                        </aside>
-                    </header>
+                    ) : null}
+                </header>
+                {erro ? <p className="opf-erro" role="alert">{erro}</p> : null}
+                <form onSubmit={salvarForm}>
+                    <div className="opf-linha">
+                        <label className="opf-campo is-produto">
+                            <span>Produto a ser produzido</span>
+                            <BuscaProduto
+                                value={form.produto}
+                                onChange={(nome) => setForm((atual) => ({ ...atual, produto: nome }))}
+                                onPick={escolherProduto}
+                            />
+                        </label>
+                        <label className="opf-campo is-qtd">
+                            <span>Quantidade</span>
+                            <span className="opf-qtd">
+                                <input value={form.quantidade} onChange={(e) => setForm({ ...form, quantidade: e.target.value })} />
+                                <em>{form.unidade || "UN"}</em>
+                            </span>
+                        </label>
+                    </div>
+                    <div className="opf-linha">
+                        <CampoData label="Data" hint="(dd/mm/aaaa)" value={form.data} onChange={(valor) => setForm({ ...form, data: valor })} />
+                        <CampoData label="Data prevista" hint="(dd/mm/aaaa)" value={form.dataPrevista} onChange={(valor) => setForm({ ...form, dataPrevista: valor })} />
+                        <label className="opf-campo">
+                            <span>Número da OP</span>
+                            <input value={form.numero || ""} readOnly />
+                            <small>Número da ordem de produção</small>
+                        </label>
+                    </div>
 
-                    {erro ? <p className="op-erro">{erro}</p> : null}
-
-                    <section className="op-card">
-                        <header className="op-card-head">
-                            <span className="op-num">1</span>
-                            <div>
-                                <h3>Informações principais</h3>
-                                <p>Selecione o produto, defina a quantidade e as informações básicas da ordem de produção.</p>
-                            </div>
-                        </header>
-                        <div className="op-produto">
-                            <label>
-                                Produto a ser produzido *
-                                <BuscaProduto
-                                    value={form.produto}
-                                    required
-                                    placeholder="Pesquise por descrição, código (SKU) ou GTIN..."
-                                    onClear={() => setForm((atual) => ({
-                                        ...atual,
-                                        produto: "",
-                                        unidade: "",
-                                        foto: "",
-                                        sku: "",
-                                        produtoId: "",
-                                        categoria: ""
-                                    }))}
-                                    onChange={(nome) => setForm((atual) => ({
-                                        ...atual,
-                                        produto: nome,
-                                        unidade: "",
-                                        foto: "",
-                                        sku: "",
-                                        categoria: ""
-                                    }))}
-                                    onPick={(produto) => {
-                                        const componentes = componentesDoProduto(produto);
-                                        const composicao = componentes.length
-                                            ? componentes.map((item) => ({
-                                                id: novoId("cp"),
-                                                produto: item.nome || item.sku,
-                                                sku: item.sku || "",
-                                                quantidade: String(item.quantidade || 1).replace(".", ","),
-                                                unidade: "",
-                                                custo: "0,00"
-                                            }))
-                                            : null;
-                                        setForm((atual) => ({
-                                            ...atual,
-                                            produto: produto.nome,
-                                            sku: produto.sku || produto.gtin || "",
-                                            produtoId: produto.id || "",
-                                            categoria: produto.categoria || produto.grupo || "",
-                                            unidade: unidadeDoProduto(produto),
-                                            foto: fotoDoProduto(produto),
-                                            composicao: composicao || atual.composicao
-                                        }));
-                                    }}
-                                />
-                            </label>
-                            <label className="op-qtd-label">
-                                Quantidade *
-                                <span className="op-stepper">
-                                    <button type="button" aria-label="Diminuir" onClick={() => mudarQuantidade(-1)}><Minus size={14} /></button>
-                                    <input
-                                        value={form.quantidade}
-                                        onChange={(e) => setForm({ ...form, quantidade: e.target.value })}
-                                    />
-                                    <button type="button" aria-label="Aumentar" onClick={() => mudarQuantidade(1)}><Plus size={14} /></button>
-                                    <input className="op-unidade" value={form.unidade || "—"} readOnly tabIndex={-1} title="Unidade do produto" />
-                                </span>
-                            </label>
-                        </div>
-                        <div className="op-datas">
-                            <label>
-                                Data de início *
-                                <input type="date" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} required />
-                            </label>
-                            <label>
-                                Hora
-                                <input type="time" value={form.hora} onChange={(e) => setForm({ ...form, hora: e.target.value })} />
-                            </label>
-                            <label>
-                                Data prevista
-                                <input type="date" value={form.dataPrevista} onChange={(e) => setForm({ ...form, dataPrevista: e.target.value })} />
-                            </label>
-                            <label>
-                                Número da OP
-                                <input className="op-numero" value={form.numero || "—"} readOnly tabIndex={-1} />
-                                <small>Sequência automática. Não pode ser alterada.</small>
-                            </label>
-                        </div>
-                        <div className="op-datas">
-                            <label>
-                                Quem executa *
-                                <select value={form.responsavel} onChange={(e) => escolherExecutor(e.target.value)} required>
-                                    <option value="">Selecionar</option>
-                                    {equipe.map((pessoa) => (
-                                        <option key={pessoa.id} value={pessoa.nome}>{pessoa.nome}</option>
-                                    ))}
-                                </select>
-                            </label>
-                            <label>
-                                Supervisor *
-                                <select value={form.supervisor} onChange={(e) => setForm({ ...form, supervisor: e.target.value })} required>
-                                    <option value="">Selecionar</option>
-                                    {supervisores.map((nome) => <option key={nome} value={nome}>{nome}</option>)}
-                                </select>
-                            </label>
-                            <label>
-                                Cliente
-                                <span className="op-campo-ico">
-                                    <UserRound size={15} />
-                                    <input value={form.cliente} onChange={(e) => setForm({ ...form, cliente: e.target.value })} placeholder="Quem pediu" />
-                                </span>
-                            </label>
-                            <label>
-                                Pedido de venda
-                                <span className="op-campo-ico">
-                                    <FileText size={15} />
-                                    <input value={form.pedido} onChange={(e) => setForm({ ...form, pedido: e.target.value })} placeholder="Número do pedido" />
-                                </span>
-                            </label>
-                            <p className="op-hint">
-                                <Calendar size={14} />
-                                {agendaDe.length
-                                    ? `Entra na agenda de ${agendaDe.join(" e ")} em ${form.data ? dataBr(form.data) : "a data de início"}.`
-                                    : "A ordem entra na agenda de quem executa e do supervisor."}
-                            </p>
-                        </div>
-                    </section>
-
-                    <section className="op-card">
-                        <header className="op-card-head">
-                            <span className="op-num">2</span>
-                            <div>
-                                <h3>Composição</h3>
-                                <p>Defina os materiais e insumos necessários para a produção.</p>
-                            </div>
-                            <button type="button" className="op-add" onClick={() => setForm((atual) => ({ ...atual, composicao: [...atual.composicao, linhaComposicao()] }))}>
-                                <Plus size={14} /> Adicionar item de composição
-                            </button>
-                        </header>
-                        <div className="op-table-wrap">
-                            <table className="op-table">
+                    <section>
+                        <h2>Composição</h2>
+                        {form.composicao.length ? (
+                            <table>
                                 <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Produto / Insumo</th>
-                                        <th>Quantidade</th>
-                                        <th>Unidade</th>
-                                        <th>Custo unitário (R$)</th>
-                                        <th>Custo total (R$)</th>
-                                        <th>Ações</th>
-                                    </tr>
+                                    <tr><th>Produto</th><th>Código (SKU)</th><th>Quantidade</th><th>Quantidade Total</th></tr>
                                 </thead>
                                 <tbody>
-                                    {form.composicao.map((linha, indice) => (
-                                        <tr key={linha.id}>
-                                            <td>{indice + 1}</td>
-                                            <td>
-                                                <BuscaProduto
-                                                    value={linha.produto}
-                                                    placeholder="Busque o produto ou insumo..."
-                                                    onChange={(valor) => setForm((atual) => ({
-                                                        ...atual,
-                                                        composicao: atual.composicao.map((item) => (
-                                                            item.id === linha.id ? { ...item, produto: valor, unidade: "" } : item
-                                                        ))
-                                                    }))}
-                                                    onPick={(produto) => escolherInsumo(linha.id, produto)}
-                                                />
-                                            </td>
-                                            <td><input value={linha.quantidade} onChange={(e) => atualizarLista("composicao", linha.id, "quantidade", e.target.value)} /></td>
-                                            <td>
-                                                <input className="op-unidade" value={linha.unidade || "—"} readOnly tabIndex={-1} title="Unidade do produto" />
-                                            </td>
-                                            <td><input value={linha.custo || "0,00"} onChange={(e) => atualizarLista("composicao", linha.id, "custo", e.target.value)} /></td>
-                                            <td className="op-custo">R$ {dinheiro(numeroDe(linha.quantidade) * numeroDe(linha.custo))}</td>
-                                            <td className="op-acoes">
-                                                <button type="button" className="op-icon" aria-label="Duplicar item" onClick={() => setForm((atual) => ({ ...atual, composicao: [...atual.composicao, { ...linha, id: novoId("cp") }] }))}>
-                                                    <Copy size={14} />
-                                                </button>
-                                                <button type="button" className="op-icon" aria-label="Remover item" onClick={() => setForm((atual) => ({ ...atual, composicao: atual.composicao.filter((item) => item.id !== linha.id) }))}>
-                                                    <Trash2 size={14} />
-                                                </button>
-                                            </td>
+                                    {form.composicao.map((linha) => (
+                                        <tr key={linha.id || linha.sku || linha.produto}>
+                                            <td>{linha.produto}</td>
+                                            <td>{linha.sku}</td>
+                                            <td>{qtdOp(linha.quantidade)} {linha.unidade || ""}</td>
+                                            <td>{qtdOp(numeroOp(linha.quantidade) * qtdForm)} {linha.unidade || ""}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
-                    </section>
-
-                    <section className="op-card">
-                        <header className="op-card-head">
-                            <span className="op-num">3</span>
-                            <div>
-                                <h3>Etapas da Produção</h3>
-                                <p>A situação de cada etapa grava o início e o término com hora e segundos.</p>
-                            </div>
-                            <button type="button" className="op-add" onClick={() => setForm((atual) => ({ ...atual, etapas: [...atual.etapas, linhaEtapa()] }))}>
-                                <Plus size={14} /> Adicionar etapa
-                            </button>
-                        </header>
-                        <div className="op-etapas">
-                            {form.etapas.map((linha, indice) => (
-                                <article key={linha.id} className="op-etapa">
-                                    <header>
-                                        <span>{indice + 1}</span>
-                                        <input value={linha.nome} placeholder="Ex.: Impressão, Corte, Montagem..." onChange={(e) => atualizarLista("etapas", linha.id, "nome", e.target.value)} />
-                                        <button type="button" className="op-icon" aria-label="Remover etapa" onClick={() => setForm((atual) => resumirOrdem(atual, atual.etapas.filter((item) => item.id !== linha.id)))}>
-                                            <Trash2 size={14} />
-                                        </button>
-                                    </header>
-                                    <div className="op-status-row is-etapa" role="group" aria-label={`Situação da etapa ${indice + 1}`}>
-                                        {STATUS_ETAPA.map(([id, nome]) => (
-                                            <button
-                                                key={id}
-                                                type="button"
-                                                className={situacaoEtapa(linha.situacao) === id ? "is-on" : ""}
-                                                onClick={() => mudarSituacaoEtapa(linha.id, id)}
-                                            >
-                                                {nome}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <div className="op-etapa-tempos">
-                                        {situacaoEtapa(linha.situacao) !== "EM_ABERTO" || linha.inicio ? (
-                                            <label className={linha.inicioManual ? "op-marco is-manual" : "op-marco"}>
-                                                Início
-                                                <input
-                                                    type="datetime-local"
-                                                    step="1"
-                                                    value={linha.inicio || ""}
-                                                    onChange={(e) => atualizarLista("etapas", linha.id, "inicio", e.target.value)}
-                                                    onBlur={(e) => confirmarInstanteEtapa(linha.id, "inicio", e.target.value)}
-                                                />
-                                                <small>{linha.inicioManual ? "alterado manualmente" : "ao sair de em aberto"}</small>
-                                            </label>
-                                        ) : null}
-                                        {situacaoEtapa(linha.situacao) === "FINALIZADA" || linha.fim ? (
-                                            <label className={linha.fimManual ? "op-marco is-manual" : "op-marco"}>
-                                                Término
-                                                <input
-                                                    type="datetime-local"
-                                                    step="1"
-                                                    value={linha.fim || ""}
-                                                    onChange={(e) => atualizarLista("etapas", linha.id, "fim", e.target.value)}
-                                                    onBlur={(e) => confirmarInstanteEtapa(linha.id, "fim", e.target.value)}
-                                                />
-                                                <small>{linha.fimManual ? "alterado manualmente" : "ao finalizar"}</small>
-                                            </label>
-                                        ) : null}
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                        {form.alteracoes?.length ? (
-                            <div className="op-log">
-                                <h4>Registro de alteração</h4>
-                                <ul>
-                                    {[...form.alteracoes].reverse().map((item, indice) => (
-                                        <li key={`${item.em}-${item.campo}-${indice}`} className={item.manual ? "is-manual" : ""}>
-                                            <strong>{instanteBr(item.em)}</strong>
-                                            <span>
-                                                {item.texto}
-                                                {item.manual ? `: ${instanteBr(item.de) || "—"} → ${instanteBr(item.para) || "—"}` : item.para ? ` · ${instanteBr(item.para)}` : ""}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
                         ) : null}
                     </section>
 
-                    <section className="op-card">
-                        <header className="op-card-head">
-                            <span className="op-num">4</span>
-                            <div>
-                                <h3>Observações e marcações</h3>
-                            </div>
-                        </header>
-                        <label className="op-anexo">
-                            Anexo
-                            <span>
-                                <Paperclip size={16} />
-                                <input
-                                    type="file"
-                                    onChange={(e) => {
-                                        const arquivo = e.target.files?.[0];
-                                        anexoPendente.current = arquivo || null;
-                                        setNomeAnexo(arquivo?.name || "");
-                                        e.target.value = "";
-                                    }}
-                                />
-                                <em>{nomeAnexo || "Selecionar arquivo"}</em>
-                            </span>
-                        </label>
-                        {(form.anexos || []).length > 0 ? (
-                            <ul className="op-anexos">
-                                {form.anexos.map((item) => (
-                                    <li key={item.url || item.nome}>
-                                        <a href={urlMidia(item.url)} target="_blank" rel="noreferrer">{item.nome}</a>
-                                    </li>
+                    <section>
+                        <h2>Etapas da Produção</h2>
+                        <table>
+                            <thead>
+                                <tr><th>Nro</th><th>Etapa</th><th>Data Início</th><th>Data Fim</th><th>Situação</th></tr>
+                            </thead>
+                            <tbody>
+                                {form.etapas.map((linha, indice) => (
+                                    <tr key={linha.id || indice}>
+                                        <td>{indice + 1}</td>
+                                        <td>{linha.nome || linha.etapa}</td>
+                                        <td>{formatarEtapa(linha.inicio)}</td>
+                                        <td>{formatarEtapa(linha.fim)}</td>
+                                        <td><i className="opf-dot" style={{ background: situacaoOp(linha.situacao).cor }} /></td>
+                                    </tr>
                                 ))}
-                            </ul>
-                        ) : null}
-                        <div className="op-obs">
-                            <label>
-                                Observações
-                                <textarea rows={4} value={form.observacao} placeholder="Adicione observações sobre esta ordem de produção..." onChange={(e) => setForm({ ...form, observacao: e.target.value })} />
-                            </label>
-                            <label>
-                                Marcadores (tags)
-                                <input
-                                    value={form.marcadores}
-                                    onChange={(e) => setForm({ ...form, marcadores: e.target.value })}
-                                    placeholder="Ex.: Urgente, Personalizado, Cliente VIP..."
-                                />
-                                <small>Separados por vírgula ou pressione Enter</small>
-                            </label>
-                        </div>
+                            </tbody>
+                        </table>
                     </section>
 
-                    <div className="op-salvar-bar">
-                        <button type="button" className="op-text" onClick={fechar}>Cancelar</button>
-                        <button type="submit" className="op-primary">Salvar ordem de produção</button>
-                        {form.id ? <button type="button" className="op-text" onClick={excluir}>Excluir</button> : null}
+                    <label className="opf-campo">
+                        <span>Observações</span>
+                        <textarea rows={4} value={form.observacao} onChange={(e) => setForm({ ...form, observacao: e.target.value })} />
+                    </label>
+                    <label className="opf-campo">
+                        <span>Marcadores</span>
+                        <input value={form.marcadores} onChange={(e) => setForm({ ...form, marcadores: e.target.value })} />
+                        <small>Separados por vírgula ou tab</small>
+                    </label>
+                    <div className="opf-acoes">
+                        <button type="submit" className="opf-salvar" disabled={salvando}>{salvando ? "salvando..." : "salvar"}</button>
+                        <button type="button" className="opf-cancelar" onClick={fecharForm}>cancelar</button>
                     </div>
                 </form>
             </div>
@@ -1102,117 +912,473 @@ export default function OrdensProducao() {
     }
 
     return (
-        <div className="op-page">
-            <nav className="dash-crumb" aria-label="Trilha">
+        <div className={`op-page op-lista${selecionadas.length ? " has-bulk" : ""}`}>
+            <nav className="op-crumb" aria-label="Trilha">
                 <Link to={ROTAS.INDICE}>início</Link>
-                <span>›</span>
-                <Link to={ROTAS.ORDEM_SERVICO}>serviços</Link>
-                <span>›</span>
-                <span>ordens de produção</span>
+                <span>»</span>
+                <span>suprimentos</span>
+                <span>»</span>
+                <strong>ordens de produção</strong>
             </nav>
 
-            <header className="op-head">
-                <h2>Ordens de produção</h2>
-                <div className="op-head-actions">
-                    <button type="button" className="op-ghost" onClick={() => window.print()}>imprimir</button>
-                    <Link to="/ordem_producao/grafica" className="op-ghost">calculadora gráfica</Link>
-                    <button type="button" className="op-primary" onClick={abrirNova}>incluir ordem de produção</button>
+            <div className="op-titulo">
+                <h1>Ordens de produção</h1>
+                <div className="op-titulo-acoes">
+                    <button type="button" className="op-btn-print" onClick={() => abrirImpressao("lista", ordenadas.map((item) => item.id))}>
+                        <Printer size={14} /> imprimir
+                    </button>
+                    <button type="button" className="op-btn-incluir" onClick={abrirNova}>incluir ordem de produção</button>
                 </div>
-            </header>
-
-            <div className="op-tools">
-                <label className="op-search">
-                    <Search size={16} />
-                    <input
-                        value={busca}
-                        onChange={(e) => setBusca(e.target.value)}
-                        placeholder="Pesquise pelo produto ou número da ordem"
-                    />
-                </label>
-                <label>
-                    de
-                    <input type="date" value={de} onChange={(e) => setDe(e.target.value)} />
-                </label>
-                <label>
-                    até
-                    <input type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
-                </label>
             </div>
 
-            <div className="op-tabs" role="tablist">
-                {FAIXAS.map((item) => (
+            <div className="op-filtros">
+                <label className="op-busca">
+                    <input
+                        ref={buscaRef}
+                        value={busca}
+                        placeholder="Pesquise pelo produto ou número da ordem"
+                        onChange={(e) => setBusca(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                setBuscaAplicada(busca);
+                                setPagina(1);
+                            }
+                        }}
+                    />
+                    <button type="button" aria-label="Pesquisar" onClick={() => { setBuscaAplicada(busca); setPagina(1); }}>
+                        <Search size={16} />
+                    </button>
+                </label>
+                <div className="op-filtro-wrap">
+                    <button type="button" className={aberto === "periodo" ? "is-on" : ""} onClick={() => { setRascunhoPeriodo(periodo); setAberto(aberto === "periodo" ? null : "periodo"); }}>
+                        <CalendarDays size={14} /> por período
+                    </button>
+                    {aberto === "periodo" ? (
+                        <div className="op-pop" role="dialog" aria-label="Período">
+                            <strong>Período</strong>
+                            <span>Período</span>
+                            <div className="op-chips">
+                                {[
+                                    ["sem", "sem filtro"],
+                                    ["dia", "do dia"],
+                                    ["mes", "do mês"],
+                                    ["intervalo", "do intervalo"],
+                                    ["previsto", "previstos para"]
+                                ].map(([id, nome]) => (
+                                    <button key={id} type="button" className={rascunhoPeriodo.modo === id ? "is-on" : ""} onClick={() => setRascunhoPeriodo((a) => ({ ...a, modo: id }))}>{nome}</button>
+                                ))}
+                            </div>
+                            {rascunhoPeriodo.modo === "dia" ? (
+                                <div className="op-dia">
+                                    <button type="button" aria-label="Dia anterior" onClick={() => setRascunhoPeriodo((a) => ({ ...a, dia: deslocarDia(a.dia, -1) }))}><ChevronLeft size={16} /></button>
+                                    <span>{dataBrOp(rascunhoPeriodo.dia)}</span>
+                                    <button type="button" aria-label="Próximo dia" onClick={() => setRascunhoPeriodo((a) => ({ ...a, dia: deslocarDia(a.dia, 1) }))}><ChevronRight size={16} /></button>
+                                </div>
+                            ) : null}
+                            {rascunhoPeriodo.modo === "mes" ? (
+                                <input type="month" value={rascunhoPeriodo.mes} onChange={(e) => setRascunhoPeriodo((a) => ({ ...a, mes: e.target.value }))} />
+                            ) : null}
+                            {rascunhoPeriodo.modo === "intervalo" ? (
+                                <div className="op-intervalo">
+                                    <input type="date" value={rascunhoPeriodo.de} onChange={(e) => setRascunhoPeriodo((a) => ({ ...a, de: e.target.value }))} />
+                                    <input type="date" value={rascunhoPeriodo.ate} onChange={(e) => setRascunhoPeriodo((a) => ({ ...a, ate: e.target.value }))} />
+                                </div>
+                            ) : null}
+                            {rascunhoPeriodo.modo === "previsto" ? (
+                                <input type="date" value={rascunhoPeriodo.previsto} onChange={(e) => setRascunhoPeriodo((a) => ({ ...a, previsto: e.target.value }))} />
+                            ) : null}
+                            <div className="op-pop-acoes">
+                                <button type="button" className="op-aplicar" onClick={() => { setPeriodo(rascunhoPeriodo); setAberto(null); setPagina(1); }}>aplicar</button>
+                                <button type="button" onClick={() => setAberto(null)}>cancelar</button>
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+                <div className="op-filtro-wrap">
+                    <button type="button" className={aberto === "filtros" ? "is-on" : ""} onClick={() => { setRascunhoPedido(pedidoFiltro); setAberto(aberto === "filtros" ? null : "filtros"); }}>
+                        <Filter size={14} /> filtros
+                    </button>
+                    {aberto === "filtros" ? (
+                        <div className="op-pop" role="dialog" aria-label="Filtros">
+                            <label>
+                                Número do Pedido de Venda
+                                <input value={rascunhoPedido} onChange={(e) => setRascunhoPedido(e.target.value)} />
+                            </label>
+                            <div className="op-pop-acoes">
+                                <button type="button" className="op-aplicar" onClick={() => { setPedidoFiltro(rascunhoPedido.trim()); setAberto(null); setPagina(1); }}>aplicar</button>
+                                <button type="button" onClick={() => setAberto(null)}>cancelar</button>
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            </div>
+
+            <div className="op-abas" role="tablist">
+                {SITUACOES_OP.map((item) => (
                     <button
                         key={item.id}
                         type="button"
                         role="tab"
                         aria-selected={faixa === item.id}
                         className={faixa === item.id ? "is-on" : ""}
-                        onClick={() => setFaixa(item.id)}
+                        onClick={() => { setFaixa(item.id); setPagina(1); setMarcados([]); }}
                     >
-                        <i className={`op-dot is-${item.id}`} />
-                        {item.nome}
-                        <span>{item.id === "todas" ? ordens.length : ordens.filter((ordem) => faixaDe(ordem.status) === item.id).length}</span>
+                        {item.cor ? <i style={{ background: item.cor }} /> : null}
+                        <span>{item.label}</span>
+                        {item.id === "todas" || item.id === "em-aberto" || contagem(item.id) > 0 ? (
+                            <em>{String(contagem(item.id)).padStart(2, "0")}</em>
+                        ) : null}
                     </button>
                 ))}
             </div>
 
             {aviso ? <p className="op-aviso">{aviso}</p> : null}
-            {erro ? <p className="op-erro">{erro}</p> : null}
-            {carregando ? <p className="op-muted">Carregando ordens…</p> : null}
+            {erro ? <p className="op-erro" role="alert">{erro}</p> : null}
+            {carregando ? <p className="op-muted">Carregando ordens de produção...</p> : null}
 
-            {!carregando && ordens.length > 0 && visiveis.length === 0 ? (
-                <p className="op-muted">Nenhuma ordem neste filtro.</p>
-            ) : null}
-
-            {!carregando && ordens.length === 0 ? (
+            {!carregando && ordenadas.length === 0 ? (
                 <div className="op-empty">
-                    <strong>Você não possui nenhum item cadastrado.</strong>
-                    <p>Para inserir novos registros, inclua uma ordem de produção. Ela entra na agenda de quem executa o serviço e na do supervisor.</p>
-                    <button type="button" className="op-primary" onClick={abrirNova}>incluir ordem de produção</button>
+                    <div>
+                        <h3>Sua pesquisa não retornou resultados.</h3>
+                        <p>Tente outras opções de situações, períodos ou remova os filtros.</p>
+                        <div>
+                            <button type="button" className="op-aplicar" onClick={() => buscaRef.current?.focus()}>alterar pesquisa</button>
+                            <button type="button" className="op-limpar" onClick={limparFiltros}>limpar filtros</button>
+                        </div>
+                    </div>
+                    <GatoPlug lupa />
                 </div>
             ) : null}
 
-            {visiveis.length > 0 ? (
-                <div className="op-table-wrap">
-                    <table className="op-table">
-                        <thead>
-                            <tr>
-                                <th>Número</th>
-                                <th>Pedidos</th>
-                                <th>Data</th>
-                                <th>Data prevista</th>
-                                <th>Produto</th>
-                                <th>Quantidade</th>
-                                <th>Un</th>
-                                <th>Marcadores</th>
-                                <th>Situação</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {visiveis.map((item) => (
-                                <tr key={item.id} className="is-click" onClick={() => abrir(item)}>
-                                    <td>{item.numero || item.id}</td>
-                                    <td onClick={(e) => e.stopPropagation()}>
-                                        {item.pedido ? (
-                                            <Link to={`${ROTAS.PEDIDO_VENDA}#edit/${encodeURIComponent(item.pedido)}`}>{item.pedido}</Link>
-                                        ) : "—"}
-                                    </td>
-                                    <td>{dataBr(item.data)}</td>
-                                    <td>{dataBr(item.dataPrevista)}</td>
-                                    <td className="op-prod" onClick={(e) => e.stopPropagation()}>
-                                        {item.foto ? <img src={urlMidia(item.foto)} alt="" /> : <span />}
-                                        <Link to={`${ROTAS.PRODUTOS}?q=${encodeURIComponent(item.sku || item.produto)}#list`}>{item.produto}</Link>
-                                    </td>
-                                    <td>{Number(item.quantidade || 0).toLocaleString("pt-BR")}</td>
-                                    <td>{item.unidade || "UN"}</td>
-                                    <td>{item.marcadores || "—"}</td>
-                                    <td><span className={`op-pill is-${faixaDe(item.status)}`}>{nomeStatus(item.status)}</span></td>
-                                </tr>
+            {fatia.length ? (
+                <table className="op-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input
+                                    type="checkbox"
+                                    checked={fatia.length > 0 && fatia.every((item) => marcados.includes(item.id))}
+                                    onChange={() => {
+                                        const ids = fatia.map((item) => item.id);
+                                        setMarcados((atual) => (ids.every((id) => atual.includes(id)) ? atual.filter((id) => !ids.includes(id)) : [...new Set([...atual, ...ids])]));
+                                    }}
+                                    aria-label="Selecionar a página"
+                                />
+                            </th>
+                            <th />
+                            {[
+                                ["numero", "Número"],
+                                ["pedido", "Pedidos"],
+                                ["data", "Data"],
+                                ["dataPrevista", "Data Prevista"],
+                                ["produto", "Código (SKU) - Descrição do produto"],
+                                ["quantidade", "Quantidade"],
+                                ["unidade", "Un"],
+                                ["marcadores", "Marcadores"],
+                                ["integracoes", "Integrações"]
+                            ].map(([campo, label]) => (
+                                <th key={campo}>
+                                    <button type="button" onClick={() => alternarOrdem(campo)}>
+                                        {label}
+                                        <span>{ordem.campo === campo ? (ordem.dir === "asc" ? "↑" : "↓") : "↕"}</span>
+                                    </button>
+                                </th>
                             ))}
-                        </tbody>
-                    </table>
+                            <th />
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {fatia.map((item) => {
+                            const sit = situacaoOp(item.status);
+                            return (
+                                <tr key={item.id} className={marcados.includes(item.id) ? "is-sel" : ""}>
+                                    <td>
+                                        <input
+                                            type="checkbox"
+                                            checked={marcados.includes(item.id)}
+                                            onChange={() => setMarcados((atual) => (atual.includes(item.id) ? atual.filter((id) => id !== item.id) : [...atual, item.id]))}
+                                            aria-label={`Selecionar ordem ${item.numero || item.id}`}
+                                        />
+                                    </td>
+                                    <td className="op-menu-cel">
+                                        <button
+                                            type="button"
+                                            className="op-mais"
+                                            aria-label={`Ações da ordem ${item.numero || item.id}`}
+                                            onClick={() => setMenuLinha(menuLinha === item.id ? null : item.id)}
+                                        >
+                                            <MoreHorizontal size={16} />
+                                        </button>
+                                        {menuLinha === item.id ? (
+                                            <div className="op-menu-linha" role="menu">
+                                                <strong>Nº {item.numero || item.id} - {item.produto}</strong>
+                                                {ACOES_LINHA_OP.filter((acao) => acao.id !== "situacao" && acao.id !== "clonar" && acao.id !== "marcadores").map((acao) => {
+                                                    const Icone = ICONES_LINHA[acao.id];
+                                                    return (
+                                                        <button key={acao.id} type="button" role="menuitem" onClick={() => executar(acao.id, [item.id])}>
+                                                            {Icone ? <Icone size={14} /> : null}
+                                                            {acao.nome}
+                                                        </button>
+                                                    );
+                                                })}
+                                                <span className="op-sit-label"><RefreshCw size={14} /> alterar situação</span>
+                                                <div className="op-sit-dots">
+                                                    {SITUACOES_OP.filter((s) => s.id !== "todas").map((s) => (
+                                                        <button
+                                                            key={s.id}
+                                                            type="button"
+                                                            title={s.formulario}
+                                                            aria-label={s.formulario}
+                                                            style={{ background: s.cor }}
+                                                            onClick={() => mudarSituacao([item.id], s.status)}
+                                                        />
+                                                    ))}
+                                                </div>
+                                                {ACOES_LINHA_OP.filter((acao) => acao.id === "clonar" || acao.id === "marcadores").map((acao) => {
+                                                    const Icone = ICONES_LINHA[acao.id];
+                                                    return (
+                                                        <button key={acao.id} type="button" role="menuitem" onClick={() => executar(acao.id, [item.id])}>
+                                                            {Icone ? <Icone size={14} /> : null}
+                                                            {acao.nome}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        ) : null}
+                                    </td>
+                                    <td><button type="button" className="op-link" onClick={() => abrirEdicao(item)}>{item.numero || item.id}</button></td>
+                                    <td>{item.pedido || ""}</td>
+                                    <td>{dataBrOp(item.data)}</td>
+                                    <td>{dataBrOp(item.dataPrevista)}</td>
+                                    <td><button type="button" className="op-link" onClick={() => abrirEdicao(item)}>{item.produto}</button></td>
+                                    <td className="is-num">{qtdOp(item.quantidade)}</td>
+                                    <td>{String(item.unidade || "UN").toUpperCase()}</td>
+                                    <td>{item.marcadores || ""}</td>
+                                    <td>
+                                        {item.pedido || item.vendaId ? (
+                                            <Link className="op-venda" to={`${ROTAS.PEDIDO_VENDA}#edit/${encodeURIComponent(item.vendaId || item.pedido)}`} title="Gerada pela Venda">V</Link>
+                                        ) : null}
+                                    </td>
+                                    <td><i className="op-led" title={sit.formulario === "pendente" ? "Pendente" : sit.label} style={{ background: sit.cor }} /></td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            ) : null}
+
+            {paginas > 1 ? (
+                <nav className="op-pag" aria-label="Páginas">
+                    <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Página anterior"><ChevronLeft size={16} /></button>
+                    <span>{paginaAtual} / {paginas}</span>
+                    <button type="button" disabled={paginaAtual >= paginas} onClick={() => setPagina(paginaAtual + 1)} aria-label="Próxima página"><ChevronRight size={16} /></button>
+                </nav>
+            ) : null}
+
+            {selecionadas.length ? (
+                <div className="op-bulk" role="toolbar" aria-label="Ações em massa">
+                    <strong>{String(selecionadas.length).padStart(2, "0")}</strong>
+                    <button type="button" className="is-pri" onClick={() => executar("imprimir")}><Printer size={14} /> imprimir</button>
+                    <button type="button" onClick={() => executar("estoque")}><Box size={14} /> lançar estoque</button>
+                    <button type="button" onClick={() => executar("marcadores")}><Tag size={14} /> alterar marcadores</button>
+                    <div className="op-filtro-wrap">
+                        <button type="button" onClick={() => setAberto(aberto === "massa" ? null : "massa")}>
+                            mais ações <MoreHorizontal size={14} />
+                        </button>
+                        {aberto === "massa" ? (
+                            <div className="op-menu-massa" role="menu">
+                                {ACOES_MASSA_OP.map((acao) => (
+                                    <button key={acao.id} type="button" role="menuitem" className={acao.perigo ? "is-danger" : ""} onClick={() => executar(acao.id)}>
+                                        {acao.id === "excluir" ? <Trash2 size={14} /> : null}
+                                        {acao.nome}
+                                    </button>
+                                ))}
+                            </div>
+                        ) : null}
+                    </div>
+                </div>
+            ) : null}
+
+            {painel ? (
+                <div className="op-drawer-bg" onClick={() => setPainel(null)}>
+                    <aside className="op-drawer" role="dialog" onClick={(e) => e.stopPropagation()}>
+                        <header>
+                            <h2>
+                                {painel.tipo === "estoque" ? "Depósitos" : null}
+                                {painel.tipo === "marcadores" ? "Marcadores" : null}
+                                {painel.tipo === "tarefas" ? "Tarefas da Ordem de Produção" : null}
+                                {painel.tipo === "ocorrencias" ? "Ocorrências" : null}
+                                {painel.tipo === "etiquetas" ? "Imprimir etiquetas" : null}
+                                {painel.tipo === "situacao" ? "Alterar situação" : null}
+                                {painel.tipo === "excluir" ? "Excluir" : null}
+                            </h2>
+                            <button type="button" onClick={() => setPainel(null)}>fechar <X size={14} /></button>
+                        </header>
+
+                        {painel.tipo === "estoque" ? (
+                            <>
+                                <label>
+                                    Selecione o depósito de entrada das mercadorias
+                                    <select value={deposito} onChange={(e) => setDeposito(e.target.value)}>
+                                        {depositos.map((item) => <option key={item.id || item.nome} value={item.nome}>{item.nome}</option>)}
+                                    </select>
+                                </label>
+                                <div className="op-drawer-acoes">
+                                    <button type="button" className="op-aplicar" disabled={salvando} onClick={confirmarEstoque}>{salvando ? "lançando..." : "lançar"}</button>
+                                    <button type="button" onClick={() => setPainel(null)}>cancelar</button>
+                                </div>
+                            </>
+                        ) : null}
+
+                        {painel.tipo === "marcadores" ? (
+                            <>
+                                <label>
+                                    Marcadores
+                                    <input value={marcadoresDraft} onChange={(e) => setMarcadoresDraft(e.target.value)} />
+                                    <small>Separados por vírgula ou tab</small>
+                                </label>
+                                <button type="button" className="op-aplicar" onClick={() => salvarMarcadores(painel.ids)}>salvar</button>
+                            </>
+                        ) : null}
+
+                        {painel.tipo === "tarefas" ? (
+                            <>
+                                <h3>Etapas</h3>
+                                <table>
+                                    <thead><tr><th>Tarefa</th><th>Data Início</th><th>Data Término</th><th>Situação</th></tr></thead>
+                                    <tbody>
+                                        {(painelOrdem?.etapas || []).map((linha, indice) => (
+                                            <tr key={linha.id || indice}>
+                                                <td>{linha.nome || linha.etapa}</td>
+                                                <td>{formatarEtapa(linha.inicio)}</td>
+                                                <td>{formatarEtapa(linha.fim)}</td>
+                                                <td><i className="op-led" style={{ background: situacaoOp(linha.situacao).cor }} /></td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                                <button type="button" className="op-aplicar" onClick={() => setPainel(null)}>fechar</button>
+                            </>
+                        ) : null}
+
+                        {painel.tipo === "ocorrencias" ? (
+                            <>
+                                <table>
+                                    <thead><tr><th>Data</th><th>Ocorrência</th></tr></thead>
+                                    <tbody>
+                                        {(painelOrdem?.ocorrencias || []).length ? painelOrdem.ocorrencias.map((item, indice) => (
+                                            <tr key={`${item.em}-${indice}`}>
+                                                <td>{formatarOcorrencia(item.em)}</td>
+                                                <td>{item.texto}</td>
+                                            </tr>
+                                        )) : (
+                                            <tr><td colSpan={2}>Nenhuma ocorrência.</td></tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                                <button type="button" className="op-aplicar" onClick={() => setPainel(null)}>fechar</button>
+                            </>
+                        ) : null}
+
+                        {painel.tipo === "etiquetas" ? (
+                            <>
+                                <label>
+                                    Modelo da etiqueta
+                                    <select value={etiquetas.modelo} onChange={(e) => setEtiquetas((a) => ({ ...a, modelo: e.target.value }))}>
+                                        <option>Pimaco</option>
+                                    </select>
+                                </label>
+                                <label className="op-check">
+                                    <input type="checkbox" checked={etiquetas.estoqueAtual} onChange={(e) => setEtiquetas((a) => ({ ...a, estoqueAtual: e.target.checked }))} />
+                                    Quantidade obtida através do estoque atual
+                                </label>
+                                <div className="op-etiq-cab">
+                                    <span>Produto</span>
+                                    <span>Quantidade</span>
+                                </div>
+                                <div className="op-etiq-linha">
+                                    <span>{painelOrdem?.produto || `${painel.ids.length} ordens`}</span>
+                                    <input type="number" min="1" value={etiquetas.quantidade} onChange={(e) => setEtiquetas((a) => ({ ...a, quantidade: e.target.value }))} />
+                                </div>
+                                <button type="button" className="op-link" onClick={() => setEtiquetas((a) => ({ ...a, reutilizar: !a.reutilizar }))}>reutilizar folha</button>
+                                {etiquetas.reutilizar ? (
+                                    <label>
+                                        Número de etiquetas a serem ignoradas
+                                        <input type="number" min="0" value={etiquetas.ignorar} onChange={(e) => setEtiquetas((a) => ({ ...a, ignorar: e.target.value }))} />
+                                    </label>
+                                ) : null}
+                                <div className="op-drawer-acoes">
+                                    <button type="button" className="op-aplicar" onClick={imprimirEtiquetas}>imprimir</button>
+                                    <button type="button" onClick={() => setPainel(null)}>cancelar</button>
+                                </div>
+                            </>
+                        ) : null}
+
+                        {painel.tipo === "situacao" ? (
+                            <div className="op-sit-dots is-painel">
+                                {SITUACOES_OP.filter((s) => s.id !== "todas").map((s) => (
+                                    <button key={s.id} type="button" title={s.label} onClick={() => mudarSituacao(painel.ids, s.status)}>
+                                        <i style={{ background: s.cor }} /> {s.label}
+                                    </button>
+                                ))}
+                            </div>
+                        ) : null}
+
+                        {painel.tipo === "excluir" ? (
+                            <>
+                                <p>
+                                    {painel.ids.length > 1
+                                        ? "Confirma a exclusão das ordens de produção selecionadas?"
+                                        : "Confirma a exclusão da ordem de produção selecionada?"}
+                                </p>
+                                <div className="op-drawer-acoes">
+                                    <button type="button" className="op-aplicar" disabled={salvando} onClick={confirmarExclusao}>{salvando ? "excluindo..." : "excluir"}</button>
+                                    <button type="button" onClick={() => setPainel(null)}>cancelar</button>
+                                </div>
+                            </>
+                        ) : null}
+                    </aside>
+                </div>
+            ) : null}
+
+            {preview ? (
+                <div className="op-print-overlay">
+                    <div className="op-print-toolbar">
+                        <button type="button" className="op-print-go" onClick={() => window.print()}>
+                            <Printer size={16} /> imprimir <kbd>CTRL+ENTER</kbd>
+                        </button>
+                        <button type="button" className="op-print-close" onClick={() => setPreview(null)}>fechar <kbd>ESC</kbd></button>
+                    </div>
+                    <article className="op-print-sheet" dangerouslySetInnerHTML={{ __html: preview.html }} />
                 </div>
             ) : null}
         </div>
     );
+}
+
+function deslocarDia(iso, delta) {
+    const data = new Date(`${iso}T12:00:00`);
+    data.setDate(data.getDate() + delta);
+    const m = String(data.getMonth() + 1).padStart(2, "0");
+    const d = String(data.getDate()).padStart(2, "0");
+    return `${data.getFullYear()}-${m}-${d}`;
+}
+
+function formatarEtapa(valor) {
+    const texto = String(valor || "").replace(" ", "T");
+    if (!texto) {
+        return "";
+    }
+    const [data, hora] = texto.split("T");
+    const br = dataBrOp(data);
+    return hora ? `${br} ${hora.slice(0, 5)}` : br;
+}
+
+function formatarOcorrencia(valor) {
+    const data = new Date(valor);
+    if (Number.isNaN(data.getTime())) {
+        return valor || "";
+    }
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(data.getDate())}/${p(data.getMonth() + 1)}/${data.getFullYear()} ${p(data.getHours())}:${p(data.getMinutes())}:${p(data.getSeconds())}`;
 }

@@ -267,6 +267,12 @@ const MENU = [
             },
 
             {
+                nome: "Ordens de Produção",
+                rota: "/ordens_producao#list",
+                icon: Printer
+            },
+
+            {
                 nome: "Necessidades de Compra",
                 rota: "/relatorio_necessidade_compra",
                 icon: ShoppingCart
@@ -469,25 +475,25 @@ const MENU = [
 
             {
                 nome: "Contratos",
-                rota: "/contratos_servicos#list",
+                rota: "/contratos#list",
                 icon: FileSignature
             },
 
             {
                 nome: "Cobranças",
-                rota: "/cobrancas_servicos#list",
+                rota: "/cobrancas#list",
                 icon: Wallet
             },
 
             {
-                nome: "Nota Fiscal Serviço",
-                rota: "/notas_servicos#list",
+                nome: "Notas de Serviço",
+                rota: "/notas_servico#list",
                 icon: ReceiptText
             },
 
             {
                 nome: "Relatórios",
-                rota: "/relatorios_servicos#list",
+                rota: "/relatorios_sistema?id=6",
                 icon: BarChart3,
                 relatorio: true
             }

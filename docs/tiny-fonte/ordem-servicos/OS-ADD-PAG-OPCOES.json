@@ -1,0 +1,574 @@
+{
+  "formas": [
+    {
+      "text": "Selecione",
+      "disabled": false,
+      "value": "0"
+    },
+    {
+      "text": "Dinheiro",
+      "disabled": false,
+      "value": "887598171"
+    },
+    {
+      "text": "Cartão de crédito",
+      "disabled": false,
+      "value": "887598172"
+    },
+    {
+      "text": "Cartão de débito",
+      "disabled": false,
+      "value": "887598173"
+    },
+    {
+      "text": "Boleto",
+      "disabled": false,
+      "value": "887598174"
+    },
+    {
+      "text": "Cheque",
+      "disabled": true,
+      "value": "887598175"
+    },
+    {
+      "text": "Depósito",
+      "disabled": false,
+      "value": "887598176"
+    },
+    {
+      "text": "Crediário",
+      "disabled": false,
+      "value": "887598177"
+    },
+    {
+      "text": "Vale-troca",
+      "disabled": false,
+      "value": "887598178"
+    },
+    {
+      "text": "Pix",
+      "disabled": false,
+      "value": "887598179"
+    },
+    {
+      "text": "Link de pagamento",
+      "disabled": false,
+      "value": "923351698"
+    },
+    {
+      "text": "Cashback",
+      "disabled": true,
+      "value": "955041455"
+    },
+    {
+      "text": "Vale-presente",
+      "disabled": true,
+      "value": "956758818"
+    },
+    {
+      "text": "Múltiplas",
+      "disabled": false,
+      "value": "1"
+    }
+  ],
+  "Pix": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Pix",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_meioBoleto",
+      "tag": "SELECT",
+      "value": "Banco",
+      "options": [
+        "Banco",
+        "Gateway"
+      ]
+    },
+    {
+      "id": "pag_idMeioPagamento",
+      "tag": "SELECT",
+      "value": "Sicoob Credirochas - Cooperativa de Credito CrediR",
+      "options": [
+        "Não definida",
+        "Sicoob Credirochas - Cooperativa de Credito CrediR",
+        "Nu Pagamentos S.A. - Instituição de Pagamentos",
+        "Internet Banking Inter"
+      ]
+    },
+    {
+      "id": "pag_vencimentoPix",
+      "tag": "INPUT",
+      "value": "16/12/2026"
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    }
+  ],
+  "Cartão de crédito": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Cartão de crédito",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_idMeioPagamento",
+      "tag": "SELECT",
+      "value": "Sicoob - gateway",
+      "options": [
+        "Selecione",
+        "Pag Seguro - gateway",
+        "Sicoob - gateway"
+      ]
+    },
+    {
+      "id": "pag_bandeira",
+      "tag": "SELECT",
+      "value": "Visa",
+      "options": [
+        "Selecione",
+        "Visa",
+        "Mastercard",
+        "Elo"
+      ]
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    },
+    {
+      "id": "pag_condicao",
+      "tag": "INPUT",
+      "value": ""
+    }
+  ],
+  "Boleto": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Boleto",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_meioBoleto",
+      "tag": "SELECT",
+      "value": "Banco",
+      "options": [
+        "Banco",
+        "Gateway"
+      ]
+    },
+    {
+      "id": "pag_idMeioPagamento",
+      "tag": "SELECT",
+      "value": "Internet Banking Inter",
+      "options": [
+        "Não definida",
+        "Olist Conta Digital",
+        "Sicoob - STG",
+        "Sicoob Credirochas - Cooperativa de Credito CrediR",
+        "Nu Pagamentos S.A. - Instituição de Pagamentos",
+        "PagSeguro Internet Instituição de Pagamento S/A",
+        "Internet Banking Inter"
+      ]
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    },
+    {
+      "id": "pag_condicao",
+      "tag": "INPUT",
+      "value": ""
+    }
+  ],
+  "Crediário": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Crediário",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    },
+    {
+      "id": "pag_condicao",
+      "tag": "INPUT",
+      "value": ""
+    }
+  ],
+  "Link de pagamento": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Link de pagamento",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_numeroParcelasLinkPagamento",
+      "tag": "SELECT",
+      "value": "1x",
+      "options": [
+        "1x",
+        "2x",
+        "3x",
+        "4x",
+        "5x",
+        "6x",
+        "7x",
+        "8x",
+        "9x",
+        "10x",
+        "11x",
+        "12x"
+      ]
+    },
+    {
+      "id": "pag_vencimentoPix",
+      "tag": "INPUT",
+      "value": "16/12/2026"
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    },
+    {
+      "id": "pag_permiteBoletoLinkPagamento",
+      "tag": "INPUT",
+      "value": "S"
+    },
+    {
+      "id": "pag_enviarNotificacoesCobranca",
+      "tag": "INPUT",
+      "value": "S"
+    }
+  ],
+  "Cashback": {
+    "disabled": true
+  },
+  "Vale-presente": {
+    "disabled": true
+  },
+  "Cartão de débito": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Cartão de débito",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_idMeioPagamento",
+      "tag": "SELECT",
+      "value": "Sicoob - gateway",
+      "options": [
+        "Selecione",
+        "Pag Seguro - gateway",
+        "Sicoob - gateway"
+      ]
+    },
+    {
+      "id": "pag_bandeira",
+      "tag": "SELECT",
+      "value": "Visa",
+      "options": [
+        "Selecione",
+        "Visa",
+        "Mastercard",
+        "Elo"
+      ]
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    }
+  ],
+  "Múltiplas": [
+    {
+      "id": "pag_formaPagamento",
+      "tag": "SELECT",
+      "value": "Múltiplas",
+      "options": [
+        "Selecione",
+        "Dinheiro",
+        "Cartão de crédito",
+        "Cartão de débito",
+        "Boleto",
+        "Cheque",
+        "Depósito",
+        "Crediário",
+        "Vale-troca",
+        "Pix",
+        "Link de pagamento",
+        "Cashback",
+        "Vale-presente",
+        "Múltiplas"
+      ]
+    },
+    {
+      "id": "pag_categoria",
+      "tag": "SELECT",
+      "value": "Selecione",
+      "options": [
+        "Selecione",
+        "13º",
+        "Contabilidade",
+        "Água",
+        "Aluguéis e Condomínio",
+        "Alvará",
+        "IPTU",
+        "Luz",
+        "Material de Limpeza",
+        "Sindicato",
+        "Sistema",
+        "Taxa de Incendio",
+        "Telecomunicação, Internet",
+        "Vale Alimentação",
+        "Vale Combustivel",
+        "Vale Refeição",
+        "Vale Transporte",
+        "13° - FGTS",
+        "13° - INSS",
+        "13º"
+      ]
+    },
+    {
+      "id": "pag_condicao",
+      "tag": "INPUT",
+      "value": ""
+    }
+  ]
+}

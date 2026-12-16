@@ -8,14 +8,14 @@ import { liberacaoComissaoDe, modulosVazios, numeroComissao, perfisContatoDe, su
 const KEY = "erp-tecnicos-v1";
 
 export const SETORES_OS = [
-    { id: "ORCAMENTO", label: "Orçamento", status: "ORCAMENTO" },
-    { id: "APROVADO", label: "Aprovado", status: "APROVADO" },
-    { id: "ARTE", label: "Arte", status: "ARTE" },
-    { id: "AJUSTE_ARTE", label: "Ajuste de arte", status: "AJUSTE_ARTE" },
-    { id: "PRODUCAO", label: "Produção", status: "PRODUCAO" },
-    { id: "ACABAMENTO", label: "Acabamento", status: "ACABAMENTO" },
-    { id: "PRONTO", label: "Pronto", status: "PRONTO" },
-    { id: "ENTREGUE", label: "Entregue", status: "ENTREGUE" }
+    { id: "EM_ABERTO", label: "Em aberto", status: "EM_ABERTO", cor: "#F0C400" },
+    { id: "ARTE", label: "Em criação da arte", status: "ARTE", cor: "#F97316" },
+    { id: "CONFERENCIA", label: "Conferência", status: "CONFERENCIA", cor: "#FB7185" },
+    { id: "AGUARDANDO_APROVACAO", label: "Aguardando aprovação", status: "AGUARDANDO_APROVACAO", cor: "#FF2F92" },
+    { id: "CONCLUIDO", label: "Concluído", status: "CONCLUIDO", cor: "#C4B5FD" },
+    { id: "FINALIZADA", label: "Finalizado", status: "FINALIZADA", cor: "#3B82F6" },
+    { id: "ENVIADO", label: "Enviado", status: "ENVIADO", cor: "#22C55E" },
+    { id: "CANCELADA", label: "Cancelada", status: "CANCELADA", cor: "#EF4444" }
 ];
 
 export const FAIXAS_COMISSAO_TECNICO = [
@@ -965,19 +965,36 @@ export function precoPelaLista(produto, lista) {
 }
 
 export function setorPorStatus(status) {
-    const codigo = String(status || "ORCAMENTO")
+    const codigo = String(status || "EM_ABERTO")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim()
         .toUpperCase()
         .replace(/\s+/g, "_");
     const mapa = {
-        EM_ABERTO: "ORCAMENTO",
-        ABERTA: "ORCAMENTO",
-        ABERTO: "ORCAMENTO",
-        EM_ANDAMENTO: "PRODUCAO",
-        SERVICO_CONCLUIDO: "PRONTO",
-        FINALIZADA: "ENTREGUE"
+        EM_ABERTO: "EM_ABERTO",
+        ABERTA: "EM_ABERTO",
+        ABERTO: "EM_ABERTO",
+        ARTE: "ARTE",
+        AJUSTE_ARTE: "ARTE",
+        EM_ANDAMENTO: "ARTE",
+        PRODUCAO: "ARTE",
+        APROVADO: "ARTE",
+        APROVADA: "ARTE",
+        ACABAMENTO: "CONFERENCIA",
+        CONFERENCIA: "CONFERENCIA",
+        ORCAMENTO: "AGUARDANDO_APROVACAO",
+        NAO_APROVADA: "AGUARDANDO_APROVACAO",
+        AGUARDANDO_APROVACAO: "AGUARDANDO_APROVACAO",
+        PRONTO: "CONCLUIDO",
+        SERVICO_CONCLUIDO: "CONCLUIDO",
+        CONCLUIDO: "CONCLUIDO",
+        FINALIZADA: "FINALIZADA",
+        FINALIZADO: "FINALIZADA",
+        ENTREGUE: "ENVIADO",
+        ENVIADO: "ENVIADO",
+        CANCELADA: "CANCELADA",
+        CANCELADO: "CANCELADA"
     };
     const id = mapa[codigo] || codigo;
     return SETORES_OS.find((s) => s.status === id || s.id === id) || SETORES_OS[0];

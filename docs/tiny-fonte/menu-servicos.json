@@ -44,8 +44,8 @@
   { "modulo": "Financas", "nome": "Cobranças Bancárias", "href": "cobrancas_registradas", "nossoErp": "/cobranca-bancaria", "status": "parcial" },
   { "modulo": "Financas", "nome": "Extratos Bancários", "href": "extratos_bancarios", "nossoErp": "/extrato-bancario", "status": "parcial" },
   { "modulo": "Financas", "nome": "Painel de Contadores", "href": "painel_contador", "nossoErp": null, "status": "faltando" },
-  { "modulo": "Servicos", "nome": "Contratos", "href": "contratos#list", "nossoErp": "/contratos_servicos#list", "status": "parcial" },
+  { "modulo": "Servicos", "nome": "Contratos", "href": "contratos#list", "nossoErp": "/contratos#list", "status": "parcial" },
   { "modulo": "Servicos", "nome": "Ordens de Serviço", "href": "ordem_servicos", "nossoErp": "/ordem_servicos#list", "status": "parcial" },
-  { "modulo": "Servicos", "nome": "Notas de Serviço", "href": "notas_servico#list", "nossoErp": "/notas_servicos#list", "status": "parcial" },
-  { "modulo": "Servicos", "nome": "Cobranças", "href": "cobrancas", "nossoErp": "/cobrancas_servicos#list", "status": "parcial" }
+  { "modulo": "Servicos", "nome": "Notas de Serviço", "href": "notas_servico#list", "nossoErp": "/notas_servico#list", "status": "parcial" },
+  { "modulo": "Servicos", "nome": "Cobranças", "href": "cobrancas", "nossoErp": "/cobrancas#list", "status": "parcial" }
 ]

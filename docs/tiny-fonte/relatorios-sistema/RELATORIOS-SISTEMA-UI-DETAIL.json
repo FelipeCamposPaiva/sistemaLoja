@@ -1,0 +1,132 @@
+{
+  "capturedAt": "2026-12-14T20:16:48.241Z",
+  "url": "https://erp.olist.com/relatorios_sistema?id=6",
+  "title": "ERP da Olist - Relatórios do módulo Serviços",
+  "h1": "",
+  "crumb": "início serviços relatorios",
+  "relLinks": [
+    {
+      "text": "Relatórios",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043F",
+      "color": "rgb(161, 185, 237)",
+      "background": "rgb(0, 12, 41)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "padding": "10px 12px",
+      "borderRadius": "8px",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 80,
+        "y": 262
+      }
+    },
+    {
+      "text": "Início e Término de Contratos Consulte os contratos conforme suas datas de início e término.",
+      "href": "relatorio_contrato_inicio_termino",
+      "onclick": "",
+      "class": "list-group-item rel-report",
+      "color": "rgb(250, 250, 250)",
+      "background": "rgb(32, 32, 32)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "padding": "10px 0px",
+      "borderRadius": "0px",
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 330
+      }
+    },
+    {
+      "text": "Início e Término de Contratos por Mês Consulte os contratos agrupados por mês.",
+      "href": "relatorio_contrato_inicio_termino_agrupado_mes",
+      "onclick": "",
+      "class": "list-group-item rel-report",
+      "color": "rgb(250, 250, 250)",
+      "background": "rgb(32, 32, 32)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "padding": "10px 0px",
+      "borderRadius": "0px",
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 397
+      }
+    },
+    {
+      "text": "Relatório de Notas de Serviço Consulte as notas fiscais de serviços emitidas.",
+      "href": "relatorio_notas_fiscais_servico",
+      "onclick": "",
+      "class": "list-group-item rel-report",
+      "color": "rgb(250, 250, 250)",
+      "background": "rgb(32, 32, 32)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "padding": "10px 0px",
+      "borderRadius": "0px",
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 525
+      }
+    },
+    {
+      "text": "Relatório de Ordens de Serviço Consulte as ordens de serviço registradas no sistema.",
+      "href": "relatorio_ordens_servico",
+      "onclick": "",
+      "class": "list-group-item rel-report",
+      "color": "rgb(250, 250, 250)",
+      "background": "rgb(32, 32, 32)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "padding": "10px 0px",
+      "borderRadius": "0px 0px 6px 6px",
+      "box": {
+        "w": 696,
+        "h": 67,
+        "x": 662,
+        "y": 654
+      }
+    }
+  ],
+  "listBlocks": [
+    {
+      "tag": "ul",
+      "class": "om:flex om:flex-col om:gap-2 om:pt-[8px]",
+      "text": "Início Cadastros Suprimentos Vendas Finanças Serviços",
+      "childCount": 6
+    },
+    {
+      "tag": "ol",
+      "class": "breadcrumb",
+      "text": "início serviços relatorios",
+      "childCount": 3
+    },
+    {
+      "tag": "ul",
+      "class": "dropdown-menu",
+      "text": "InícioCadastrosSuprimentosVendasFinançasServiçosferramentas",
+      "childCount": 7
+    },
+    {
+      "tag": "ul",
+      "class": "col-md-3 nav nav-pills nav-stacked sidebar-grupos",
+      "text": "Contratos Notas de Serviço Ordens de Serviço",
+      "childCount": 3
+    },
+    {
+      "tag": "div",
+      "class": "list-group list-group-stack",
+      "text": "Contratos Início e Término de Contratos Consulte os contratos conforme suas datas de início e término. Início e Término de Contratos por Mês Consulte os contratos agrupados por mês. Notas de Serviço Relatório de Notas de Serviço Consulte as notas fiscais de serviços emitidas. Ordens de Serviço Relatório de Ordens de Serviço Consulte as ordens de serviço registradas no sistema.",
+      "childCount": 7
+    }
+  ],
+  "labels": []
+}

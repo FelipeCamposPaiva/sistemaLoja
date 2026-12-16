@@ -71,6 +71,12 @@
 			<artifactId>mysql-connector-j</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<!-- NF-e / NFC-e SEFAZ (assinatura, XSD, webservices) -->
+		<dependency>
+			<groupId>com.github.wmixvideo</groupId>
+			<artifactId>nfe</artifactId>
+			<version>4.0.113</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>

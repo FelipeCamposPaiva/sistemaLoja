@@ -1,0 +1,242 @@
+{
+  "capturedAt": "2026-12-09T04:32:09.776Z",
+  "actions": [
+    {
+      "label": "manifestação",
+      "clicked": true,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [
+        "POST 200 /services/notas.fiscais.server/2/NotaFiscal/obterAberturaManifestacaoNotaFiscal",
+        "POST 200 /services/notas.fiscais.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterDetalhePorId"
+      ],
+      "shot": "capturas/notas-entrada-botoes/nav2-manifesta-o.png"
+    },
+    {
+      "label": "estornar contas",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-estornar-contas.png"
+    },
+    {
+      "label": "estornar estoque",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-estornar-estoque.png"
+    },
+    {
+      "label": "formação de preços",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-forma-o-de-pre-os.png"
+    },
+    {
+      "label": "tags de produtos",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-tags-de-produtos.png"
+    },
+    {
+      "label": "gerenciar vínculo com ordem de compra",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-gerenciar-v-nculo-com-ordem-de-compra.png"
+    },
+    {
+      "label": "enviar para conferência de compra",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-enviar-para-confer-ncia-de-compra.png"
+    },
+    {
+      "label": "clonar nota",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-clonar-nota.png"
+    },
+    {
+      "label": "devolver",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-devolver.png"
+    },
+    {
+      "label": "clonar para saída",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-clonar-para-sa-da.png"
+    },
+    {
+      "label": "excluir nota",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade modal-full-body in",
+          "text": "Manifestação do destinatário a Sefaz A manifestação do destinatário é uma forma de a empresa informar para a Receita Federal se reconhece ou não uma nota fiscal emitida contra seu CNPJ. Manifestação Ciência registrada Nº da NF-e 000206 Tipo Recebida Remetente OFICINA DA ARTE COMERCIO DE ARTESANATO LTDA Selecione a manifestação Confirmar NF-e Confir"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-excluir-nota.png"
+    },
+    {
+      "label": "inutilizar numeração",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-inutilizar-numera-o.png"
+    },
+    {
+      "label": "imprimir etiquetas",
+      "clicked": true,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade in",
+          "text": "Imprimir etiquetas Baseado em Itens da nota fiscal Produtos lançados em estoque Modelo da etiqueta Pimaco Quantidade obtida através do estoque atual Produto Quantidade BANDEJA 3MM ALCA CORACAO 25X20 OA2020 CAIXA OCA TAMPA SAPATO 25X20X10 PP252010 CAIXA OCA TAMPA SAPATO 15X15X5 BA15155 CAIXA OCA TAMPA SAPATO 20X15X10 SU201510 ARTEFATOS DE MADEIRA CO"
+        }
+      ],
+      "network": [
+        "POST 200 /services/notas.fiscais.server/2/ImpressaoEtiqueta/obterDadosProdutosPorIdNota",
+        "POST 200 /services/notas.fiscais.server/2/ImpressaoEtiqueta/obterDadosProdutosPreImpressao",
+        "POST 200 /services/notas.fiscais.server/2/ImpressaoEtiqueta/obterEtiquetasDisponiveis"
+      ],
+      "shot": "capturas/notas-entrada-botoes/nav2-imprimir-etiquetas.png"
+    },
+    {
+      "label": "outras opções",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade in",
+          "text": "Imprimir etiquetas Baseado em Itens da nota fiscal Produtos lançados em estoque Modelo da etiqueta Pimaco Quantidade obtida através do estoque atual Produto Quantidade BANDEJA 3MM ALCA CORACAO 25X20 OA2020 CAIXA OCA TAMPA SAPATO 25X20X10 PP252010 CAIXA OCA TAMPA SAPATO 15X15X5 BA15155 CAIXA OCA TAMPA SAPATO 20X15X10 SU201510 ARTEFATOS DE MADEIRA CO"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-outras-op-es.png"
+    },
+    {
+      "label": "marcadores",
+      "clicked": false,
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list",
+      "navigated": false,
+      "dialogs": [
+        {
+          "class": "modal fade in",
+          "text": "Imprimir etiquetas Baseado em Itens da nota fiscal Produtos lançados em estoque Modelo da etiqueta Pimaco Quantidade obtida através do estoque atual Produto Quantidade BANDEJA 3MM ALCA CORACAO 25X20 OA2020 CAIXA OCA TAMPA SAPATO 25X20X10 PP252010 CAIXA OCA TAMPA SAPATO 15X15X5 BA15155 CAIXA OCA TAMPA SAPATO 20X15X10 SU201510 ARTEFATOS DE MADEIRA CO"
+        }
+      ],
+      "network": [],
+      "shot": "capturas/notas-entrada-botoes/nav2-marcadores.png"
+    },
+    {
+      "label": "abrir ficha (nº/dblclick navigate)",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#edit/963782372"
+    },
+    {
+      "label": "badge M",
+      "before": "https://erp.olist.com/notas_entrada#list",
+      "after": "https://erp.olist.com/notas_entrada#list"
+    }
+  ]
+}

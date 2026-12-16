@@ -1,0 +1,259 @@
+{
+  "capturedAt": "2026-12-14T17:47:19.097Z",
+  "url": "https://erp.olist.com/cobrancas#add",
+  "sections": [
+    {
+      "class": "panel panel-list",
+      "text": "início serviços cobranças enviar boletos do mês gerar cobranças do período mais ações Cobranças de contratos de serviço Dezembro filtros Sem cobranças geradas para o mês. Para gerar as cobranças você pode clicar em gerar"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "",
+      "id": "novo-menu-habilitado",
+      "type": "hidden",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "pesquisa-mini",
+      "type": "text",
+      "label": "",
+      "value": "",
+      "placeholder": "Pesquise por cliente",
+      "options": []
+    },
+    {
+      "name": "mes",
+      "id": "mes",
+      "type": "text",
+      "label": "Mês",
+      "value": "12",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "ano",
+      "id": "ano",
+      "type": "text",
+      "label": "",
+      "value": "2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idFormaPsq",
+      "id": "idFormaPsq",
+      "type": "select-one",
+      "label": "Forma de recebimento",
+      "value": "true",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "true",
+          "text": "Todos"
+        },
+        {
+          "value": "887598171",
+          "text": "Dinheiro"
+        },
+        {
+          "value": "887598172",
+          "text": "Cartão de crédito"
+        },
+        {
+          "value": "887598173",
+          "text": "Cartão de débito"
+        },
+        {
+          "value": "887598174",
+          "text": "Boleto"
+        },
+        {
+          "value": "887598175",
+          "text": "Cheque"
+        },
+        {
+          "value": "887598176",
+          "text": "Depósito"
+        },
+        {
+          "value": "887598177",
+          "text": "Crediário"
+        },
+        {
+          "value": "887598178",
+          "text": "Vale-troca"
+        },
+        {
+          "value": "887598179",
+          "text": "Pix"
+        },
+        {
+          "value": "923351698",
+          "text": "Link de pagamento"
+        },
+        {
+          "value": "955041455",
+          "text": "Cashback"
+        },
+        {
+          "value": "956758818",
+          "text": "Vale-presente"
+        }
+      ]
+    },
+    {
+      "name": "meioBoletoPsq",
+      "id": "meioBoletoPsq",
+      "type": "select-one",
+      "label": "Meio",
+      "value": "B",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "B",
+          "text": "Banco"
+        },
+        {
+          "value": "G",
+          "text": "Gateway"
+        }
+      ]
+    },
+    {
+      "name": "idMeioPagamentoPsq",
+      "id": "idMeioPagamentoPsq",
+      "type": "select-one",
+      "label": "Gateway",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idsLancamentosSelecionados",
+      "id": "idsLancamentosSelecionados",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idsNotas",
+      "id": "idsNotas",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "numeros",
+      "id": "numeros",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams___sessionParameters",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"httpDir\":\"https:\\/\\/erp.olist.com\\/\",\"ambiente\":\"online\",\"environment\":\"online\",\"versaoSistema\":\"3.93.43\",\"sentry\":{\"enabled\":true},\"bannersExternos",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_xajax",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"Xjx-Page-Ver\":\"3.93.43\",\"cacheVersion\":\"3.93.43\",\"shouldUseV2\":false}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_menuLisChat",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"enabled\":true,\"exibirFuncoesLisPdv\":false}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_menu",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"menu\":{\"activeProductId\":\"erp\",\"productMenu\":[{\"label\":\"In\\u00edcio\",\"iconName\":\"HomeOutline\",\"link\":\"index\",\"external\":false,\"description\":null,\"su",
+      "placeholder": "",
+      "options": []
+    }
+  ],
+  "footerBtns": [
+    {
+      "text": "enviar boletos do mês",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "onclick": ""
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "gerar cobranças do período",
+      "class": "btn btn-primary",
+      "onclick": "gerarCobrancasDoPeriodo();"
+    },
+    {
+      "text": "Totais",
+      "class": "btn btn-default btn-toggle-totais-mobile",
+      "onclick": "toggleTotaisMobile();"
+    },
+    {
+      "text": "Filtros e busca",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Aplicar filtros",
+      "class": "btn btn-primary",
+      "onclick": "listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Limpar",
+      "class": "btn btn-default",
+      "onclick": "removerTodosFiltros(); listar(); ocultarFiltrosMobile();"
+    }
+  ],
+  "labels": [
+    "Mês",
+    "Forma de recebimento",
+    "Meio",
+    "Gateway",
+    "Banco"
+  ]
+}

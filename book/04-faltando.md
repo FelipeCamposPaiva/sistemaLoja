@@ -7,7 +7,7 @@ Checklist objetivo. Marque `[x]` quando o critério de `goals.md` (“módulo pr
 ### Stubs a substituir (`Modulo` / localStorage)
 
 - [ ] Conferência de compra (`/entrada_de_mercadorias`)
-- [ ] Contratos de serviço (`/contratos_servicos`)
+- [ ] Contratos de serviço (`/contratos`)
 - [ ] Cobranças de serviço (`/cobrancas_servicos`)
 - [ ] Pós-venda e-commerce (`/pos-venda-ecommerce`)
 - [ ] Custos e-commerce (`/custo-ecommerce`)

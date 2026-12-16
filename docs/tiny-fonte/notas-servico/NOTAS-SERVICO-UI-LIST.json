@@ -1,0 +1,1542 @@
+{
+  "capturedAt": "2026-12-14T16:53:51.727Z",
+  "url": "https://erp.olist.com/notas_servico#list",
+  "title": "ERP da Olist - Notas serviço",
+  "theme": "dark",
+  "tabs": [
+    {
+      "text": "todas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"\" class=\"item-sit filter-apply\" id=\"sit-\">Todas <span class=\"totalizador-aba\" data-total-id=\"geral\"></span></a>"
+    },
+    {
+      "text": "pendentes",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"1\" class=\"item-sit filter-apply\" id=\"sit-1\"><div class=\"icone_pendente icon-led icon-led-yellow has-tipsy\" original-title=\"Pendente\"></div> Pendentes <span class=\"totalizador-aba\" data-total-id=\"1\"></span></a>"
+    },
+    {
+      "text": "emitidas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"2\" class=\"item-sit filter-apply\" id=\"sit-2\"><div class=\"icone_emitida icon-led icon-led-green has-tipsy\" original-title=\"Emitida\"></div> Emitidas <span class=\"totalizador-aba\" data-total-id=\"2\"></span></a>"
+    },
+    {
+      "text": "canceladas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"3\" class=\"item-sit filter-apply\" id=\"sit-3\"><div class=\"icone_cancelada icon-led icon-led-grey has-tipsy\" original-title=\"Cancelada\"></div> Canceladas <span class=\"totalizador-aba\" data-total-id=\"3\"></span></a>"
+    },
+    {
+      "text": "mais Situação:Todas",
+      "class": "dropdown-toggle",
+      "active": false,
+      "html": "<a class=\"dropdown-toggle\" data-toggle=\"dropdown\" href=\"#\"><span class=\"tabdrop-more-default\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span><span class=\"tabdrop-more-mobile hide\"><span class=\"btn btn-menu-acoes\"><span class=\"tab-label\">Situação:</span>Todas <span class=\"totalizador-aba\" data-total-id=\"geral\"></span></span></span></a>"
+    },
+    {
+      "text": "Parcelas",
+      "class": "",
+      "active": false,
+      "html": "<a href=\"#\" onclick=\"alterarAbaParcelas('parcelas'); return false;\">Parcelas</a>"
+    },
+    {
+      "text": "Vales-troca",
+      "class": "",
+      "active": false,
+      "html": "<a href=\"#\" onclick=\"alterarAbaParcelas('vales'); return false;\">Vales-troca</a>"
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "active": false,
+      "html": "<a class=\"dropdown-toggle\" data-toggle=\"dropdown\" href=\"#\"><span class=\"tabdrop-more-default\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span><span class=\"tabdrop-more-mobile hide\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span></a>"
+    }
+  ],
+  "headers": [
+    "Nº",
+    "Dias",
+    "Data",
+    "Valor",
+    "Forma",
+    "Detalhes",
+    "",
+    "Nº",
+    "Código",
+    "Valor",
+    "Observações",
+    ""
+  ],
+  "rows": [
+    {
+      "cells": [
+        ""
+      ],
+      "html": "<tr id=\"pag_trh\" class=\"hide\">\n\t\t\t\t\t\t\t\t\t<td></td>\n\t\t\t\t\t\t\t\t</tr>"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Olist",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:justify-center om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 40
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-[40px] om:h-[40px] om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:transition-all om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 96
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 161
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "pdv",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 209
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://internet-banking.olistcontadigital.com.br",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 257
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "olist_envios",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 305
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://agents.olist.com/chats/new/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 353
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "credito_da_olist",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 401
+      }
+    },
+    {
+      "text": "AD TE",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 70,
+        "x": 16,
+        "y": 726
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 796
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 836
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:cursor-pointer om:bg-transparent om:border-0 om:p-0 om:flex",
+      "href": "",
+      "onclick": "",
+      "visible": false,
+      "box": {
+        "w": 0,
+        "h": 72,
+        "x": 84,
+        "y": 8
+      }
+    },
+    {
+      "text": "Início",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "index",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 133
+      }
+    },
+    {
+      "text": "Cadastros",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contatos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 181
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "estoques",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 229
+      }
+    },
+    {
+      "text": "Vendas",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "crm",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 277
+      }
+    },
+    {
+      "text": "Finanças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "caixa",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 325
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 373
+      }
+    },
+    {
+      "text": "Canal de ideias",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ideias",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 685
+      }
+    },
+    {
+      "text": "Indique e ganhe",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "https://cloud.comunicacao.olist.com/indique-e-ganhe",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 729
+      }
+    },
+    {
+      "text": "Configurações",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 773
+      }
+    },
+    {
+      "text": "Fixar menu",
+      "tag": "button",
+      "id": "",
+      "class": "om:relative om:inline-flex om:items-center om:h-6 om:w-10 om:cursor-pointer om:rounded-full om:transition-colors om:focus:outline-none om:bg-[#0A4EE4]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 18,
+        "h": 24,
+        "x": 123,
+        "y": 843
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 224,
+        "h": 21,
+        "x": 81,
+        "y": 24
+      }
+    },
+    {
+      "text": "Contratos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 70
+      }
+    },
+    {
+      "text": "Ordens de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ordem_servicos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 118
+      }
+    },
+    {
+      "text": "Notas de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043F",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 166
+      }
+    },
+    {
+      "text": "Cobranças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "cobrancas",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 214
+      }
+    },
+    {
+      "text": "Relatórios",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 262
+      }
+    },
+    {
+      "text": "Configuração da Nota Fiscal Eletrônica de Serviços (NFSe)",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "parametros_notas_servico",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 390,
+        "h": 18,
+        "x": 809,
+        "y": 15
+      }
+    },
+    {
+      "text": "início",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 35,
+        "h": 18,
+        "x": 367,
+        "y": 72
+      }
+    },
+    {
+      "text": "serviços",
+      "tag": "a",
+      "id": "",
+      "class": "dropdown-toggle",
+      "href": "javascript:void(0)",
+      "onclick": "return false;",
+      "visible": true,
+      "box": {
+        "w": 66,
+        "h": 18,
+        "x": 412,
+        "y": 72
+      }
+    },
+    {
+      "text": "imprimir",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 97,
+        "h": 32,
+        "x": 967,
+        "y": 67
+      }
+    },
+    {
+      "text": "enviar pendentes",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 158,
+        "h": 32,
+        "x": 1069,
+        "y": 67
+      }
+    },
+    {
+      "text": "incluir nota fiscal",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-primary btn-fab",
+      "href": "#",
+      "onclick": "incluirNotaServico(); return false;",
+      "visible": true,
+      "box": {
+        "w": 152,
+        "h": 32,
+        "x": 1233,
+        "y": 67
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "listar();",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 807,
+        "y": 153
+      }
+    },
+    {
+      "text": "Últimos 30 dias",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle has-tipsy-top",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 123,
+        "h": 32,
+        "x": 857,
+        "y": 153
+      }
+    },
+    {
+      "text": "filtros",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 77,
+        "h": 32,
+        "x": 985,
+        "y": 153
+      }
+    },
+    {
+      "text": "limpar filtros",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-clear",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 119,
+        "h": 30,
+        "x": 1067,
+        "y": 153
+      }
+    },
+    {
+      "text": "todas",
+      "tag": "a",
+      "id": "sit-",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 82,
+        "h": 41,
+        "x": 367,
+        "y": 208
+      }
+    },
+    {
+      "text": "pendentes",
+      "tag": "a",
+      "id": "sit-1",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 118,
+        "h": 41,
+        "x": 465,
+        "y": 208
+      }
+    },
+    {
+      "text": "emitidas",
+      "tag": "a",
+      "id": "sit-2",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 102,
+        "h": 41,
+        "x": 599,
+        "y": 208
+      }
+    },
+    {
+      "text": "canceladas",
+      "tag": "a",
+      "id": "sit-3",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 123,
+        "h": 41,
+        "x": 718,
+        "y": 208
+      }
+    },
+    {
+      "text": "alterar pesquisa",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-primary hidden-xs",
+      "href": "",
+      "onclick": "$(\"#pesquisa-mini\").focus();",
+      "visible": true,
+      "box": {
+        "w": 149,
+        "h": 32,
+        "x": 661,
+        "y": 505
+      }
+    },
+    {
+      "text": "limpar filtros",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "$(\".filter-clear\").first().click();",
+      "visible": true,
+      "box": {
+        "w": 105,
+        "h": 32,
+        "x": 812,
+        "y": 505
+      }
+    }
+  ],
+  "menus": [
+    {
+      "text": "InícioCadastrosSuprimentosVendasFinançasServiços",
+      "class": "dropdown-menu",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Início",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Início",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/index",
+      "onclick": ""
+    },
+    {
+      "text": "Cadastros",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Cadastros",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": ""
+    },
+    {
+      "text": "Suprimentos",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Suprimentos",
+      "class": "no-icon",
+      "href": "notas_entrada#list",
+      "onclick": ""
+    },
+    {
+      "text": "Vendas",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Vendas",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/crm",
+      "onclick": ""
+    },
+    {
+      "text": "Finanças",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Finanças",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": ""
+    },
+    {
+      "text": "Serviços",
+      "class": "active",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Serviços",
+      "class": "no-icon",
+      "href": "notas_servico#list",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar NFS-es pendentes Imprimir relatório",
+      "class": "dropdown-menu",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar NFS-es pendentes",
+      "class": "featured-action-item featured-action",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar NFS-es pendentes",
+      "class": "act-nfse-enviar",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Imprimir relatório",
+      "class": "featured-action-item featured-action",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Imprimir relatório",
+      "class": "act-relatorio",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "dropdown-menu dropdown-menu-right",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Clonar nota Emitir cobrança Estornar contas Lançar contas Enviar NFS-e Compartilhar Marcar como enviada Cancelar NFS-e Marcar NFS-e como cancelada no Sistema ER",
+      "class": "listaMenu dropdown-menu",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Clonar nota",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Emitir cobrança",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Estornar contas",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Lançar contas",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "divider",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar NFS-e",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Compartilhar",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Marcar como enviada",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar NFS-e",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Marcar NFS-e como cancelada no Sistema ERP",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Consultar NFS-e",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "divider",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Imprimir RPS",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Imprimir NFSe",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "divider",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Marcadores",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "divider",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Obter XML da NFS-e",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Excluir notas Alterar marcadores Baixar XMLs NFSe Enviar NFSe por e-mail",
+      "class": "dropdown-menu dropdown-menu-wrapper",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Excluir notas Alterar marcadores Baixar XMLs NFSe Enviar NFSe por e-mail",
+      "class": "dropdown-menu",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Excluir notas",
+      "class": "featured-action-item",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Excluir notas",
+      "class": "act-excluir",
+      "href": "#",
+      "onclick": "return false;"
+    },
+    {
+      "text": "Alterar marcadores",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Alterar marcadores",
+      "class": "",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteNotasServico();"
+    },
+    {
+      "text": "Baixar XMLs NFSe",
+      "class": "featured-action-item baixar-xmls-lote",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Baixar XMLs NFSe",
+      "class": "",
+      "href": "#",
+      "onclick": "obterXMLsNFSe();"
+    },
+    {
+      "text": "Enviar NFSe por e-mail",
+      "class": "featured-action-item enviar-nfse-email-lote",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar NFSe por e-mail",
+      "class": "",
+      "href": "#",
+      "onclick": "enviarEmailNFSe();"
+    },
+    {
+      "text": "InícioCadastrosSuprimentosVendasFinançasServiços",
+      "class": "dropdown-menu",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Início",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Início",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/index",
+      "onclick": ""
+    },
+    {
+      "text": "Cadastros",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Cadastros",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": ""
+    },
+    {
+      "text": "Suprimentos",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Suprimentos",
+      "class": "no-icon",
+      "href": "notas_entrada#list",
+      "onclick": ""
+    },
+    {
+      "text": "Vendas",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Vendas",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/crm",
+      "onclick": ""
+    },
+    {
+      "text": "Finanças",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Finanças",
+      "class": "no-icon",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": ""
+    },
+    {
+      "text": "Serviços",
+      "class": "active",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Serviços",
+      "class": "no-icon",
+      "href": "notas_servico#list",
+      "onclick": ""
+    },
+    {
+      "text": "",
+      "class": "dropdown-menu dropdown-menu-right menu-acoes-item",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 1x Parcelado em 2x Parcelado em 3x Parcelado em 4x Parcelado em 5x Parcelado em 6x Parcelado em 7x Parcelado em 8x Parcelado em 9x Parcelado em 10x",
+      "class": "dropdown-menu dropdown-menu-right",
+      "href": "",
+      "onclick": "onSelectCondicaoPagamento(event);"
+    },
+    {
+      "text": "Parcelado em 1x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 1x",
+      "class": "",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 2x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 2x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 3x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 3x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 4x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 4x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 5x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 5x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 6x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 6x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 7x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 7x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 8x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 8x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 9x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 9x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 10x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 10x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 11x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 11x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 12x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 12x",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 13x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 13x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 14x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 14x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 15x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 15x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 16x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 16x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 17x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 17x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 18x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 18x",
+      "class": "forma-pagamento forma-credito",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "Parcelado em 19x",
+      "class": "",
+      "href": "",
+      "onclick": ""
+    }
+  ],
+  "styles": {
+    "root": {
+      "tag": "body",
+      "class": "menu-closed modulo-servicos menu-fixed unified-menu-enabled unified-menu-fixed empty-state empty-state-consulta",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Serviços Contratos Ordens de Serviço No",
+      "display": "block",
+      "background-color": "rgb(32, 32, 32)",
+      "color": "rgb(245, 245, 245)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "16px",
+      "font-weight": "300",
+      "padding": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(245, 245, 245)",
+      "border-radius": "0px",
+      "height": "900px",
+      "width": "1440px",
+      "gap": "normal",
+      "box-shadow": "none",
+      "box": {
+        "w": 1440,
+        "h": 900,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "toolbar": null,
+    "filters": null,
+    "table": {
+      "tag": "table",
+      "class": "table table-hover table-bordered table-editable table-frame-recebimento",
+      "text": "Nº Dias Data Valor Forma Detalhes",
+      "display": "table",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(207, 207, 207)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "15px",
+      "font-weight": "400",
+      "padding": "0px",
+      "margin": "0px 0px 5px",
+      "border": "1px solid rgb(61, 61, 61)",
+      "border-radius": "0px",
+      "height": "auto",
+      "width": "100%",
+      "gap": "normal",
+      "box-shadow": "none",
+      "box": {
+        "w": 0,
+        "h": 0,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "h1": {
+      "tag": "h2",
+      "class": "om:text-[20px] om:pb-[20px] om:font-semibold om:text-[#10100F] om:truncate om:leading-tight",
+      "text": "ERP",
+      "display": "block",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "color": "rgb(252, 251, 248)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "20px",
+      "font-weight": "600",
+      "padding": "0px 0px 20px",
+      "margin": "0px",
+      "border": "0px none rgb(252, 251, 248)",
+      "border-radius": "0px",
+      "height": "45px",
+      "width": "0px",
+      "gap": "normal",
+      "box-shadow": "none",
+      "box": {
+        "w": 0,
+        "h": 45,
+        "x": 84,
+        "y": 80
+      }
+    },
+    "body": {
+      "tag": "body",
+      "class": "menu-closed modulo-servicos menu-fixed unified-menu-enabled unified-menu-fixed empty-state empty-state-consulta",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Serviços Contratos Ordens de Serviço No",
+      "display": "block",
+      "background-color": "rgb(32, 32, 32)",
+      "color": "rgb(245, 245, 245)",
+      "font-family": "\"Plus Jakarta Sans\"",
+      "font-size": "16px",
+      "font-weight": "300",
+      "padding": "0px",
+      "margin": "0px",
+      "border": "0px none rgb(245, 245, 245)",
+      "border-radius": "0px",
+      "height": "900px",
+      "width": "1440px",
+      "gap": "normal",
+      "box-shadow": "none",
+      "box": {
+        "w": 1440,
+        "h": 900,
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Serviços Contratos Ordens de Serviço Notas de Serviço Cobranças Relatórios A nota de serviço ainda não foi configurada. Para configurar acesse Configuração da Nota Fiscal Eletrônica de Serviços (NFSe) início serviços notas de serviço imprimir enviar pendentes incluir nota fiscal Notas de serviço Últimos 30 dias filtros limpar filtros todas pendentes emitidas canceladas Sua pesquisa não retornou resultados. Tente outras opções de pesquisa, situações ou remova os filtros. alterar pesquisa limpar filtros",
+  "mainHtml": "\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-T2S5NS5\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript><div id=\"bs-modal\"></div>\n<script>\n\tfunction requestAuthServices(params, callback) {\n\t\treturn $.get(\"https://erp.olist.com/services/auth.services.php\", params, callback);\n\t}\n\n\tfunction requestMutiEmpresa(params, callback) {\n\t\t$.post(\"https://erp.olist.com/services/multi.empresa.auth.services.php\", params, callback);\n\t}\n\n\tfunction requestServicesNotificacoes(params, callback) {\n\t\t$.get(\"https://erp.olist.com/services/notificacoes.services.php\", params, callback);\n\t}\n\n\tfunction redirecionarLinkRaiz(linkRelativo) {\n\t\twindow.location.href = \"https://erp.olist.com/\" + linkRelativo;\n\t}\n\n\tfunction getUrlAbrirChamadoSuporte() {\n\t\treturn \"https://erp.olist.com/tickets#add\";\n\t}\n\n\tfunction getVersaoFrontEnd() {\n\t\treturn \"3.93.41\";\n\t}\n\n\tfunction abrirModalRebrandOlist(){\n\t\treturn eventBus.trigger(\"abrir.modal.rebrand.olist\");\n\t}\n\n\tfunction getVersaoMenu() {\n\t\treturn \"unificado\";\n\t}\n\n\t\n\n</script>\n\n<script type=\"text/javascript\" src=\"https://erp.olist.com/templates/menu.js?v=3.93.41\"></script>\n<input type=\"hidden\" id=\"novo-menu-habilitado\" value=\"S\">\n        <div id=\"main-menu-unificado-root\" class=\"no-print\"><div class=\"menu-erp-shell\"><div data-olist-menu-root=\"true\" data-olist-menu-theme=\"dark\" data-olist-notif-load-state=\"idle\" data-olist-user-load-state=\"ready\" class=\"om:text-foreground om:antialiased\" style=\"position: relative;\"><div class=\"om:md:hidden\" data-testid=\"mobile-menu-container\"><div class=\"om:md:hidden om:flex om:flex-col om:w-full\"><div class=\"om:fixed om:top-0 om:left-0 om:right-0 om:h-[60px] om:transition-colors om:duration-300 om:bg-[#001647]\"><div class=\"om:flex om:items-center om:justify-between om:h-full om:px-3\"><div class=\"om:flex om:items-center om:gap-2\"><button type=\"button\" class=\"om:bg-transparent om:border-0 om:p-0 om:flex om:cursor-pointer\"><img alt=\"Olist\" class=\"om:h-6 om:w-auto om:object-contain om:ml-1\" src=\"data:image/svg+xml,%3csvg%20width='70'%20height='34'%20viewBox='0%200%2070%2034'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_5905_5392)'%3e%3cpath%20d='M31.853%203.03417V6.23921C31.853%207.91618%2033.2196%209.27338%2034.9035%209.27338C36.5873%209.27338%2037.9539%207.91618%2037.9539%206.23921V3.03417C37.9539%201.3572%2036.5873%200%2034.9035%200C33.2196%200%2031.853%201.3572%2031.853%203.03417Z'%20fill='%23FCFBF8'/%3e%3c/g%3e%3cpath%20d='M69.3193%2018.4942H64.8825L64.8655%2024.6193C64.8655%2027.5633%2067.4116%2028.1612%2069.3437%2028.2411C69.5971%2028.2508%2069.7944%2028.459%2069.7944%2028.7108V32.6788C69.7944%2032.9451%2069.5727%2033.1557%2069.3023%2033.1485C65.957%2033.0686%2063.1722%2032.1777%2061.5129%2030.4951C59.1886%2028.1395%2059.2422%2025.4473%2059.2592%2025.2101L59.308%208.28252C59.308%208.02347%2059.5224%207.81527%2059.7831%207.81527H64.4416C64.7071%207.81527%2064.9191%208.02831%2064.9167%208.28736L64.8777%2013.8532H69.3144C69.5776%2013.8532%2069.7896%2014.0638%2069.7896%2014.3229V18.027C69.7896%2018.286%2069.5751%2018.4967%2069.3144%2018.4967'%20fill='%23FCFBF8'/%3e%3cpath%20d='M28.521%2031.9452L28.5332%205.31681C28.5332%205.05776%2028.3212%204.84714%2028.0581%204.84714H23.3923C23.1292%204.84714%2022.9172%205.05776%2022.9172%205.31681V31.9452C22.9172%2032.2043%2023.1292%2032.4149%2023.3923%2032.4149H28.0459C28.3091%2032.4149%2028.521%2032.2043%2028.521%2031.9452Z'%20fill='%23FCFBF8'/%3e%3cpath%20d='M53.441%2021.5423C52.0132%2021.0121%2050.1177%2020.6126%2048.4414%2020.3415C47.613%2020.1962%2046.9503%2019.9856%2046.4728%2019.7144C45.6566%2019.3029%2045.6444%2018.0294%2046.4508%2017.567C47.3669%2016.9545%2049.5987%2017.0126%2050.5441%2017.7002C50.9071%2017.9132%2051.1946%2018.2981%2051.4041%2018.7606C51.4748%2018.9155%2051.6502%2018.9978%2051.8135%2018.9494L56.0163%2017.6856C56.2965%2017.6009%2056.4305%2017.291%2056.3063%2017.0295C55.7776%2015.9232%2054.954%2014.9838%2053.8284%2014.2406C51.0825%2012.2868%2045.4202%2012.3135%2042.7913%2014.3422C40.4377%2015.8408%2039.8505%2019.942%2041.6705%2022.0555C43.2104%2023.8664%2045.6931%2024.5152%2048.1003%2025.0164C48.1076%2025.0164%2048.1174%2025.0188%2048.1247%2025.0212C49.1699%2025.1834%2050.9607%2025.5296%2051.526%2025.9412C52.4201%2026.4666%2052.3251%2027.6867%2051.4699%2028.2557C50.9899%2028.6067%2050.2103%2028.7834%2049.1602%2028.7834C47.1257%2028.781%2045.7662%2028.0499%2045.1546%2026.3649C45.0962%2026.2075%2044.9159%2026.1107%2044.7502%2026.1518L40.5132%2027.234C40.2525%2027.3018%2040.0966%2027.5705%2040.1746%2027.8247C40.6497%2029.3475%2041.5706%2030.6089%2042.918%2031.4974C47.4473%2034.497%2057.5488%2033.7271%2057.4002%2026.6965C57.4002%2025.3238%2057.0348%2024.215%2056.316%2023.3967C55.6094%2022.5954%2054.6446%2021.9732%2053.4434%2021.5423'%20fill='%23FCFBF8'/%3e%3cpath%20d='M31.8858%2013.5772V31.9452C31.8858%2032.2043%2032.1002%2032.4149%2032.3609%2032.4149H37.0973C37.3605%2032.4149%2037.5724%2032.2043%2037.5724%2031.9452V13.5772C37.5724%2013.3182%2037.358%2013.1075%2037.0973%2013.1075H32.3609C32.0977%2013.1075%2031.8858%2013.3182%2031.8858%2013.5772Z'%20fill='%23FCFBF8'/%3e%3cpath%20d='M10.3378%2027.9724C7.39218%2027.9724%205.25541%2025.8492%205.25541%2022.9222C5.25541%2019.9953%207.39461%2017.981%2010.3378%2017.981C13.2811%2017.981%2015.3837%2020.0582%2015.3837%2022.9222C15.3837%2025.7863%2013.2616%2027.9724%2010.3378%2027.9724ZM10.3183%2012.7977C4.6195%2012.7977%200%2017.354%200%2022.9755C0%2028.597%204.6195%2033.1533%2010.3183%2033.1533C16.0172%2033.1533%2020.6367%2028.597%2020.6367%2022.9755C20.6367%2017.354%2016.0172%2012.7977%2010.3183%2012.7977Z'%20fill='%23FCFBF8'/%3e%3cdefs%3e%3cclipPath%20id='clip0_5905_5392'%3e%3crect%20width='6.10091'%20height='9.27338'%20fill='white'%20transform='translate(31.853)'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e\"></button><button type=\"button\" data-olist-mobile-menu-toggle=\"true\" class=\"om:w-10 om:h-10 om:rounded-full om:flex om:items-center om:justify-center om:transition-colors om:hover:bg-white/10 om:text-white\"><img alt=\"Menu\" class=\"om:w-[20px] om:h-[20px] om:object-contain\" src=\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M21.2305%2017.3612C21.6553%2017.3612%2022%2017.7048%2022%2018.1278C21.9999%2018.5507%2021.6552%2018.8934%2021.2305%2018.8934H2.76953C2.34477%2018.8934%202.00011%2018.5507%202%2018.1278C2%2017.7048%202.3447%2017.3612%202.76953%2017.3612H21.2305Z'%20fill='white'/%3e%3cpath%20d='M21.2305%2011.2343C21.6553%2011.2343%2022%2011.5769%2022%2011.9999C22%2012.4229%2021.6553%2012.7655%2021.2305%2012.7655H2.76953C2.3447%2012.7655%202%2012.4229%202%2011.9999C2.00003%2011.5769%202.34472%2011.2343%202.76953%2011.2343H21.2305Z'%20fill='white'/%3e%3cpath%20d='M21.2305%205.10632C21.6552%205.10632%2021.9998%205.44907%2022%205.87195C22%206.29497%2021.6553%206.63855%2021.2305%206.63855H2.76953C2.3447%206.63855%202%206.29497%202%205.87195C2.00018%205.44907%202.34481%205.10632%202.76953%205.10632H21.2305Z'%20fill='white'/%3e%3c/svg%3e\"></button></div><div class=\"om:flex om:items-center om:gap-2\"><button type=\"button\" data-olist-mobile-apps-toggle=\"true\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:hover:bg-[#0A4EE4]/20 om:text-white\"><img alt=\"Apps\" class=\"om:w-[20px] om:h-[20px] om:object-contain\" src=\"data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4%2018C5.10457%2018%206%2018.8954%206%2020C6%2021.1046%205.10457%2022%204%2022C2.89543%2022%202%2021.1046%202%2020C2%2018.8954%202.89543%2018%204%2018Z'%20fill='white'/%3e%3cpath%20d='M12%2018C13.1046%2018%2014%2018.8954%2014%2020C14%2021.1046%2013.1046%2022%2012%2022C10.8954%2022%2010%2021.1046%2010%2020C10%2018.8954%2010.8954%2018%2012%2018Z'%20fill='white'/%3e%3cpath%20d='M20%2018C21.1046%2018%2022%2018.8954%2022%2020C22%2021.1046%2021.1046%2022%2020%2022C18.8954%2022%2018%2021.1046%2018%2020C18%2018.8954%2018.8954%2018%2020%2018Z'%20fill='white'/%3e%3cpath%20d='M4%2010C5.10457%2010%206%2010.8954%206%2012C6%2013.1046%205.10457%2014%204%2014C2.89543%2014%202%2013.1046%202%2012C2%2010.8954%202.89543%2010%204%2010Z'%20fill='white'/%3e%3cpath%20d='M12%2010C13.1046%2010%2014%2010.8954%2014%2012C14%2013.1046%2013.1046%2014%2012%2014C10.8954%2014%2010%2013.1046%2010%2012C10%2010.8954%2010.8954%2010%2012%2010Z'%20fill='white'/%3e%3cpath%20d='M20%2010C21.1046%2010%2022%2010.8954%2022%2012C22%2013.1046%2021.1046%2014%2020%2014C18.8954%2014%2018%2013.1046%2018%2012C18%2010.8954%2018.8954%2010%2020%2010Z'%20fill='white'/%3e%3cpath%20d='M4%202C5.10457%202%206%202.89543%206%204C6%205.10457%205.10457%206%204%206C2.89543%206%202%205.10457%202%204C2%202.89543%202.89543%202%204%202Z'%20fill='white'/%3e%3cpath%20d='M12%202C13.1046%202%2014%202.89543%2014%204C14%205.10457%2013.1046%206%2012%206C10.8954%206%2010%205.10457%2010%204C10%202.89543%2010.8954%202%2012%202Z'%20fill='white'/%3e%3cpath%20d='M20%202C21.1046%202%2022%202.89543%2022%204C22%205.10457%2021.1046%206%2020%206C18.8954%206%2018%205.10457%2018%204C18%202.89543%2018.8954%202%2020%202Z'%20fill='white'/%3e%3c/svg%3e\"></button><button type=\"button\" data-olist-mobile-notifications-trigger=\"true\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:relative om:hover:bg-[#0A4EE4]/20 om:text-white\"><svg width=\"24\" height=\"30\" viewBox=\"0 0 12 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" data-olist-mobile-notifications-trigger-icon=\"true\" class=\"om:w-5 om:h-5\"><title>Notificações</title><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M6 0C6.73638 0 7.33333 0.596954 7.33333 1.33333V1.86068C9.26089 2.43444 10.6667 4.2194 10.6667 6.33333V8.82161C10.6667 9.13864 10.8995 9.40048 11.1732 9.56055C11.6676 9.84968 12 10.3859 12 11C12 11.9205 11.2538 12.6667 10.3333 12.6667H8C8 12.8068 7.98511 12.9435 7.95768 13.0755C7.94534 13.1349 7.93025 13.1933 7.91276 13.2507C7.9111 13.2561 7.90926 13.2615 7.90755 13.2669C7.89056 13.321 7.87096 13.3738 7.84961 13.4258C7.84524 13.4364 7.84114 13.4471 7.83659 13.4577C7.83534 13.4606 7.83459 13.4639 7.83333 13.4668C7.81223 13.5151 7.78839 13.5619 7.76367 13.6081C7.7572 13.6202 7.7502 13.6319 7.74349 13.6439C7.72053 13.6848 7.69625 13.7246 7.67057 13.7637C7.66136 13.7777 7.65213 13.7916 7.64258 13.8053C7.61812 13.8406 7.59237 13.8747 7.56576 13.9082C7.55565 13.9209 7.54621 13.9341 7.53581 13.9466C7.49905 13.9907 7.46027 14.0328 7.41992 14.0736C7.41214 14.0814 7.40375 14.0886 7.39583 14.0964C7.36317 14.1283 7.3297 14.1592 7.29492 14.1888C7.28025 14.2013 7.26568 14.2138 7.25065 14.2259C7.2139 14.2554 7.17618 14.2836 7.13737 14.3105C7.12945 14.316 7.12193 14.3221 7.11393 14.3275C7.06414 14.3609 7.01247 14.3916 6.95964 14.4206C6.95172 14.4249 6.94353 14.4287 6.93555 14.4329C6.89403 14.455 6.85179 14.4757 6.80859 14.4948C6.79047 14.5028 6.77231 14.5107 6.75391 14.5182C6.64802 14.5614 6.53786 14.5958 6.42383 14.6204C6.3401 14.6385 6.25459 14.6516 6.16732 14.6589C6.15757 14.6597 6.1478 14.6601 6.13802 14.6608C6.09239 14.6639 6.04642 14.6667 6 14.6667C5.95358 14.6667 5.90761 14.6639 5.86198 14.6608C5.85198 14.6601 5.84199 14.6597 5.83203 14.6589C5.74477 14.6516 5.65924 14.6385 5.57552 14.6204C5.46151 14.5958 5.35131 14.5614 5.24544 14.5182C5.22704 14.5107 5.20888 14.5028 5.19076 14.4948C5.14757 14.4756 5.10531 14.455 5.0638 14.4329C5.05582 14.4287 5.04763 14.4249 5.03971 14.4206C4.98897 14.3927 4.93922 14.3634 4.89128 14.3314L4.88151 14.3249C4.87482 14.3203 4.86861 14.3151 4.86198 14.3105C4.82318 14.2836 4.78543 14.2554 4.7487 14.2259C4.73368 14.2138 4.71909 14.2013 4.70443 14.1888C4.66966 14.1592 4.63617 14.1283 4.60352 14.0964C4.59561 14.0886 4.58721 14.0814 4.57943 14.0736C4.5391 14.0328 4.50028 13.9907 4.46354 13.9466C4.45314 13.9341 4.44369 13.9209 4.43359 13.9082C4.40699 13.8747 4.38122 13.8406 4.35677 13.8053C4.34723 13.7916 4.33798 13.7777 4.32878 13.7637C4.30311 13.7246 4.2788 13.6847 4.25586 13.6439C4.24915 13.6319 4.24214 13.6202 4.23568 13.6081C4.21102 13.562 4.18773 13.515 4.16667 13.4668C4.16537 13.4638 4.16404 13.4607 4.16276 13.4577C4.15822 13.4471 4.15411 13.4364 4.14974 13.4258C4.1284 13.3738 4.10878 13.321 4.0918 13.2669C4.09009 13.2615 4.08825 13.2561 4.08659 13.2507C4.06969 13.1952 4.05507 13.1388 4.04297 13.0814L4.04036 13.0697C4.01374 12.9395 4 12.8047 4 12.6667H1.66667C0.746192 12.6667 0 11.9205 0 11C0 10.3859 0.33242 9.84968 0.826823 9.56055C1.10047 9.40048 1.33333 9.13864 1.33333 8.82161V6.33333C1.33333 4.2194 2.73911 2.43444 4.66667 1.86068V1.33333C4.66667 0.596954 5.26362 0 6 0ZM4.80013 12.6667C4.80013 13.3294 5.33726 13.8665 6 13.8665C6.66274 13.8665 7.19987 13.3294 7.19987 12.6667H4.80013ZM6 2.4668C3.8645 2.4668 2.13346 4.19783 2.13346 6.33333V8.82161C2.13346 9.55097 1.61388 10.0264 1.23047 10.2507C0.97129 10.4022 0.80013 10.6817 0.80013 11C0.80013 11.4786 1.18802 11.8665 1.66667 11.8665H10.3333C10.812 11.8665 11.1999 11.4786 11.1999 11C11.1999 10.6817 11.0287 10.4022 10.7695 10.2507C10.3861 10.0264 9.86654 9.55097 9.86654 8.82161V6.33333C9.86654 4.19783 8.1355 2.4668 6 2.4668ZM6 0.80013C5.70545 0.80013 5.4668 1.03878 5.4668 1.33333V1.69792C5.64182 1.678 5.81965 1.66667 6 1.66667C6.18035 1.66667 6.35818 1.678 6.5332 1.69792V1.33333C6.5332 1.03878 6.29455 0.80013 6 0.80013Z\" fill=\"currentColor\"></path></svg><div class=\"om:absolute om:top-2 om:right-2 om:w-2 om:h-2 om:bg-[#E64E36] om:rounded-full om:border om:border-[#001647]\"></div></button><button type=\"button\" data-olist-mobile-user-trigger=\"true\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:hover:bg-[#0A4EE4]/20 om:text-white\"><div class=\"om:w-7 om:h-7 om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:bg-[#E64E36]\"><span data-olist-user-avatar=\"true\" class=\"om:text-white om:text-[11px] om:font-bold\">AD</span></div></button></div></div></div><div class=\"om:h-[60px]\"></div></div></div><div data-menu-root=\"true\" data-testid=\"desktop-menu-container\" class=\"om:hidden om:md:flex om:relative om:inset-y-0 om:left-0 om:h-[100dvh] om:flex-shrink-0 om:pl-2 om:pr-2 om:pt-2 om:pb-2\" style=\"width: 328px;\"><div data-ecosystem-rail=\"true\" class=\"om:w-[56px] om:min-w-[56px] om:bg-[#001647] om:flex om:flex-col om:h-full om:transition-all om:duration-300 om:ease-in-out om:relative om:rounded-l-[16px]\"><div class=\"om:pt-[32px] om:pb-[16px] om:flex om:flex-col om:items-center om:gap-[16px]\"><div class=\"om:transition-all om:duration-300 om:ease-in-out om:opacity-100\"><button type=\"button\" class=\"om:flex om:items-center om:justify-center om:cursor-pointer\" aria-label=\"Olist\"><img alt=\"Olist\" class=\"om:w-auto om:h-auto\" src=\"data:image/svg+xml,%3csvg%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_10124_29216)'%3e%3cpath%20d='M11.2285%2015.3918V24.6082C11.2285%2029.4306%2015.1583%2033.3333%2020.0004%2033.3333C24.8426%2033.3333%2028.7724%2029.4306%2028.7724%2024.6082V15.3918C28.7724%2010.5695%2024.8426%206.66667%2020.0004%206.66667C15.1583%206.66667%2011.2285%2010.5695%2011.2285%2015.3918Z'%20fill='%23F0A028'/%3e%3cpath%20d='M20.0004%2024.2105C24.845%2024.2105%2028.7724%2020.2832%2028.7724%2015.4386C28.7724%2010.594%2024.845%206.66667%2020.0004%206.66667C15.1558%206.66667%2011.2285%2010.594%2011.2285%2015.4386C11.2285%2020.2832%2015.1558%2024.2105%2020.0004%2024.2105Z'%20fill='%230A4EE4'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_10124_29216'%3e%3crect%20width='17.5439'%20height='26.6667'%20fill='white'%20transform='translate(11.2285%206.66667)'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e\"></button></div><div class=\"om:flex om:items-center om:justify-center\"><button type=\"button\" class=\"om:w-[40px] om:h-[40px] om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:transition-all om:cursor-pointer\"><img alt=\"Lis\" class=\"om:w-full om:h-full om:object-cover\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAABWCAYAAABVVmH3AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAPd9JREFUeAHNvQeQZNd1Hnxe6tevc5qe1DOzEzcH7CKLIAiKQQygRVK0KBWlEv9fvyRLv0u2y5ZKUlmWS2WVbblsSk4KlC3boiwmESRMUQQJgCQIAlhgd7E5zM7MTg4dpuPr7hf9ndvdu71LQARIglKTje7t8Pq97557zne+c+4dif4O3nzfl3Dze89f6TP8fu+93mf/Lt0k+lu83QGaTJ3zUbr/Vrr/7t39vkfqPnrdx97z3v1vHey/FWC7gDKQSt9j/13uuxPdArd3eyVA3Ve4i88BZI9+wLcfGLAAsx+sHoBa9670PfYDeyegtx2SboHKzxlIp+/R7j72XhNA/6As+Q0HtmudDJbavQe69x6ovdeV00utxBMn7b1bVXekuOvOeR5FTJuGZAnAdY1OJtnDc8kI0KaqyrWYQVujGeXaO+7Srx2dMip0C0y+W9QB2KLbwX7DAX7DgO2z0J416nfctTPzTvJPn64/sl1wT1Sa/gnb9od88VW/g6TPZubxgfDPztSXAYiMFxhsWWFwfFLxiAvxQwG6HjGk6yNp5eU3HQyceefx8Bp1QOV7u3vvgS2s+I0C+A0BFsD0LLQfUAP34JkbrcwfPd56dL3kvKXe8I8zYLBMH/+X+D+uT57r4SWfsRSRn1zf9yRZANAxf6ULML6r4jn+TZrcAVoB6KraATpmyGf3DMlf+Ym3RJ/ZN6Lu4qut7r0f4DfEgr9vwHanfG/a81RnMIPUBfSzL7QnPvf1xkd2yv57HNeLMnAuzNF2fHI6YPqu6wFEyRMGSyTQ9QWtwkUzwnhLUST+EQbQl3BXAbisdP4dwHsaQAXYFNA6jwJohepxQ/7W+x80/uxdJ8Kr1AG2H2QB8PczyH1fgL3DjwbpFqChz37DnPjkM81fyJe99/KvOQDLcQAiLqFl+67jCov0HVfy+FFYbwdGT5irMCRcsMTW6lPnsRPpYaUES/ZUxZcAnicsl0EFuAAY4Mp+QBPAEoPO3x2ISU9+4MHQn7/9qHATDKxJt0AWge77Yb3fM7BdUHvTnsEM4x46t+QM/N5jtY8sbjj/HzD0ASjZDnkWQLXxD8fxyPYkz4LVMphuZ+4D2c6jeA5w5c4ZAkh+jS2KH3jq8iOiGD7GboLfZ+tlEDW14xq0AIMs+3pAoqBGUkC8JxF/bnJY+9TPPBJ9fG5ELeD4Tdwb3Ud2Ee73ar3fE7DdAMWg6n2ghv/dZ2sPPHmm/S/aljdsu+QzmLBOv217eE6e4zKQHTDx6GGm8/87AatjkbDELgcVSCKA+Zav+3UZ73uuEvYkeGPZb7PF+iP1p0Nq5eWArGrUSj9kFiI/VJcUDe4BVq3BcnGGOoY9BGSDAUni5wy2oUk7+8a0z/zT9yW+2gW2Th1wW11wXfoub98VsH0En62U/WmEAT212Bz8/c81fnE97/84prgAsdn2AKpHLTwHyB6/Dt/q+52EtAMcdfwldS2TrVCGPatkSyn7gharnwxohW8GXLsuG6GwH03l/JIZdKXWpqy2C0ookvBbxoRdb7b8qL+pNxP31JYH//9tHhtZC3gqGJoiy56hS6BpuOsShfFcD8gSW3cupfz1R98W/+R0VlhvvQsyg2t/t5b7uoG9w58aXVAjf/ktc+rjXzL/oO3QkA3LbGG6N9u+uLcc33PdjoXCI2Aa83HIu+UvSbAs3a/QnuZfGenWKV1ubstq0AADCPiFlVPyzm5damKkwoZG4VCYAkYU0V+FC3YpGMm4tbbsN/SpZjKiyFr5vOEP/VBtJfGhvOzWQRYwsPpYSw6EXV2XSYc7iAQlOazLkhFkNyFLQZXyH3lz6Hce2BdewfXU6Jb1CtYgwHodvve7AbYX9XugRn/3M5j6L1v/xka0x3SHlZJvWp5vtnwPrpQsF3SJEWVaIwvf2bFMBhQsgM93SF5Sp7f+fTTYXlZvbG2RogYoFo1Sy6zS8maeWvCmLg7GQSgR1kkPGVSpIO7gu6loiOKxBMDSqA2aISs6WZYpBdJ727XIsUo1cV8l5JX0Suho1Q0kHBzDgyuQACyFAHA0KMsAGOBKhR85Hvn99x43ruK6qnTL79qv1y2or/WDd0z/m6D+s49XP3B2qf3PEem9Nu6Nluc12FIt4UtBo7xOIJLFKPJBPPnmtJfEe1GlJJ/Y/VicnBvype08bZYaFNLbmBY+Xd8qUNF0CNZOuqJSBFZqxFK0tbFBIUPnyU42LBmg0GZxF4NQkMLwpRODaVJqS/q4s5lVlOVIRc607NBkveLFHYupnC0YBo+0JMkeEjqmDV7y8Zdqv7mUb/3JP3xn8snepXcu339dmoP8Wj7Ux1F705+DVPRX/1sZoLZ+AxftMqi1luc0LN9tWkyjPI5LPN05g+Lp7yLCu7gOtxvVPZ7HkuK7h6Rn9Zi9IherdbyhYvqrCDgqrRarVGg4iOIy/q0wLQPZVBGAgqRHE7S+a1Lbskk3QhQMx2hwaISKLZ8sfGY4naSJbJoCukFu/nwocOOLyRPulwdz9ssRDQwL5+y0bLIbbcfGeVvVpmPhvC3YgXtxuf3R//zXu2/la+waENNHjWfrq8mYd95eq8XywbTuD3RA/XjlR88uW7/OWZLZJmGlDUz9tu1zkPLFJOcvSh1fiif4N8xO7kV6EHsS/N8blRf0ttUmE3wMvplqbIH4tZ1aU/BSDBLAlgXZt9sWVesmzYxPUBnTYrtep0QCLiKI6282aM9wlkrlMmXSGdJ1WLTElh/hgZK07W+mx9wXYqOxiZYdmamuGg9uN6TRhskpAnHm4QpmHNJl+eK69dP/5Yld/xffkXyKbilpPev9jv72tQLLflXvghr5kyeqR84ut38dEd5rWb5XbwPcluczqK7X/fGOD/XEUwaVmVQn3/cUxAPVq1K8/pzBUaxlPhcIGhEAWqZ626Yg+JAJAEUChgMpqiSyBqEN2m1M+QJNjg7SkckxeunyPHyvQxeuXIFPjpDstJEYaIKMKvj6OlwL/DolQjqIrEFXzl7QHOecNjOaje5Lf2OgNPSBpY3w3fkmJZB9ybixxs6TRpGvbFg/9ennK8UP3R8/ewe4Lt3Shb87YDE6PUVKuIDPv2BOfeF567c5r2/a5NZBp0wAC6LfyZh4mlPHOplj+hycZDZUEq8pfpPilFemN/9ten3xpFazfLpsqNL4QIKqsMAG7j68oB4MwtDbHNsAkExtj2HtjIyJKbFwY5lmp6dpfCBFE8MDSIt9urK4Auu2KYFAdvrKIk3lRmmjVKZkNAgXiuEs71ICga5Udmg9X/THJFk7FP7MrB5Ptxbd2V3L0tyGbICe+YoGtgds5Rfm2z+7J9v6N/dMBVfolsbb6q9yvG5guwlAL1iFLq442T/9ivkxy/EGQascE1drtpBN2ZxZcQoqdeQ9ScQEMeUZW9ZSwu6WnLYuGfH6SaNZXVdvrJ3ULLzbgjkt7jYEWMxcwXKpDQuUWk1iN4yrIxvvcfrK2YGmyhSBZlgFNz4/fx3ZnEuVapVacANNx6YaBsb262Q2VWq1FykaidJWqUpRzHeDXYPn0hgCmwE6ML+84WfCivTo0QuTf1icLOKa3LZrOLW258JzuJrmQ5mUAp99sfpL2Yj6byeyar+221PIXh+wfanqTWv92GOV/xccdQjW6ZqW63E2hdkPLgUqInX0EjYqIfN1/Kew0qi7ro65Z4yR8mdi8wuXlLoNypRMkoScUw9FqbhbphsrK8IhM5gBHCAAKw9wDoojKQYCF8arjdFrtl287tNEJkYNnMjyzjoZsG7XNGlPOk7XtivUaLcpCjpWbntULG9QFN/XYiFKZ9JwCwpdWljERTmw6JyUjUf9AcPWM/6NWJGGak0/0rZcCdfnuUgePJyC6rpS8nOnqu/6R+9KfZpu6bpC2ng1q/2bLLafr4Z/439VHt3cdT8AJQpR3+PIj0BFTPyZ9nfzdqlPN0XKiVmjYjqPe2eCU/Y3Izc2lhRXNige16naaJGkwhIRqAxE9ZGhQWpVijSSTFAyAhAwZUNGkLVWCgI4JE9UAmu4sb5FO7sVnIRJqXSWQoUizlSjXYBotFt0dALBC+r4yk6RMokY+UYM/66SAioWxnH2T8/SdrFM2zgGD2QuN0JNs0kRuaXZuycHHfWhZU+K27BeBGTykExA3PHVzYrz4BdOVc6/70T8PPXJja8Grvoq1tqvAYThAjJX16yf5lFqWZwA+B7A7fIpvxvlOzyPg5Tq1kjk/krAzVgXDP/C7yfKIZJtSQH9kTFlwUlBj7Z2dmBtKoUsi+YyYTpyfJqGEnEKhw2knEyrAqRxzgm65bgOVQHA1sQIXV5Yoo18mYq1XUpjENjrJRMJmh0boHyligQiRJHJCDjtJgJZALmpSk0JwUsNigF9+OgB+sQTX4frkanedKh+43ogltirFmNTxVjl5bRCFgcxuT3y0Hpdi1qBgAzL9dVTy9YHT0zaq6MprSea96oU39li+1JWttYQ3z/+RO3vw5UNQExxEbCQCHgeW67nd0k+i8zU8aWqsytp1fO629yV4mpDURf+OF23qnKrqZGmBygcB3HHFC6W4RctWK0UoIMjKTq2Z4SGYWFR+E8GNAR/GALn0qH7KZIqSgapaJwy8SSlAf65q/O0slUS719Z36E06NXgUI5GxlR65tR5yoQ1GkynqVCERYMprBZaoFwaVas1MJJRmhlKUbVWo7JpS5vFqp8s/+XeI6m58tnUj71UVrJ1KDjeYPl0zg3clW9aISsIFmu7fvyLZysP/dwjmS/SrYoEu4RvkxpfyWL7OWvoybPtidW8/ZP4lsepadt2XQQrV0h6ihiIm5Qq1Dinh87/y6xsLgeCoDyea9FmpSWsZGIwQUYAUxzAaC2LLs4vIOcP0lBUpz2ZhFCemKdq+A9Le0EQWH7OYKgBXUT1EH4wHFcoBuuMAdyXTp8nf2WTyiGNKrUKzS8t0djIMGUzGdpAWjwzNkiFSo1G0wat5neFNct2k9YxYMPwt9uFAtVxbqRq0nppV9GLz6T3D+3cf3Xql56tUKbeDI8X1HbdNwO6HQwgJGiSt1J0H355rfXisVyw1We17ne0WLqVYYkKwGPPNz7CfBRBqwMqIidr0tSvSuF/UW9DTV/6taFANOmFklOu5lTlk1eWpDqitwr+KMmqIP+wcmo06hgZfNu2aRTpaRTTPagwsDIzSfhVheVAcXB2A/xcAsgqfKSGY4UwOLoRhrWrwESlWr1K5k6Nltc2kd62KD0wRJlMlhZWNwSD0MEshgbStLG9g+RfpnBkEm6BX1cRAC26fmONBR1pt7Tjvz2Tij+Q/+O3rKbfdm5d2bOjygGk5i5naX7YwfQKyvSNy+ZbAexf9FttF+C/Edhencp4+kI7t1NxHgHbcduehLRVgg7iCWuVBDGV4KUcijqb6hHzE+mr4YONbDZKk9pS9EtfP4eIC6Fkp05xaJ/FWgMX41BsZ5PyxRINJOOUhr8dQnTXYJ2yyhaqCMsU7IBBVjqigsfehv8NMDS2XlixBFBG8GYbCYMJcGz3Gi0X67S2XcBVqgB2gGrVACngxAOpNPnlCg3Go5SNhymbzdI3T5+lw3tGaQeBDHm1oHTg5NJGseZHrbVQqvLJ+1RtIF8Nz6224rOFYMSQfT9r+4HR9m6tfuzCWuipQx2rZZdp3+kObgP2jiJg4HPPmT+BSQ4wkWE5ngP1istQrtxxqB5Hfd0uyVOtr8aM4nMhx3hzIarmI/NXLsjs+7YqbfjJoAhkJQiymmTT/ALydPYeAG8SmZMGXYBBZWtVwFGZt7Ie4jHTULpFK4yiguPJsE6fM088agA2jCCVTadodCBDNxLbIknYrjRgqetULOUph/S21tLEtZV2d2lqfJxSyMA2CyW4qAYdR2BrVsF/QW/isQiNZDPUqFclzbcQDPf4drOQDDdX0lbldKU+dGIh2lZj7cDDC5TI2s/NVx4AsNtdl/ltLuFOEeameH1ptZUsVZ17mUshWLkWKBYCGCYzy2cYHRCCcHtJG9v984Gqn2i3lIQTLz8X87ZOhrKpCAJVEAwgKKJgFdwzCGDYDdTgX5sIXuwLYiCsqpj6neAkS91qJP6tIoCxxcoAUJRlSYwmLFcRVsxFRU59I+EgRQEwU7IT+2bgs4NcJaB8tUn13RI0hCCVKxXOA8kE10VOTBZcUBO6xDpYycTIEIvhdHFplWpwW6z1puIpiquOFElmPH//B87QxJuWNsY+eHZl7EPPh0pXB305YBXq9qHtqh2jW30Syp1A9qy1B6pwBY99q30/9GoD6r+DTMtFRHQZDln2WalwE/aCNl57PFmIPlQMmZeCUmNLHUqH9ON7JzFsCsi8i8ynLX4hgKnebDbhY5FVAd0WeNpoKoqApQpxBemNCFKS8KcixRJKDU93vmhFvKcIIZd1AeqmtyreC0bCoGyaSAhieJ7BVE9AToyEWQwPiUSDBfIkKBzrBuvwswloCrMjgzS/VaQNgHsAFO7I1ARdW9uhzboNwLepVMiTUt8IuFqkdSX28MuaVdGatmvJYO4INxDZdOXpq7WjXbfJmMn9yle/xfZolgB3qdB+a68ibdmo/bmSIzoAuAUARx9Z+5OMV7qgxa//p0FTzbaCQwdbajDMBUKqNCyCzi3IPXwylWqcsnqEARKvhzCV02H2lwEx9dWgzmVUQTNkEbgw9UH62XJF14fc6Y8TJyj8ryqAZqtmuXAArmB4IImB85EUJCgAVxdGcsG6A6usw5kkFZBcsHXzwBYB2j2H9lNubIKevbJCW/D5B+CWHjw4Izgy//viwgokSQsX31AcJdi2Jb3pO23fjI5vhhqrMcRrt1T3pulWqV/rx1O9w3oFf33qbGMEWcc+BtXmgqrfYQKdBMD3Uo3zYY7vW+O/vNoOjbfCVNaa159K79ZbdAnBYLNqUg2pyyTEkZcX19mdktetaesAlS1KkTsRv45yw8vXViGcRCGWhCiHtJR5qoy0VcVAKKqPk+I0xEHE90Q5xoaO4AH4WrOF4FOi+e0GrSBwzS+vUSYGwQxzq9qsUyARJavVEjNnDsCtQjS3kJ01AIvVrNE9e7LULG3T+aU1+Nc0QfGiarmI6medksgAry2uSnr1Lw/FQ9+KWbPvO+8PHSnuBKc2J1pXx6lwNdFIT9J20w4NGlqji6Xc87Nq1w30W6t6cqF9mLGAbQqL9ZgJCK/oQ/33aTD/6Uwp+85iO7YP7EXyMpWvJfIbixoqo5KUikg1s0gV06IsorG2vC2mKEi4mN7sRyFmAWwZr5Xp2vKm4KlCq5M66eskpun4YIruOzQDfXWg06shySJg1eo1OnV+nl66skDLG3kMoAXOC+oElQaKHy3htWrbE+5iE+JLAAPJJR4YCA0no1y6oRv5IliES0MxnTIGAt6uJTitYjXoTQenwSYqfD5IvZoYz6rh2qG0ev5/vkkN/PQ32+F7dwrh/aspuRINIMs8ed2afvSwttvFkjG0+y32tsa1fMU/0Dk1ZgHcpALfCjvgWknSPB9CUq0pPqR6RXa5mBdb/WR2q9mUd3AiDUx5Lt7ZQLHWMAV/DENhYmtuwnLYmwThU9kH16steucD91I6FsYIurSZz4scfnVjnbZA8PP5Aj368L1QowZE8GPgri8v0zPPPQ/XQjQQUujIRI72T+XgApJCyz1/6RKdvHiNzq3mBZs4d2NDHH92dJjGwRKK21vIvFRa2tyiM9fqNAyBRkWQ3UCph8HmAZ4dTtLVG+t0AHRsYnyILsV/+IK5fmEkKucHV313AyqI7AbjDXxULzedHDB7uWeUHKt4Zr8isNBXxyUurPrMArjrh+8oqSAej3kXYzVj1JSDBteuAKzkW1oKk1QKu3AUFUxPFxfooCKwtLktIjYzJtZBGVgmwWyZMrjjsblx1LCQMMBCQOYoCT+bHk4T5iUTQ9KQ7jRbnQHRmOdy4RDT+90P3U02Ijx3eriwQKtWpS2kqnUEyAByF1a5lnYKsFyLRhLIygHcFSQL61vbNAirzURjGFgSmaEjswG04PcRYFEHWymBd4OSTY2AeuEzTqutHsuVJr5ca9aSrWIAPoTcAPef6ApnbJiZI3R7b6/UH7xuAruw4cTAWcc9SQgscAUdgAGOh6FwFbssV5MP73BdS/Hbfqj0jUS1UlSTkN+iAd+PIdI3QLbTEQP0pkn53ToVMM3SiMoyZ1PwKdA4BeBt+Ltrq1v0jYsLdBoWdjFfJTsQp0gESQMG0ebvAyCz0cBgQMBBghBFGhyDj4bRQ+1q0JXtKn3p3BKdg3h9erkISXBVMJDxRISSCGBxsIUJKGcze3JUBTvgJIP989BAlo7NzAD0CAgoVC7QrjBc1k6pBi5cE9WIPSND0tXVHUq1V/foE8dWKguncsHqYowpq99ucNsODM4PFZtCU1FfCdib3dXPXm9PyDy/SfB4PMJSZc4qPA5cTkUeMB2rIrv6gJl88ZcPaNf/98jUALwDkwUu+uEodUdGhsMnNiCEl+3dGgJHHmlrL7LLIphdXduiZ64tkzQwQjpS0JevL9GFpkLXyhYoVAhT06c1fK8B6zRgqdFUHBmlK1oSt2FZXz23QJ/85gu0oSappKGuNXuYXlwv0nqlTiFYQhlshAWak5fm6WVUFNj6t5AcGKBizJENgD4KN8N0LorXFAz4vqlxpkEiJrDfLkNEX7x6WZsZjhpr+z/6+dbT//7t0cp80lMCIpWFJ3YXdswM3dGFLveVtcU1bxasPaxOi+4fSejLPFtYc3TAcDwLIp9Ruxj1EpPmsNHU0yMHGg6i6G61zQ5G4szH4VQT45RMDYAZDMJi0rBiRwjVwrHjgDosW4c0OD6YoYOHD4MyJSkzlKHi6ryI5qFkRvDQBqysBdojCcWHsy6dolCtHC1MB++5h6YxZQvL1wB2jX74rW+BFe6hA7gPpDvCDrwmUiMIHLZFbVwN++GVtVVcOCcDYCGpGI2kUsTNeTN7JlGJaMNfxyG+l+jq4jKVSkV8Bxd05Yljc/XT+4P3//RT1ulPH3QVGdHEF6S61rYjdwKrdlef9CxWAs80JBLnwxkWN52xLsCW6w1Wn0l51UW9Nvtzi5zB+MnZ6uDuM8MoI8omTggDT1u1NqHkQgsb2wAUQOHEFM8W4nUJ1VUePU4GuLkiDIteuLFK+s4qpWCxsdlxCkMaPH7iBNW3VjkU0M6aTW3Uf1yoV5KCFBq+MDU8RLkt6K7cGjA9SXdDkMmOTdONr3+JjkyP0mgWPhagJED11CgSBQxi3WzQMjTcMovaAFRHdVeD9Y+kEkgOcnQFVYUjszN0711HaWsDv92CqL66Bv/uUB6Wr1krKdpef3BUx2BHhxYlSbEhDsHIfQVJXvJOH6v29QwIywXJTvsibRUCFGI3p+ACYN/auWjUjRnI96ak4COF3IcXM7Uz2UK5KTrIFrbZWrna3RFPFta24edU1JxqQuTgZIC74LgaZiARSCLIDMI6fQxS2q3S8MyUKARGFHDP4Qy1WwAPA+KiXuWgLoYiFDcVC9YxBzJfRvVgNHYc06hNMQg+gbE9oC/j4KJVauKeYAA1g2z41AoCFAdMC5nbOr7nIli2WyblUWyMKo7g10+fvUQnpis0A33YDg7S105dpJF0iAxwoHp8arl+8Mf+Wr38xLH4wBAUJXZmKIjAFUCf0vswFBXUflYg7rbtp3zRaOF7crexggMXF7Fa4+/b1C7+wYTrW74/9nDRKl4LNusV1J2qoCncyad2RgPDEYRVVuoA2u4ILC6slpuMmWrZqAZwu1AE3xkYTYspyYW+sAFw8MgVHq9ZhZ+UqIrkwOUqH/J77rJD9IE1uJSAGzGGsuK3ONfQcVxWMy1mCxgYGdRJxlk3q2Uqgc/ouoHkIQrrq5GF32/ifQfBz8D38hiY4XSMdsFozsAXlyCOH8rFaSaXRZUXwrgekkIj+5caqy+NhVU77ozde0YWnh7pvSr4aIhuXz51W+bVQRuWqnDBirMtn7MtdgtssZLnhAYd7dDPLgaXPpfzd4Ju5enfPGIOKlICVskXAYkf/shF5NYBnifKItdBc2bhElpwr3WIzJzWVgFUG6UIs9aENhSiaDBKYYyxxhkzqBWrvTKOA8leTMWRBPcLgFahzqUqYBdSXKS8Eqyuo7ODMeD7/D0PP6Th7mJ+GrDCMCcWik47GGS29hiEmyqEoApkRIXFdcyIKmaEqpqUAFdGXkdb5RoGpkkHcmmy8Vtnri3SPvr6m+rFWn7PgQPN5fBoPg6Lg87B+CEcyf6dBnrnkh/R098tX/f6Q12ukY5v/tnE0MLH9mrt7YA0cLQgnfvD2VxCD1SaHmuc0jCsJ4Yo60FoLuDEBhAAWPbDVBG+dXwwS4OQ5lg7qCPqsjBShz+ugI7VChVqIw32mkxjPHBgV1h1pVbHHVwGWoISiVNocAIeH+Kw0xLeX4HurCoQv3Fn4U6CNClhwFTwUQ14czl8vYKiYzxEd8/toShAbeF3h8EuQqBtegBhDUFVw+yCygRd16ZEnLM0VyQjNowQipk0kEwjiBXUwL0f/qKRylZVnsXwhYAIs1l2FbWrCr2KxfYw58US3NPvKahQggOzgk5S8XK0Vlg3JC9qOpmj+ZhfijJxDxsBqQQAgpE0ggKEbYw+162qoCmyqsNnGrRTbiC6b1Fcl4WUgigKMQYAg/5Um+CmmIIsHXLaimvlZR4QUHiAKoICbYKuDcPiQIhJc/Gb0JdReodvgnagBERPqMJdjQhwPjgsVyaYM9cwQAX41ja47YCB3+bJCwuPY6C414C9ZHQggWAHqgY4yqhAcLUhAN8SRnIyPrEH6W2NxhALTNux5PK5Yw3JTt0f+vSPbobe87Qf2WNy7iS/Aoz8ym1FMNTQuB/AZd/KbFPiVFYLeJtH/sVp48V/eah57n/M1Sm8Z3IYZNosY9QxlWAVtfwWSUZcpLDc5sMtQnOjOSpWduEhDNEmU+emCdZe4G+Fn/N4WrYpwsBy0dBUuKUL088HB63BmlFygSs4C18ocx2MpyoCzoMP3QPrjVKzgrQVOZ/s8uovWDJnRTgeB6Wm5wg1RAGQrGhVUFupgF3wwKq+TeFARyFDHQ/axCimf4nmxnMUVUHD9DSoYROD5VJuaACpdxnMAhNq+v6XtxKzG0ptfnxYa8R2JZ97aF0Yn0O3tyDdhPrmC0gdGwwu9A64BYlFFw+aFoPrtx/87TPGzLdWYkt/NeGWX8pB+ZeLyPdL8Gfct7pb3gRXlEXWFQ9HaWV9A2URcERcMPPRXWRaYbijIAckjJcFK6mCo0bwum5DAoQChyo+QPHgKuyufEjCepjQHzt2EMFPobgQp3WyMJ3rLegf+CxbrI9jcSpdx8C28TslWKuBIDczPigo4Ob8sui04ZR6egDuAKktZ2kbmAkxuKkmXh/H6xghVBzK4OZlUdtegk576MgRODRXaUQnCmvpyXIzKAdTsqzDz3Ll6LZ1vMKl9gErblDfm6iOwhUgZYUfURXO2zzhoHmFipO9Px9Jj5j7rm+OX7oOUE1LZEjcK8Cqkml1EoHjQyOYziZtQtzg3oA8PhdBzm63m+RwEY8tFWo9Fxg51TTg64KoT7URtFo4HpdpJsEv+buTuVEaQtmEWUcqkxLLYDgpVKCEKUhbK1C8dF6zCNAcDIQpw0phmdytOI0a3BYEl5qsY3Btoa5tYYbtnd6D+lhenE+pukuDVhpVZJUuzC/Sg0f2UxYB8/rKOq1dvOHDL/u56b217eGHz3HyxC3isFIX4PkaUqyAotT7QPXu9LECcZxzg/tWFS4vKSzViKzL7ZS4cVBqqvsLj+3b3l6T1/IV0BdMb8MQztkGCecOziou4MUr85QDR40EDdJBpzZr20ggNAjOJu3CsoJ6i7JJzgmhyQLYkLBaVHKb3GQsi8qCgfeCqKY0l1GmroIBIBHY2aiKliMDSQCMG9MbdIhZCUtvQNW1ZbJgtdw72yvpcEtnuVARF8k+1AQ6S/Cn9x89SFfm56EPwOXA30eCccw8X5TRR0G/IJP7eZzv8SOHC5mRXKistjRf1q0Az2b8HrRiEeiBk0V9q9E56eoBe3Ol9EBEWdssOx63k7Mr0HC3fdGgxWtY/YGlT8y0V7+0ZxE5eACgDehhqkIVN1RX8FSO+ly+Zt2z1OzQqwlY6jRYwepOvtPWLYqLmLbwYRqmKn+HC4FcyjYhNV6b36Qwt8Qj+CVB8BuwzFqhhqRCFakHd894rOmiDBMeRUqaiTPpIbPSEOUc1l7n8yVScDwbostQdhA+Lkx5aAico5ussoExnDl/gQ7tncOsuQGxqEYhnOcstIMWZtPJa2s0NzFMx6dzzti+Y1ftcuHwYOnstDn40BmxZg8zGcIQ3KXsRnW1QXcs6+93BYJapRJKUV4XHdjwsx1wkWp7vluXwmtfHgvfePzwSqXhDeX2OlHd15fLDX+7tIbKpg//6gq/qHOzBoAt10ChkAQswtcy2OyHLVgL5+VF+D9uNA5B5WIJwXT4Z2Ton8PUbIBLLmxQDFaTi8UhFUJ8gc/m1qH0ZI48ZFVVMIDU0XEKRDWRZTXgDjjr41J2HYHz5dVtKiPNNpouBrREUrtOkyi1F+EeuLHZBnPwIh6twU3M5Ubo1NUFpOF5ajUqdHRmgnKjAVpc26CZwQSVli5OWKonpyNnD8ijD58CufHFkiZNFEGQXUoVurW0vxO8ulrBzTX/d+WC689eNf2Ax4vQEMSAUQDW6qAO65aWIjpo1ZY3vTCWbA+6ZhE6SgDTBhEavsoXk8ET2Qw3qoFNIq0MCgvZwgWJrmRfrD4RIKwj6qe4WZgtFdF/p1gRzNoARYuMpuA2mhRuoJQDl8Lja8HKihgkZH4Um0wT01eXAxYEFoubHzAdWBM4Nb+CgTOF5TLgLtJdZikm2AentBHoDZkEfCoG6vrGluhwvHd6RLSeF8FGNlBhcCxeROHRwdlJr3bg7z2+9fJTx6iQh/exuf3e50sUl4m4MxgLl1/NYntoO6MptR5U/F1bkcKorvoaIpME7VX226p34MOX1l+8kfKcui47jfAGt19uV6V8pSlKJAHRGoTpijAZQiRPQIPVkVldWVkTNCcMHdXkVR8dukw3UJqZhKONq2FYLVgF/FkQJXG+oCA+6+LMt0Cb2tVtiltViiJLGoimkAYPUCCuC6HbAdjcF8Dt9MyN14s1+tRzF8BLuZ9UogEULbnUsopz5HQ7DDMbiccwg2RaRcW2Bdq3jeuIh7nfoCzS6mnUx8xaGdJkleU/1T7/xPulxMTT9bf/gy8b7TouMySpvJwU/hpeqRrvNJC7/RYr97mCm0218bB6HZjy0klfh4NGHu7LEQgPrYLuz77nUqK5NHxtcV29DnFax8kneUEar13l8jUOxaq+jWDAJ7oAiyijahsFKQ+LLhccF99h/YAlvGdQSGSBhv0ul8cLFV544SHJ0EHcU7Rv7zjtO7afDj14nA4+cJzG5qbBDFBLA6flco7Z4AqDJaxzeadMv/v5Z1DMbIgKedbQhES5CVD3sO4K/77baIkaW900xbkmYbWDsRjVIBMOJcNC9OG5tn92j68gJT9/+bo0e9eJs957f/n/oKTR1hNpS7dqAYMTCeAS1sSypf4NJ24B211mw3fR9zmUVJfgD31ufOClkQHNFxmYPHSokAiHncGwrJSRkUwMxKQR+K1cNiECiI4zb9uemJJcZ+I2IpAgwSVZD2XfFwpoYrq73fYvlvG+enEeNbGGGOEGWMFurSU6ZdIQy0fTSRpF+XpoeISGpvfT4J45UWFgd2LheC3uV8C0PX99lX7nU0/SNQRVTqPBghG1VdGjxZ2LPLD8Oh/3Mvd0QdgejARpDLRqEIBWWhhUxARW4waiOotXnJA4A/tPfEMqrE7BtBwklOxX/XAibuOSuOJEqYhRfFVg+5iBcAdv3R+/BIMCM0AgwtTk6cnCDByyDx/A9RqZS9VcHY1hWnHev4OInID2CRYh3EIb3iiDjCuLPF0oFbigKEofojLZ7ar1u5OFifzXoCoVMVg2rzfAKVbBe6vIlLgV3oNfdBo1alcKyKyqALSB7MqmGjK5EgLXVaSsX3j2NF3bzCOR8KmzsFmiCoKXgkDK/VpMCZuOK6yWZ8YKOCxnZQx4BT9oibW8CsBtwppbfggZx967Tpwy5x5+olappHK1K1PwTL4B4YZ7zQAJxFjfG0kEinRrF4+bLUb9PLbnDmxw6nosJC9XW/5IEOYX0ITl+twUZ8bGymrAsCTT0TH9/Ouove+CbrEAXQYQwwkDUptJq6j3N1oNIXiMwaprEEjqLdAvXvvZ3Yyoo/x0lnnz2oFr0G9nR3zUm+Ig/RZtEIi/zKqVL1iG3axT09BF2ltBAXEBQvYqr4pRJMGf2c2ArHOFs1MFxtVsFHbp7r2zwpciyOA8wJdxPJYZCVKiD3Eij8owxwUOdG2zTmMDUYojzkenZzaXz37lkfLc4S+1dyuaOqz4QU2Un4CJ5kc1rZRS1Rrd2hrlZne3eofF9jqUnZFk4EprxxrR4URDji/ZqGOBTrkNKdKYmLlvsXnlxQnZbYWGMgl/LKdL3B9QqvCCNklcKAsdAZgOL3BbRUDhrIYXK0dYzYeFME3xekuUu8PaZGkQ07oCfYFXzbBMwRHfhPUWoZhFWbeFJFlr1BFYSoIJcKNHZ1muIgR0qXssFmGCuM+i4svzsggVLQPXwupYBgoWLwYxAiyAI/CCCSQCnbamHFzOFmLDYGSYhncX3inJ6hPbRx/9olwpRkbg6wxNUqJIZHlcUjFlk25tjXLbEqU7ZZkesK1H9oXPruzaDxrcfBkEyUCkboEb2K4tbYf3Xw8/cGix+fyfvJVnx+ZWQSy7jAY10eUxEFYRsFqUTkUoFg7CSndhbZjWokFJoSguqMb5PbfAe26HpuGi6iDmJIRgCDRIhy3QtLqJsItAw9GcF30YSGF5KkZxXFHXAvuoooob4L6DniIPo4niyqP4XDqi06XlFbGIZAeFxBgcJa9F2K2URS+t6fgiI4yCFUTgOBsA3KrVpHOO7adjs8Efue9E6NzmxVGau2fVUAEqqABmhYwYZM1GtB26fQuUm8De9LFdE+6tCLGyUbU6FFPO6xAfDV4djeEPwQRVqxKw59571W5UA5nZey9HwBrylYavQFRIxgw/zvk8XzwukgXvQVjUMHhpjDtVOmuSWd4S1sTCM5dE5O5uDxz0Op1HktBDeekQrz1oiX4EV5TMua9gEDLeEIIaB0gDgHMDMf8eXxbPiqDEpR+JOmq9h8pAm/IQWpiecUzYhRvhgeBBYpGImAc7HYMroGwzlRv0M8kEXVndtK6/8OSbZ9uLD0YTSQfUSoYIxCv0Ka7JRU3Tmn3A3rbI4842Tp9uOeL2fbPGaZyfzwcMawwsF0kDrlKaj0t2Td8qVr0CakYjg4NmdurwwlhuzIxEwl6hYQldvwbRmRW1Q0gN4whkGG0aBTAMBFsoByauNPBz0WLU6b3vtHNKQmkTVQCmQCkMUCoZpSx8dgpTOQztl9uRcHGi7M4VWb+z64ZQr9jNVCApVupNOozfzyZjojnOA4jcxRZHMCvBgj0ob8PZtHA5zNEmx3KixcmVPJMOvPXj/vQ9/0Mrbzy898rn3x8z5AAMXsb5+3uSgRW6fU+Z2+TX24DtIu52P9yaSwfzA7HAZRiFFA7KvMZUCo3uLXMioFZXBttauJHIDqIIUPftYKbsaJEy6vNuJhVxh1MpblYWO5FYyMq44UKsh4U/ZBWfC2ncAs8W1cnI/C7Ane5C7ptlgLlMzolBEowjEQsJF8CgGuzDIZLyYLDDy8QiQvPlAMa6A0d5lhhr8MPcRjoEYCMIfDwlWmy5mPqTSJ+RUtJmvoDPwrohBA2jvARx3BkfGd6Sj73z2co9P/ZE/r6f+VWpuTuln//aDyuuoyWC2k7KMGp0azekb1sC+kqt8r1Vd2Ijmgdng9/64jl7RofQhcCDUpQrWwOTlV1jbCF21/svxZ/6lROZeMgNhlEMeejXPhEuL6aDq2cmds8/+bBUbUmsj+YLJUm0tcJCi4j2rP5rsLCW4whr4ynKiGK84B40kRVxVsPWx+tiQ1qnAyaELC6ISM4+ljmqwss4cUxeKT4CXYE5MtfIWDrk9p1MRBOla65woNKKbC6M56ZIjbkyUcfrvJYMs8KPgdeCL/sHZybcG6WmCYPNwKd6ycxA28pvkvuOX/yDiGxHQd+kqYTes9ZWz1rvXDXzbcvqux+we1Y7DavNpfWTvNQS1yajVKwZfi3gxUZK8Huekc7tRrNTq665G2yfe2xf9eqze8o3Lu1RDr33c6nBiTUdihir5Uo322KNIIJgaLbtThe30nED7AKS8Mli/xYgbOgg9oHOAgwWutkfsl8McBDj1/G+onTa6lmzTYMvzw3CX0IA58UkPDgWAiRTQE5MeBUkUzKeAXwe4UDA521UWm3bD+FYgVC4HUgMrSBl9OeGoygeOIq+fGay8bW/vN/bWpw2JHhBPeSnQ4GtmKaxtfb8621B61WB7d687pd466TGWyZDZ+BnawhecgzTMZ4da+Xe9GOL5ur59NrQI1/BxSmgJb4UiDbV1NhOIJJsq9uXZ9JqO8GEmwMRmJqPixILYVgY56ZkHkKub6pGQpRJOK9nFYxbkCLBgAh+7D54xQwHJ0X4T0XUx3CVoleWm5PZz7JreOvhSdF0bCTGwWUM4Wf5OBw286BrrM0GEfkhGvk8WArA5Vkynk3ag/e8/feUh97/20XXeOnaTuM8YC0Y89/6J3ple+/MQw8vwIfLQUVqTcWC/dba2/Hota1MpFtBjK3WTEXV8vGJ8FMvLdffHYGvhetUIAfKufvfe6PpeLaUu2uZLj2xD6UsSj7wwdPlb/25qsVS+er887uV9a++xbQ8qUbBhg/hhveFsT1urpEQUOKi4uAHkwgeMAJuouDlSwYvnONUNCAayOGBhJVpsDa+c+MH98pybZ73JGAhJoj8fwTB6YGZIapkjoHsQ0hZOYlDorStKz7HhZ3SLg2By3LPlikpK5G9hx6vXXru52ulvDptbu21Rt/3zNJzf309PDyzlvrgR7+RjUW1gVg0GAtoYU2S1KGovh7SRJNxbzMe51Xwe2WL7Y5Az2r5APV7xkPLQwntAqeEsZCixoOyigKtEsQvaskhM3zfh04Hxw/eaJfXQ5Ejbzur1vLxdHNl/07d9mtewJx606NPZEfH14Iyl39UWEzQ5xWIsxPjKEWDMSC748Y6u8trmUbFwlw7M0TqzNYpNtehDh3j0rrCAMNaueVew+dZKDdGjlIkPUyp4XGK5A6jehzHb+l+IpZw4vE4SAiLy44/dOiex5KjY+vBQNCNRGMWvHW4eebZg4FMLj/0/p/5WiYelxIhIxDRJG4xUwYMbWc8LFbJ9O/P5b/uRcpdnbbHEMQSpTfPRF784rlyzoIqiGoPrtJT1ZZs1SXHb0tBV5m5a0ssp4Ppyg/95At2ZWHIiK+rc+/4fz5dm3/hXg/kKxLLlAPh8M7uzuoc/CgySl3KJXJgCnlMcUe4Aea7SG5EcsEBjyO/aFsS+xx6vNucaFESdaMA0lg3QE5VoStWlvTZfTCFFlxMHEAbVEdikFJMZ3D6wNXNzVVp9fTXDkbjySXHrMXM66c/mD104o9ClbWfcVO5F2N33X8usWfOjEcUPampgZgO2FUohLysNhla74Jq0i3e+qp7xPyN+xVwrQsX02MIShrh85G9yS999WrpUTAX2eMFWiiros4o+2LvNy48Qh2HEiJJIZ/u/vtPqmdO7m9WSoHJn/ztP5VkbmoKOJc+/XuPFCu12cTACIpp3I8P1St3kIzqVSHi8CoaSfTQGp3WHNcTVsqaK7MAXpfAlQrRB4b/tTyVni5mqDY0Q3G4hBZyfgQfUb2ootJaQXpSWS7PwMZrHB+mp+Y23ZmjL6jv/tDj+uyhgvk/fzeuPPCeZ2ITc40wAkFWVwIJPRDEbAwgrDhTcWMhdGs/LrGrEX2HHTYU+g633/qt37pZGucbXICr69LuRtma0uRuu53onBEMR/Qj4AWxEYQSTTSNeGrZtRxZDcft8ktP3H/1S//ro4X1jftQo4X18l42yA19aKuBBI0mkaHJLXBKFe4mBD02jdJNp2GZozmzAa9bG+MNdmzQte2KRZ8vjlBeSmLaR0XqrIP8c88rD4TruFIIr49PzCgtD7F/aFZxI8MBL5ReDk1ML4TTKbixt70UywxayYCkQ8MNJXQlHNJU6E6KujcZWoxoYo1BrWutr2mLvu+4dUnXJbCTZpcg2j0PDISWy6b33Hy+dS+ME0ws4HJFWlM8r8q7U3BzmgsKWytH5JY5iRLpXetf/t8TCFR62wd4SYw/yty7TUfiNh9NCwqxRhs7SEkoYyJJ4H1hOfPilY1iUUinWZk3SOAXOF0tlir02cs+1QdCGADWUHlRXVCkwu02S4Y6GQA1GjKkZHYIVxsUx8DBhtyG8yvexYVfalxbvjIwMvCCkcucHdo3vR7RFcOQZWTaijocNtYMVeWyS89axQrE17JN1GvabKcPXHYJQvN7cCJymfWOpWLzhBZEsVJRNL7c2rUze8z1+cnG9upsrVKdM5uOyuuvfCnE+5AiCWhCuTKkdCJIlcKm6IiRxWY64K/hOKW9uACPdYQgWEESuXylUumsNYCF2gCMR7cJcj+/uEoVe4wGB7Ii62L3gFhKm1sQsqNRQeUa+G6Am+6iMQnGy7qDBEvw282G78PZ11utE95a8YRdaUjeeqEAveN8djRz6cjxg49ndZWDVa177y3rfE27xb3mDc3oVoWh5xqkH5qIXIHF+s9//fkPby1cOlzaXJutNRyFe6Ygv2K+JFBkQjQHKNyVwP2pXsOhIOpWkDNEbp7fWsHBLNGgljBQ5pHDQiFTAC4LNBFYHCiAWDHehqjN606ZqnFv2Pr6OllKBOmvShXoqMyNeR8EXpAaQmm+DjmQkwheesprDzgb4Q3QWpYN16xKornRAcjcgo7yUq3QzGyX249EjNCzAJUlwWofqN8mtHy/gO2B27NccXsgF726EXYfe3G99KZKQ1YsB1NXYeqjiO2ZeAceVffEakIGpdUoYNoyWLo43CCsbGXhAimJDI0GTMoYEfE5XKfofAmAyEcASovrWjanwH5nY0TbFmzB3LxOJWiznBmyQMX1rECXRfD7PPVZ2+XUWQfApUpNlGU4uFm+wmUdiekauDbbS+3osclfed977v8m3b6/oUW3Ol1e0+01A9v3Bx/6LVe4hQ/+6I+ciSayP/+Hf/GVPwLjHLa4XYiXErW5EVIS0h/7xCZ0VV68DMbeWb3SlMV6ham9RyiTGYSC5VHSN4V/5Rw+itK4yM4YJmYEoFEoh4ilSHFIiEcO7aer5poIalzuQR4gug+52uA4HbmRNQV2C2z1/DzGy6PUzm41DHQkxGscbGYeGx945MjPv/sthxa6oPYzgNe91fTrtVjq60NgyzW7AHvveMvxa7mR4R//r3/x1V9a2y7/OKv6vFQdejFVQHnY/5nNmkgvuSEZk51aAGggO0wjuTGRSS24VRqRdyBqQxsIQWuFz2XfaXNvgNkgFT/Ly/CZYkWTKYrICITHjlAwHIE/dSi/s02J5IAAivWDNq9ahEvgzhbGpQX1irkwuw5XcUXXDS+Jyo0M/sVPvOfIfz46N87Cdb17Xb2dOF8XoL3ba9rb8JXApVtugU+AR7h8YG544z/+5k/9q3uOzv4WcvxNV6yFlUUrPK/a9l3esSgsrLVSLlKjWqKVxcuQFW3BDOpKiqp+WOy7xbWxNlJVXhrEzcw81ePQYaH3iiVOTch9p26UoQqNiDb6JmhWCANh4/NB0C3mvnUoWQG4BrZ+1g1kWROLoDnv4VlltdqbDx7d8wv/+h+/93cA6gZfQ/da+rc39b+braVft8X2g9tnuf1/PcP+9Z/7kU+enz/69H/71JM/tZ4v/6zndhorTASgBCyticdacZuqxXUAXKAUIv+BIw+QAeB23QxlpU3BDNoobXuqLbbvVAFOmMuk7BYAbB51qWsN+MpoWyzO4+1QIWEJaZG37Nva3BZ6riYWhKjQHTSAjnQZtKxSrpgTI5lP/OS77vqz2ckBtlIhNtEtGdD5bgH9noG9A1w+gTbdsmL78Oxw+z/8xkc+9oWnTz32mb966R/slsvv8cRaVUXop2yBFlR71gUunXuRcuPT8HkaFbUkacGSkBLZDTiiqgvLZ0FG6VQYLLiRa6sFMvUTZMD6bBQgLQQfI9hZrVNH1Zg3fQDFF3saAGlhofxbTqv5f37i3Xf/wUMnpm5QxzJ7956o8l1baf/tewKWb90TEPur0u1/80Wo6+975MRV3H/tz77wzH/9+H+v/gIi9L3RaDxbMWKUTGZFUDPrVTp76ll65J3vpzIyMAu+U1dsoZ9KYlmf3Fk8Imo2iqjaLlWQ+o4kQdN0BMWW2B4lnogDQGRbLa68VuGCIiJTw5SvTY5lPvXAsdznTswOLdOt3eR72/Z/X6y0//Y9A9u7da2Xn4ooSrf/WZLWR973kIn7r5q2bfy7P/7Ko2Z991EIKse5LWYDAeTG4lXaWFkmbXoWTi5CCbnS2VZe7D3RWTPB/pEHolE3aZtSolRuwKIN+PAY0mPujOE0t4akgHP10eH0qb0z419715unPz83NsCNFT0ge7sP3dzxjb6PoAo86A249S3K6+0419skXadbe6joL19ZS/+nj3/y3hdOvvDmjfXlOfjI2fd/+Bfo/nSN7g5tiTS2t7ZHLO/BlOZlmy9dXKCvWMcoBIsXaa7NW0JlEaRCmy3bPBUN+C/9vTfve+r4kTnO8Xu6ck9M6v/bM993QHu3NwRYvvXtj9IPcA/kHtC9R7Fy+tmTp+PnFsp7Y63yvrtDm3HXtQc91xrhHmMUYXhDGmqAQTx3eaUxH3+4jBpWfTATv6b65sbb3nz48oHJ4d4f8bH7HntA9v+1pDcMUOq76Df8dueyUrod5P7H/r/x9Tf96ambbel9z3udPL37K/3Zqc4mbD+APz31AwG2/3YHyP1/v0ulbwf1TmA7TV+d251/y6v/j6P1d/694db5SrcfOLD9tzvcRf/y/v7nvcebX7vjzrd+kG8uCfpBg9l/+1sF9tVur7Bz+50W+22A/V37g5T/F01qsNnkwBU1AAAAAElFTkSuQmCC\"></button></div></div><div class=\"om:flex om:justify-center\"><div class=\"om:w-[16px] om:h-[1px] om:bg-[#A1B9ED]\"></div></div><div data-ecosystem-product-area=\"true\" class=\"om:flex-1 om:flex om:flex-col om:items-center om:p-2 om:overflow-hidden om:pt-[8px]\"><div data-ecosystem-product-slot=\"true\" class=\"om:w-10 om:h-12\"><div class=\"om:flex om:items-center om:justify-center\"><a href=\"https://erp.olist.com/\" data-ecosystem-product-trigger=\"true\" data-icon-state=\"active\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer\"><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 1; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px] n0-highlight-enter\" style=\"background: linear-gradient(rgb(10, 78, 228) 0%, rgb(141, 215, 215) 115.91%);\"></div></div><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: rgba(255, 255, 255, 0.2);\"></div></div><img alt=\"ERP\" class=\"om:relative om:w-9 om:h-9 om:object-contain n0-icon-enter\" src=\"data:image/svg+xml,%3csvg%20width='36'%20height='44'%20viewBox='-8%20-11%2036%2044'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M16%200C18.2091%200%2020%201.79086%2020%204V8C20%206.34316%2018.6568%205%2017%205H12.1094C11.2202%205%2010.422%204.47052%2010.0723%203.66504L9.94531%203.33496C9.5957%202.52949%208.79837%202%207.90918%202H4C1.79086%202%200%203.79086%200%206V4C0%201.79086%201.79086%203.22128e-08%204%200H16ZM14%202C13.7239%202%2013.5%202.22386%2013.5%202.5C13.5%202.77614%2013.7239%203%2014%203H17C17.2761%203%2017.5%202.77614%2017.5%202.5C17.5%202.22386%2017.2761%202%2017%202H14Z'%20fill='url(%23paint0_linear_9589_23435)'/%3e%3cpath%20d='M7.90918%202C8.79837%202%209.5957%202.52949%209.94531%203.33496L10.0723%203.66504C10.422%204.47052%2011.2202%205%2012.1094%205H17C18.6568%205%2020%206.34316%2020%208V18C19.9999%2020.2091%2018.2091%2022%2016%2022H4C1.7909%2022%206.92679e-05%2020.2091%200%2018V6C0%203.79086%201.79086%202%204%202H7.90918ZM9.18652%2016C8.53128%2016.0001%208.00012%2016.5313%208%2017.1865C8%2017.8419%208.5312%2018.3729%209.18652%2018.373C9.84194%2018.373%2010.373%2017.8419%2010.373%2017.1865C10.3729%2016.5312%209.84187%2016%209.18652%2016ZM13.8125%2016C13.1573%2016.0001%2012.6261%2016.5313%2012.626%2017.1865C12.626%2017.8419%2013.1572%2018.3729%2013.8125%2018.373C14.4679%2018.373%2014.999%2017.8419%2014.999%2017.1865C14.9989%2016.5312%2014.4678%2016%2013.8125%2016ZM4.5%207.98633C4.22386%207.98633%204%208.21019%204%208.48633C4.00013%208.76236%204.22394%208.98633%204.5%208.98633H5.49609C5.69162%208.98633%205.8617%209.12042%205.90723%209.31055L6.98828%2013.8418C7.14124%2014.4822%207.71465%2014.9346%208.37305%2014.9346H14.1055C14.7952%2014.9346%2015.3853%2014.4389%2015.5059%2013.7598L16.0303%2010.8037C16.1847%209.93231%2015.5149%209.13281%2014.6299%209.13281H6.89258L6.87988%209.0791C6.727%208.43862%206.15457%207.98633%205.49609%207.98633H4.5ZM14.6299%2010.1328C14.8929%2010.1328%2015.0918%2010.371%2015.0459%2010.6299L14.5215%2013.5859C14.4854%2013.7874%2014.3102%2013.9346%2014.1055%2013.9346H8.37305C8.1775%2013.9346%208.00742%2013.7995%207.96191%2013.6094L7.13184%2010.1328H14.6299Z'%20fill='white'/%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_9589_23435'%20x1='10'%20y1='-3'%20x2='10'%20y2='8'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='white'/%3e%3cstop%20offset='1'%20stop-color='white'%20stop-opacity='0'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e\"></a></div></div><div data-ecosystem-product-slot=\"true\" class=\"om:w-10 om:h-12\"><div class=\"om:flex om:items-center om:justify-center\"><a href=\"pdv\" data-ecosystem-product-trigger=\"true\" data-icon-state=\"default\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer\"><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: linear-gradient(rgb(10, 78, 228) 0%, rgb(141, 215, 215) 115.91%);\"></div></div><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: rgba(255, 255, 255, 0.2);\"></div></div><img alt=\"PDV\" class=\"om:relative om:w-9 om:h-9 om:object-contain\" src=\"data:image/svg+xml,%3csvg%20width='36'%20height='44'%20viewBox='0%200%2036%2044'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20opacity='0.8'%20d='M24%2011C26.2091%2011%2028%2012.7909%2028%2015V21C28%2020.8329%2027.9868%2020.6686%2027.9668%2020.5068C27.9652%2020.109%2027.8964%2019.7016%2027.7461%2019.2988L27.1133%2017.6016C26.5296%2016.0372%2025.035%2015%2023.3652%2015H12.6338C10.9638%2015%209.46928%2016.0378%208.88574%2017.6025L8.25293%2019.2998C8.10408%2019.699%208.03496%2020.1027%208.03223%2020.4971C8.01155%2020.6618%208%2020.8296%208%2021V15C8%2012.7909%209.79086%2011%2012%2011H24ZM21.5%2013C21.2239%2013%2021%2013.2239%2021%2013.5C21%2013.7761%2021.2239%2014%2021.5%2014H24.5C24.7761%2014%2025%2013.7761%2025%2013.5C25%2013.2239%2024.7761%2013%2024.5%2013H21.5Z'%20fill='url(%23paint0_linear_5937_2529)'/%3e%3cpath%20d='M23.3652%2015C25.035%2015%2026.5296%2016.0372%2027.1133%2017.6016L27.6641%2019.0791C27.8791%2019.5699%2027.9999%2020.1115%2028%2020.6816V29L27.9951%2029.2051C27.8916%2031.2505%2026.2514%2032.8903%2024.2061%2032.9941L24%2033H12L11.7939%2032.9941C9.74862%2032.8903%208.10835%2031.2505%208.00488%2029.2051L8%2029V20.6816C8.00006%2020.1116%208.12004%2019.5698%208.33496%2019.0791L8.88574%2017.6025C9.46928%2016.0378%2010.9638%2015%2012.6338%2015H23.3652ZM20.999%2021C20.999%2022.6569%2019.6559%2024%2017.999%2024C16.3424%2023.9998%2014.999%2022.6567%2014.999%2021V20.5166C14.999%2022.4402%2013.4401%2023.9999%2011.5166%2024C10.5051%2024%209.62389%2023.5788%209%2022.9238V29C9.0002%2030.6567%2010.3433%2032%2012%2032H15V29C15%2027.3431%2016.3431%2026%2018%2026C19.6569%2026%2021%2027.3431%2021%2029V32H24C25.6567%2032%2026.9998%2030.6567%2027%2029V22.9219C26.376%2023.5776%2025.4947%2024%2024.4824%2024C22.5588%2023.9998%2020.999%2022.4403%2020.999%2020.5166V21ZM18%2027C16.8954%2027%2016%2027.8954%2016%2029V32H20V29C20%2027.8954%2019.1046%2027%2018%2027ZM12.6338%2016C11.3813%2016%2010.2609%2016.7786%209.82324%2017.9521L9.18945%2019.6494C8.58469%2021.2718%209.78502%2023%2011.5166%2023C12.8875%2022.9999%2013.999%2021.8882%2013.999%2020.5166C13.999%2019.9643%2014.4467%2019.5166%2014.999%2019.5166C15.5513%2019.5166%2015.999%2019.9643%2015.999%2020.5166V21C15.999%2022.1042%2016.8945%2022.9998%2017.999%2023C19.1036%2023%2019.999%2022.1046%2019.999%2021V20.5166C19.999%2019.9643%2020.4467%2019.5166%2020.999%2019.5166C21.5513%2019.5166%2021.999%2019.9643%2021.999%2020.5166C21.999%2021.8878%2023.1109%2022.9998%2024.4824%2023C26.2145%2023%2027.415%2021.2712%2026.8096%2019.6484L26.1758%2017.9512C25.7379%2016.778%2024.6175%2016%2023.3652%2016H12.6338Z'%20fill='white'/%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_5937_2529'%20x1='18'%20y1='9'%20x2='18'%20y2='21'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='white'/%3e%3cstop%20offset='1'%20stop-color='white'%20stop-opacity='0'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e\"></a></div></div><div data-ecosystem-product-slot=\"true\" class=\"om:w-10 om:h-12\"><div class=\"om:flex om:items-center om:justify-center\"><a href=\"https://internet-banking.olistcontadigital.com.br\" data-ecosystem-product-trigger=\"true\" data-icon-state=\"default\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer\"><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: linear-gradient(rgb(10, 78, 228) 0%, rgb(141, 215, 215) 115.91%);\"></div></div><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: rgba(255, 255, 255, 0.2);\"></div></div><img alt=\"Conta Digital\" class=\"om:relative om:w-9 om:h-9 om:object-contain\" src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAzNiA0NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGZvcmVpZ25PYmplY3QgeD0iLTAuMzEzNTE3IiB5PSIyLjE5Njc0IiB3aWR0aD0iMzcuNjMwOSIgaGVpZ2h0PSIyNi44MDY2Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iYmFja2Ryb3AtZmlsdGVyOmJsdXIoNC40cHgpO2NsaXAtcGF0aDp1cmwoI2JnYmx1cl8wXzU5MzdfMjUzNl9jbGlwX3BhdGgpO2hlaWdodDoxMDAlO3dpZHRoOjEwMCUiPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48ZyBvcGFjaXR5PSIwLjgiIGZpbHRlcj0idXJsKCNmaWx0ZXIwX2lfNTkzN18yNTM2KSIgZGF0YS1maWdtYS1iZy1ibHVyLXJhZGl1cz0iOC44MDU3Ij4KPHBhdGggZD0iTTExLjMyOTEgMTEuMTk5NkMxMi4zMTAxIDEwLjc2NDggMTMuNDk4MyAxMS4wOTM4IDE1Ljg3NCAxMS43NTA0TDIzLjg0MjggMTMuOTUyNkMyNi4yMTg1IDE0LjYwOTIgMjcuNDA2MSAxNC45Mzc4IDI4LjAyNDQgMTUuODE0OUMyOC4xMzc3IDE1Ljk3NTYgMjguMjM1NyAxNi4xNDY4IDI4LjMxNTQgMTYuMzI2NkMyOC41NDg2IDE2Ljg1MjMgMjguNTYwMiAxNy40MzczIDI4LjQyMTkgMTguMjMyOEMyNy44NzYzIDE3LjQ4NTMgMjYuOTk2NCAxNi45OTc1IDI2IDE2Ljk5NzVIMjEuMjAwMkMyMS4wODk3IDE2Ljk5NzYgMjEgMTcuMDg3MiAyMSAxNy4xOTc3QzIwLjk5OTcgMTguODU0MyAxOS42NTY3IDIwLjE5NzcgMTggMjAuMTk3N0MxNi4zNDM0IDIwLjE5NzYgMTUuMDAwMyAxOC44NTQzIDE1IDE3LjE5NzdDMTUgMTcuMDg3MSAxNC45MTA0IDE2Ljk5NzUgMTQuNzk5OCAxNi45OTc1SDEwQzkuNDQ5NzEgMTYuOTk3NSA4LjkzNTU0IDE3LjE0OCA4LjQ5MjE5IDE3LjQwNjdDOC42MTQ4NCAxNi45MDczIDguNzcwODQgMTYuMzM2MyA4Ljk1NDEgMTUuNjczM0M5LjYxMDc2IDEzLjI5NzQgOS45Mzk0NCAxMi4xMDkxIDEwLjgxNjQgMTEuNDkwN0MxMC45NzcyIDExLjM3NzMgMTEuMTQ5MyAxMS4yNzk0IDExLjMyOTEgMTEuMTk5NlpNMTIuNjIxMSAxMy41MTIxQzEyLjM1MzQgMTMuNDQ1NSAxMi4wODE2IDEzLjYwODcgMTIuMDE0NiAxMy44NzY0QzExLjk0NzkgMTQuMTQ0MSAxMi4xMTEzIDE0LjQxNTggMTIuMzc4OSAxNC40ODI4TDE0LjM3ODkgMTQuOTgyOEMxNC42NDY3IDE1LjA0OTcgMTQuOTE4MyAxNC44ODYzIDE0Ljk4NTQgMTQuNjE4NkMxNS4wNTIyIDE0LjM1MDggMTQuODg4OSAxNC4wNzkxIDE0LjYyMTEgMTQuMDEyMUwxMi42MjExIDEzLjUxMjFaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNTkzN18yNTM2KSIvPgo8L2c+CjxwYXRoIGQ9Ik0xNC43OTk4IDE2Ljk5NzZDMTQuOTEwNCAxNi45OTc2IDE1IDE3LjA4NzIgMTUgMTcuMTk3OEMxNS4wMDAxIDE4Ljg1NDUgMTYuMzQzMiAyMC4xOTc4IDE4IDIwLjE5NzhDMTkuNjU2OCAyMC4xOTc4IDIwLjk5OTkgMTguODU0NSAyMSAxNy4xOTc4QzIxIDE3LjA4NzIgMjEuMDg5NiAxNi45OTc2IDIxLjIwMDIgMTYuOTk3NkgyNkMyNy42NTY5IDE2Ljk5NzYgMjkgMTguMzQwNyAyOSAxOS45OTc2VjI5Ljk5NzZDMjkgMzEuNjU0NCAyNy42NTY5IDMyLjk5NzYgMjYgMzIuOTk3NkgxMEM4LjM0MzE1IDMyLjk5NzYgNyAzMS42NTQ0IDcgMjkuOTk3NlYxOS45OTc2QzcgMTguMzQwNyA4LjM0MzE1IDE2Ljk5NzYgMTAgMTYuOTk3NkgxNC43OTk4Wk0xMCAxNy45OTc2QzguODk1NDMgMTcuOTk3NiA4IDE4Ljg5MyA4IDE5Ljk5NzZWMjkuOTk3NkM4IDMxLjEwMjEgOC44OTU0MyAzMS45OTc2IDEwIDMxLjk5NzZIMjZDMjcuMTA0NiAzMS45OTc2IDI4IDMxLjEwMjEgMjggMjkuOTk3NlYxOS45OTc2QzI4IDE4Ljg5MyAyNy4xMDQ2IDE3Ljk5NzYgMjYgMTcuOTk3NkgyMS45MTk5QzIxLjU0OTMgMTkuODIzMyAxOS45MzUyIDIxLjE5NzggMTggMjEuMTk3OEMxNi4wNjQ4IDIxLjE5NzggMTQuNDUwNyAxOS44MjMzIDE0LjA4MDEgMTcuOTk3NkgxMFpNMTcuOTY4OCAyMS45OTc2QzE4LjI0NDkgMjEuOTk3NiAxOC40Njg4IDIyLjIyMTQgMTguNDY4OCAyMi40OTc2VjIzLjQ5NzZMMTguNDY3OCAyMy40OTg1QzE4Ljk4NzcgMjMuNTA0OSAxOS40ODU0IDIzLjcxMzQgMTkuODUzNSAyNC4wODE1QzIwLjA0ODggMjQuMjc2OCAyMC4wNDg4IDI0LjU5MzMgMTkuODUzNSAyNC43ODg2QzE5LjY1ODMgMjQuOTgzOCAxOS4zNDE3IDI0Ljk4MzggMTkuMTQ2NSAyNC43ODg2QzE4Ljk2MDEgMjQuNjAyMiAxOC43MDY5IDI0LjQ5NzYgMTguNDQzNCAyNC40OTc2SDE3LjMxMjVDMTYuODYzOCAyNC40OTc2IDE2LjUgMjQuODYxMyAxNi41IDI1LjMxMDFDMTYuNSAyNS43NTg4IDE2Ljg2MzggMjYuMTIyNiAxNy4zMTI1IDI2LjEyMjZIMTguMTg3NUMxOS4xODg1IDI2LjEyMjYgMjAgMjYuOTM0IDIwIDI3LjkzNTFDMjAgMjguODI5NCAxOS4zNTE5IDI5LjU3IDE4LjUgMjkuNzE4M1YzMC40NTg1QzE4LjQ5OTkgMzAuNzM0NSAxOC4yNzYxIDMwLjk1ODUgMTggMzAuOTU4NUMxNy43MjM5IDMwLjk1ODUgMTcuNTAwMSAzMC43MzQ1IDE3LjUgMzAuNDU4NVYyOS43NDc2SDE2Ljg3NUMxNi40NjIzIDI5Ljc0NzYgMTYuMDY2MyAyOS41ODM0IDE1Ljc3NDQgMjkuMjkxNUwxNS42NDY1IDI5LjE2MzZDMTUuNDUxMiAyOC45NjgzIDE1LjQ1MTIgMjguNjUxOCAxNS42NDY1IDI4LjQ1NjVDMTUuODQxNyAyOC4yNjEzIDE2LjE1ODMgMjguMjYxMyAxNi4zNTM1IDI4LjQ1NjVMMTYuNDgxNCAyOC41ODQ1QzE2LjU4NTggMjguNjg4OCAxNi43Mjc1IDI4Ljc0NzYgMTYuODc1IDI4Ljc0NzZIMTguMTg3NUMxOC42MzYyIDI4Ljc0NzYgMTkgMjguMzgzOCAxOSAyNy45MzUxQzE5IDI3LjQ4NjMgMTguNjM2MiAyNy4xMjI2IDE4LjE4NzUgMjcuMTIyNkgxNy4zMTI1QzE2LjMxMTUgMjcuMTIyNiAxNS41IDI2LjMxMTEgMTUuNSAyNS4zMTAxQzE1LjUgMjQuMzA5IDE2LjMxMTUgMjMuNDk3NiAxNy4zMTI1IDIzLjQ5NzZIMTcuNDY4OFYyMi40OTc2QzE3LjQ2ODggMjIuMjIxNCAxNy42OTI2IDIxLjk5NzYgMTcuOTY4OCAyMS45OTc2WiIgZmlsbD0id2hpdGUiLz4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImZpbHRlcjBfaV81OTM3XzI1MzYiIHg9Ii0wLjMxMzUxNyIgeT0iMi4xOTY3NCIgd2lkdGg9IjM3LjYzMDkiIGhlaWdodD0iMjYuODA2NiIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgo8ZmVDb2xvck1hdHJpeCBpbj0iU291cmNlQWxwaGEiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAxMjcgMCIgcmVzdWx0PSJoYXJkQWxwaGEiLz4KPGZlT2Zmc2V0Lz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOC4xOTYwOCIvPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLTEiIGszPSIxIi8+CjxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCAwLjI1IDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9InNoYXBlIiByZXN1bHQ9ImVmZmVjdDFfaW5uZXJTaGFkb3dfNTkzN18yNTM2Ii8+CjwvZmlsdGVyPgo8Y2xpcFBhdGggaWQ9ImJnYmx1cl8wXzU5MzdfMjUzNl9jbGlwX3BhdGgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMzEzNTE3IC0yLjE5Njc0KSI+PHBhdGggZD0iTTExLjMyOTEgMTEuMTk5NkMxMi4zMTAxIDEwLjc2NDggMTMuNDk4MyAxMS4wOTM4IDE1Ljg3NCAxMS43NTA0TDIzLjg0MjggMTMuOTUyNkMyNi4yMTg1IDE0LjYwOTIgMjcuNDA2MSAxNC45Mzc4IDI4LjAyNDQgMTUuODE0OUMyOC4xMzc3IDE1Ljk3NTYgMjguMjM1NyAxNi4xNDY4IDI4LjMxNTQgMTYuMzI2NkMyOC41NDg2IDE2Ljg1MjMgMjguNTYwMiAxNy40MzczIDI4LjQyMTkgMTguMjMyOEMyNy44NzYzIDE3LjQ4NTMgMjYuOTk2NCAxNi45OTc1IDI2IDE2Ljk5NzVIMjEuMjAwMkMyMS4wODk3IDE2Ljk5NzYgMjEgMTcuMDg3MiAyMSAxNy4xOTc3QzIwLjk5OTcgMTguODU0MyAxOS42NTY3IDIwLjE5NzcgMTggMjAuMTk3N0MxNi4zNDM0IDIwLjE5NzYgMTUuMDAwMyAxOC44NTQzIDE1IDE3LjE5NzdDMTUgMTcuMDg3MSAxNC45MTA0IDE2Ljk5NzUgMTQuNzk5OCAxNi45OTc1SDEwQzkuNDQ5NzEgMTYuOTk3NSA4LjkzNTU0IDE3LjE0OCA4LjQ5MjE5IDE3LjQwNjdDOC42MTQ4NCAxNi45MDczIDguNzcwODQgMTYuMzM2MyA4Ljk1NDEgMTUuNjczM0M5LjYxMDc2IDEzLjI5NzQgOS45Mzk0NCAxMi4xMDkxIDEwLjgxNjQgMTEuNDkwN0MxMC45NzcyIDExLjM3NzMgMTEuMTQ5MyAxMS4yNzk0IDExLjMyOTEgMTEuMTk5NlpNMTIuNjIxMSAxMy41MTIxQzEyLjM1MzQgMTMuNDQ1NSAxMi4wODE2IDEzLjYwODcgMTIuMDE0NiAxMy44NzY0QzExLjk0NzkgMTQuMTQ0MSAxMi4xMTEzIDE0LjQxNTggMTIuMzc4OSAxNC40ODI4TDE0LjM3ODkgMTQuOTgyOEMxNC42NDY3IDE1LjA0OTcgMTQuOTE4MyAxNC44ODYzIDE0Ljk4NTQgMTQuNjE4NkMxNS4wNTIyIDE0LjM1MDggMTQuODg4OSAxNC4wNzkxIDE0LjYyMTEgMTQuMDEyMUwxMi42MjExIDEzLjUxMjFaIi8+CjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzU5MzdfMjUzNiIgeDE9IjE4LjUwMTkiIHkxPSIxMS4wMDI0IiB4Mj0iMTguNTAxOSIgeTI9IjIwLjE5NzciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==\"></a></div></div><div data-ecosystem-product-slot=\"true\" class=\"om:w-10 om:h-12\"><div class=\"om:flex om:items-center om:justify-center\"><a href=\"olist_envios\" data-ecosystem-product-trigger=\"true\" data-icon-state=\"default\" class=\"om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer\"><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: linear-gradient(rgb(10, 78, 228) 0%, rgb(141, 215, 215) 115.91%);\"></div></div><div aria-hidden=\"true\" class=\"om:absolute om:left-1/2 om:top-1/2 om:-translate-x-1/2 om:-translate-y-1/2 om:w-9 om:h-11 om:pointer-events-none\" style=\"opacity: 0; transition: opacity 0.2s ease-in-out;\"><div class=\"om:w-full om:h-full om:rounded-[18px]\" style=\"background: rgba(255, 255, 255, 0.2);\"></div></div><img alt=\"Envios\" class=\"om:relative om:w-9 om:h-9 om:object-contain\" src=\"data:image/svg+xml,%3csvg%20width='36'%20height='44'%20viewBox='0%200%2036%2044'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M17.9395%2011.0107C19.0391%2010.8917%2020.0266%2011.6883%2020.1436%2012.788L20.5284%2016.4101C20.118%2016.1748%2019.6499%2016.0299%2019.1553%2016.0048C19.1041%2016.0022%2019.052%2016.0009%2019.0001%2016.0009H10.0001C9.44092%2016.0009%208.91887%2016.1564%208.47076%2016.4228L8.21685%2014.0751C8.09801%2012.977%208.89214%2011.9899%209.99029%2011.871L11.877%2011.6669L11.9903%2012.7196C12.1062%2013.7902%2013.0153%2014.5828%2014.0694%2014.5761L14.2823%2014.5644C15.3526%2014.4483%2016.1454%2013.5392%2016.1387%2012.4853L16.127%2012.2724L16.0128%2011.2196L17.9395%2011.0107ZM15.1329%2012.3798C15.197%2012.9727%2014.7676%2013.5058%2014.1749%2013.5702C13.5818%2013.6344%2013.0486%2013.2053%2012.9844%2012.6122L12.8712%2011.5595L15.0186%2011.3271L15.1329%2012.3798Z'%20fill='url(%23paint0_linear_5937_2543)'/%3e%3cpath%20d='M19.1543%2016.005C20.6883%2016.0827%2021.9184%2017.3128%2021.9961%2018.8468L22%2019.0011H24.4492L24.6309%2019.007C25.5345%2019.0616%2026.3691%2019.5221%2026.8965%2020.2657L28.4473%2022.4523L28.5742%2022.6466C28.8522%2023.111%2029%2023.6435%2029%2024.1876V28.0011C29%2028.1345%2028.9859%2028.2647%2028.9609%2028.3907C28.9583%2028.4042%2028.9551%2028.4174%2028.9521%2028.4308C28.9411%2028.4814%2028.9279%2028.5311%2028.9131%2028.5802C28.9061%2028.6033%2028.8974%2028.6258%2028.8896%2028.6486C28.8768%2028.686%2028.8646%2028.7235%2028.8496%2028.7599C28.8406%2028.7818%2028.83%2028.8029%2028.8203%2028.8243C28.8043%2028.8596%2028.7884%2028.8947%2028.7705%2028.9288C28.7577%2028.9533%2028.7443%2028.9773%2028.7305%2029.0011C28.7135%2029.0304%2028.6952%2029.0587%2028.6768%2029.087C28.6615%2029.1105%2028.646%2029.1336%2028.6299%2029.1564C28.6087%2029.1862%2028.5872%2029.2157%2028.5645%2029.2443C28.5483%2029.2645%2028.5315%2029.2842%2028.5146%2029.3038C28.4906%2029.3318%2028.466%2029.3593%2028.4404%2029.3859C28.4235%2029.4035%2028.4062%2029.4206%2028.3887%2029.4376C28.3618%2029.4636%2028.334%2029.4884%2028.3057%2029.5128C28.2854%2029.5304%2028.2651%2029.5478%2028.2441%2029.5646C28.2175%2029.5858%2028.1898%2029.6053%2028.1621%2029.6251C28.1391%2029.6416%2028.1165%2029.6584%2028.0928%2029.674C28.065%2029.6921%2028.0365%2029.7089%2028.0078%2029.7257C27.9819%2029.7409%2027.9563%2029.7566%2027.9297%2029.7706C27.9016%2029.7854%2027.8726%2029.7982%2027.8438%2029.8116C27.815%2029.8251%2027.7863%2029.8386%2027.7568%2029.8507C27.7305%2029.8615%2027.7037%2029.8713%2027.6768%2029.881C27.6448%2029.8925%2027.6128%2029.9043%2027.5801%2029.9142C27.5336%2029.9282%2027.4863%2029.9396%2027.4385%2029.9503C27.4257%2029.9532%2027.4133%2029.9575%2027.4004%2029.9601C27.336%2029.9732%2027.2706%2029.9836%2027.2041%2029.9904L27%2030.0011H25.9502C25.9343%2029.9227%2025.9139%2029.846%2025.8906%2029.7706C25.9612%2030.0018%2026%2030.2469%2026%2030.5011C26%2031.8818%2024.8807%2033.0011%2023.5%2033.0011C22.1193%2033.0011%2021%2031.8818%2021%2030.5011C21%2030.3299%2021.017%2030.1626%2021.0498%2030.0011H14.9502C14.983%2030.1626%2015%2030.3299%2015%2030.5011C15%2031.8818%2013.8807%2033.0011%2012.5%2033.0011C11.1193%2033.0011%2010%2031.8818%2010%2030.5011C10%2030.3299%2010.017%2030.1626%2010.0498%2030.0011H10C8.34315%2030.0011%207%2028.658%207%2027.0011V19.0011L7.00391%2018.8468C7.08421%2017.2617%208.3949%2016.0011%2010%2016.0011H19L19.1543%2016.005ZM12.5%2029.0011C11.6716%2029.0011%2011%2029.6727%2011%2030.5011C11%2031.3295%2011.6716%2032.0011%2012.5%2032.0011C13.3284%2032.0011%2014%2031.3295%2014%2030.5011C14%2029.6727%2013.3284%2029.0011%2012.5%2029.0011ZM23.5%2029.0011C22.6716%2029.0011%2022%2029.6727%2022%2030.5011C22%2031.3295%2022.6716%2032.0011%2023.5%2032.0011C24.3284%2032.0011%2025%2031.3295%2025%2030.5011C25%2029.6727%2024.3284%2029.0011%2023.5%2029.0011ZM10.1094%2029.7706C10.0877%2029.8409%2010.069%2029.9125%2010.0537%2029.9855C10.069%2029.9126%2010.0879%2029.841%2010.1094%2029.7706ZM21.1094%2029.7706C21.0877%2029.8409%2021.069%2029.9125%2021.0537%2029.9855C21.069%2029.9126%2021.0879%2029.841%2021.1094%2029.7706ZM14.9463%2029.9855C14.931%2029.9125%2014.9123%2029.8409%2014.8906%2029.7706C14.9121%2029.841%2014.931%2029.9126%2014.9463%2029.9855ZM10.1807%2029.5704C10.1583%2029.6255%2010.1376%2029.6814%2010.1191%2029.7384C10.1374%2029.6814%2010.1585%2029.6256%2010.1807%2029.5704ZM14.8799%2029.7384C14.8614%2029.6814%2014.8408%2029.6255%2014.8184%2029.5704C14.8405%2029.6256%2014.8616%2029.6813%2014.8799%2029.7384ZM21.1807%2029.5704C21.1583%2029.6255%2021.1376%2029.6814%2021.1191%2029.7384C21.1374%2029.6814%2021.1585%2029.6256%2021.1807%2029.5704ZM25.8799%2029.7384C25.8614%2029.6814%2025.8408%2029.6255%2025.8184%2029.5704C25.8405%2029.6256%2025.8616%2029.6813%2025.8799%2029.7384ZM14.7832%2029.4874C14.7704%2029.4591%2014.7569%2029.4312%2014.7432%2029.4034C14.7568%2029.4313%2014.7706%2029.459%2014.7832%2029.4874ZM25.7832%2029.4874C25.7704%2029.4591%2025.7569%2029.4312%2025.7432%2029.4034C25.7568%2029.4313%2025.7706%2029.459%2025.7832%2029.4874ZM14.6582%2029.2443C14.6522%2029.2341%2014.6458%2029.2241%2014.6396%2029.214C14.6458%2029.2241%2014.6522%2029.234%2014.6582%2029.2443ZM25.6582%2029.2443C25.6522%2029.2341%2025.6458%2029.2241%2025.6396%2029.214C25.6458%2029.2241%2025.6522%2029.234%2025.6582%2029.2443ZM10%2017.0011C8.89543%2017.0011%208%2017.8965%208%2019.0011V27.0011C8%2028.1057%208.89543%2029.0011%2010%2029.0011H10.5039C10.9601%2028.395%2011.683%2028.0011%2012.5%2028.0011C13.317%2028.0011%2014.0399%2028.395%2014.4961%2029.0011H21.5039C21.9601%2028.395%2022.683%2028.0011%2023.5%2028.0011C24.317%2028.0011%2025.0399%2028.395%2025.4961%2029.0011H27C27.5523%2029.0011%2028%2028.5534%2028%2028.0011V25.0011H21V19.0011C21%2017.8965%2020.1046%2017.0011%2019%2017.0011H10ZM17.6465%2019.9874C17.8417%2019.7923%2018.1583%2019.7923%2018.3535%2019.9874C18.5487%2020.1826%2018.5486%2020.49",
+  "scriptHints": [
+    "\nvar xajaxError = xajaxError || {};\nxajax.requestPage = \"https:\\/\\/erp.olist.com\\/services\\/notas.servico.server.php\";\nxajax.showUserErrors = false;\nxajax.showParseErrors = true;\nxajax.showRequestErrors = true;\nxajax.verifyFormValues = false;\nxajax.pageLastPing = 0;\nxajax.pageTime = '1797267220';\n\nxajax_listarNotasServico = function() { return xajax.call({\"type\":1,\"func\":\"listarNotasServico\"}, arguments); };\nxajax_obterNotaServico = function() { return xajax.call({\"type\":1,\"func\":\"obterNotaServico\"}, arguments); };\nxajax_incluirNota = function() { return xajax.call({\"type\":1,\"func\":\"incluirNota\"}, arguments); };\nxajax_excluirNotas = function() { return xajax.call({\"type\":1,\"func\":\"excluirNotas\"}, arguments); };\nxajax_obterNota = function() { return xajax.call({\"type\":1,\"func\":\"obterNota\"}, arguments); };\nxajax_obterNotaServicoPorVenda = function() { return xajax.call({\"type\":1,\"func\":\"obterNotaServicoPorVenda\"}, arguments); };\nxajax_obterNotaServicoPorDuplicata = function() { return xajax.call({\"type\":1,\"func\":\"obterNotaServicoPorDuplicata\"}, arguments); };\nxajax_salvarNota = function() { return xajax.call({\"type\":1,\"func\":\"salvarNota\"}, arguments); };\nxajax_cancelarNota = function() { return xajax.call({\"type\":1,\"func\":\"cancelarNota\"}, arguments); };\nxajax_listarNotas = function() { return xajax.call({\"type\":1,\"func\":\"listarNotas\"}, arguments); };\nxajax_verificarExclusaoNotaServico = function() { return xajax.call({\"type\":1,\"func\":\"verificarExclusaoNotaServico\"}, arguments); };\nxajax_addServico = function() { return xajax.call({\"type\":1,\"func\":\"addServico\"}, arguments); };\nxajax_addParcela = function() { return xajax.call({\"type\":1,\"func\":\"addParcela\"}, arguments); };\nxajax_removeParcela = function() { return xajax.call({\"type\":1,\"func\":\"removeParcela\"}, arguments); };\nxajax_estornarDuplicatas = function() { return xajax.call({\"type\":1,\"func\":\"estornarDuplicatas\"}, arguments); };\nxajax_lancarDuplicatas = function() { return xajax.call({\"type\":1,\"func\":\"lancarDuplicatas\"}, arguments); };\nxajax_estornarContasNota = function() { return xajax.call({\"type\":1,\"func\":\"estornarContasNota\"}, arguments); };\nxajax_lancarContasNota = function() { return xajax.call({\"type\":1,\"func\":\"lancarContasNota\"}, arguments); };\nxajax_buscarDadosContato = function() { return xajax.call({\"type\":1,\"func\":\"buscarDadosContato\"}, arguments); };\nxajax_obterTextoIR = function() { return xajax.call({\"type\":1,\"func\":\"obterTextoIR\"}, arguments); };\nxajax_obterProximoNumeroDeNota = function",
+    "\n\tvar podeIncluir = true;\n\tvar podeEditar = true;\n\tvar opcCadastrarCliente = true;\n\tvar pisCofinsDebitoProprio = false;\n\tvar isPadraoNacional = true;\n\tvar idTomadorNaoIdentificado = 0;\n\tvar empresaDeveUsarServicoExternoNFSe = false;\n\tvar idMunicipioEmpresa = \"3306305\";\n\tvar municipioCuiaba = \"5103403\";\n\n\tfunction issnetUsaLayoutNacional(modelo) {\n\t\treturn modelo == \"ISSNETABRASF204\" && idMunicipioEmpresa != municipioCuiaba;\n\t}\n\n\tfunction exibePercentuaisTributos(modelo){ \n\t\treturn isPadraoNacional || modelo == \"GINFES\" || issnetUsaLayoutNacional(modelo);\n\t}\n\n\t// Mesma regra de ModeloTributacaoFederalNotaServico (PHP): alterar as duas juntas.\n\tfunction deveUsarTributacaoFederalNFSe(modelo) {\n\t\treturn isPadraoNacional || modelo == \"SP\" || modelo == \"SaoPaulo\" || empresaDeveUsarServicoExternoNFSe || issnetUsaLayoutNacional(modelo) || modelo == \"GINFES\" || modelo == \"IPM\";\n\t}\n\n\t$(document).ready(function() {\n\t\tdestacarItemDeMenuPrincipal(\"6\");\n\t\tinitForm('14/12/2026', 'N', 'N', '887657755');\n\t});\n"
+  ],
+  "windowFns": [
+    "Paginacao",
+    "atualizarMarcacaoPaginacao",
+    "paginacao",
+    "removerPaginacao",
+    "getHtmlpaginacaoSimplificada",
+    "testeSinalizacaoRelatorios",
+    "testeSinalizacaoPreferencias",
+    "marcarAtivacaoFiltro",
+    "atualizarDadosVisualizacao",
+    "executarAcaoContextMenuItem",
+    "atualizarVisualizacaoFormulario",
+    "setarOrdenacaoTabelaFootable",
+    "exibirNotificacaoToastr",
+    "iniciarFormatacaoNumerica",
+    "xajax_listarNotasServico",
+    "xajax_obterNotaServico",
+    "xajax_incluirNota",
+    "xajax_excluirNotas",
+    "xajax_obterNota",
+    "xajax_obterNotaServicoPorVenda",
+    "xajax_obterNotaServicoPorDuplicata",
+    "xajax_salvarNota",
+    "xajax_cancelarNota",
+    "xajax_listarNotas",
+    "xajax_verificarExclusaoNotaServico",
+    "xajax_addServico",
+    "xajax_estornarContasNota",
+    "xajax_lancarContasNota",
+    "xajax_obterProximoNumeroDeNota",
+    "xajax_getSeriePadraoENumeroDaProximaNota",
+    "xajax_obterNotasParaImprimirLote",
+    "xajax_getNotaParaImpressao",
+    "xajax_setarNotasComoPendentes",
+    "xajax_obterNotaServicoPorOS",
+    "xajax_imprimirNotasServico",
+    "xajax_obterPacoteDadosImpressaoNotasServico",
+    "xajax_enviarNFSes",
+    "xajax_cancelarNFSe",
+    "xajax_enviarNFSe",
+    "xajax_getNFSe",
+    "xajax_marcarNFSeEnviada",
+    "xajax_marcarNFSeCancelada",
+    "xajax_imprimirNFSeSelecionada",
+    "xajax_getSenhaCartaoNFSe",
+    "xajax_getEnvelopeAssinaturaNFSe",
+    "xajax_getEnvelopeCancelamentoNFSe",
+    "xajax_consultarNotasFiscais",
+    "xajax_obterNotasServicoParaEnviarLote",
+    "xajax_consultarSituacaoLoteRpsEnvio",
+    "xajax_consultarSituacaoNFSeModelo",
+    "xajax_consultarLoteNFSeModelo",
+    "excluirNotificacao",
+    "notificacao_marcarComoLida",
+    "notificacao_marcarTodasComoLidas",
+    "notaId",
+    "situacao",
+    "listaServicos",
+    "idNotaACancelar",
+    "idNotaAEnviar",
+    "cacheDeveUsarServicoExternoNfse",
+    "ORIGEM_INTEGRACAO_ENOTAS",
+    "ORIGEM_INTEGRACAO_NFSE_NACIONAL",
+    "setIdLocalPrestacao",
+    "paginarNotasServico",
+    "fitrarSituacao",
+    "incluirNotaServico",
+    "editarNotaServico",
+    "onRefreshAcoesNotaServico",
+    "salvarNotaServico",
+    "cancelarEdicaoNota",
+    "imprimirNFSEaPartirDaLista",
+    "ajustarFormEnvioDocNFSe",
+    "copiarNota",
+    "estornarContasNota",
+    "lancarContasNota",
+    "abrirPopupNFSe",
+    "closePopupNfse",
+    "ajustarFormNfse",
+    "obterNotaServicoVenda",
+    "obterNotaServicoOS"
+  ],
+  "localStorage": {
+    "cond_filters_page_notas_entrada": "[{\"id\":\"sit-\",\"tag\":\"nav\"}]",
+    "filters_page_notas_entrada": "[{\"id\":\"opc-per-todas\",\"tag\":\"button\"},{\"id\":\"ordenacao-data-emissao\",\"tag\":\"button\"},{\"id\":\"ordem-decrescente\",\"tag\":\"button\"},{\"id\":\"sit-\",\"tag\":\"nav\"}]",
+    "tiny_theme": "dark",
+    "tema": "dark",
+    "filters_page_notas_servico": "[{\"id\":\"opc-per-ultimos-30\",\"tag\":\"button\"},{\"id\":\"sit-\",\"tag\":\"nav\"}]",
+    "cond_filters_page_notas_servico": "[{\"id\":\"sit-\",\"tag\":\"nav\"}]"
+  }
+}

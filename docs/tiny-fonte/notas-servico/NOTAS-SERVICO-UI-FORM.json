@@ -1,0 +1,1866 @@
+{
+  "capturedAt": "2026-12-14T16:53:56.875Z",
+  "url": "https://erp.olist.com/notas_servico#add",
+  "sections": [
+    {
+      "class": "panel panel-list hide",
+      "text": "Início ServiçosInícioCadastrosSuprimentosVendasFinançasServiçosNotas de Serviço Imprimir Enviar pendentes Incluir nota fiscal Mais açõesAções Enviar NFS-es pendentes Imprimir relatório Notas de serviço Últimos 30 dias Pe"
+    },
+    {
+      "class": "form-group",
+      "text": "MarcadorSem filtro por marcadorConfiguração de marcadores Notas de ServiçoSem marcadores"
+    },
+    {
+      "class": "panel panel-item edit-mode",
+      "text": "voltar início serviços notas de serviço Nota de Serviço Série Número DPS Número NFS-e Data emissão Cliente Tomador não identificado Contato Tipo de pessoa Física Jurídica CPF Inscrição estadual Inscrição municipal CEP Mu"
+    },
+    {
+      "class": "row",
+      "text": "Série Número DPS Número NFS-e Data emissão"
+    },
+    {
+      "class": "row",
+      "text": ""
+    },
+    {
+      "class": "row",
+      "text": "Tomador não identificado"
+    },
+    {
+      "class": "row",
+      "text": "Tipo de pessoa Física Jurídica CPF Inscrição estadual Inscrição municipal"
+    },
+    {
+      "class": "row",
+      "text": "CEP Município UF Selecione AC AL AM AP BA CE DF ES EX GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
+    },
+    {
+      "class": "row",
+      "text": "Bairro Endereço Número Complemento"
+    },
+    {
+      "class": "row",
+      "text": "E-mail Fone / Fax"
+    },
+    {
+      "class": "row",
+      "text": "Valor R$ Código de Tributação Nacional remover Código de Tributação do Município"
+    },
+    {
+      "class": "row",
+      "text": "Nomenclatura Brasileira de Serviços (NBS) remover Código de natureza da operação (NFSe) Selecione Operação tributável Imunidade Exportação de serviço Não Incidência"
+    },
+    {
+      "class": "row",
+      "text": ""
+    },
+    {
+      "class": "row local-prestacao",
+      "text": "Informar município de prestação do serviço diferente do tomador/prestador"
+    },
+    {
+      "class": "row",
+      "text": "IR % Valor do IR R$ ISS % Valor ISS R$"
+    },
+    {
+      "class": "row",
+      "text": "INSS % Valor do INSS R$ ISS Retido Não Sim"
+    },
+    {
+      "class": "row",
+      "text": "Enviar Alíquota ISSQN (pAliq) na DPS"
+    },
+    {
+      "class": "row hide-from-view",
+      "text": "Cálculo ligado Cálculo automático dos impostos federais. Por padrão, os impostos federais são calculados e destacados apenas em notas fiscais cujo valor seja igual ou superior a R$ 215,05"
+    },
+    {
+      "class": "row impostosFederais hide",
+      "text": "COFINS % Valor do COFINS R$ PIS % Valor do PIS R$ Percentual retenção - Contribuições Sociais % Alíquota correspondente ao PIS, COFINS e CSLL Valor retido - Contribuições Sociais R$ Valor correspondente à retenção na fon"
+    },
+    {
+      "class": "row",
+      "text": "Valor total R$ Valor líquido R$"
+    },
+    {
+      "class": "row",
+      "text": "Percentual Federal % Percentual Estadual % Percentual Municipal %"
+    },
+    {
+      "class": "row mt-4",
+      "text": "Percentual da alíquota do SN %"
+    },
+    {
+      "class": "row",
+      "text": "Vendedor Comissão % Valor comissão R$"
+    },
+    {
+      "class": "row",
+      "text": "Forma de recebimento Selecione Dinheiro Cartão de crédito Cartão de débito Boleto Cheque Depósito Crediário Vale-troca Pix Link de pagamento Cashback Vale-presente Múltiplas"
+    },
+    {
+      "class": "row aba-frame-recebimento aba-vales hide",
+      "text": "Nº Código Valor Observações"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "",
+      "id": "novo-menu-habilitado",
+      "type": "hidden",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "idContatoPesquisa",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "pesquisa-mini",
+      "type": "text",
+      "label": "",
+      "value": "",
+      "placeholder": "Pesquise por cliente ou número",
+      "options": []
+    },
+    {
+      "name": "mes",
+      "id": "mes",
+      "type": "text",
+      "label": "",
+      "value": "12/2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "p-data",
+      "id": "p-data",
+      "type": "text",
+      "label": "",
+      "value": "14/12/2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "data-ini",
+      "id": "data-ini",
+      "type": "text",
+      "label": "",
+      "value": "14/11/2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "data-fim",
+      "id": "data-fim",
+      "type": "text",
+      "label": "",
+      "value": "14/12/2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idMarcacaoPsq",
+      "id": "idMarcacaoPsq",
+      "type": "select-one",
+      "label": "Marcador",
+      "value": "0",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "0",
+          "text": "Sem filtro por marcador"
+        },
+        {
+          "value": "182813",
+          "text": "Configuração de marcadores Notas de Serviço"
+        },
+        {
+          "value": "1",
+          "text": "Sem marcadores"
+        }
+      ]
+    },
+    {
+      "name": "arrayNotasXML",
+      "id": "arrayNotasXML",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "ufEmp",
+      "id": "ufEmp",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "modeloNFSe",
+      "type": "hidden",
+      "label": "",
+      "value": "NACIONAL",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "certificadoArmazenado",
+      "type": "hidden",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "formaAcessoCertificado",
+      "type": "hidden",
+      "label": "",
+      "value": "W",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "idMunicipioEmpresa",
+      "type": "hidden",
+      "label": "",
+      "value": "3306305",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "tipoPessoaPadrao",
+      "type": "hidden",
+      "label": "",
+      "value": "F",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "optanteSimplesNacional",
+      "type": "hidden",
+      "label": "",
+      "value": "ME",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "id",
+      "id": "id",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idOrigem",
+      "id": "idOrigem",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "objOrigem",
+      "id": "objOrigem",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "parcelaNumber",
+      "id": "parcelaNumber",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "descontaIrAutomaticamente",
+      "type": "hidden",
+      "label": "",
+      "value": "N",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "opc_atualizar_datas_vencimento_parcelas_nf",
+      "type": "hidden",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "descIRTotalNota",
+      "id": "descIRTotalNota",
+      "type": "hidden",
+      "label": "",
+      "value": "N",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "cfop",
+      "id": "cfop",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "naturezaOperacao",
+      "id": "naturezaOperacao",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "serie",
+      "id": "serie",
+      "type": "text",
+      "label": "Série",
+      "value": "E",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "numero",
+      "id": "numero",
+      "type": "text",
+      "label": "Número DPS",
+      "value": "000001",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "numeroNFSe",
+      "id": "numeroNFSe",
+      "type": "text",
+      "label": "Número NFS-e",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "dataEmissao",
+      "id": "dataEmissao",
+      "type": "text",
+      "label": "Data emissão",
+      "value": "14/12/2026",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idExterno",
+      "id": "idExterno",
+      "type": "text",
+      "label": "Id Externo NFS-e",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "toggleTomadorNaoIdentificado",
+      "type": "checkbox",
+      "label": "",
+      "value": "on",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idContato",
+      "id": "idContato",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "contato",
+      "id": "contato",
+      "type": "text",
+      "label": "Contato",
+      "value": "",
+      "placeholder": "Pesquise pelas iniciais do nome do cliente, pelo cpf/cnpj ou pelo e-mail",
+      "options": []
+    },
+    {
+      "name": "tipoPessoa",
+      "id": "tipoPessoa",
+      "type": "select-one",
+      "label": "Tipo de pessoa",
+      "value": "F",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "F",
+          "text": "Física"
+        },
+        {
+          "value": "J",
+          "text": "Jurídica"
+        }
+      ]
+    },
+    {
+      "name": "cnpj",
+      "id": "cnpj",
+      "type": "text",
+      "label": "CPF",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "ie",
+      "id": "ie",
+      "type": "text",
+      "label": "Inscrição estadual",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "im",
+      "id": "im",
+      "type": "text",
+      "label": "Inscrição municipal",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "crt",
+      "id": "crt",
+      "type": "select-one",
+      "label": "Código de regime tributário",
+      "value": "0",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "0",
+          "text": "Não informado"
+        },
+        {
+          "value": "1",
+          "text": "Simples Nacional"
+        },
+        {
+          "value": "3",
+          "text": "Regime Normal"
+        }
+      ]
+    },
+    {
+      "name": "cep",
+      "id": "cep",
+      "type": "text",
+      "label": "CEP",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idMunicipio",
+      "id": "idMunicipio",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "municipio",
+      "id": "municipio",
+      "type": "text",
+      "label": "Município",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "uf",
+      "id": "uf",
+      "type": "select-one",
+      "label": "UF",
+      "value": " ",
+      "placeholder": "",
+      "options": [
+        {
+          "value": " ",
+          "text": "Selecione"
+        },
+        {
+          "value": "AC",
+          "text": "AC"
+        },
+        {
+          "value": "AL",
+          "text": "AL"
+        },
+        {
+          "value": "AM",
+          "text": "AM"
+        },
+        {
+          "value": "AP",
+          "text": "AP"
+        },
+        {
+          "value": "BA",
+          "text": "BA"
+        },
+        {
+          "value": "CE",
+          "text": "CE"
+        },
+        {
+          "value": "DF",
+          "text": "DF"
+        },
+        {
+          "value": "ES",
+          "text": "ES"
+        },
+        {
+          "value": "EX",
+          "text": "EX"
+        },
+        {
+          "value": "GO",
+          "text": "GO"
+        },
+        {
+          "value": "MA",
+          "text": "MA"
+        },
+        {
+          "value": "MG",
+          "text": "MG"
+        },
+        {
+          "value": "MS",
+          "text": "MS"
+        },
+        {
+          "value": "MT",
+          "text": "MT"
+        },
+        {
+          "value": "PA",
+          "text": "PA"
+        },
+        {
+          "value": "PB",
+          "text": "PB"
+        },
+        {
+          "value": "PE",
+          "text": "PE"
+        },
+        {
+          "value": "PI",
+          "text": "PI"
+        },
+        {
+          "value": "PR",
+          "text": "PR"
+        },
+        {
+          "value": "RJ",
+          "text": "RJ"
+        },
+        {
+          "value": "RN",
+          "text": "RN"
+        },
+        {
+          "value": "RO",
+          "text": "RO"
+        },
+        {
+          "value": "RR",
+          "text": "RR"
+        },
+        {
+          "value": "RS",
+          "text": "RS"
+        },
+        {
+          "value": "SC",
+          "text": "SC"
+        },
+        {
+          "value": "SE",
+          "text": "SE"
+        },
+        {
+          "value": "SP",
+          "text": "SP"
+        },
+        {
+          "value": "TO",
+          "text": "TO"
+        }
+      ]
+    },
+    {
+      "name": "bairro",
+      "id": "bairro",
+      "type": "text",
+      "label": "Bairro",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "endereco",
+      "id": "endereco",
+      "type": "text",
+      "label": "Endereço",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "enderecoNro",
+      "id": "enderecoNro",
+      "type": "text",
+      "label": "Número",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "complemento",
+      "id": "complemento",
+      "type": "text",
+      "label": "Complemento",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "email",
+      "id": "email",
+      "type": "text",
+      "label": "E-mail",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "fone",
+      "id": "fone",
+      "type": "text",
+      "label": "Fone / Fax",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "itemNumber",
+      "id": "itemNumber",
+      "type": "hidden",
+      "label": "",
+      "value": "-1",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "descricaoServicos",
+      "id": "descricaoServicos",
+      "type": "textarea",
+      "label": "Descrição",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorServico",
+      "id": "valorServico",
+      "type": "text",
+      "label": "Valor",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "codigoTributacaoNacional",
+      "id": "codigoTributacaoNacional",
+      "type": "hidden",
+      "label": "",
+      "value": "130501",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "codigoTributacaoNacionalPlaceholder",
+      "id": "codigoTributacaoNacionalPlaceholder",
+      "type": "text",
+      "label": "Código de Tributação Nacional",
+      "value": "130501",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "codigoTributacaoMunicipal",
+      "id": "codigoTributacaoMunicipal",
+      "type": "text",
+      "label": "Código de Tributação do Município",
+      "value": "13.05",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "codigoNBS",
+      "id": "codigoNBS",
+      "type": "hidden",
+      "label": "",
+      "value": "1.1409.30.00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "codigoNBSPlaceholder",
+      "id": "codigoNBSPlaceholder",
+      "type": "text",
+      "label": "Nomenclatura Brasileira de Serviços (NBS)",
+      "value": "1.1409.30.00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "tributacaoNota",
+      "id": "tributacaoNota",
+      "type": "select-one",
+      "label": "Código de natureza da operação (NFSe)",
+      "value": "1",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "0",
+          "text": "Selecione"
+        },
+        {
+          "value": "1",
+          "text": "Operação tributável"
+        },
+        {
+          "value": "2",
+          "text": "Imunidade"
+        },
+        {
+          "value": "3",
+          "text": "Exportação de serviço"
+        },
+        {
+          "value": "4",
+          "text": "Não Incidência"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-informar-local-prestacao",
+      "id": "checkbox-informar-local-prestacao",
+      "type": "checkbox",
+      "label": "",
+      "value": "on",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idLocalPrestacao",
+      "id": "idLocalPrestacao",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "localPrestacao",
+      "id": "localPrestacao",
+      "type": "text",
+      "label": "Local da prestação do serviço",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "textoCofins",
+      "id": "textoCofins",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "textoPis",
+      "id": "textoPis",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "textoContribSocial",
+      "id": "textoContribSocial",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "textoTotalImpostos",
+      "id": "textoTotalImpostos",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorTotalImpostos",
+      "id": "valorTotalImpostos",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualIR",
+      "id": "percentualIR",
+      "type": "text",
+      "label": "IR",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorIR",
+      "id": "valorIR",
+      "type": "text",
+      "label": "Valor do IR",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualISS",
+      "id": "percentualISS",
+      "type": "text",
+      "label": "ISS",
+      "value": "2,01",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorISS",
+      "id": "valorISS",
+      "type": "text",
+      "label": "Valor ISS",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "percentualINSS",
+      "type": "text",
+      "label": "INSS",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorINSS",
+      "id": "valorINSS",
+      "type": "text",
+      "label": "Valor do INSS",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "descISSTotalNota",
+      "id": "descISSTotalNota",
+      "type": "select-one",
+      "label": "ISS Retido",
+      "value": "N",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "N",
+          "text": "Não"
+        },
+        {
+          "value": "S",
+          "text": "Sim"
+        }
+      ]
+    },
+    {
+      "name": "enviarAliquotaIss",
+      "id": "enviarAliquotaIssValor",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "enviarAliquotaIss",
+      "type": "checkbox",
+      "label": "",
+      "value": "on",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "calculoLigado",
+      "id": "calculoLigado",
+      "type": "checkbox",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "percentualCOFINS",
+      "type": "text",
+      "label": "COFINS",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorCofins",
+      "id": "valorCofins",
+      "type": "text",
+      "label": "Valor do COFINS",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "percentualPIS",
+      "type": "text",
+      "label": "PIS",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorPis",
+      "id": "valorPis",
+      "type": "text",
+      "label": "Valor do PIS",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "percentualCSSL",
+      "type": "text",
+      "label": "Percentual retenção - Contribuições Sociais",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorContribSocial",
+      "id": "valorContribSocial",
+      "type": "text",
+      "label": "Valor retido - Contribuições Sociais",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorServicos",
+      "id": "valorServicos",
+      "type": "text",
+      "label": "Valor total",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "valorNota",
+      "id": "valorNota",
+      "type": "text",
+      "label": "Valor líquido",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualTributoFederal",
+      "id": "percentualTributoFederal",
+      "type": "text",
+      "label": "Percentual Federal",
+      "value": "13,45",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualTributoEstadual",
+      "id": "percentualTributoEstadual",
+      "type": "text",
+      "label": "Percentual Estadual",
+      "value": "0,00",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualTributoMunicipal",
+      "id": "percentualTributoMunicipal",
+      "type": "text",
+      "label": "Percentual Municipal",
+      "value": "4,70",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "percentualAliquotaSN",
+      "id": "percentualAliquotaSN",
+      "type": "text",
+      "label": "",
+      "value": "2,01",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idVendedor",
+      "id": "idVendedor",
+      "type": "hidden",
+      "label": "",
+      "value": "0",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "nomeVendedor",
+      "id": "nomeVendedor",
+      "type": "text",
+      "label": "Vendedor",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "alqComissao",
+      "id": "alqComissao",
+      "type": "text",
+      "label": "Comissão",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "vlrComissao",
+      "id": "vlrComissao",
+      "type": "text",
+      "label": "Valor comissão",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "idTransacao",
+      "id": "idTransacao",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[id]",
+      "id": "transacao_id",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[dataCriacao]",
+      "id": "transacao_dataCriacao",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[dataDebito]",
+      "id": "transacao_dataDebito",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[numeroParcelas]",
+      "id": "transacao_numeroParcelas",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[valorTransacao]",
+      "id": "transacao_valorTransacao",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[tarifa]",
+      "id": "transacao_tarifa",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[idMeioPagamento]",
+      "id": "transacao_idMeioPagamento",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[transactionId]",
+      "id": "transacao_transactionId",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[vencimentoTransacao]",
+      "id": "transacao_vencimentoTransacao",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "transacao[situacaoCobranca]",
+      "id": "transacao_situacaoCobranca",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_idCobrancaPdv",
+      "id": "pag_idCobrancaPdv",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_idCobranca",
+      "id": "pag_idCobranca",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_idConfiguracaoRecebimento",
+      "id": "pag_idConfiguracaoRecebimento",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_formaPagamento",
+      "id": "pag_formaPagamento",
+      "type": "select-one",
+      "label": "Forma de recebimento",
+      "value": "0",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "0",
+          "text": "Selecione"
+        },
+        {
+          "value": "887598171",
+          "text": "Dinheiro"
+        },
+        {
+          "value": "887598172",
+          "text": "Cartão de crédito"
+        },
+        {
+          "value": "887598173",
+          "text": "Cartão de débito"
+        },
+        {
+          "value": "887598174",
+          "text": "Boleto"
+        },
+        {
+          "value": "887598175",
+          "text": "Cheque"
+        },
+        {
+          "value": "887598176",
+          "text": "Depósito"
+        },
+        {
+          "value": "887598177",
+          "text": "Crediário"
+        },
+        {
+          "value": "887598178",
+          "text": "Vale-troca"
+        },
+        {
+          "value": "887598179",
+          "text": "Pix"
+        },
+        {
+          "value": "923351698",
+          "text": "Link de pagamento"
+        },
+        {
+          "value": "955041455",
+          "text": "Cashback"
+        },
+        {
+          "value": "956758818",
+          "text": "Vale-presente"
+        },
+        {
+          "value": "1",
+          "text": "Múltiplas"
+        }
+      ]
+    },
+    {
+      "name": "pag_conta",
+      "id": "pag_conta",
+      "type": "select-one",
+      "label": "Conta",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_meioBoleto",
+      "id": "pag_meioBoleto",
+      "type": "select-one",
+      "label": "Meio",
+      "value": "B",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "B",
+          "text": "Banco"
+        },
+        {
+          "value": "G",
+          "text": "Gateway"
+        }
+      ]
+    },
+    {
+      "name": "pag_idMeioPagamento",
+      "id": "pag_idMeioPagamento",
+      "type": "select-one",
+      "label": "Gateway",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_bandeira",
+      "id": "pag_bandeira",
+      "type": "select-one",
+      "label": "Bandeira",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_numeroParcelasLinkPagamento",
+      "id": "pag_numeroParcelasLinkPagamento",
+      "type": "select-one",
+      "label": "Condição de pagamento de cartão",
+      "value": "1",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "1",
+          "text": "1x"
+        },
+        {
+          "value": "2",
+          "text": "2x"
+        },
+        {
+          "value": "3",
+          "text": "3x"
+        },
+        {
+          "value": "4",
+          "text": "4x"
+        },
+        {
+          "value": "5",
+          "text": "5x"
+        },
+        {
+          "value": "6",
+          "text": "6x"
+        },
+        {
+          "value": "7",
+          "text": "7x"
+        },
+        {
+          "value": "8",
+          "text": "8x"
+        },
+        {
+          "value": "9",
+          "text": "9x"
+        },
+        {
+          "value": "10",
+          "text": "10x"
+        },
+        {
+          "value": "11",
+          "text": "11x"
+        },
+        {
+          "value": "12",
+          "text": "12x"
+        }
+      ]
+    },
+    {
+      "name": "pag_vencimentoPix",
+      "id": "pag_vencimentoPix",
+      "type": "text",
+      "label": "Vencimento",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_categoria",
+      "id": "pag_categoria",
+      "type": "select-one",
+      "label": "Categoria",
+      "value": "",
+      "placeholder": "",
+      "options": [
+        {
+          "value": "",
+          "text": "Selecione"
+        },
+        {
+          "value": "946506460",
+          "text": "13º"
+        },
+        {
+          "value": "946506427",
+          "text": "Contabilidade"
+        },
+        {
+          "value": "885842209",
+          "text": "Água"
+        },
+        {
+          "value": "885842210",
+          "text": "Aluguéis e Condomínio"
+        },
+        {
+          "value": "951893784",
+          "text": "Alvará"
+        },
+        {
+          "value": "946506295",
+          "text": "IPTU"
+        },
+        {
+          "value": "946506254",
+          "text": "Luz"
+        },
+        {
+          "value": "948606302",
+          "text": "Material de Limpeza"
+        },
+        {
+          "value": "946508117",
+          "text": "Sindicato"
+        },
+        {
+          "value": "951680450",
+          "text": "Sistema"
+        },
+        {
+          "value": "946506341",
+          "text": "Taxa de Incendio"
+        },
+        {
+          "value": "885842214",
+          "text": "Telecomunicação, Internet"
+        },
+        {
+          "value": "948608331",
+          "text": "Vale Alimentação"
+        },
+        {
+          "value": "948608505",
+          "text": "Vale Combustivel"
+        },
+        {
+          "value": "948608427",
+          "text": "Vale Refeição"
+        },
+        {
+          "value": "948608568",
+          "text": "Vale Transporte"
+        },
+        {
+          "value": "948609307",
+          "text": "13° - FGTS"
+        },
+        {
+          "value": "948609299",
+          "text": "13° - INSS"
+        },
+        {
+          "value": "946506323",
+          "text": "13º"
+        },
+        {
+          "value": "946507923",
+          "text": "Admissional"
+        },
+        {
+          "value": "948609331",
+          "text": "Ferias"
+        },
+        {
+          "value": "948609332",
+          "text": "Ferias - 1/3"
+        },
+        {
+          "value": "948609336",
+          "text": "Ferias - FGTS"
+        },
+        {
+          "value": "948609334",
+          "text": "Ferias - INSS"
+        },
+        {
+          "value": "918979689",
+          "text": "Folha Sálarial"
+        },
+        {
+          "value": "946506332",
+          "text": "Folha Sálarial - FGTS"
+        },
+        {
+          "value": "946506335",
+          "text": "Folha Sálarial - INSS"
+        },
+        {
+          "value": "946508104",
+          "text": "Recisão"
+        },
+        {
+          "value": "946508116",
+          "text": "Sindicato"
+        },
+        {
+          "value": "885842215",
+          "text": "Vale Combustivel"
+        },
+        {
+          "value": "948609327",
+          "text": "Vale Refeição"
+        },
+        {
+          "value": "948609337",
+          "text": "Vale Transporte"
+        },
+        {
+          "value": "918184923",
+          "text": "Comissão - Recarga Cartão"
+        },
+        {
+          "value": "948613648",
+          "text": "Compra - Imovel"
+        },
+        {
+          "value": "952062119",
+          "text": "Compra - Maquina"
+        },
+        {
+          "value": "948662689",
+          "text": "Compra - Reforma..."
+        },
+        {
+          "value": "951895389",
+          "text": "Compra - SP"
+        },
+        {
+          "value": "885842211",
+          "text": "Compras"
+        },
+        {
+          "value": "946506855",
+          "text": "Devolução"
+        },
+        {
+          "value": "946506888",
+          "text": "Emprestimo"
+        },
+        {
+          "value": "885842212",
+          "text": "Impostos"
+        },
+        {
+          "value": "918183951",
+          "text": "Receita"
+        },
+        {
+          "value": "919689991",
+          "text": "Rendimento Investimento"
+        },
+        {
+          "value": "946506646",
+          "text": "Seguro"
+        },
+        {
+          "value": "885842213",
+          "text": "Serviços gerais"
+        },
+        {
+          "value": "949911849",
+          "text": "Software/Sistema/Progama/Assinaturas"
+        },
+        {
+          "value": "952808741",
+          "text": "Taxa de Manutencao da Conta"
+        },
+        {
+          "value": "946506354",
+          "text": "Taxas de Cartao"
+        }
+      ]
+    },
+    {
+      "name": "pag_permiteBoletoLinkPagamento",
+      "id": "pag_permiteBoletoLinkPagamento",
+      "type": "checkbox",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_condicao",
+      "id": "pag_condicao",
+      "type": "text",
+      "label": "Condição de pagamento",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "pag_enviarNotificacoesCobranca",
+      "id": "pag_enviarNotificacoesCobranca",
+      "type": "checkbox",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "parcelaNumber",
+      "id": "parcelaNumber",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "camposParcelas[valorTotal]",
+      "id": "camposParcelas_valorTotal",
+      "type": "hidden",
+      "label": "",
+      "value": "valorNota",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "camposParcelas[dataInicial]",
+      "id": "camposParcelas_dataInicial",
+      "type": "hidden",
+      "label": "",
+      "value": "dataEmissao",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "camposParcelas[valorICMSSubst]",
+      "id": "camposParcelas_valorICMSSubst",
+      "type": "hidden",
+      "label": "",
+      "value": "",
+      "placeholder": "",
+      "options": []
+    }
+  ],
+  "footerBtns": [
+    {
+      "text": "Imprimir",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar pendentes",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "onclick": ""
+    },
+    {
+      "text": "Últimos 30 dias",
+      "class": "btn btn-default item-per filter-apply active",
+      "onclick": "ativarTabPeriodo('#div-ultimos-30', this); return false;"
+    },
+    {
+      "text": "Sem filtro",
+      "class": "btn btn-default item-per filter-apply",
+      "onclick": "ativarTabPeriodo('', this); return false;"
+    },
+    {
+      "text": "Do dia",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-data', this); return false;"
+    },
+    {
+      "text": "Do mês",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-mes', this); return false;"
+    },
+    {
+      "text": "Do intervalo",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-periodo', this); return false;"
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Alterar pesquisa",
+      "class": "btn btn-primary hidden-xs",
+      "onclick": "$(\"#pesquisa-mini\").focus();"
+    },
+    {
+      "text": "Alterar pesquisa",
+      "class": "btn btn-primary hidden-sm hidden-md hidden-lg",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Limpar filtros",
+      "class": "btn btn-default",
+      "onclick": "$(\".filter-clear\").first().click();"
+    },
+    {
+      "text": "Totais",
+      "class": "btn btn-default btn-toggle-totais-mobile",
+      "onclick": "toggleTotaisMobile();"
+    },
+    {
+      "text": "Filtros e busca",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile filter-active",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Aplicar filtros",
+      "class": "btn btn-primary",
+      "onclick": "listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Limpar",
+      "class": "btn btn-default",
+      "onclick": "removerTodosFiltros(); listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Editar",
+      "class": "btn btn-primary btn-edicao-item",
+      "onclick": "habilitarEdicao();"
+    },
+    {
+      "text": "Gerar parcelas",
+      "class": "btn btn-default forma-pagamento forma-multiplas forma-boleto forma-crediario forma-duplicata_mercantil forma-cheque form",
+      "onclick": "gerarParcelasManualmente();"
+    },
+    {
+      "text": "salvar",
+      "class": "btn btn-primary",
+      "onclick": "salvarNotaServico();"
+    },
+    {
+      "text": "cancelar",
+      "class": "btn btn-default",
+      "onclick": "cancelarEdicaoNota(true);"
+    }
+  ],
+  "labels": [
+    "Período",
+    "Marcador",
+    "Série",
+    "Número DPS",
+    "Número NFS-e",
+    "Data emissão",
+    "Id Externo NFS-e",
+    "Tomador não identificado",
+    "Contato",
+    "Tipo de pessoa",
+    "CPF",
+    "Inscrição estadual",
+    "Inscrição municipal",
+    "Código de regime tributário",
+    "CEP",
+    "Município",
+    "UF",
+    "Bairro",
+    "Endereço",
+    "Número",
+    "Complemento",
+    "E-mail",
+    "Fone / Fax",
+    "Descrição",
+    "Valor",
+    "Código de Tributação Nacional",
+    "Código de Tributação do Município",
+    "Nomenclatura Brasileira de Serviços (NBS)",
+    "Código de natureza da operação (NFSe)",
+    "Informar município de prestação do serviço diferente do tomador/prestador",
+    "Local da prestação do serviço",
+    "IR",
+    "Valor do IR",
+    "ISS",
+    "Valor ISS",
+    "INSS",
+    "Valor do INSS",
+    "ISS Retido",
+    "Enviar Alíquota ISSQN (pAliq) na DPS",
+    "Cálculo ligado Cálculo automático dos impostos federais. Por padrão, os impostos federais são calculados e destacados ap",
+    "COFINS",
+    "Valor do COFINS",
+    "PIS",
+    "Valor do PIS",
+    "Percentual retenção - Contribuições Sociais",
+    "Valor retido - Contribuições Sociais",
+    "Valor total",
+    "Valor líquido",
+    "Percentual Federal",
+    "Percentual Estadual",
+    "Percentual Municipal",
+    "Percentual da alíquota do SN",
+    "Vendedor",
+    "Comissão",
+    "Valor comissão",
+    "Forma de recebimento",
+    "Conta",
+    "Meio",
+    "Gateway",
+    "Conta bancária",
+    "Bandeira",
+    "Condição de pagamento de cartão",
+    "Vencimento",
+    "Categoria",
+    "Permitir pagamento com Boleto e Pix",
+    "Condição de pagamento",
+    "Enviar notificações de cobrança beta",
+    "Observações",
+    "Texto IR",
+    "Marcadores"
+  ]
+}

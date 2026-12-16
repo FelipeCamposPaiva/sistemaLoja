@@ -1,0 +1,307 @@
+{
+  "info": {
+    "url": "https://erp.olist.com/vendas#edit/964570428",
+    "title": "ERP da Olist - Vendas",
+    "h": [
+      "ERP",
+      "Pedido de Venda\nECOS em aberto",
+      "Dados do cliente",
+      "Endereço de entrega",
+      "Totais",
+      "Detalhes da venda\nCadastrado em: 15/12/2026 15:46:13   Faturado em: 15/12/2026",
+      "Pagamento integrado",
+      "Pagamento"
+    ],
+    "inputs": [
+      {
+        "name": "novo-menu-habilitado",
+        "value": "S"
+      },
+      {
+        "name": "isOnboarding",
+        "value": "N"
+      },
+      {
+        "name": "pesquisa",
+        "value": ""
+      },
+      {
+        "name": "mes",
+        "value": "12/2026"
+      },
+      {
+        "name": "p-data",
+        "value": "15/12/2026"
+      },
+      {
+        "name": "data-semana",
+        "value": "15/12/2026"
+      },
+      {
+        "name": "data-ini",
+        "value": "15/11/2026"
+      },
+      {
+        "name": "data-fim",
+        "value": "15/12/2026"
+      },
+      {
+        "name": "idPsqVendedor",
+        "value": "0"
+      },
+      {
+        "name": "psqVendedor",
+        "value": ""
+      },
+      {
+        "name": "idMarcacaoPsq",
+        "value": "0"
+      },
+      {
+        "name": "idEcommercePsq",
+        "value": "-1"
+      },
+      {
+        "name": "idCanalVendaEstaticoPsq",
+        "value": "-1"
+      },
+      {
+        "name": "idFormaRecebimentoPsq",
+        "value": ""
+      },
+      {
+        "name": "",
+        "value": "887598171"
+      },
+      {
+        "name": "",
+        "value": "887598172"
+      },
+      {
+        "name": "",
+        "value": "887598173"
+      },
+      {
+        "name": "",
+        "value": "887598174"
+      },
+      {
+        "name": "",
+        "value": "887598175"
+      },
+      {
+        "name": "",
+        "value": "887598176"
+      },
+      {
+        "name": "",
+        "value": "887598177"
+      },
+      {
+        "name": "",
+        "value": "887598178"
+      },
+      {
+        "name": "",
+        "value": "887598179"
+      },
+      {
+        "name": "",
+        "value": "923351698"
+      },
+      {
+        "name": "",
+        "value": "955041455"
+      },
+      {
+        "name": "",
+        "value": "956758818"
+      },
+      {
+        "name": "",
+        "value": "1"
+      },
+      {
+        "name": "idFormaEnvioPsq",
+        "value": "0"
+      },
+      {
+        "name": "idPsqProduto",
+        "value": "0"
+      },
+      {
+        "name": "psqProduto",
+        "value": ""
+      },
+      {
+        "name": "psqUfs[]",
+        "value": ""
+      },
+      {
+        "name": "",
+        "value": "multiselect-all"
+      },
+      {
+        "name": "",
+        "value": "AC"
+      },
+      {
+        "name": "",
+        "value": "AL"
+      },
+      {
+        "name": "",
+        "value": "AM"
+      },
+      {
+        "name": "",
+        "value": "AP"
+      },
+      {
+        "name": "",
+        "value": "BA"
+      },
+      {
+        "name": "",
+        "value": "CE"
+      },
+      {
+        "name": "",
+        "value": "DF"
+      },
+      {
+        "name": "",
+        "value": "ES"
+      }
+    ],
+    "texto": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Vendas Crédito da Olist Novo WMS Novo CRM Painel de Automações PDV Propostas Comerciais Pedidos de Venda Venda Consignada Notas Fiscais Comissões Notas Fiscais Consumidor Performance de Vendas Margem Contribuição Custos do e-commerce Separação Expedição Devoluções de venda Pedidos no e-commerce Perguntas do e-commerce Pós-venda Mercado Livre Relatórios voltar início vendas pedidos de venda compartilhar gerar nota fiscal mais ações Pedido de Venda ECOS em aberto Edição desabilitada. Não é possível editar pedidos de venda que possuem contas lançadas e estoque lançado. estornar contas e estoque para editar Novo Conheça a antecipação imediata e tenha o valor das suas vendas parceladas no momento em que acontecem. Natureza da operação descrição Número 30689 Cliente ELEN LACERDA CLARO dados do cliente ver últimas vendas Vendedor ELEN LACERDA CLARO Lista de preço Padrão Contas atrasadas Este cliente possui contas a receber atrasadas há mais de 1 dia. Itens de produtos ou serviços Comissões Impostos Nº Descrição Código (SKU) Qtde UN Preço lista % Desc Preço un Preço tota"
+  },
+  "hits": [
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/auth.services.php?a=ping&time=1797389375023",
+      "bytes": 76,
+      "body": "{\"time\":\"1797389375023\",\"status\":0,\"totalNotificacoes\":7,\"versao\":\"3.93.62\"}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/1/obterObservacaoPadrao",
+      "bytes": 54,
+      "body": "{\"response\":[{\"cmd\":\"sc\",\"src\":\"setObservacoes('')\"}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Uf/getUfsFiltroListagem",
+      "bytes": 175,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":[\"AC\",\"AL\",\"AM\",\"AP\",\"BA\",\"CE\",\"DF\",\"ES\",\"EX\",\"GO\",\"MA\",\"MG\",\"MS\",\"MT\",\"PA\",\"PB\",\"PE\",\"PI\",\"PR\",\"RJ\",\"RN\",\"RO\",\"RR\",\"RS\",\"SC\",\"SE\",\"SP\",\"TO\"]}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/1/obterVenda",
+      "bytes": 13036,
+      "body": "{\"response\":[{\"cmd\":\"sc\",\"src\":\"$(window).trigger('paginaEdicaoCarregada');\"},{\"cmd\":\"sc\",\"src\":\"closeWait('pleaseWait');\"},{\"cmd\":\"as\",\"elm\":\"td_categoria_componente\",\"prop\":\"innerHTML\",\"val\":\"<select name='select_categorias_componentes' id='select_categorias_componentes' style='border:none;'><option value='945453700'>Ferramentas \\/ Estiletes<\\/option><option value='945453697'>Corte, Artesanato, Escola, Escrit\\u00f3rio, Papelaria<\\/option><option value='941212813'>CANECA<\\/option><option value='941212822'>Cer\\u00e2mica<\\/option><option value='945453695'>Leoarte<\\/option><option value='945453722'>Estilete 9mm<\\/option><\\/select>\"},{\"cmd\":\"as\",\"elm\":\"contato\",\"prop\":\"value\",\"val\":\"ELEN LACERDA CLARO\"},{\"cmd\":\"as\",\"elm\":\"id\",\"prop\":\"value\",\"val\":\"964570428\"},{\"cmd\":\"as\",\"elm\":\"idEmpresa\",\"prop\":\"value\",\"val\":\"887657755\"},{\"cmd\":\"as\",\"elm\":\"idContato\",\"prop\":\"value\",\"val\":\"757428462\"},{\"cmd\":\"as\",\"elm\":\"data\",\"prop\":\"value\",\"val\":\"15\\/12\\/2026\"},{\"cmd\":\"as\",\"elm\":\"situacao\",\"prop\":\"value\",\"val\":\"0\"},{\"cmd\":\"as\",\"elm\":\"desconto\",\"prop\":\"value\",\"val\":\"0,00\"},{\"cmd\":\"as\",\"elm\":\"condicao\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"observacoes\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"totalProdutos\",\"prop\":\"value\",\"val\":\"19.80\"},{\"cmd\":\"as\",\"elm\":\"totalVenda\",\"prop\":\"value\",\"val\":\"19.80\"},{\"cmd\":\"as\",\"elm\":\"idOrigem\",\"prop\":\"value\",\"val\":\"0\"},{\"cmd\":\"as\",\"elm\":\"objOrigem\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"elm\":\"origemInterna\",\"prop\":\"value\",\"val\":\"1\"},{\"cmd\":\"as\",\"elm\":\"numeroPedido\",\"prop\":\"value\",\"val\":\"30689\"},{\"cmd\":\"as\",\"elm\":\"dataPrevista\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"idVendedor\",\"prop\":\"value\",\"val\":\"917906968\"},{\"cmd\":\"as\",\"elm\":\"pag_categoria\",\"prop\":\"value\",\"val\":\"918183951\"},{\"cmd\":\"as\",\"elm\":\"frete\",\"prop\":\"value\",\"val\":\"0,00\"},{\"cmd\":\"as\",\"elm\":\"primeiraCompra\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"observacaoInterna\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"dataFaturamento\",\"prop\":\"value\",\"val\":\"2026-12-15\"},{\"cmd\":\"as\",\"elm\":\"numeroDaOrdemDeCompra\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"elm\":\"hashVendaXML\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"elm\":\"idNotaFiscalRef\",\"prop\":\"value\",\"val\":\"0\"},{\"cmd\":\"as\",\"elm\":\"transportador\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"elm\":\"fretePorConta\",\"prop\":\"value\",\"val\":\"\"},{\"cmd\":\"as\",\"elm\":\"numeroPedidoEcommerce\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"elm\":\"idFormaFrete\",\"prop\":\"value\",\"val\":\"0\"},{\"cmd\":\"as\",\"elm\":\"codigoRastreamento\",\"prop\":\"value\",\"val\":null},{\"cmd\":\"as\",\"e"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/1/listarVendas",
+      "bytes": 128007,
+      "body": "{\"response\":[{\"cmd\":\"as\",\"elm\":\"datatable\",\"prop\":\"innerHTML\",\"val\":\"<form name='listaVendas' id='listaVendas'><table class='table thumb-table table-hover footable sticky' id='tabelaListagem' data-name='vendas'><thead><tr>\\t<th class='checkbox-datatable'><input type='checkbox' valor='0' id='marcarTodos' name='marcarTodos' data-role='select-all' \\/><span class='comp-placeholder'><\\/span><\\/th>\\t<th class='opcoes-datatable'><i class='fa fa-fw fa-ellipsis-v'><\\/i><\\/th>\\t<th data-column='imagensItens' class='small-width' data-hide='all' data-sort-ignore='true' data-name='Imagem dos itens'><\\/th>\\t<th data-type='numeric' data-name='N\\u00famero'>N\\u00ba<\\/th>\\t<th data-column='data' data-hide='xs' data-type='numeric'>Data<\\/th>\\t<th data-column='dataPrevista' data-hide='xs' data-type='numeric'>Previsto<\\/th>   <th data-column='dataLimiteDespacho' data-hide='xs' data-type='numeric'>Data limite de despacho<\\/th>\\t<th data-column='cliente'>Cliente<\\/th>\\t<th data-column='nomefantasia' data-hide='all'>Nome fantasia<\\/th>\\t<th data-column='uf' data-hide='all'>UF<\\/th>\\t<th data-column='cidade' data-hide='all'>Cidade<\\/th>\\t<th data-column='cnpj' class='small-width nowrap' data-hide='xs,sm' data-sort-ignore='true'>CNPJ \\/ CPF<\\/th>\\t<th data-column='statusPagamento' class='small-width nowrap' data-hide='all' data-sort-ignore='true'>Status de pagamento<\\/th>\\t<th data-column='total' class='text-right' data-type='numeric'>Total<\\/th>\\t<th data-column='nroPedido' class='nowrap' data-hide='xs,sm' data-type='numeric'>N\\u00ba pedido<\\/th>\\t<th data-column='nroNotaFiscal' class='nowrap' data-hide='all' data-type='numeric'>N\\u00ba nota fiscal<\\/th>\\t<th data-column='formaEnvio' class='nowrap' data-hide='all'>Forma de envio<\\/th>\\t<th data-column='codRastreio' class='nowrap' data-hide='xs,sm' data-sort-ignore='true'>Rastreamento<\\/th>\\t<th data-column='marcadores' data-hide='xs,sm' data-sort-ignore='true'>Marcadores<\\/th>\\t<th data-column='integracoes' class='small-width' data-hide='xs' data-sort-ignore='true'>Integra\\u00e7\\u00f5es<\\/th>\\t<th data-column='situacao' class='small-width' data-hide='xs,sm' data-sort-ignore='true' data-name='Situa\\u00e7\\u00e3o'><\\/th> <th data-toggle='true' class='colunaToggle'><\\/th><\\/tr><\\/thead><tbody><tr id='964578854' idVenda='964578854' existeOrdens='N' existeOrdemServico='N' existeNota='N' idnota='0' modeloNota='' existeDuplicatas='S' existeEstoque='S' idContato='752736096' situacao='0' nomeSituacao='Em aberto' valor='2.00' idVendedor='917"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/1/inicializarArraySts",
+      "bytes": 25238,
+      "body": "{\"response\":[{\"cmd\":\"sc\",\"src\":\"inicializarArraySts({\\\"00\\\":{\\\"descr\\\":\\\"00 - Tributada integralmente\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"10\\\":{\\\"descr\\\":\\\"10 - Tributada e com cobran\\\\u00e7a do ICMS por substitui\\\\u00e7\\\\u00e3o tribut\\\\u00e1ria\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":true},\\\"20\\\":{\\\"descr\\\":\\\"20 - Com redu\\\\u00e7\\\\u00e3o de base de c\\\\u00e1lculo\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":true,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"30\\\":{\\\"descr\\\":\\\"30 - Isenta ou n\\\\u00e3o tributada e com cobran\\\\u00e7a do ICMS por substitui\\\\u00e7\\\\u00e3o tribut\\\\u00e1ria\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":true},\\\"40\\\":{\\\"descr\\\":\\\"40 - Isenta\\\",\\\"tributacao\\\":\\\"isento\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"41\\\":{\\\"descr\\\":\\\"41 - N\\\\u00e3o tributada\\\",\\\"tributacao\\\":\\\"outra situa\\\\u00e7\\\\u00e3o\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"50\\\":{\\\"descr\\\":\\\"50 - Suspens\\\\u00e3o\\\",\\\"tributacao\\\":\\\"outra situa\\\\u00e7\\\\u00e3o\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"51\\\":{\\\"descr\\\":\\\"51 - Diferimento\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":true,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":false},\\\"60\\\":{\\\"descr\\\":\\\"60 - ICMS cobrado anteriormente por substitui\\\\u00e7\\\\u00e3o tribut\\\\u00e1ria\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":true,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":true},\\\"70\\\":{\\\"descr\\\":\\\"70 - Com redu\\\\u00e7\\\\u00e3o de base de c\\\\u00e1lculo e cobran\\\\u00e7a do ICMS por substitui\\\\u00e7\\\\u00e3o tribut\\\\u00e1ria\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":true,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":true},\\\"90\\\":{\\\"descr\\\":\\\"90 - Outras\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":true,\\\"tipo\\\":\\\"A\\\",\\\"possuiST\\\":true}}, {\\\"00\\\":{\\\"descr\\\":\\\"00 - Entrada com recupera\\\\u00e7\\\\u00e3o de cr\\\\u00e9dito\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"E\\\"},\\\"01\\\":{\\\"descr\\\":\\\"01 - Entrada tributada com al\\\\u00edquota zero\\\",\\\"tributacao\\\":\\\"tributado\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"E\\\"},\\\"02\\\":{\\\"descr\\\":\\\"02 - Entrada isenta\\\",\\\"tributacao\\\":\\\"isento\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"E\\\"},\\\"03\\\":{\\\"descr\\\":\\\"03 - Entrada n\\\\u00e3o-tributada\\\",\\\"tributacao\\\":\\\"outra situa\\\\u00e7\\\\u00e3o\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"E\\\"},\\\"04\\\":{\\\"descr\\\":\\\"04 - Entrada imune\\\",\\\"tributacao\\\":\\\"outra situa\\\\u00e7\\\\u00e3o\\\",\\\"reducaoBase\\\":false,\\\"tipo\\\":\\\"E\\\"},\\\"05\\\":{\\"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Autorizar2FA%5CConfirmacaoDados2FA/obterEstadoConfirmacao",
+      "bytes": 54,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"deveExibir\":false}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Stockfy%5CAceiteTermosStockfy/obterEstado",
+      "bytes": 152,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"deveExibir\":false,\"versao\":\"20261126\",\"urlTermos\":\"https:\\/\\/erp.olist.com\\/termos_uso_wms_stockfy?versao=20261126\"}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/CobrancasTiny%5CAvisoCobranca/obterAvisoInadimplencia",
+      "bytes": 38,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":null}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/marcarOnboardingTelaPedidosPdv",
+      "bytes": 38,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":null}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/getReadonlyFormFields",
+      "bytes": 36,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":[]}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+      "bytes": 1918,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"accessToken\":\"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJnWXk2cDhkQkU0dDBkZkFvU0J4WkJvbDBkYmpTcEF5Z3FpQm1vY3pMcXJVIn0.eyJleHAiOjE3OTczOTEwNjcsImlhdCI6MTc5NzM4OTI2NywiYXV0aF90aW1lIjoxNzk3MzcwNDgxLCJqdGkiOiIyN2NkMjAyZC1lZGZhLTQzMzQtOGRjZS0yZTEzNTRjMTViNmIiLCJpc3MiOiJodHRwczovL2FjY291bnRzLnRpbnkuY29tLmJyL3JlYWxtcy90aW55IiwiYXVkIjpbImNvbW11bmljYXRvci1hcGkiLCJ0aW55LWFwaS1lODAyZDQ3MTg5ZjVkMTQyYjRjNTg0YWJjNzBmMDdiZWJlODI3NjdjLTE3NDkxMjkzMzEiLCJvbGlzdC1tZW51LWJmZiIsInBkdi13ZWJhcHAiLCJzZWxsZXJzLWFwaS12MiIsImxpcy13aWRnZXQtYmZmIiwic2luZ2xlLWNybS1iZmYiLCJwZHYtYmZmIiwiZXJwLW9saXN0LWFwaSIsImFjY291bnQiXSwic3ViIjoiN2ViNDllMzEtOWM4ZS00ZGY3LThhYzktYTBjZjk3ZTcyZDM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoidGlueS13ZWJhcHAiLCJzZXNzaW9uX3N0YXRlIjoiMDI2OTU0YzktMzUwOS00OTdiLWI5YTYtMDQyMzNmN2JmNjhlIiwiYWNyIjoiMCIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLXRpbnkiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6Im9wZW5pZCBlbWFpbCBhcHBsaWNhdGlvbi1zZWxlY3Rvci10aW55IHByb2ZpbGUiLCJzaWQiOiIwMjY5NTRjOS0zNTA5LTQ5N2ItYjlhNi0wNDIzM2Y3YmY2OGUiLCJ1c2VyX21ldGFkYXRhIjp7ImFwcCI6eyJpZGVudGlmaWVyIjoidGlueTppZF9lbXByZXNhIiwibmFtZSI6InRpbnkifSwidGlueTppZF91c3VhcmlvIjoiODg3NjU3NzYyIiwidGlueTppc19hZG1pbiI6IlMiLCJ0aW55OmlkX2VtcHJlc2EiOiI4ODc2NTc3NTUifSwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJuYW1lIjoiQWRlbGluZSIsInByZWZlcnJlZF91c2VybmFtZSI6IjQwNDI0MDc2MDAwMTY5IiwiZ2l2ZW5fbmFtZSI6IkFkZWxpbmUiLCJlbWFpbCI6ImFkZWxpbmUubG9wZXMuc2lsdmFAZ21haWwuY29tIn0.TU2DjnsRCmGLc7E2BVUHvi_Y37MNCuWN89Vowhc2C_Yw4QeZdQ_xWnxgVKbmUW8yHIYcx5mlQuIy-IZ_lU3AEg5PqR8464wCPpPG-lYUFqWAYlkhoY0hi_q78mFuZVSgAMurJzDmC5En-K0DTiWItlQu8ekXaM202d5KrgkeypPW0F6VQ00avv6Yd7HZbYKOO3sOjoTirNq7KX7y8DAvXCrE5yV7u8N0eHlcVIbSCxO21u1ZhLIdTWlmfDSPbt9tIT_uP7iGwt9puv0sw3NmHmhRbpjcQWDjVjvyY5Zp4Sgi2AhPBfoWStInmex-iScupBQGmIfzZj1cXnDgJyr4jA\",\"refetchInSeconds\":1690}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/obterTotalizadoresPorSituacao",
+      "bytes": 100,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"totalRegistros\":934,\"registrosPagina\":50,\"totalVendas\":16957.53}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/obterMarcadoresVendaListagem",
+      "bytes": 9335,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":[{\"idVenda\":\"964578854\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964577785\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964577765\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964577328\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964576289\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964576263\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964576248\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964576070\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964576050\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964574568\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964574392\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964574245\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964574194\",\"marcadores\":\" <span class='label-marcador'><i class='fas fa-fw fa-tag' style='background-color: #808080;'><\\/i> 1&ordf; venda<\\/span>\",\"avisoParcialPendente\":\"\"},{\"idVenda\":\"964573687\",\"marcadores\":\" <span class="
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/carregarDetalhesVendasParaListagem",
+      "bytes": 4354,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":[{\"idVenda\":\"964578854\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_d3365bb6850699ef37998dab428745e7.png\",\"nroItens\":1},{\"idVenda\":\"964577785\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964577765\",\"srcImagem\":null,\"nroItens\":2},{\"idVenda\":\"964577328\",\"srcImagem\":null,\"nroItens\":2},{\"idVenda\":\"964576289\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_642db270b21d88344e2147047cee57dc.webp\",\"nroItens\":1},{\"idVenda\":\"964576263\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964576248\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964576070\",\"srcImagem\":null,\"nroItens\":2},{\"idVenda\":\"964576050\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964574568\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964574392\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_35f45db370f92ef1d0ce16087805209a.png\",\"nroItens\":3},{\"idVenda\":\"964574245\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_12380623210911a28d5c29738da7ea83.png\",\"nroItens\":3},{\"idVenda\":\"964574194\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_35f45db370f92ef1d0ce16087805209a.png\",\"nroItens\":3},{\"idVenda\":\"964573687\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_0f2908573b826060ff819c4abd3f6776.webp\",\"nroItens\":3},{\"idVenda\":\"964573412\",\"srcImagem\":null,\"nroItens\":3},{\"idVenda\":\"964573203\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_27cd0f8f31b8ced7a7c9f5891f69a464.jpeg\",\"nroItens\":1},{\"idVenda\":\"964572079\",\"srcImagem\":null,\"nroItens\":2},{\"idVenda\":\"964572069\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964570811\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964570573\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964570428\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964570100\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_35f45db370f92ef1d0ce16087805209a.png\",\"nroItens\":2},{\"idVenda\":\"964569802\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964569286\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_97f51343aead34b27df987f6540874c5.png\",\"nroItens\":1},{\"idVenda\":\"964569262\",\"srcImagem\":\"https:\\/\\/s3.amazonaws.com\\/tiny-anexos-us\\/erp\\/ODg3NjU3NzU1\\/min_af4505245c3192b273f8ad3c5af16ba3.jpg\",\"nroItens\":1},{\"idVenda\":\"964569252\",\"srcImagem\":null,\"nroItens\":1},{\"idVenda\":\"964569138\",\"srcImagem\":null,\"nroItens\":"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/Venda/obterTotalizadoresRestantesPorSituacao",
+      "bytes": 787,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"1\":{\"totalRegistros\":784,\"registrosPagina\":50,\"totalVendas\":0},\"4\":{\"totalRegistros\":14,\"registrosPagina\":50,\"totalVendas\":0},\"0\":{\"totalRegistros\":934,\"registrosPagina\":50,\"totalVendas\":0},\"5\":{\"totalRegistros\":1,\"registrosPagina\":50,\"totalVendas\":0},\"2\":{\"totalRegistros\":1,\"registrosPagina\":50,\"totalVendas\":0},\"8\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"3\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"7\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"6\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"10\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"9\":{\"totalRegistros\":0,\"registrosPagina\":50,\"totalVendas\":0},\"\":{\"totalRegistros\":1734,\"registrosPagina\":50,\"totalVendas\":0}}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/OlistCredito%5COnboardingOlistCredito/obterInformacoesCedente",
+      "bytes": 117,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"empresaCadastrada\":true,\"statusIndicacao\":\"Qualificado\",\"certificadoValido\":true}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/OlistCredito%5CCarrinho/obterValoresTotaisCarrinho",
+      "bytes": 69,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"registros\":[],\"totalRegistros\":0}}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/OperacaoFiscal/obterDescricaoNatureza",
+      "bytes": 98,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":\"(NF-e) Venda de mercadorias de terceiros para consumidor final\"}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/OlistCredito%5CCalculadoraSimulacao/obterSimulacaoEmAndamento",
+      "bytes": 38,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":null}]}"
+    },
+    {
+      "status": 200,
+      "url": "https://erp.olist.com/services/vendas.server/2/OlistCredito%5CSituacaoCedente/obterSituacaoCedente",
+      "bytes": 519,
+      "body": "{\"response\":[{\"cmd\":\"rt\",\"val\":{\"cadastro\":{\"emAnaliseCredito\":false,\"pendenteDocumentacao\":false,\"podeOperar\":true,\"podeUsarCupom\":true,\"bloqueioTemporario\":false,\"pendenteAssinaturaFundo\":false,\"primeiraOperacaoConcluida\":false,\"envioNotasAutomaticas\":true,\"permiteAntecipacaoRecorrente\":false,\"recebaMaisHabilitado\":false,\"boletoExternoHabilitado\":false,\"produtos\":[\"CartaoCredito\",\"DuplicataMercantilPj\",\"DuplicataServicoPj\"]},\"limites\":{\"disponivelCartao\":50000,\"disponivelDuplicata\":50000,\"limiteTotal\":50000}}}]}"
+    }
+  ]
+}

@@ -18,3 +18,8 @@ export async function consumirOS(osId) {
     const { data } = await api.put(`/os-consumo/consumir/${osId}`);
     return data;
 }
+
+export async function estornarConsumoOS(osId) {
+    const { data } = await api.put(`/os-consumo/estornar/${osId}`);
+    return data;
+}

@@ -1,0 +1,32 @@
+{
+  "menus": [
+    {
+      "class": "listaMenu dropdown-menu",
+      "text": "lançar estoque imprimir detalhe imprimir estrutura imprimir etiquetas dos produtos imprimir necessidade materiais visualizar tarefas ocorrências alterar situação clonar marcadores",
+      "items": [
+        "lançar estoque",
+        "lançar estoque",
+        "imprimir detalhe",
+        "imprimir detalhe",
+        "imprimir estrutura",
+        "imprimir estrutura",
+        "imprimir etiquetas dos produtos",
+        "imprimir etiquetas dos produtos",
+        "imprimir necessidade materiais",
+        "imprimir necessidade materiais",
+        "visualizar tarefas",
+        "visualizar tarefas",
+        "ocorrências",
+        "ocorrências",
+        "alterar situação",
+        "clonar",
+        "clonar",
+        "marcadores",
+        "marcadores",
+        "Fechar menu",
+        "Fechar menu"
+      ]
+    }
+  ],
+  "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ações lançar estoque imprimir detalhe imprimir estrutura imprimir etiquetas dos produtos imprimir necessidade materiais visualizar tarefas ocorrências alterar situação clonar marcadores"
+}

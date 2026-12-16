@@ -686,7 +686,7 @@ export default function AppLayout() {
                                                     >
                                                         {Icon ? <Icon size={16} strokeWidth={1.7} /> : null}
                                                         <span className="flyout-nome">{item.nome}</span>
-                                                        {["/contatos", "/marcas", "/produto_categorias", "/vendedores", "/tecnicos", "/embalagens", "/localizacoes"].some((rota) => String(item.rota || "").startsWith(rota)) ? <em className="flyout-beta">NEW</em> : null}
+                                                        {["/contatos", "/marcas", "/produto_categorias", "/vendedores", "/tecnicos", "/embalagens", "/localizacoes", "/ordem_servicos"].some((rota) => String(item.rota || "").startsWith(rota)) ? <em className="flyout-beta">NEW</em> : null}
                                                     </NavLink>
                                                 </div>
                                             );

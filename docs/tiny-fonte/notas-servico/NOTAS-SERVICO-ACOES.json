@@ -1,0 +1,407 @@
+{
+  "capturedAt": "2026-12-14T16:53:51.987Z",
+  "items": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Enviar NFS-es pendentes",
+      "href": "#",
+      "onclick": "",
+      "class": "act-nfse-enviar"
+    },
+    {
+      "text": "Imprimir relatório",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio"
+    },
+    {
+      "text": "Clonar nota",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Emitir cobrança",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Estornar contas",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Lançar contas",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Enviar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Compartilhar",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcar como enviada",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Cancelar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcar NFS-e como cancelada no Sistema ERP",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Consultar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir RPS",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir NFSe",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcadores",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Obter XML da NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Excluir notas",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir"
+    },
+    {
+      "text": "Alterar marcadores",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteNotasServico();",
+      "class": ""
+    },
+    {
+      "text": "Baixar XMLs NFSe",
+      "href": "#",
+      "onclick": "obterXMLsNFSe();",
+      "class": ""
+    },
+    {
+      "text": "Enviar NFSe por e-mail",
+      "href": "#",
+      "onclick": "enviarEmailNFSe();",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 1x",
+      "href": "#",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 2x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 3x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 4x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 5x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 6x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 7x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 8x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 9x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 10x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 11x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 12x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 13x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 14x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 15x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 16x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 17x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 18x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 19x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 20x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 21x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 22x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 23x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 24x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    }
+  ],
+  "fns": [
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "imprimir",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "emitirEventoEdicaoCarregada",
+    "xajax_listarNotasServico",
+    "xajax_obterNotaServico",
+    "xajax_incluirNota",
+    "xajax_excluirNotas",
+    "xajax_obterNota",
+    "xajax_obterNotaServicoPorVenda",
+    "xajax_obterNotaServicoPorDuplicata",
+    "xajax_salvarNota",
+    "xajax_cancelarNota",
+    "xajax_listarNotas",
+    "xajax_verificarExclusaoNotaServico",
+    "xajax_estornarContasNota",
+    "xajax_lancarContasNota",
+    "xajax_obterProximoNumeroDeNota",
+    "xajax_getSeriePadraoENumeroDaProximaNota",
+    "xajax_obterNotasParaImprimirLote",
+    "xajax_getNotaParaImpressao",
+    "xajax_setarNotasComoPendentes",
+    "xajax_obterNotaServicoPorOS",
+    "xajax_imprimirNotasServico",
+    "xajax_obterPacoteDadosImpressaoNotasServico",
+    "xajax_enviarNFSes",
+    "xajax_cancelarNFSe",
+    "xajax_enviarNFSe",
+    "xajax_getNFSe",
+    "xajax_marcarNFSeEnviada",
+    "xajax_marcarNFSeCancelada",
+    "xajax_imprimirNFSeSelecionada",
+    "xajax_getSenhaCartaoNFSe",
+    "xajax_getEnvelopeAssinaturaNFSe",
+    "xajax_getEnvelopeCancelamentoNFSe",
+    "xajax_consultarNotasFiscais",
+    "xajax_obterNotasServicoParaEnviarLote",
+    "xajax_consultarSituacaoNFSeModelo",
+    "xajax_consultarLoteNFSeModelo",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao",
+    "notaId",
+    "idNotaACancelar",
+    "idNotaAEnviar",
+    "cacheDeveUsarServicoExternoNfse",
+    "ORIGEM_INTEGRACAO_ENOTAS",
+    "ORIGEM_INTEGRACAO_NFSE_NACIONAL",
+    "paginarNotasServico",
+    "incluirNotaServico",
+    "editarNotaServico",
+    "onRefreshAcoesNotaServico",
+    "salvarNotaServico",
+    "cancelarEdicaoNota",
+    "imprimirNFSEaPartirDaLista",
+    "abrirPopupEnvioDocumento",
+    "ajustarFormEnvioDocNFSe",
+    "copiarNota",
+    "emitirCobranca",
+    "estornarContasNota",
+    "lancarContasNota",
+    "abrirPopupNFSe",
+    "closePopupNfse",
+    "ajustarFormNfse",
+    "obterNotaServicoVenda",
+    "obterNotaServicoOS",
+    "obterNotaServicoDuplicata",
+    "ajustarCamposModeloNFSe",
+    "abrirModalListaServicoExterno",
+    "marcarNFSeComoEnviada",
+    "marcarNFSeEnviada",
+    "abrirPopupExcluirNotaServico",
+    "excluirVendaNota",
+    "incluirMarcadoresLoteNotasServico",
+    "obterXMLsNFSe",
+    "enviarEmailNFSe",
+    "obterFiltrosNotasServico",
+    "imprimirRelatorioNotasServico",
+    "alterarSituacaoNotaServicoSuporte",
+    "selectCnaeNota",
+    "abrirPopupOutrasOpcoesNFSe",
+    "obterXMLNFSe",
+    "obterXMLNotaServicoPopup",
+    "cancelarEdicaoCtb",
+    "imprimindoNotas",
+    "proximoIdNota",
+    "idNotaAtual",
+    "idxNotaAtual",
+    "qtdeNotas",
+    "qtdeNotasImpressas",
+    "imprimirPendentes",
+    "imprimirSelecionadas",
+    "imprimirSelecionada",
+    "abrirFormSetarNotasComoPendentes",
+    "ajustarFormLoteNotasServicoPendentes",
+    "ajustarFormLoteImpressaoNotasServico"
+  ]
+}

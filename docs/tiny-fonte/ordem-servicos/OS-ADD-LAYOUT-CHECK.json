@@ -1,0 +1,243 @@
+{
+  "layout": {
+    "url": "https://erp.olist.com/ordem_servicos#add",
+    "botoes": [
+      {
+        "text": "salvar",
+        "y": 792,
+        "cls": "btn btn-link btn-salvar-completerLinhaInclusaoProduto"
+      },
+      {
+        "text": "salvar",
+        "y": 1044,
+        "cls": "btn btn-primary"
+      },
+      {
+        "text": "cancelar",
+        "y": 1044,
+        "cls": "btn btn-default"
+      }
+    ],
+    "marcos": [
+      {
+        "nome": "Detalhes da ordem de serviço",
+        "y": 913
+      },
+      {
+        "nome": "Total serviços",
+        "y": 1035
+      },
+      {
+        "nome": "Observações internas",
+        "y": 1261
+      },
+      {
+        "nome": "Vendedor",
+        "y": 1384
+      },
+      {
+        "nome": "Orçar",
+        "y": 1554
+      },
+      {
+        "nome": "Pagamento",
+        "y": 1639
+      },
+      {
+        "nome": "Marcadores",
+        "y": 2177
+      }
+    ],
+    "desconto": "",
+    "comissao": "",
+    "valorComissao": "",
+    "campos": [
+      {
+        "name": "numeroOrdemServico",
+        "value": "725",
+        "label": "Número"
+      },
+      {
+        "name": "nomeContato",
+        "value": "",
+        "label": "Cliente"
+      },
+      {
+        "name": "idListaPreco",
+        "value": "0",
+        "label": "Lista de preço"
+      },
+      {
+        "name": "descricaoProblema",
+        "value": "",
+        "label": "Problema"
+      },
+      {
+        "name": "observacoes",
+        "value": "",
+        "label": "Observações do recebimento"
+      },
+      {
+        "name": "checkbox-informar-local-prestacao",
+        "value": "on",
+        "label": "Informar município de prestação do servi"
+      },
+      {
+        "name": "produto",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "codigoServico",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "qtdServico",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "precounitario",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "descontoItemServico",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "valorTotalServico",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "orcarServico",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "data",
+        "value": "16/12/2026",
+        "label": "Data de entrada"
+      },
+      {
+        "name": "dataPrevista",
+        "value": "",
+        "label": "Data prevista"
+      },
+      {
+        "name": "horaPrevista",
+        "value": "",
+        "label": "Hora"
+      },
+      {
+        "name": "dataConclusao",
+        "value": "",
+        "label": "Data de conclusão"
+      },
+      {
+        "name": "totalServicos",
+        "value": "0,00",
+        "label": "Total serviços"
+      },
+      {
+        "name": "desconto",
+        "value": "",
+        "label": "Desconto"
+      },
+      {
+        "name": "observacoesServico",
+        "value": "Etiqueta\n• Tamanho:\n• Tipo:\n\nBanner\n• Ta",
+        "label": "Observações do serviço"
+      },
+      {
+        "name": "observacoesInternas",
+        "value": "",
+        "label": "Observações internas"
+      },
+      {
+        "name": "vendedor",
+        "value": "",
+        "label": "Vendedor"
+      },
+      {
+        "name": "alqComissao",
+        "value": "",
+        "label": "Comissão %"
+      },
+      {
+        "name": "vlrComissao",
+        "value": "",
+        "label": "Valor comissão"
+      },
+      {
+        "name": "tecnico",
+        "value": "",
+        "label": "Técnico"
+      },
+      {
+        "name": "orcar",
+        "value": "",
+        "label": "Orçar"
+      },
+      {
+        "name": "pag_formaPagamento",
+        "value": "0",
+        "label": "Forma de recebimento"
+      },
+      {
+        "name": "opcoes[atributos][923136020]",
+        "value": "",
+        "label": "Campos adicionais para ordens"
+      },
+      {
+        "name": "Filedata",
+        "value": "",
+        "label": ""
+      },
+      {
+        "name": "",
+        "value": "",
+        "label": ""
+      }
+    ]
+  },
+  "sugestao": [
+    "ELEN LACERDA CLARO 120.630.917-22"
+  ],
+  "cliente": {
+    "nome": "ELEN LACERDA CLARO",
+    "cpf": null,
+    "contribuinte": null,
+    "cep": null,
+    "cidade": null,
+    "uf": null,
+    "endereco": null,
+    "bairro": null,
+    "numero": null,
+    "complemento": null,
+    "celular": null,
+    "desconto": "",
+    "comissao": "",
+    "valorComissao": "",
+    "lista": "Padrão"
+  },
+  "botoesServico": [
+    {
+      "text": "busca avançada de itens",
+      "id": "buscaAvancadaItem",
+      "vis": false
+    },
+    {
+      "text": "busca avançada de itens",
+      "id": "buscaAvancadaItemServicos",
+      "vis": true
+    }
+  ],
+  "modal": {
+    "title": "Busca avançada de serviços",
+    "text": "Busca avançada de serviços\nadicionar itemfechar"
+  }
+}

@@ -113,12 +113,12 @@ public class OrdemServicoController {
     public OrdemServico atualizar(@PathVariable Long id, @RequestBody OrdemServico os) {
         OrdemServico atual = repository.findById(id).orElseThrow();
         var antes = auditoria.snapshot(atual);
-        os.setId(id);
         if (os.getNumero() == null) {
             os.setNumero(atual.getNumero());
         }
         preparar(os, false);
-        OrdemServico salvo = repository.save(os);
+        mesclar(atual, os);
+        OrdemServico salvo = repository.save(atual);
         auditoria.registrarAlteracao("OS", id, nomeOs(salvo), antes, auditoria.snapshot(salvo));
         return salvo;
     }
@@ -130,7 +130,8 @@ public class OrdemServicoController {
         OrdemServico os = repository.findById(id).orElseThrow();
         var antes = auditoria.snapshot(os);
         os.setStatus(limpar(dto.getStatus(), 40));
-        if ("ENTREGUE".equals(os.getStatus()) && os.getDataConclusao() == null) {
+        if (os.getDataConclusao() == null
+                && ("ENTREGUE".equals(os.getStatus()) || "FINALIZADA".equals(os.getStatus()))) {
             os.setDataConclusao(LocalDate.now());
         }
         OrdemServico salvo = repository.save(os);
@@ -190,6 +191,67 @@ public class OrdemServicoController {
         destino.setPrioridade(origem.getPrioridade());
     }
 
+    /** Mescla payload do FE sem apagar colunas que o JSON parcial não envia. */
+    private void mesclar(OrdemServico destino, OrdemServico origem) {
+        if (origem.getNumero() != null) {
+            destino.setNumero(origem.getNumero());
+        }
+        destino.setClienteId(origem.getClienteId());
+        destino.setCliente(origem.getCliente());
+        destino.setNomeFantasia(origem.getNomeFantasia());
+        destino.setEquipamento(origem.getEquipamento());
+        if (origem.getMaquinaId() != null) {
+            destino.setMaquinaId(origem.getMaquinaId());
+        }
+        destino.setMarcadores(origem.getMarcadores());
+        if (origem.getTelefone() != null) {
+            destino.setTelefone(origem.getTelefone());
+        }
+        if (origem.getWhatsapp() != null) {
+            destino.setWhatsapp(origem.getWhatsapp());
+        }
+        destino.setDescricao(origem.getDescricao());
+        if (origem.getValor() != null) {
+            destino.setValor(origem.getValor());
+        }
+        if (origem.getStatus() != null && !origem.getStatus().isBlank()) {
+            destino.setStatus(origem.getStatus());
+        }
+        if (origem.getDataAbertura() != null) {
+            destino.setDataAbertura(origem.getDataAbertura());
+        }
+        destino.setDataPrevisao(origem.getDataPrevisao());
+        destino.setDataConclusao(origem.getDataConclusao());
+        if (origem.getDataEntrega() != null) {
+            destino.setDataEntrega(origem.getDataEntrega());
+        }
+        if (origem.getCategoria() != null) {
+            destino.setCategoria(origem.getCategoria());
+        }
+        if (origem.getFormaPagamento() != null) {
+            destino.setFormaPagamento(origem.getFormaPagamento());
+        }
+        if (origem.getStatusId() != null) {
+            destino.setStatusId(origem.getStatusId());
+        }
+        if (origem.getResponsavel() != null) {
+            destino.setResponsavel(origem.getResponsavel());
+        }
+        if (origem.getLocalId() != null) {
+            destino.setLocalId(origem.getLocalId());
+        }
+        if (origem.getPrioridade() != null) {
+            destino.setPrioridade(origem.getPrioridade());
+        }
+        destino.setObservacoes(origem.getObservacoes());
+        if (origem.getArquivoArte() != null) {
+            destino.setArquivoArte(origem.getArquivoArte());
+        }
+        if (origem.getDetalhes() != null) {
+            destino.setDetalhes(origem.getDetalhes());
+        }
+    }
+
     private void preparar(OrdemServico os, boolean novo) {
         os.setCliente(limpar(os.getCliente(), 255));
         os.setNomeFantasia(limpar(os.getNomeFantasia(), 255));
@@ -205,8 +267,10 @@ public class OrdemServicoController {
         os.setFormaPagamento(limpar(os.getFormaPagamento(), 50));
         os.setResponsavel(limpar(os.getResponsavel(), 100));
         String prioridade = limpar(os.getPrioridade(), 20);
-        if (prioridade == null || !List.of("HIGH", "MEDIA", "BAIXA").contains(prioridade)) {
+        if (prioridade == null || !List.of("ALTA", "MEDIA", "BAIXA", "HIGH").contains(prioridade)) {
             os.setPrioridade("MEDIA");
+        } else if ("HIGH".equals(prioridade)) {
+            os.setPrioridade("ALTA");
         } else {
             os.setPrioridade(prioridade);
         }

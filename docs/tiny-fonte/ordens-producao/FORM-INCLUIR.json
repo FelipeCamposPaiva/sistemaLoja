@@ -1,0 +1,829 @@
+{
+  "capturedAt": "2026-12-16T05:12:09.517Z",
+  "url": "https://erp.olist.com/ordens_producao#list",
+  "buttons": [
+    {
+      "text": "Olist",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:justify-center om:cursor-pointer",
+      "href": "",
+      "title": "",
+      "aria": "Olist",
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 40
+      }
+    },
+    {
+      "text": "AD TE",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 40,
+        "h": 70,
+        "x": 16,
+        "y": 786
+      }
+    },
+    {
+      "text": "Início",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "index",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 133
+      }
+    },
+    {
+      "text": "Cadastros",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contatos",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 181
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "estoques",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 229
+      }
+    },
+    {
+      "text": "Vendas",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "crm",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 277
+      }
+    },
+    {
+      "text": "Finanças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "caixa",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 325
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contratos#list",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 373
+      }
+    },
+    {
+      "text": "Canal de ideias",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ideias",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 745
+      }
+    },
+    {
+      "text": "Indique e ganhe",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "https://cloud.comunicacao.olist.com/indique-e-ganhe",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 789
+      }
+    },
+    {
+      "text": "Configurações",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 833
+      }
+    },
+    {
+      "text": "Fixar menu",
+      "tag": "button",
+      "id": "",
+      "class": "om:relative om:inline-flex om:items-center om:h-6 om:w-10 om:cursor-pointer om:rounded-full om:transition-colors om:focus:outline-none om:bg-[#0A4EE4]",
+      "href": "",
+      "title": "",
+      "aria": "Fixar menu",
+      "box": {
+        "w": 18,
+        "h": 24,
+        "x": 123,
+        "y": 903
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 224,
+        "h": 21,
+        "x": 81,
+        "y": 24
+      }
+    },
+    {
+      "text": "WMS Novo",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "/wms?origem=suprimentos",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 41,
+        "x": 73,
+        "y": 70
+      }
+    },
+    {
+      "text": "Controle de Estoques",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "estoques",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 119
+      }
+    },
+    {
+      "text": "Ordens de Compra",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "pedidos_compra#list",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 167
+      }
+    },
+    {
+      "text": "Serviços Tomados",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "servicos_tomados",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 215
+      }
+    },
+    {
+      "text": "Notas de Entrada",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "notas_entrada#list",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 263
+      }
+    },
+    {
+      "text": "Conferência de compra",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "entrada_de_mercadorias",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 311
+      }
+    },
+    {
+      "text": "Ordens de Produção",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043F",
+      "href": "ordens_producao",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 359
+      }
+    },
+    {
+      "text": "Necessidades de Compra",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "relatorio_necessidade_compra",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 407
+      }
+    },
+    {
+      "text": "Giro de Estoque",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "giro_estoque",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 455
+      }
+    },
+    {
+      "text": "FCI",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "fci",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 503
+      }
+    },
+    {
+      "text": "Relatórios",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "relatorios_sistema?id=2",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 551
+      }
+    },
+    {
+      "text": "início",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "https://erp.olist.com/",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 35,
+        "h": 18,
+        "x": 367,
+        "y": 21
+      }
+    },
+    {
+      "text": "suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "dropdown-toggle",
+      "href": "javascript:void(0)",
+      "title": "Acesso rápido",
+      "aria": "",
+      "box": {
+        "w": 94,
+        "h": 18,
+        "x": 412,
+        "y": 21
+      }
+    },
+    {
+      "text": "imprimir",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 97,
+        "h": 32,
+        "x": 1065,
+        "y": -48
+      }
+    },
+    {
+      "text": "incluir ordem de produção",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-primary btn-fab",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 218,
+        "h": 32,
+        "x": 1167,
+        "y": -48
+      }
+    },
+    {
+      "text": "por período",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle has-tipsy-top",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 121,
+        "h": 32,
+        "x": 857,
+        "y": 102
+      }
+    },
+    {
+      "text": "filtros",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 77,
+        "h": 32,
+        "x": 983,
+        "y": 102
+      }
+    },
+    {
+      "text": "todas 01",
+      "tag": "a",
+      "id": "sit-",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 82,
+        "h": 58,
+        "x": 367,
+        "y": 157
+      }
+    },
+    {
+      "text": "em aberto 01",
+      "tag": "a",
+      "id": "sit-0",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 114,
+        "h": 58,
+        "x": 465,
+        "y": 157
+      }
+    },
+    {
+      "text": "em andamento",
+      "tag": "a",
+      "id": "sit-1",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 149,
+        "h": 58,
+        "x": 595,
+        "y": 157
+      }
+    },
+    {
+      "text": "finalizada",
+      "tag": "a",
+      "id": "sit-2",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 108,
+        "h": 58,
+        "x": 760,
+        "y": 157
+      }
+    },
+    {
+      "text": "cancelada",
+      "tag": "a",
+      "id": "sit-3",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 115,
+        "h": 58,
+        "x": 883,
+        "y": 157
+      }
+    },
+    {
+      "text": "V",
+      "tag": "a",
+      "id": "",
+      "class": "icon-badge origem-vendas has-tipsy",
+      "href": "vendas#edit/960824232",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 22,
+        "h": 22,
+        "x": 1318,
+        "y": 282
+      }
+    },
+    {
+      "text": "Voltar ao topo",
+      "tag": "button",
+      "id": "",
+      "class": "btn-nav-top",
+      "href": "",
+      "title": "Voltar ao topo",
+      "aria": "",
+      "box": {
+        "w": 21,
+        "h": 28,
+        "x": 1359,
+        "y": 906
+      }
+    },
+    {
+      "text": "imprimir",
+      "tag": "button",
+      "id": "",
+      "class": "btn featured-action prevent-dbclick has-tipsy-top btn-primary",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 111,
+        "h": 32,
+        "x": 445,
+        "y": 904
+      }
+    },
+    {
+      "text": "lançar estoque",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy-top",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 142,
+        "h": 32,
+        "x": 561,
+        "y": 904
+      }
+    },
+    {
+      "text": "alterar marcadores",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy-top",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 169,
+        "h": 32,
+        "x": 708,
+        "y": 904
+      }
+    },
+    {
+      "text": "mais ações",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-menu-acoes dropdown-toggle",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 117,
+        "h": 32,
+        "x": 882,
+        "y": 904
+      }
+    },
+    {
+      "text": "ações",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-more dropdown-toggle",
+      "href": "",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 26,
+        "h": 26,
+        "x": 401,
+        "y": 279
+      }
+    },
+    {
+      "text": "lançar estoque",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 330
+      }
+    },
+    {
+      "text": "imprimir detalhe",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 361
+      }
+    },
+    {
+      "text": "imprimir estrutura",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 393
+      }
+    },
+    {
+      "text": "imprimir etiquetas dos produtos",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 424
+      }
+    },
+    {
+      "text": "imprimir necessidade materiais",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 456
+      }
+    },
+    {
+      "text": "visualizar tarefas",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 508
+      }
+    },
+    {
+      "text": "ocorrências",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 539
+      }
+    },
+    {
+      "text": "clonar",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 659
+      }
+    },
+    {
+      "text": "marcadores",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "javascript:void(0);",
+      "title": "",
+      "aria": "",
+      "box": {
+        "w": 302,
+        "h": 31,
+        "x": 379,
+        "y": 690
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "id": "pesquisa-mini",
+      "name": "",
+      "placeholder": "Pesquise pelo produto ou número da ordem",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "id": "",
+      "name": "",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "id": "marcado960932147",
+      "name": "marcado960932147",
+      "placeholder": "",
+      "value": "960932147",
+      "label": ""
+    }
+  ],
+  "bodyText": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ações lançar estoque imprimir detalhe imprimir estrutura imprimir etiquetas dos produtos imprimir necessidade materiais visualizar tarefas ocorrências alterar situação clonar marcadores",
+  "headers": [
+    "",
+    "",
+    "Número",
+    "Pedidos",
+    "Data",
+    "Data Prevista",
+    "Código (SKU) - Descrição do produto",
+    "Quantidade",
+    "Un",
+    "Marcadores",
+    "Integrações",
+    "",
+    "",
+    "",
+    "",
+    "Número",
+    "Pedidos",
+    "Data",
+    "Data Prevista",
+    "Código (SKU) - Descrição do produto",
+    "Quantidade",
+    "Un",
+    "Marcadores",
+    "Integrações",
+    "",
+    ""
+  ]
+}

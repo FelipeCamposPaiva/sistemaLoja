@@ -1,0 +1,1035 @@
+{
+  "capturedAt": "2026-12-14T16:25:36.947Z",
+  "fonte": "https://erp.olist.com/contratos#list",
+  "totalRows": 0,
+  "sitCounts": [
+    "Todos",
+    "Ativos",
+    "Ativos c/ contas em atraso",
+    "Demonstração",
+    "Inativos",
+    "Isentos",
+    "Baixados",
+    "Encerrados"
+  ],
+  "emptyState": "× Suporte. Neste momento, estamos enfrentando uma instabilidade em nossa central telefônica. Por esse motivo, o atendimento por esse canal está temporariamente indisponível.",
+  "tabs": [
+    {
+      "text": "Todos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Ativos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Ativos c/ contas em atraso",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Demonstração",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Inativos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Isentos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Baixados",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Encerrados",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "href": "#",
+      "active": false
+    }
+  ],
+  "headers": [],
+  "rows": [],
+  "formSchema": null,
+  "detail": {
+    "url": "https://erp.olist.com/contratos#list",
+    "title": "ERP da Olist - Contratos",
+    "heading": "ERP",
+    "fields": [
+      {
+        "label": "Vendedor",
+        "name": "idPsqVendedor",
+        "type": "input",
+        "value": "0",
+        "text": "Vendedor"
+      },
+      {
+        "label": "Vendedor",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Vendedor"
+      },
+      {
+        "label": "Marcador",
+        "name": "idMarcacaoPsq",
+        "type": "select",
+        "value": "0",
+        "text": "MarcadorSem filtro por marcadorConfiguração de marcadores ContratosSem marcadores"
+      },
+      {
+        "label": "Marcador",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Marcador"
+      },
+      {
+        "label": "Cliente",
+        "name": "idContato",
+        "type": "input",
+        "value": "0",
+        "text": "Cliente Dados do cliente"
+      },
+      {
+        "label": "Cliente",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Cliente"
+      },
+      {
+        "label": "Descrição do contrato",
+        "name": "descricao",
+        "type": "input",
+        "value": "",
+        "text": "Descrição do contrato"
+      },
+      {
+        "label": "Descrição do contrato",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Descrição do contrato"
+      },
+      {
+        "label": "Situação",
+        "name": "situacao",
+        "type": "select",
+        "value": "A",
+        "text": "Situação Ativo Inativo Demonstração Baixado Isento Encerrado"
+      },
+      {
+        "label": "Situação",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Situação"
+      },
+      {
+        "label": "Data do contrato",
+        "name": "dataContrato",
+        "type": "input",
+        "value": "",
+        "text": "Data do contrato"
+      },
+      {
+        "label": "Data do contrato",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Data do contrato"
+      },
+      {
+        "label": "Valor",
+        "name": "valor",
+        "type": "input",
+        "value": "",
+        "text": "Valor R$"
+      },
+      {
+        "label": "Valor",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Valor"
+      },
+      {
+        "label": "Vencimento",
+        "name": "mesVencimento",
+        "type": "select",
+        "value": "C",
+        "text": "Vencimento No mês corrente No mês seguinte Em dois meses"
+      },
+      {
+        "label": "Vencimento",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Vencimento"
+      },
+      {
+        "label": "Dia",
+        "name": "diaVencimento",
+        "type": "input",
+        "value": "",
+        "text": "Dia"
+      },
+      {
+        "label": "Dia",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Dia"
+      },
+      {
+        "label": "Periodicidade",
+        "name": "periodicidadeCobranca",
+        "type": "select",
+        "value": "1",
+        "text": "Periodicidade Mensal Bimestral Trimestral Semestral Anual"
+      },
+      {
+        "label": "Periodicidade",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Periodicidade"
+      },
+      {
+        "label": "Categoria",
+        "name": "idCategoria",
+        "type": "select",
+        "value": "918183951",
+        "text": "Categoria Selecione13ºContabilidadeÁguaAluguéis e CondomínioAlvaráIPTULuzMaterial de LimpezaSindicatoSistemaTaxa de IncendioTelecomunicação, InternetVale AlimentaçãoVale CombustivelVale RefeiçãoVale T"
+      },
+      {
+        "label": "Categoria",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Categoria"
+      },
+      {
+        "label": "Forma de recebimento",
+        "name": "idForma",
+        "type": "select",
+        "value": "",
+        "text": "Forma de recebimento"
+      },
+      {
+        "label": "Forma de recebimento",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Forma de recebimento"
+      },
+      {
+        "label": "Meio",
+        "name": "meioBoleto",
+        "type": "select",
+        "value": "B",
+        "text": "Meio Banco Gateway"
+      },
+      {
+        "label": "Meio",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Meio"
+      },
+      {
+        "label": "Gateway",
+        "name": "idMeioPagamento",
+        "type": "select",
+        "value": "",
+        "text": "Gateway Banco"
+      },
+      {
+        "label": "Gateway",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Gateway"
+      },
+      {
+        "label": "Banco",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Banco"
+      },
+      {
+        "label": "Bandeira",
+        "name": "idBandeira",
+        "type": "select",
+        "value": "",
+        "text": "Bandeira"
+      },
+      {
+        "label": "Bandeira",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Bandeira"
+      },
+      {
+        "label": "Esse pagamento contém tarifas, saiba mais sobre as tarifas da conta digital.",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Esse pagamento contém tarifas, saiba mais sobre as tarifas da conta digital."
+      },
+      {
+        "label": "Emitir NF",
+        "name": "emiteNota",
+        "type": "select",
+        "value": "N",
+        "text": "Emitir NF Não Sim"
+      },
+      {
+        "label": "Emitir NF",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Emitir NF"
+      },
+      {
+        "label": "ISS específico para este contrato",
+        "name": "percentualISS",
+        "type": "input",
+        "value": "",
+        "text": "ISS específico para este contrato % Deixe este campo zerado para utilizar o padrão"
+      },
+      {
+        "label": "ISS específico para este contrato",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "ISS específico para este contrato"
+      },
+      {
+        "label": "ISS Retido",
+        "name": "descISSTotalNota",
+        "type": "select",
+        "value": "N",
+        "text": "ISS Retido Não Sim"
+      },
+      {
+        "label": "ISS Retido",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "ISS Retido"
+      },
+      {
+        "label": "Código da lista de serviços",
+        "name": "lista_servico",
+        "type": "input",
+        "value": "",
+        "text": "Código da lista de serviços Remover"
+      },
+      {
+        "label": "Código da lista de serviços",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Código da lista de serviços"
+      },
+      {
+        "label": "Nomenclatura Brasileira de Serviços (NBS)",
+        "name": "codigoNBS",
+        "type": "input",
+        "value": "",
+        "text": "Nomenclatura Brasileira de Serviços (NBS)"
+      },
+      {
+        "label": "Nomenclatura Brasileira de Serviços (NBS)",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Nomenclatura Brasileira de Serviços (NBS)"
+      },
+      {
+        "label": "Produto / Serviço ao qual o contrato está vinculado",
+        "name": "idProdutoVinculado",
+        "type": "input",
+        "value": "",
+        "text": "Produto / Serviço ao qual o contrato está vinculado Produto ou serviço incluído no item na nota fiscal. Regras para cálculo de impostos serão carregadas com base neste produto."
+      },
+      {
+        "label": "Produto / Serviço ao qual o contrato está vinculado",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Produto / Serviço ao qual o contrato está vinculado"
+      },
+      {
+        "label": "Texto para Nota Fiscal",
+        "name": "textoNota",
+        "type": "textarea",
+        "value": "",
+        "text": "Texto para Nota Fiscal Este texto será incluído nas observações das notas fiscais eletrônicas, ou como descrição do item em notas fiscais impressas."
+      },
+      {
+        "label": "Texto para Nota Fiscal",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Texto para Nota Fiscal"
+      },
+      {
+        "label": "Impressão do período de cobrança",
+        "name": "mesNota",
+        "type": "select",
+        "value": "N",
+        "text": "Impressão do período de cobrança Não imprime Mês atual Mês anterior Período de referência da cobrança que será incluído nas observações das notas fiscais."
+      },
+      {
+        "label": "Impressão do período de cobrança",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Impressão do período de cobrança"
+      },
+      {
+        "label": "Natureza de operação",
+        "name": "naturezaOperacao",
+        "type": "input",
+        "value": "",
+        "text": "Natureza de operação Descrição da natureza de operação da nota de serviço"
+      },
+      {
+        "label": "Natureza de operação",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Natureza de operação"
+      },
+      {
+        "label": "CFOP",
+        "name": "cfop",
+        "type": "input",
+        "value": "",
+        "text": "CFOP Código fiscal"
+      },
+      {
+        "label": "CFOP",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "CFOP"
+      },
+      {
+        "label": "CNAE",
+        "name": "idCnae",
+        "type": "input",
+        "value": "0",
+        "text": "CNAE Selecione o CNAE"
+      },
+      {
+        "label": "CNAE",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "CNAE"
+      },
+      {
+        "label": "Data renovação",
+        "name": "dataRenovacao",
+        "type": "input",
+        "value": "",
+        "text": "Data renovação"
+      },
+      {
+        "label": "Data renovação",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Data renovação"
+      },
+      {
+        "label": "Duração estimada",
+        "name": "duracaoEstimada",
+        "type": "input",
+        "value": "",
+        "text": "Duração estimada meses"
+      },
+      {
+        "label": "Duração estimada",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Duração estimada"
+      },
+      {
+        "label": "Tipo manutenção",
+        "name": "tipoManutencao",
+        "type": "select",
+        "value": "V",
+        "text": "Tipo manutenção Valor Indexação"
+      },
+      {
+        "label": "Tipo manutenção",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Tipo manutenção"
+      },
+      {
+        "label": "Reajuste",
+        "name": "reajuste",
+        "type": "input",
+        "value": "",
+        "text": "Reajuste"
+      },
+      {
+        "label": "Reajuste",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Reajuste"
+      },
+      {
+        "label": "Desconto - R$",
+        "name": "desconto",
+        "type": "input",
+        "value": "",
+        "text": "Desconto - R$"
+      },
+      {
+        "label": "Desconto - R$",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Desconto - R$"
+      },
+      {
+        "label": "Até",
+        "name": "mesFimDesconto",
+        "type": "input",
+        "value": "",
+        "text": "Até"
+      },
+      {
+        "label": "Até",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Até"
+      },
+      {
+        "label": "Mês 13º",
+        "name": "mes13",
+        "type": "input",
+        "value": "",
+        "text": "Mês 13º"
+      },
+      {
+        "label": "Mês 13º",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Mês 13º"
+      },
+      {
+        "label": "Valor 13º",
+        "name": "valor13",
+        "type": "input",
+        "value": "",
+        "text": "Valor 13º"
+      },
+      {
+        "label": "Valor 13º",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Valor 13º"
+      },
+      {
+        "label": "Observações",
+        "name": "obs",
+        "type": "input",
+        "value": "",
+        "text": "Observações"
+      },
+      {
+        "label": "Observações",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Observações"
+      },
+      {
+        "label": "Término contrato (inclusive)",
+        "name": "mesTermino",
+        "type": "input",
+        "value": "",
+        "text": "Término contrato (inclusive)"
+      },
+      {
+        "label": "Término contrato (inclusive)",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Término contrato (inclusive)"
+      },
+      {
+        "label": "Carência (meses)",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Carência (meses)"
+      },
+      {
+        "label": "Descrição Detalhada",
+        "name": "descricaoDetalhada",
+        "type": "textarea",
+        "value": "",
+        "text": "Descrição Detalhada"
+      },
+      {
+        "label": "Descrição Detalhada",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Descrição Detalhada"
+      },
+      {
+        "label": "Vendedor",
+        "name": "idVendedor",
+        "type": "input",
+        "value": "0",
+        "text": "Vendedor"
+      },
+      {
+        "label": "Vendedor",
+        "name": "",
+        "type": "",
+        "value": "",
+        "text": "Vendedor"
+      },
+      {
+        "label": "Nro. parcelas",
+        "name": "nroParcelasVendedor",
+        "type": "input",
+        "value": "",
+        "text": "Nro. parcelas"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "novo-menu-habilitado",
+        "type": "hidden",
+        "value": "S",
+        "placeholder": ""
+      },
+      {
+        "name": "idContatoPesquisa",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "pesquisa-mini",
+        "type": "text",
+        "value": "",
+        "placeholder": "Pesquise por cliente"
+      },
+      {
+        "name": "idPsqVendedor",
+        "type": "hidden",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "psqVendedor",
+        "type": "text",
+        "value": "",
+        "placeholder": "Nome do vendedor"
+      },
+      {
+        "name": "idMarcacaoPsq",
+        "type": "select-one",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "id",
+        "type": "hidden",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "idContato",
+        "type": "hidden",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "contato",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "descricao",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "situacao",
+        "type": "select-one",
+        "value": "A",
+        "placeholder": ""
+      },
+      {
+        "name": "dataContrato",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "valor",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "mesVencimento",
+        "type": "select-one",
+        "value": "C",
+        "placeholder": ""
+      },
+      {
+        "name": "diaVencimento",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "periodicidadeCobranca",
+        "type": "select-one",
+        "value": "1",
+        "placeholder": ""
+      },
+      {
+        "name": "idCategoria",
+        "type": "select-one",
+        "value": "918183951",
+        "placeholder": ""
+      },
+      {
+        "name": "idForma",
+        "type": "select-one",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "meioBoleto",
+        "type": "select-one",
+        "value": "B",
+        "placeholder": ""
+      },
+      {
+        "name": "idMeioPagamento",
+        "type": "select-one",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "idBandeira",
+        "type": "select-one",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "emiteNota",
+        "type": "select-one",
+        "value": "N",
+        "placeholder": ""
+      },
+      {
+        "name": "codListaServico",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "percentualISS",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "descISSTotalNota",
+        "type": "select-one",
+        "value": "N",
+        "placeholder": ""
+      },
+      {
+        "name": "lista_servico",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "lista_servico_placeholder",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "codigoNBS",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "idProdutoVinculado",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "produto",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "textoNota",
+        "type": "textarea",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "mesNota",
+        "type": "select-one",
+        "value": "N",
+        "placeholder": ""
+      },
+      {
+        "name": "naturezaOperacao",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "cfop",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "idCnae",
+        "type": "hidden",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "exibirDadosAdicionais",
+        "type": "hidden",
+        "value": "S",
+        "placeholder": ""
+      },
+      {
+        "name": "dataRenovacao",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "duracaoEstimada",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "tipoManutencao",
+        "type": "select-one",
+        "value": "V",
+        "placeholder": ""
+      },
+      {
+        "name": "reajuste",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "desconto",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "mesFimDesconto",
+        "type": "text",
+        "value": "",
+        "placeholder": "Mês"
+      },
+      {
+        "name": "anoFimDesconto",
+        "type": "text",
+        "value": "",
+        "placeholder": "Ano"
+      },
+      {
+        "name": "mes13",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "valor13",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "obs",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "mesTermino",
+        "type": "text",
+        "value": "",
+        "placeholder": "Mês"
+      },
+      {
+        "name": "anoTermino",
+        "type": "text",
+        "value": "",
+        "placeholder": "Ano"
+      },
+      {
+        "name": "carencia",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "descricaoDetalhada",
+        "type": "textarea",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "idVendedor",
+        "type": "hidden",
+        "value": "0",
+        "placeholder": ""
+      },
+      {
+        "name": "vendedor",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "nroParcelasVendedor",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "percentualVendedor",
+        "type": "text",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "addOnNumber",
+        "type": "hidden",
+        "value": "-1",
+        "placeholder": ""
+      },
+      {
+        "name": "campoMarcacoesObjeto",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "espacoAnexosExcedido",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "msgEspacoAnexos",
+        "type": "hidden",
+        "value": "",
+        "placeholder": ""
+      },
+      {
+        "name": "modeloNFSe",
+        "type": "hidden",
+        "value": "NACIONAL",
+        "placeholder": ""
+      },
+      {
+        "name": "jsParams___sessionParameters",
+        "type": "hidden",
+        "value": "{\"httpDir\":\"https:\\/\\/erp.olist.com\\/\",\"ambiente\":\"online\",\"environment\":\"online\",\"versaoSistema\":\"3.93.39\",\"sentry\":{\"enabled\":true},\"bannersExternos\":{\"enabled\":false},\"decimais\":{\"quantidade\":4,\"pr",
+        "placeholder": ""
+      },
+      {
+        "name": "jsParams_xajax",
+        "type": "hidden",
+        "value": "{\"Xjx-Page-Ver\":\"3.93.39\",\"cacheVersion\":\"3.93.39\",\"shouldUseV2\":false}",
+        "placeholder": ""
+      },
+      {
+        "name": "jsParams_menuLisChat",
+        "type": "hidden",
+        "value": "{\"enabled\":true}",
+        "placeholder": ""
+      },
+      {
+        "name": "jsParams_menu",
+        "type": "hidden",
+        "value": "{\"menu\":{\"activeProductId\":\"erp\",\"productMenu\":[{\"label\":\"In\\u00edcio\",\"iconName\":\"HomeOutline\",\"link\":\"index\",\"external\":false,\"description\":null,\"submenus\":null,\"sections\":[{\"items\":[{\"label\":\"\\u00c",
+        "placeholder": ""
+      },
+      {
+        "name": "jsParams_cnae",
+        "type": "hidden",
+        "value": "{\"podeIncluir\":true}",
+        "placeholder": ""
+      }
+    ],
+    "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Serviços Contratos Ordens de Serviço Notas de Serviço Cobranças Relatórios × Suporte. Neste momento, estamos enfrentando uma instabilidade em nossa central telefônica. Por esse motivo, o atendimento por esse canal está temporariamente indisponível."
+  },
+  "submenu": [
+    {
+      "text": "Serviços",
+      "href": "contratos#list"
+    }
+  ]
+}

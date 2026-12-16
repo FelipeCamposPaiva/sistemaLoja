@@ -84,13 +84,14 @@ TECNICOS:"/tecnicos#list",
 
 RELATORIO_TECNICOS:"/ordem_servicos/relatorio-tecnicos",
 
-RELATORIOS_SERVICOS:"/relatorios_servicos",
+RELATORIOS_SERVICOS:"/relatorios_sistema?id=6",
+RELATORIOS_SISTEMA:"/relatorios_sistema",
 
-CONTRATOS_SERVICOS:"/contratos_servicos",
+CONTRATOS_SERVICOS:"/contratos",
 
-COBRANCAS_SERVICOS:"/cobrancas_servicos",
+COBRANCAS_SERVICOS:"/cobrancas",
 
-NFS:"/notas_servicos",
+NFS:"/notas_servico",
 
 PRODUCAO:"/ordem_producao",
 

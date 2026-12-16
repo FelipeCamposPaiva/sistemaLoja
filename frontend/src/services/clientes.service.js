@@ -318,6 +318,93 @@ export async function buscarCliente(id) {
     return contatoDaApi(await clientes.get(id));
 }
 
+function digitosDocumento(valor) {
+    return String(valor || "").replace(/\D/g, "");
+}
+
+function textoCadastro(valor) {
+    return String(valor ?? "").trim();
+}
+
+const CAMPOS_DO_CADASTRO = [
+    "cpfCnpj",
+    "tipoPessoa",
+    "contribuinte",
+    "ie",
+    "rg",
+    "nascimento",
+    "cep",
+    "municipio",
+    "uf",
+    "endereco",
+    "bairro",
+    "numero",
+    "complemento",
+    "telefone",
+    "telefone2",
+    "celular",
+    "email",
+    "fantasia",
+    "listaPreco",
+    "vendedor",
+    "inscricaoMunicipal"
+];
+
+let cadastroClientesPromise = null;
+
+export async function listarCadastroClientes() {
+    if (!cadastroClientesPromise) {
+        cadastroClientesPromise = clientes.list()
+            .then((dados) => (Array.isArray(dados) ? dados.map(contatoDaApi) : []))
+            .catch((erro) => {
+                cadastroClientesPromise = null;
+                throw erro;
+            });
+    }
+    return cadastroClientesPromise;
+}
+
+function cadastroCorrespondente(contato, lista) {
+    const tiny = textoCadastro(contato?.tinyId);
+    const documento = digitosDocumento(contato?.cpfCnpj);
+    if (tiny) {
+        const porTiny = lista.find((item) => textoCadastro(item.tinyId) === tiny);
+        if (porTiny) {
+            return porTiny;
+        }
+    }
+    if (documento) {
+        return lista.find((item) => digitosDocumento(item.cpfCnpj) === documento) || null;
+    }
+    return null;
+}
+
+export async function completarComCadastro(contato) {
+    if (!contato) {
+        return contato;
+    }
+    let lista = [];
+    try {
+        lista = await listarCadastroClientes();
+    } catch (erro) {
+        if (sessaoRecusada(erro)) {
+            throw erro;
+        }
+        return contato;
+    }
+    const cadastro = cadastroCorrespondente(contato, lista);
+    if (!cadastro) {
+        return contato;
+    }
+    const mesclado = { ...contato, cadastroId: cadastro.id };
+    CAMPOS_DO_CADASTRO.forEach((campo) => {
+        if (textoCadastro(cadastro[campo])) {
+            mesclado[campo] = cadastro[campo];
+        }
+    });
+    return mesclado;
+}
+
 export async function buscarClientePorChave(chave) {
     const texto = String(chave || "").trim();
     try {

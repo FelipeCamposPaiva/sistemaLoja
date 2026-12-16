@@ -1,0 +1,356 @@
+{
+  "campos": {
+    "equipamento": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Equipamento"
+    },
+    "equipamento_serie": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Nº de série do equipamento"
+    },
+    "descricaoProblema": {
+      "existe": true,
+      "visivel": true,
+      "value": "",
+      "label": "Descrição do serviço"
+    },
+    "observacoes": {
+      "existe": true,
+      "visivel": true,
+      "value": "",
+      "label": "Considerações finais"
+    },
+    "localPrestacao": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Local da prestação do serviço"
+    },
+    "produtoPecas": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": ""
+    },
+    "totalPecas": {
+      "existe": true,
+      "visivel": false,
+      "value": "0,00",
+      "label": "R$"
+    },
+    "totalOrdemServico": {
+      "existe": true,
+      "visivel": false,
+      "value": "0,00",
+      "label": "R$"
+    },
+    "data": {
+      "existe": true,
+      "visivel": true,
+      "value": "16/12/2026",
+      "label": ""
+    },
+    "dataPrevista": {
+      "existe": true,
+      "visivel": true,
+      "value": "",
+      "label": ""
+    },
+    "horaPrevista": {
+      "existe": true,
+      "visivel": true,
+      "value": "",
+      "label": "Hora"
+    },
+    "dataConclusao": {
+      "existe": true,
+      "visivel": true,
+      "value": "",
+      "label": ""
+    },
+    "pag_conta": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Conta"
+    },
+    "pag_meioBoleto": {
+      "existe": true,
+      "visivel": false,
+      "value": "B",
+      "label": "Meio Banco Gateway"
+    },
+    "pag_idMeioPagamento": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Gateway Conta bancária Conta bancária"
+    },
+    "pag_bandeira": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Bandeira"
+    },
+    "pag_numeroParcelasLinkPagamento": {
+      "existe": true,
+      "visivel": false,
+      "value": "1",
+      "label": "Condição de pagamento de cartão 1x 2x 3x 4x 5x 6x 7x 8x 9x 10x 11x 12x"
+    },
+    "pag_vencimentoPix": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": ""
+    },
+    "pag_categoria": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Categoria Selecione13ºContabilidadeÁguaAluguéis e CondomínioAlvaráIPTULuzMateria"
+    },
+    "pag_condicao": {
+      "existe": true,
+      "visivel": false,
+      "value": "",
+      "label": "Parcelado em 1x Parcelado em 2x Parcelado em 3x Parcelado em 4x Parcelado em 5x "
+    }
+  },
+  "estilos": [
+    {
+      "sel": ".panel-item, .panel",
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(32, 32, 32)",
+      "color": "rgb(245, 245, 245)",
+      "border": "0px none rgb(245, 245, 245)",
+      "radius": "0px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "16px",
+      "weight": "300",
+      "pad": "0px 55px 180px",
+      "shadow": "none"
+    },
+    {
+      "sel": "#numeroOrdemServico",
+      "w": 232,
+      "h": 42,
+      "bg": "rgb(36, 36, 36)",
+      "color": "rgb(240, 240, 240)",
+      "border": "1px solid rgb(55, 56, 57)",
+      "radius": "6px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "16px",
+      "weight": "400",
+      "pad": "9px 16px",
+      "shadow": "none"
+    },
+    {
+      "sel": "button.btn-primary",
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(10, 78, 228)",
+      "color": "rgb(250, 250, 250)",
+      "border": "1px solid rgb(10, 78, 228)",
+      "radius": "19px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "14px",
+      "weight": "500",
+      "pad": "5px 20px",
+      "shadow": "none"
+    },
+    {
+      "sel": "button.btn-default",
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "border": "1px solid rgba(0, 0, 0, 0)",
+      "radius": "15px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "13.6px",
+      "weight": "500",
+      "pad": "0px 5px",
+      "shadow": "none"
+    },
+    {
+      "sel": "a.btn-link, button.btn-link",
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(55, 56, 57)",
+      "color": "rgb(161, 161, 161)",
+      "border": "1px solid rgba(0, 0, 0, 0)",
+      "radius": "50%",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "14px",
+      "weight": "500",
+      "pad": "0px",
+      "shadow": "none"
+    },
+    {
+      "sel": "h3, .panel-title, legend",
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "border": "0px none rgb(250, 250, 250)",
+      "radius": "0px",
+      "font": "\"Plus Jakarta Sans\"",
+      "size": "16px",
+      "weight": "500",
+      "pad": "0px",
+      "shadow": "none"
+    }
+  ],
+  "titulos": [
+    "Ordem de Serviço",
+    "Serviços",
+    "Detalhes da ordem de serviço",
+    "Pagamento",
+    "Dados adicionais",
+    "Dados adicionais",
+    "Anexos"
+  ],
+  "links": [
+    {
+      "t": "AD TE",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Início",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Cadastros",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Suprimentos",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Vendas",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Finanças",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Serviços",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Canal de ideias",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Indique e ganhe",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Configurações",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Serviços",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Contratos",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Ordens de Serviço",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Notas de Serviço",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Cobranças",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Relatórios",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "voltar",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "início",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "serviços",
+      "title": "Acesso rápido",
+      "id": ""
+    },
+    {
+      "t": "Pesquisar",
+      "title": "Pesquisar",
+      "id": ""
+    },
+    {
+      "t": "dados do cliente",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "Recalcular preços conforme lista de preços",
+      "title": "Recalcular preços conforme lista de preços",
+      "id": ""
+    },
+    {
+      "t": "salvar",
+      "title": "",
+      "id": ""
+    },
+    {
+      "t": "adicionar serviço",
+      "title": "",
+      "id": "aNovaLinhaItem"
+    },
+    {
+      "t": "busca avançada de itens",
+      "title": "",
+      "id": "buscaAvancadaItemServicos"
+    },
+    {
+      "t": "salvar",
+      "title": "",
+      "id": "botaoSalvar"
+    },
+    {
+      "t": "cancelar",
+      "title": "",
+      "id": "botaoCancelar"
+    }
+  ]
+}

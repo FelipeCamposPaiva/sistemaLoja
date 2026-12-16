@@ -1,0 +1,345 @@
+{
+  "tag": "body",
+  "class": "menu-closed modulo-suprimentos menu-fixed unified-menu-enabled unified-menu-fixed",
+  "children": [
+    {
+      "tag": "noscript",
+      "text": "<iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-T2S5NS5\" height=\"0\""
+    },
+    {
+      "tag": "div",
+      "id": "bs-modal"
+    },
+    {
+      "tag": "div",
+      "id": "bs-modal-tags"
+    },
+    {
+      "tag": "script",
+      "text": "function requestAuthServices(params, callback) {\n\t\treturn $.get(\"https://erp.oli"
+    },
+    {
+      "tag": "script"
+    },
+    {
+      "tag": "input",
+      "id": "novo-menu-habilitado"
+    },
+    {
+      "tag": "div",
+      "id": "main-menu-unificado-root",
+      "class": "no-print",
+      "children": [
+        {
+          "tag": "div",
+          "class": "menu-erp-shell",
+          "children": [
+            {
+              "tag": "div",
+              "class": "om:text-foreground om:antialiased",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "om:md:hidden",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "om:md:hidden om:flex om:flex-col om:w-full",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "om:fixed om:top-0 om:left-0 om:right-0 om:h-[60px] om:transition-colors om:duration-300 om:bg-[#001647]"
+                        },
+                        {
+                          "tag": "div",
+                          "class": "om:h-[60px]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "om:hidden om:md:flex om:relative om:inset-y-0 om:left-0 om:h-[100dvh] om:flex-shrink-0 om:pl-2 om:pr-2 om:pt-2 om:pb-2",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "om:w-[56px] om:min-w-[56px] om:bg-[#001647] om:flex om:flex-col om:h-full om:transition-all om:duration-300 om:ease-in-out om:relative om:rounded-l-[16px]",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "om:pt-[32px] om:pb-[16px] om:flex om:flex-col om:items-center om:gap-[16px]"
+                        },
+                        {
+                          "tag": "div",
+                          "class": "om:flex om:justify-center"
+                        },
+                        {
+                          "tag": "div",
+                          "class": "om:flex-1 om:flex om:flex-col om:items-center om:p-2 om:overflow-hidden om:pt-[8px]"
+                        },
+                        {
+                          "tag": "div",
+                          "class": "om:flex om:flex-col om:items-center om:p-2 om:pb-4"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "om:absolute om:flex om:bg-[#FCFBF8] om:transition-all om:duration-300 om:overflow-hidden om:shadow-2xl om:rounded-r-[16px] om:left-[64px] om:inset-y-2 om:w-auto om:opacity-100 om:r",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "om:flex om:h-full om:min-h-0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "id": "help-topico",
+      "children": [
+        {
+          "tag": "div",
+          "class": "help-container",
+          "children": [
+            {
+              "tag": "div",
+              "class": "help-body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "id": "help-topico-backdrop"
+    },
+    {
+      "tag": "script",
+      "text": "$(function() {\n\t \tif (window.mainMenu) {\n\t\t\twindow.mainMenu.setLinksConfigGrupos"
+    },
+    {
+      "tag": "div",
+      "id": "lis"
+    },
+    {
+      "tag": "div",
+      "id": "support-agent"
+    },
+    {
+      "tag": "div",
+      "id": "wrapper",
+      "children": [
+        {
+          "tag": "div",
+          "id": "page-wrapper",
+          "children": [
+            {
+              "tag": "div",
+              "class": "head-alerts legacy-alert",
+              "children": [
+                {
+                  "tag": "div",
+                  "id": "error-messages",
+                  "class": "alert alert-warning no-print",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "alert-content"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "head-alerts alert-fancy js-moved",
+              "children": [
+                {
+                  "tag": "div",
+                  "id": "espacoSvcHabilitado",
+                  "class": "alert alert-warning hide",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "alert-content"
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "notificacaoCertificado hide"
+                }
+              ]
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "link"
+            },
+            {
+              "tag": "link"
+            },
+            {
+              "tag": "link"
+            },
+            {
+              "tag": "link"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            },
+            {
+              "tag": "script"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "id": "bs-modal-email"
+    },
+    {
+      "tag": "input",
+      "id": "jsParams___sessionParameters"
+    },
+    {
+      "tag": "input",
+      "id": "jsParams_xajax"
+    },
+    {
+      "tag": "input",
+      "id": "jsParams_menuLisChat"
+    },
+    {
+      "tag": "input",
+      "id": "jsParams_menu"
+    },
+    {
+      "tag": "script"
+    },
+    {
+      "tag": "script"
+    },
+    {
+      "tag": "script",
+      "id": "single-crm-script"
+    },
+    {
+      "tag": "script",
+      "text": "!function(b,e,f,g,a,c,d){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.ap"
+    },
+    {
+      "tag": "noscript",
+      "text": "<img height=\"1\" width=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?"
+    },
+    {
+      "tag": "ul",
+      "id": "ui-id-1",
+      "class": "ui-menu ui-widget ui-widget-content hide ui-autocomplete ui-front"
+    },
+    {
+      "tag": "div",
+      "class": "ui-helper-hidden-accessible",
+      "role": "status"
+    },
+    {
+      "tag": "ul",
+      "id": "ui-id-2",
+      "class": "ui-menu ui-widget ui-widget-content hide ui-autocomplete ui-front"
+    },
+    {
+      "tag": "div",
+      "class": "ui-helper-hidden-accessible",
+      "role": "status"
+    },
+    {
+      "tag": "ul",
+      "id": "ui-id-3",
+      "class": "ui-menu ui-widget ui-widget-content hide ui-autocomplete ui-front"
+    },
+    {
+      "tag": "div",
+      "class": "ui-helper-hidden-accessible",
+      "role": "status"
+    },
+    {
+      "tag": "ul",
+      "id": "ui-id-4",
+      "class": "ui-menu ui-widget ui-widget-content hide ui-autocomplete ui-front"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "antes": {
+    "notas_fiscais": 0,
+    "notas_fiscais_itens": 0,
+    "produtos_sem_ncm": 557,
+    "nf_autorizadas": 0,
+    "nf_modelo_55": 0,
+    "nf_modelo_65": 0
+  },
+  "depois": {
+    "notas_fiscais": 23011,
+    "notas_fiscais_itens": 41968,
+    "produtos_sem_ncm": 546,
+    "nf_autorizadas": 23011,
+    "nf_modelo_55": 1157,
+    "nf_modelo_65": 21854
+  },
+  "stats": {
+    "xml_lidos": 23017,
+    "xml_parse_ok": 23011,
+    "xml_erro": 6,
+    "inseridas": 23011,
+    "ja_existiam": 0,
+    "itens": 41968,
+    "ncm_produtos": 11,
+    "com_cliente": 1495
+  },
+  "zip": "C:\\Projetos\\ERP-TemDeTudo\\Olist\\5a0b3a8e472b8dce876ec1e5b6faa307.zip"
+}

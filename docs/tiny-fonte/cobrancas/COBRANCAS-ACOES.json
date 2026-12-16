@@ -1,0 +1,149 @@
+{
+  "capturedAt": "2026-12-14T17:47:14.229Z",
+  "items": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "cobrancas",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "enviar boletos deste mês por e-mail",
+      "href": "#",
+      "onclick": "",
+      "class": "act-boleto-mail"
+    },
+    {
+      "text": "Excluir faturamento do mês",
+      "href": "#",
+      "onclick": "",
+      "class": "act-excluir hide"
+    },
+    {
+      "text": "Gerar nota",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Excluir cobrança",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir boletos",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-boleto-print"
+    },
+    {
+      "text": "Excluir cobranças",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir-sel"
+    }
+  ],
+  "fns": [
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "imprimir",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "xajax_obterCobrancasDaCompetencia",
+    "xajax_exibirDemonstrativoCobranca",
+    "xajax_excluirCobrancas",
+    "xajax_obterTotalCobrancasAEnviar",
+    "xajax_enviarCobrancas",
+    "xajax_gerarCobrancasDoPeriodo",
+    "xajax_gerarCobrancas",
+    "xajax_excluirCobranca",
+    "xajax_obterDetalhesCobranca",
+    "xajax_exluirAddOnCobranca",
+    "xajax_alterarDadosContratoCobranca",
+    "xajax_salvarDadosCobranca",
+    "xajax_alterarDadosItemCobranca",
+    "xajax_salvarDadosItemCobranca",
+    "xajax_exluirItemCobranca",
+    "xajax_excluirCobrancasSelecionadas",
+    "xajax_getTotalCobrancasDoMes",
+    "xajax_gerarCobrancasXajax",
+    "xajax_getTotalCobrancasGeradadasDoMes",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao",
+    "idCobrancaTmp",
+    "totalCobrancasEnviadas",
+    "totalCobrancasAEnviar",
+    "gerarBoleto",
+    "excluirCobrancasMes",
+    "gerarCobrancasDoPeriodo",
+    "iniciarGerarCobrancas",
+    "initGeracaoCobrancas",
+    "atualizaStatusCobrancas",
+    "getProximoPacoteGerarCobrancas",
+    "paginarCobrancas",
+    "excluirCobrancaPeriodo",
+    "visualizarDadosCobranca",
+    "recarregarDadosCobranca",
+    "abrirPopupEnvioCobrancas",
+    "cancelarEnvio",
+    "setNumeroDeCobrancasEnviadas",
+    "atualizarNumeroDeCobrancasEnviadas",
+    "imprimirBoletos",
+    "desmarcarCheckboxListaCobrancas",
+    "marcarCheckboxListaCobrancas",
+    "vizualizarDemonstrativoCobranca",
+    "direcionarParaRelatorioCobranca",
+    "gerarCobrancas",
+    "editarAddOnCobranca",
+    "editarItemCobranca",
+    "exluirItemCobranca",
+    "salvarAddOnCobranca",
+    "alterarDadosContratoCobranca",
+    "displayFormEditCobranca",
+    "displayFormDetalhesCobranca",
+    "cancelarEdicaoCobrancaPopup",
+    "salvarDadosCobranca",
+    "habilitarBtnSalvarCobranca",
+    "habilitarBtnSalvarItemCobranca",
+    "adicionarItemCobranca",
+    "alterarDadosItemCobranca",
+    "displayFormEditItemCobranca",
+    "salvarDadosItemCobranca",
+    "excluirItemCobranca",
+    "cancelarEdicaoCtb"
+  ]
+}

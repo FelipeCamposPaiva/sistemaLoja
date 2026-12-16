@@ -1,0 +1,820 @@
+{
+  "capturedAt": "2026-12-14T16:29:59.689Z",
+  "fonte": "https://erp.olist.com/contratos",
+  "listUrl": "https://erp.olist.com/contratos#list",
+  "addUrl": "https://erp.olist.com/contratos#add",
+  "acoesMenu": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "https://erp.olist.com/contratos#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Imprimir relatório",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio"
+    },
+    {
+      "text": "Relatório de início e término de contratos",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio-inicio-termino"
+    },
+    {
+      "text": "Relatório de início e término de contratos agrupados por mês",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio-inicio-termino-mes"
+    },
+    {
+      "text": "Valores adicionais",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Ver cobranças",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcadores",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Excluir contratos",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir"
+    },
+    {
+      "text": "Alterar marcadores",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteContratos();",
+      "class": ""
+    }
+  ],
+  "windowFns": [
+    "Paginacao",
+    "atualizarMarcacaoPaginacao",
+    "paginacao",
+    "removerPaginacao",
+    "getHtmlpaginacaoSimplificada",
+    "testeSinalizacaoRelatorios",
+    "testeSinalizacaoPreferencias",
+    "marcarAtivacaoFiltro",
+    "atualizarDadosVisualizacao",
+    "executarAcaoContextMenuItem",
+    "atualizarVisualizacaoFormulario",
+    "setarOrdenacaoTabelaFootable",
+    "exibirNotificacaoToastr",
+    "iniciarFormatacaoNumerica",
+    "xajax_obterContrato",
+    "xajax_salvarContrato",
+    "xajax_obterTermosDoContrato",
+    "xajax_imprimirRelatorioContratos",
+    "xajax_bloquearEmpresasPorContrato",
+    "xajax_cancelarContasVinculadasAContratosInativos",
+    "xajax_listarValoresAdicionaisContrato",
+    "xajax_salvarValorAdicionalContrato",
+    "xajax_obterValorAdicionalContrato",
+    "xajax_obterPacoteDadosRelatorioContratos",
+    "xajax_consultarCobrancasContrato",
+    "excluirNotificacao",
+    "notificacao_marcarComoLida",
+    "notificacao_marcarTodasComoLidas",
+    "contratoId",
+    "idContratoTmp",
+    "idsSelectsFormaPagamentoContrato",
+    "excluirContratos",
+    "obterFiltrosContratos",
+    "paginarContratos",
+    "incluirContrato",
+    "SELETOR_CAMPOS_BLOQUEADOS_EDICAO_CONTRATO",
+    "contratoPossuiCamposBloqueados",
+    "ajustarCamposBloqueadosEdicaoContrato",
+    "editarContrato",
+    "setIdTipoObrigacao",
+    "ajustarFormContrato",
+    "gerarCobrancasContrato",
+    "ajustarFormGerarCobrancasContrato",
+    "consultarCobrancasContrato",
+    "ajustarFormCobrancasContrato",
+    "cancelarGeracao",
+    "gerarCobrancaContrato",
+    "addFieldErrorCobrancaContrato",
+    "addErrorCobrancaContrato",
+    "clearErrorCobrancaContrato",
+    "salvarValorAdicionalContrato",
+    "salvarContrato",
+    "calcularTotalContrato",
+    "incluirMarcadoresLoteContratos",
+    "imprimirRelatorioContratos",
+    "selectCnaeContrato",
+    "adicionarAddOnContrato",
+    "bloquearCamposEdicaoContrato",
+    "imprimir",
+    "marcarLinhaEdicao",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "marcarDesmarcarTodosCheckbox",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "abrirModalRebrandOlist",
+    "abrirLinkConsultarCadastroSefaz",
+    "abrirPopupConsultarCadastroSefaz",
+    "excluirValorAdicional",
+    "abrirModalListaServicoExterno"
+  ],
+  "buttons": [
+    {
+      "text": "Olist",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:justify-center om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 40
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-[40px] om:h-[40px] om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:transition-all om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 96
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 161
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "pdv",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 209
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://internet-banking.olistcontadigital.com.br",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 257
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "olist_envios",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 305
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://agents.olist.com/chats/new/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 353
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "credito_da_olist",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 401
+      }
+    },
+    {
+      "text": "AD TE",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 70,
+        "x": 16,
+        "y": 726
+      }
+    },
+    {
+      "text": "Início",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "index",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 133
+      }
+    },
+    {
+      "text": "Cadastros",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contatos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 181
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "estoques",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 229
+      }
+    },
+    {
+      "text": "Vendas",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "crm",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 277
+      }
+    },
+    {
+      "text": "Finanças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "caixa",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 325
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 373
+      }
+    },
+    {
+      "text": "Canal de ideias",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ideias",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 685
+      }
+    },
+    {
+      "text": "Indique e ganhe",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "https://cloud.comunicacao.olist.com/indique-e-ganhe",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 729
+      }
+    },
+    {
+      "text": "Configurações",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 773
+      }
+    },
+    {
+      "text": "Fixar menu",
+      "tag": "button",
+      "id": "",
+      "class": "om:relative om:inline-flex om:items-center om:h-6 om:w-10 om:cursor-pointer om:rounded-full om:transition-colors om:focus:outline-none om:bg-[#0A4EE4]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 18,
+        "h": 24,
+        "x": 123,
+        "y": 843
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 224,
+        "h": 21,
+        "x": 81,
+        "y": 24
+      }
+    },
+    {
+      "text": "Contratos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043F",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 70
+      }
+    },
+    {
+      "text": "Ordens de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ordem_servicos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 118
+      }
+    },
+    {
+      "text": "Notas de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 166
+      }
+    },
+    {
+      "text": "Cobranças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "cobrancas",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 214
+      }
+    },
+    {
+      "text": "Relatórios",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 262
+      }
+    },
+    {
+      "text": "voltar",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-breadcrumb-voltar",
+      "href": "javascript:void(0)",
+      "onclick": "cancelarEdicao();",
+      "visible": true,
+      "box": {
+        "w": 77,
+        "h": 30,
+        "x": 367,
+        "y": 16
+      }
+    },
+    {
+      "text": "início",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 35,
+        "h": 18,
+        "x": 456,
+        "y": 21
+      }
+    },
+    {
+      "text": "serviços",
+      "tag": "a",
+      "id": "",
+      "class": "dropdown-toggle",
+      "href": "javascript:void(0)",
+      "onclick": "return false;",
+      "visible": true,
+      "box": {
+        "w": 66,
+        "h": 18,
+        "x": 501,
+        "y": 21
+      }
+    },
+    {
+      "text": "Pesquisar",
+      "tag": "button",
+      "id": "btnPesquisarContato",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "displayWait('pleasewait');autoCompletarContato('contato','setIdContato', [1, 0]);",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 1333,
+        "y": 237
+      }
+    },
+    {
+      "text": "dados do cliente",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-link btn-xs show-on-view",
+      "href": "",
+      "onclick": "incluirEditarContatoRapido();",
+      "visible": true,
+      "box": {
+        "w": 140,
+        "h": 28,
+        "x": 367,
+        "y": 279
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "toggleDatepicker('#dataContrato');",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 556,
+        "y": 440
+      }
+    },
+    {
+      "text": "exibir",
+      "tag": "button",
+      "id": "textoExibirOcultar",
+      "class": "btn btn-link",
+      "href": "",
+      "onclick": "exibirOcultarDadosAdicionais();",
+      "visible": true,
+      "box": {
+        "w": 59,
+        "h": 32,
+        "x": 501,
+        "y": 872
+      }
+    },
+    {
+      "text": "salvar",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-primary checkSend",
+      "href": "",
+      "onclick": "salvarContrato();",
+      "visible": true,
+      "box": {
+        "w": 81,
+        "h": 32,
+        "x": 367,
+        "y": 844
+      }
+    },
+    {
+      "text": "cancelar",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "cancelarEdicao(true);",
+      "visible": true,
+      "box": {
+        "w": 80,
+        "h": 32,
+        "x": 453,
+        "y": 844
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "text": "Todos",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Ativos",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Ativos c/ contas em atraso",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Demonstração",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Inativos",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Isentos",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Baixados",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "Encerrados",
+      "class": "item-sit filter-apply",
+      "active": false
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "active": false
+    }
+  ],
+  "formLabels": [
+    "Vendedor",
+    "Marcador",
+    "Cliente",
+    "Descrição do contrato",
+    "Situação",
+    "Data do contrato",
+    "Valor",
+    "Vencimento",
+    "Dia",
+    "Periodicidade",
+    "Categoria",
+    "Forma de recebimento",
+    "Meio",
+    "Gateway",
+    "Banco",
+    "Bandeira",
+    "Emitir NF",
+    "ISS específico para este contrato",
+    "ISS Retido",
+    "Código da lista de serviços",
+    "Nomenclatura Brasileira de Serviços (NBS)",
+    "Produto / Serviço ao qual o contrato está vinculado",
+    "Texto para Nota Fiscal",
+    "Impressão do período de cobrança",
+    "Natureza de operação",
+    "CFOP",
+    "CNAE",
+    "Data renovação",
+    "Duração estimada",
+    "Tipo manutenção",
+    "Reajuste",
+    "Desconto - R$",
+    "Até",
+    "Mês 13º",
+    "Valor 13º",
+    "Observações",
+    "Término contrato (inclusive)",
+    "Carência (meses)",
+    "Descrição Detalhada",
+    "Nro. parcelas",
+    "% sobre parcelas",
+    "Marcadores"
+  ],
+  "formFooter": [
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Totais",
+      "class": "btn btn-default btn-toggle-totais-mobile",
+      "onclick": "toggleTotaisMobile();"
+    },
+    {
+      "text": "Filtros e busca",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Aplicar filtros",
+      "class": "btn btn-primary",
+      "onclick": "listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Limpar",
+      "class": "btn btn-default",
+      "onclick": "removerTodosFiltros(); listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Editar",
+      "class": "btn btn-primary btn-edicao-item",
+      "onclick": "habilitarEdicao();"
+    },
+    {
+      "text": "Selecione o CNAE",
+      "class": "btn btn-default dropdown-toggle form-control active",
+      "onclick": ""
+    },
+    {
+      "text": "salvar",
+      "class": "btn btn-primary checkSend",
+      "onclick": "salvarContrato();"
+    },
+    {
+      "text": "cancelar",
+      "class": "btn btn-default",
+      "onclick": "cancelarEdicao(true);"
+    }
+  ]
+}

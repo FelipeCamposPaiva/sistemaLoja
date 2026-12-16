@@ -23,7 +23,7 @@ Dados e fluxos que a loja usa hoje no Tiny e sem os quais o ERP próprio não su
 | P1 | Expedição / separação / devoluções | Menu Vendas | Telas parciais | Etiquetas, status de envio, sync marketplaces |
 | P1 | PDV | Atalho no home | PDV parcial | Fechamento caixa PDV, formas pagamento, NFC-e |
 | P1 | Integrações e-commerce | Loja Integrada, Shopee, ML, Nuvemshop, Google Shopping | Integrações + loja admin parciais | Import pedidos, estoque/preço, perguntas, pós-venda ML |
-| P2 | Serviços (OS, contratos, NFS-e, cobranças) | 1 contrato ativo | Módulo serviços mapeado | NFS-e municipal, contratos recorrentes, OS/produção |
+| P2 | Serviços (OS, contratos, NFS-e, cobranças) | 1 contrato ativo (histórico); scrape 2026-12-14 listou **0** — ver [`contratos/ALCANCE-MIGRACAO-CONTRATOS.md`](./contratos/ALCANCE-MIGRACAO-CONTRATOS.md) | API/tela parcial | NFS-e municipal, cobrança recorrente, OS; schema Olist capturado |
 | P2 | Comissões, metas, margem, propostas | Só no Tiny | Ausente ou stub | Definir se entra no MVP pós cut-over |
 | P2 | Preferências / multiempresa / API / webhooks | Configurações ricas | Usuários, agenda, preferências parciais | Paridade de parâmetros por módulo; token API próprio |
 | Fora | Conta Digital Olist, Crédito Olist, WMS Novo, Loja de extensões | SaaS Olist | — | Não migrar; substituir por banco/caixa local |
@@ -123,7 +123,7 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 
 - [x] Contatos e produtos reconciliados (contagem ≈ 822 / estoque Água Limpa) — **pós-Olist 2026-12-06: contatos 829 / tiny_id 797 / produtos 11 445**; ver `RECONCILIACAO.json`  
 - [x] Pedidos em aberto e financeiro em aberto migrados sem perda de saldo — reingestão `ops/tiny-cutover/reingest_olist.py` (pedidos 29 815, caixa 24 735, CR 17 410, CP 1 682)  
-- [ ] NF-e/NFC-e em produção no Spring — A1 em `Certificado/` + `/api/fiscal/certificado/status`; falta biblioteca/emissão SEFAZ e virar `producao`  
+- [~] Histórico NF-e/NFC-e no MySQL — **Fase 3** (`fase3_ingest_nfe_xml.py`: 23 011 notas / 41 968 itens; mod 55=1 157, mod 65=21 854). Emissão em produção no Spring ainda pendente — A1 em `Certificado/` + `/api/fiscal/certificado/status`; falta biblioteca SEFAZ e virar `producao`  
 - [ ] Entrada de pedidos dos canais usados (pelo menos Loja Integrada / Shopee / ML) — LI: falta chave API painel; Shopee: login OK + shop_id `1503625672` (`tem_de_tudovr`), falta Partner ID/Key Open Platform; ML pendente  
 - [x] PDV + caixa do dia operando no Apache — homologado em `http://127.0.0.1:8088` (login JWT, `/pdv`, `/financeiro` caixa do dia via `/api/caixa?data=YYYY-MM-DD`; capturas `docs/tiny-fonte/capturas/homolog-*.png`)  
 - [x] Usuários e permissões locais no lugar do login Olist — JWT + 2FA + token API (`/api/config`)  
@@ -146,8 +146,8 @@ Não há dependência de runtime do Tiny após cut-over; apenas paridade funcion
 2. ~~Ondas SQL 0–6~~ — `V20261206__tiny_p0`…`p6` aplicadas.  
 3. ~~Ingestão planilha~~ — `ops/tiny-cutover/reingest_olist.py` (zip `Olist/` → MySQL) + `reconcile.py`. Relatório: `ops/tiny-cutover/REINGESTAO-OLIST.md`.  
 4. ~~Config API/webhooks/params~~ — Spring `/api/config/*` + front Token/Webhooks/Config API.  
-5. Certificado A1 + emissão NF-e/NFC-e produção.  
+5. ~~Histórico XML~~ + ~~SEFAZ 107~~ + ~~NF-e homolog~~ + ~~pedido→NF-e 1231~~ + ~~pedido→NFC-e QR3.0 22233~~ (cStat 100, sem CSC). Restante: `NFE_AMBIENTE=producao` (checklist) + chaves LI/Shopee.  
 6. Conectar OAuth LI/Shopee/ML. ~~Homologar PDV no Apache `:8088`~~ (feito).  
-7. Exportar/cadastrar o **1 contrato de serviço** ativo (não veio no zip).  
+7. ~~API/tela contratos~~ (`/api/contratos-servico`). Cadastrar o **1 contrato** ativo (não veio no zip).  
 8. Ver status: `GET /api/migracao/reconciliar` ou `python ops/tiny-cutover/reconcile.py`.  
 9. ~~Bind do front à base ingerida~~ — `/api/contatos`, pedidos com `desde`/`ate`/`limit`, CR com `limit`; menu Loja virtual enxuto; deploy Apache. Wiki por serviço atualizada.

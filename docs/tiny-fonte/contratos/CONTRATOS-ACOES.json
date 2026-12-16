@@ -1,0 +1,145 @@
+{
+  "capturedAt": "2026-12-14T16:29:54.934Z",
+  "items": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "https://erp.olist.com/contratos#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Imprimir relatório",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio"
+    },
+    {
+      "text": "Relatório de início e término de contratos",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio-inicio-termino"
+    },
+    {
+      "text": "Relatório de início e término de contratos agrupados por mês",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio-inicio-termino-mes"
+    },
+    {
+      "text": "Valores adicionais",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Ver cobranças",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcadores",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Excluir contratos",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir"
+    },
+    {
+      "text": "Alterar marcadores",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteContratos();",
+      "class": ""
+    }
+  ],
+  "fns": [
+    "imprimir",
+    "marcarAtivacaoFiltro",
+    "marcarLinhaEdicao",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "marcarDesmarcarTodosCheckbox",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "xajax_obterContrato",
+    "xajax_salvarContrato",
+    "xajax_obterTermosDoContrato",
+    "xajax_imprimirRelatorioContratos",
+    "xajax_bloquearEmpresasPorContrato",
+    "xajax_cancelarContasVinculadasAContratosInativos",
+    "xajax_listarValoresAdicionaisContrato",
+    "xajax_salvarValorAdicionalContrato",
+    "xajax_obterValorAdicionalContrato",
+    "xajax_obterPacoteDadosRelatorioContratos",
+    "xajax_consultarCobrancasContrato",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao",
+    "abrirLinkConsultarCadastroSefaz",
+    "abrirPopupConsultarCadastroSefaz",
+    "contratoId",
+    "idContratoTmp",
+    "idsSelectsFormaPagamentoContrato",
+    "excluirContratos",
+    "obterFiltrosContratos",
+    "paginarContratos",
+    "incluirContrato",
+    "SELETOR_CAMPOS_BLOQUEADOS_EDICAO_CONTRATO",
+    "contratoPossuiCamposBloqueados",
+    "ajustarCamposBloqueadosEdicaoContrato",
+    "editarContrato",
+    "ajustarFormContrato",
+    "gerarCobrancasContrato",
+    "ajustarFormGerarCobrancasContrato",
+    "consultarCobrancasContrato",
+    "ajustarFormCobrancasContrato",
+    "gerarCobrancaContrato",
+    "addFieldErrorCobrancaContrato",
+    "addErrorCobrancaContrato",
+    "clearErrorCobrancaContrato",
+    "excluirValorAdicional",
+    "salvarValorAdicionalContrato",
+    "salvarContrato",
+    "calcularTotalContrato",
+    "incluirMarcadoresLoteContratos",
+    "imprimirRelatorioContratos",
+    "selectCnaeContrato",
+    "adicionarAddOnContrato",
+    "abrirModalListaServicoExterno",
+    "bloquearCamposEdicaoContrato"
+  ]
+}

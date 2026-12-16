@@ -1,0 +1,382 @@
+{
+  "capturedAt": "2026-12-14T21:19:42.820Z",
+  "items": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "ordem_servicos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "imprimir relatório",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio"
+    },
+    {
+      "text": "exportar ordens de serviço para planilha",
+      "href": "#",
+      "onclick": "",
+      "class": "act-exportar"
+    },
+    {
+      "text": "importar ordens de serviço de uma planilha",
+      "href": "importador_ordem_servicos",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Serviço concluído",
+      "href": "#",
+      "onclick": "ativarTabSituacao('2', this); return false;",
+      "class": "item-sit filter-apply"
+    },
+    {
+      "text": "Canceladas 04",
+      "href": "#",
+      "onclick": "ativarTabSituacao('7', this); return false;",
+      "class": "item-sit filter-apply"
+    },
+    {
+      "text": "Finalizadas 711",
+      "href": "#",
+      "onclick": "ativarTabSituacao('3', this); return false;",
+      "class": "item-sit filter-apply"
+    },
+    {
+      "text": "Gerar nota fiscal",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Gerar nota de serviço",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Estornar contas",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Lançar contas",
+      "href": "#",
+      "onclick": "lancarContasLoteOrdensServico(); return false;",
+      "class": ""
+    },
+    {
+      "text": "Estornar estoque",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Lançar estoque",
+      "href": "#",
+      "onclick": "lancarEstoqueLoteOrdensServico(); return false;",
+      "class": ""
+    },
+    {
+      "text": "Clonar ordem de serviço",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Compartilhar",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir",
+      "href": "#",
+      "onclick": "imprimirOSSelecionadas(); return false;",
+      "class": ""
+    },
+    {
+      "text": "Salvar em PDF",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir para o técnico",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Alterar situação",
+      "href": "#",
+      "onclick": "",
+      "class": "act-alt-sit"
+    },
+    {
+      "text": "Marcadores",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Finalizar",
+      "href": "#",
+      "onclick": "finalizarOrdensDeServico(); return false;",
+      "class": ""
+    },
+    {
+      "text": "Excluir",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Gerar Nota Fiscal",
+      "href": "#",
+      "onclick": "gerarNotasFiscaisLote(); return false;",
+      "class": ""
+    },
+    {
+      "text": "Excluir ordens de serviço",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir"
+    },
+    {
+      "text": "Alterar marcadores",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteOrdensServico();",
+      "class": ""
+    },
+    {
+      "text": "Consultar na receita federal",
+      "href": "javascript:void(0)",
+      "onclick": "abrirPopupConsultarCadastroSefaz($(this));",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 1x",
+      "href": "#",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 2x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 3x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 4x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 5x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 6x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 7x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 8x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 9x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 10x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 11x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 12x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 13x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 14x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 15x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 16x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 17x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 18x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 19x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 20x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 21x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 22x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 23x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 24x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    }
+  ],
+  "fns": [
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "imprimir",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "xajax_incluirOrdemServico",
+    "xajax_obterOrdemServico",
+    "xajax_salvarOrdemServico",
+    "xajax_estornarContasEstoqueOrdemServico",
+    "xajax_lancarEstoqueContasOrdemServicoEmLote",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao",
+    "salvarContatoRapido",
+    "abrirPopupEnvioDocumento",
+    "incluirOrdemServico",
+    "editarOrdemServico",
+    "onRefreshAcoesOrdemServico",
+    "cancelarOrdemServico",
+    "abrirPopupDepositoEstoques",
+    "imprimirOSSelecionadas",
+    "abrirPopupExcluirOrdensServico",
+    "excluirVendaNota",
+    "finalizarOrdensDeServico",
+    "abrirPopupAlterarSituacaoOrdensServico",
+    "obterOrdemServicoVenda",
+    "gerarNotasFiscaisLote",
+    "gerarNotaFiscal",
+    "excluirLancamentosContas",
+    "estornarContasEstoqueOrdemServico",
+    "estornarContas",
+    "cancelaDetailItem",
+    "cancelaDetailItemPecas",
+    "salvar",
+    "abrirLinkConsultarCadastroSefaz",
+    "abrirPopupConsultarCadastroSefaz",
+    "cancelarEdicaoCtb",
+    "ordemServicoAnexos",
+    "gerarParcelas",
+    "gerarParcela",
+    "gerarParcelasManualmente",
+    "salvarParcelas",
+    "salvarDetalhesParcela"
+  ]
+}

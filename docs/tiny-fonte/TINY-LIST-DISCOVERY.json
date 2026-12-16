@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-15T21:35:03.794Z",
+  "prodInfo": {
+    "url": "https://erp.olist.com/produtos#list",
+    "title": "ERP da Olist - Produtos",
+    "hint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Cadastros Clientes e Fornecedores Produtos Anúncios Campanhas Promocionais Serviços Categorias dos Produtos Vendedores Embalagens Relatórios início cadastros produtos receber do e-commerce incluir produto mais ações Produtos nome produtos ativos filtros limpar filtros todos 3820"
+  },
+  "osInfo": {
+    "url": "https://erp.olist.com/ordem_servicos#list",
+    "title": "ERP da Olist - Ordens de serviço",
+    "tabs": [
+      "todas 720",
+      "em aberto 03",
+      "orçadas",
+      "aprovadas",
+      "não aprovadas",
+      "em andamento 02",
+      "Serviço concluído",
+      "Canceladas",
+      "Finalizadas 715"
+    ],
+    "rows": 3
+  },
+  "hits": [
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/LinhaProduto/listar",
+      "post": "argsLength=28&timeInicio=1797370487954&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%7B%22pesquisa%22%3A%22%22%2C%22pagina%22%3A0%7D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Produto%5CProduto/listarProdutos",
+      "post": "argsLength=375&timeInicio=1797370488021&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%7B%22criterio%22%3A%22opc-ativo%22%2C%22pesquisa%22%3A%22%22%2C%22pagina%22%3A1%2C%22idTag%22%3A%220%22%2C%22tipoCadastroProduto%22%3A%22P%22%2C%22classeProduto%22%3A%22%22%2C%22tipoOrdenacao%22%3A%22%22%2C%22idEcommerce%22%3A%22-1%22%2C%22produtoSemDadosFiscais%22%3A%22%22%2C%22dataAtualizacaoKitPsq%22%3A%22%22%2C%22idComponenteKit%22%3A%220%22%2C%22dataAtualizacaoProdutoPsq%22%3A%22%22%2C%22idNaoEcommerce%22%3A%22-1%22%2C%22idFornecedorFiltro%22%3A%220%22%2C%22idMarca%22%3A%220%22%2C%22codigoNcm%22%3A%22%22%2C%22campoPesquisa%22%3A%22nenhum%22%2C%22produtosSemNcm%22%3A%22%22%7D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Autorizar2FA%5CConfirmacaoDados2FA/obterEstadoConfirmacao",
+      "post": "argsLength=2&timeInicio=1797370488091&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Stockfy%5CAceiteTermosStockfy/obterEstado",
+      "post": "argsLength=2&timeInicio=1797370488094&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+      "post": "argsLength=83&timeInicio=1797370488365&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%7B%22queryKey%22%3A%5B%22accounts.tokenAccounts%22%5D%2C%22signal%22%3A%7B%22aborted%22%3Afalse%2C%22onabort%22%3Anull%7D%7D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/LimiteAnunciosConta/obterLimiteAnunciosConta",
+      "post": "argsLength=7&timeInicio=1797370488465&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5Bfalse%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Produto%5CProduto/obterCustoPorIdsProduto",
+      "post": "argsLength=603&timeInicio=1797370489225&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%5B%22960679518%22%2C%22957490708%22%2C%22942420781%22%2C%22960679487%22%2C%22960680038%22%2C%22944362917%22%2C%22941736824%22%2C%22964313878%22%2C%22960656322%22%2C%22959771210%22%2C%22959771206%22%2C%22959771201%22%2C%22919697089%22%2C%22919697146%22%2C%22962047347%22%2C%22962047355%22%2C%22962047351%22%2C%22962047343%22%2C%22964573897%22%2C%22964574619%22%2C%22964574690%22%2C%22945169832%22%2C%22919697542%22%2C%22919697527%22%2C%22945169766%22%2C%22919697167%22%2C%22920516432%22%2C%22944313260%22%2C%22921607592%22%2C%22958538457%22%2C%22947242956%22%2C%22947411626%22%2C%22939001976%22%2C%22939001997%22%2C%22958539263%22%2C%22947026935%22%2C%22943435543%22%2C%22960612957%22%2C%22942904311%22%2C%22946788603%22%2C%22940177479%22%2C%22955299303%22%2C%22960825265%22%2C%22940655381%22%2C%22940655384%22%2C%22941221222%22%2C%22941221219%22%2C%22941221216%22%2C%22941221213%22%2C%22920405570%22%5D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Produto%5CProduto/obterEstoqueAposListagem",
+      "post": "argsLength=5103&timeInicio=1797370489655&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%5B%7B%22id%22%3A%22960679518%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22957490708%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22942420781%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22960679487%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22960680038%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22944362917%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22941736824%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3A%5B%5D%7D%2C%7B%22id%22%3A%22964313878%22%2C%22classeProduto%22%3A%22S%22%2C%22gerenciarEstoque%22%3A%22S%22%2C%22produtoVariacaoPai%22%3A%22N%22%2C%22variacoes%22%3"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Produto%5CProduto/obterEcommerceAposListagemPorIds",
+      "post": "argsLength=603&timeInicio=1797370490256&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%5B%22960679518%22%2C%22957490708%22%2C%22942420781%22%2C%22960679487%22%2C%22960680038%22%2C%22944362917%22%2C%22941736824%22%2C%22964313878%22%2C%22960656322%22%2C%22959771210%22%2C%22959771206%22%2C%22959771201%22%2C%22919697089%22%2C%22919697146%22%2C%22962047347%22%2C%22962047355%22%2C%22962047351%22%2C%22962047343%22%2C%22964573897%22%2C%22964574619%22%2C%22964574690%22%2C%22945169832%22%2C%22919697542%22%2C%22919697527%22%2C%22945169766%22%2C%22919697167%22%2C%22920516432%22%2C%22944313260%22%2C%22921607592%22%2C%22958538457%22%2C%22947242956%22%2C%22947411626%22%2C%22939001976%22%2C%22939001997%22%2C%22958539263%22%2C%22947026935%22%2C%22943435543%22%2C%22960612957%22%2C%22942904311%22%2C%22946788603%22%2C%22940177479%22%2C%22955299303%22%2C%22960825265%22%2C%22940655381%22%2C%22940655384%22%2C%22941221222%22%2C%22941221219%22%2C%22941221216%22%2C%22941221213%22%2C%22920405570%22%5D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/produtos.server/2/Produto%5CProduto/obterTotalizadoresAposListagem",
+      "post": "argsLength=375&timeInicio=1797370490664&versaoFront=3.93.62&pageTime=1797370485&pageLastPing=1797370488308&location=https%3A%2F%2Ferp.olist.com%2Fprodutos%23list&curRetry=0&args=%5B%7B%22criterio%22%3A%22opc-ativo%22%2C%22pesquisa%22%3A%22%22%2C%22pagina%22%3A1%2C%22idTag%22%3A%220%22%2C%22tipoCadastroProduto%22%3A%22P%22%2C%22classeProduto%22%3A%22%22%2C%22tipoOrdenacao%22%3A%22%22%2C%22idEcommerce%22%3A%22-1%22%2C%22produtoSemDadosFiscais%22%3A%22%22%2C%22dataAtualizacaoKitPsq%22%3A%22%22%2C%22idComponenteKit%22%3A%220%22%2C%22dataAtualizacaoProdutoPsq%22%3A%22%22%2C%22idNaoEcommerce%22%3A%22-1%22%2C%22idFornecedorFiltro%22%3A%220%22%2C%22idMarca%22%3A%220%22%2C%22codigoNcm%22%3A%22%22%2C%22campoPesquisa%22%3A%22nenhum%22%2C%22produtosSemNcm%22%3A%22%22%7D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/ordem.servicos.server/1/listarOrdensServicos",
+      "post": "argsLength=270&timeInicio=1797370496211&versaoFront=3.93.62&pageTime=1797370494&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fordem_servicos%23list&curRetry=0&args=%5B%7B%22pagina%22%3A1%2C%22pesquisa%22%3A%22%22%2C%22criterio%22%3A%22ultimos%22%2C%22dataIni%22%3A%222026%2F12%2F01%22%2C%22dataFim%22%3A%222026%2F12%2F31%22%2C%22situacao%22%3A%220%22%2C%22tecnico%22%3A%22%22%2C%22idMarcador%22%3A%220%22%2C%22idContatoPesquisa%22%3A0%2C%22idCampoAdicionalPesquisa%22%3A0%2C%22camposAdicionaisCheckbox%22%3A%7B%7D%2C%22camposAdicionaisOpcoes%22%3A%7B%7D%2C%22tipoFiltroData%22%3A%22E%22%7D%5D"
+    },
+    {
+      "method": "POST",
+      "url": "https://erp.olist.com/services/ordem.servicos.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+      "post": "argsLength=83&timeInicio=1797370496349&versaoFront=3.93.62&pageTime=1797370494&pageLastPing=0&location=https%3A%2F%2Ferp.olist.com%2Fordem_servicos%23list&curRetry=0&args=%5B%7B%22queryKey%22%3A%5B%22accounts.tokenAccounts%22%5D%2C%22signal%22%3A%7B%22aborted%22%3Afalse%2C%22onabort%22%3Anull%7D%7D%5D"
+    }
+  ]
+}

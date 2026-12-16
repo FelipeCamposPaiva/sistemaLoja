@@ -16,12 +16,15 @@ function extrasDe(texto) {
 }
 
 function statusDaApi(status) {
-    const valor = String(status || "").toUpperCase();
+    const valor = String(status || "").toUpperCase().normalize("NFD").replace(/\p{M}/gu, "");
     if (valor === "RECEBIDA") {
         return "emitida";
     }
     if (valor === "CANCELADA") {
         return "cancelada";
+    }
+    if (valor === "PENDENTE") {
+        return "pendente";
     }
     return "registrada";
 }

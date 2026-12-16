@@ -1,0 +1,1259 @@
+{
+  "capturedAt": "2026-12-09T04:27:06.158Z",
+  "fonte": "https://erp.olist.com/notas_entrada#list",
+  "results": [
+    {
+      "label": "buscador de notas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/distribuicao_dfe",
+        "hash": "",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Início Índice Dashboard Agenda Minha conta Integrações Upgrade de plano Sobre a versão Ajuda do ERP Ferramentas Loja de extensões Shopping de Serviços voltar início buscador de notas ações Buscador de notas NF-e Acompanhe e importe as notas fiscais emitidas por terceiros direto da Sefaz. Faça a manifestação das suas NF-e para confirmar compras ou recusar notas desconhecidas co"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/build/form.notas.fiscais.DSanWzy5.js",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&ae=g&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Buscador%20de%20notas&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.com&rnd=133191306.1796790047&",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18182972263/?random=1796790047227&cv=11&fst=1796790047227&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/18182972263/?random=1796790047227&cv=11&fst=1796790047227&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/701361423/?random=1796790047297&cv=11&fst=1796790047297&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/701361423/?random=1796790047297&cv=11&fst=1796790047297&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17730655720/?random=1796790047341&cv=11&fst=1796790047341&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17730655720/?random=1796790047341&cv=11&fst=1796790047341&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/867214452/?random=1796790047390&cv=11&fst=1796790047390&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/867214452/?random=1796790047390&cv=11&fst=1796790047390&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17409902953/?random=1796790047460&cv=11&fst=1796790047460&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=0&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Buscador%20de%20notas&tid=AW-18182972263&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.com&rnd=133191",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17409902953/?random=1796790047460&cv=11&fst=1796790047460&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/18182972263/?random=1796790047227&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/701361423/?random=1796790047297&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/18182972263/?random=1796790047227&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/701361423/?random=1796790047297&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17730655720/?random=1796790047341&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17730655720/?random=1796790047341&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/867214452/?random=1796790047390&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/867214452/?random=1796790047390&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17409902953/?random=1796790047460&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17409902953/?random=1796790047460&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/auth.services.php?a=ping&time=1796790048167",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CImportacaoDfeConfig/importacaoAutomaticaEstaAtiva",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterTotalizadoresListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CDistDFeConfig/obterDisponibilidadeNfse",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterNotasFiscaisTerceiros",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CDistDFeConfig/obterConfiguracao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterTotalizadoresListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterNotasFiscaisTerceiros",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&rl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&if=false&ts=1796790049408&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s",
+          "method": "GET"
+        },
+        {
+          "status": 204,
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-K95LQFJ49W&gtm=45je6c71v9256563519z8843602597za20gzb843602597zd843602597xf1&_p=1796790046495&em=tv.1~em.nE2zxTs-qR1kE2iZvBWx8YMsNV-kQNQVGnUyKSvPo_M&emd=tvd.1~i1.fem.ma.r29.n27.lINPUT.s!b64!I2pzUGFyYW1zX19fc2Vzc2lvblBhcmFtZXRlcnM&gcs=G100&gcd=13l3l",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/buscador-de-notas.png"
+    },
+    {
+      "label": "importar xml",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "Importar XML NF-e CT-e Ambos Arquivos XML procurar arquivos Selecione até 50 arquivos XML (NF-e). Marcadores Separados por vírgula ou tab importar ENTER cancelar ESC AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal%5CImportarXmlArquivo/obterLimiteArquivos",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal%5CImportarXmlArquivo/obterParametroCfopCTe",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/importar-xml.png"
+    },
+    {
+      "label": "incluir nota fiscal",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#add",
+        "hash": "#add",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos notas de entrada Nota fiscal Tipo de Entrada Emissão própria Importação Emitida por terceiros CT-e emitido por terceiros XML de NFe Série Número Data emissão Hora em"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada%23add&rl=&if=false&ts=1796790086119&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.444&r=stable&ec=3&o=6174&aems",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/inicializarArraySts",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/incluirNotaFiscal",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/incluir-nota-fiscal.png"
+    },
+    {
+      "label": "mais ações (abrir menu)",
+      "after": {
+        "menuItems": [
+          "enviar notas pendentes",
+          "imprimir DANFEs autorizadas",
+          "importar XML",
+          "importação de XMLs em lote",
+          "buscador de notas",
+          "imprimir relatório",
+          "inutilizar numeração",
+          "ativar o modo de contingência NFe",
+          "exportar notas fiscais"
+        ]
+      },
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-menu.png"
+    },
+    {
+      "label": "mais ações › enviar notas pendentes",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.dropdown-menu, .menu-acoes, .popover-content, ul.dropdown-menu').locator('a, button, li').filter({ hasText: /^\\s*enviar notas pendentes\\s*$/i }).first()\n    - locator resolved to <li class=\"\" data-featured-desc=\"Autorizar pendentes\">…</li>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    9 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-enviar-notas-pendentes.png"
+    },
+    {
+      "label": "mais ações › imprimir DANFEs autorizadas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/obterIdsDanfesAutorizadas",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-imprimir-danfes-autorizadas.png"
+    },
+    {
+      "label": "mais ações › importar XML",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [
+          {
+            "tag": "ul",
+            "class": "dropdown-menu",
+            "text": "enviar notas pendentes imprimir DANFEs autorizadas importar XML importação de XMLs em lote buscador de notas imprimir relatório inutilizar numeração ativar o modo de contingência NFe exportar notas fiscais"
+          }
+        ],
+        "bodyHint": "Importar XML NF-e CT-e Ambos Arquivos XML procurar arquivos Selecione até 50 arquivos XML (NF-e). Marcadores Separados por vírgula ou tab importar ENTER cancelar ESC AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal%5CImportarXmlArquivo/obterParametroCfopCTe",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal%5CImportarXmlArquivo/obterLimiteArquivos",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": true,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-importar-xml.png"
+    },
+    {
+      "label": "mais ações › importação de XMLs em lote",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('.dropdown-menu, .menu-acoes, .popover-content, ul.dropdown-menu').locator('a, button, li').filter({ hasText: /^\\s*importação de XMLs em lote\\s*$/i }).first()\n    - locator resolved to <li>…</li>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    8 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-importacao-de-xmls-em-lote.png"
+    },
+    {
+      "label": "mais ações › buscador de notas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/distribuicao_dfe",
+        "hash": "",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Início Índice Dashboard Agenda Minha conta Integrações Upgrade de plano Sobre a versão Ajuda do ERP Ferramentas Loja de extensões Shopping de Serviços voltar início buscador de notas ações Buscador de notas NF-e Acompanhe e importe as notas fiscais emitidas por terceiros direto da Sefaz. Faça a manifestação das suas NF-e para confirmar compras ou recusar notas desconhecidas co"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada%23&rl=&if=false&ts=1796790175454&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.444&r=stable&ec=16&o=6174&aems=0",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/build/form.notas.fiscais.DSanWzy5.js",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&ae=g&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Buscador%20de%20notas&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.com&rnd=1079941380.179679017",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/18182972263/?random=1796790176776&cv=11&fst=1796790176776&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/701361423/?random=1796790176855&cv=11&fst=1796790176855&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18182972263/?random=1796790176776&cv=11&fst=1796790176776&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17730655720/?random=1796790176900&cv=11&fst=1796790176900&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/701361423/?random=1796790176855&cv=11&fst=1796790176855&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17730655720/?random=1796790176900&cv=11&fst=1796790176900&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/867214452/?random=1796790176960&cv=11&fst=1796790176960&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/867214452/?random=1796790176960&cv=11&fst=1796790176960&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=0&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Buscador%20de%20notas&tid=AW-18182972263&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.com&rnd=1079941",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17409902953/?random=1796790177025&cv=11&fst=1796790177025&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17409902953/?random=1796790177025&cv=11&fst=1796790177025&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/auth.services.php?a=ping&time=1796790177334",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CImportacaoDfeConfig/importacaoAutomaticaEstaAtiva",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CDistDFeConfig/obterDisponibilidadeNfse",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/18182972263/?random=1796790176776&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17730655720/?random=1796790176900&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistDFe%5CDistDFeConfig/obterConfiguracao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterNotasFiscaisTerceiros",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterTotalizadoresListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/18182972263/?random=1796790176776&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17730655720/?random=1796790176900&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterNotasFiscaisTerceiros",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/DistribuicaoDFe%5CDistribuicaoDFe/obterTotalizadoresListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/701361423/?random=1796790176855&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/701361423/?random=1796790176855&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fdistribuicao_dfe&rl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&if=false&ts=1796790178477&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/867214452/?random=1796790176960&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17409902953/?random=1796790177025&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17409902953/?random=1796790177025&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/867214452/?random=1796790176960&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938468~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 204,
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-K95LQFJ49W&gtm=45je6c71v9256563519z8843602597za20gzb843602597zd843602597xf1&_p=1796790176137&em=tv.1~em.nE2zxTs-qR1kE2iZvBWx8YMsNV-kQNQVGnUyKSvPo_M&emd=tvd.1~i1.fem.ma.r29.n27.lINPUT.s!b64!I2pzUGFyYW1zX19fc2Vzc2lvblBhcmFtZXRlcnM&gcs=G100&gcd=13l3l",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-buscador-de-notas.png"
+    },
+    {
+      "label": "mais ações › imprimir relatório",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#",
+        "hash": "",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios imprimir CTRL+ENTER mais ações fechar ESC"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada%23&rl=&if=false&ts=1796790209324&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.444&r=stable&ec=3&o=6174&aems=0%",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/relatorios/relatorio.notas.fiscais?tipoNota=E&modelo=55&situacao=&criterio=ultimos-30&pagina=1&pesquisa=&campoPesquisa=nenhum&dataIni=09%2F11%2F2026&dataFim=09%2F12%2F2026&adv=false&idVendedorPsq=0&idProdutoPsq=0&idMarcacaoPsq=0&idContatoPesquisa=0&tipoAmbiente=1&idEcommercePsq",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/templates/relatorio.notas.fiscais.js?v=3.93.02",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/imprimir",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-imprimir-relatorio.png"
+    },
+    {
+      "label": "mais ações › inutilizar numeração",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/nfe_inutilizacao",
+        "hash": "",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "Inutilizar numeração Permite ao emissor notificar a SEFAZ sobre números não utilizados devido a quebras na sequência. Ação válida apenas para números não utilizados, autorizados, cancelados ou denegados em notas fiscais: NF-e ou NFC-e. Série da nota fiscal Modelo 55 - NF-e 65 - NFC-e Inutilizar numeração: Número inutilizar uma sequência A justificativa deve possuir no mínimo 15 caracteres Certificado Digital inicializado corretamente Certificado válido até: 26/02/2027 inutilizar numeraçãocancela"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/nfe_inutilizacao",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/build/nfe-inutilizacao.DhAqJRby.js",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/build/NfeInutilizacaoView.D0DZYxnF.js",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&ae=g&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Inutiliza%C3%A7%C3%A3o%20de%20NFe&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fnfe_inutilizacao&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.com&rnd=14935794",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/build/AplicativoTinyNfe.9nBiD01d.js",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/18182972263/?random=1796790226922&cv=11&fst=1796790226922&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18182972263/?random=1796790226922&cv=11&fst=1796790226922&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/701361423/?random=1796790227004&cv=11&fst=1796790227004&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/701361423/?random=1796790227004&cv=11&fst=1796790227004&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17730655720/?random=1796790227078&cv=11&fst=1796790227078&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17730655720/?random=1796790227078&cv=11&fst=1796790227078&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/867214452/?random=1796790227126&cv=11&fst=1796790227126&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~124",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=653758240.1796789434&dt=ERP%20da%20Olist%20-%20Inutiliza%C3%A7%C3%A3o%20de%20NFe&tid=AW-18182972263&en=page_view&dl=https%3A%2F%2Ferp.olist.com%2Fnfe_inutilizacao&dr=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&scrsrc=www.googletagmanager.co",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/rmkt/collect/17409902953/?random=1796790227184&cv=11&fst=1796790227184&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~1",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17409902953/?random=1796790227184&cv=11&fst=1796790227184&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~12038542",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/867214452/?random=1796790227126&cv=11&fst=1796790227126&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/18182972263/?random=1796790226922&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/701361423/?random=1796790227004&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17730655720/?random=1796790227078&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17730655720/?random=1796790227078&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/18182972263/?random=1796790226922&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/701361423/?random=1796790227004&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnfe_inutilizacao%23%2Fmodal%2F55&rl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&if=false&ts=1796790227510&iw=false&sw=1440&sh=900&v=2.9.444&r=stable&ec=0&o=4126&aems=0%3B0&fbp=fb.1.1796789444174.136352153468",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/auth.services.php?a=ping&time=1796790227713",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/Accounts%5CTokenAccounts/obterTokenAccounts",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/NfeInutilizacao/inutilizacaoDisponivel",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/NfeInutilizacao/listar",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/867214452/?random=1796790227126&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com.br/pagead/1p-user-list/17409902953/?random=1796790227184&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~1247067",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnfe_inutilizacao&rl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada&if=false&ts=1796790228790&iw=false&sw=1440&sh=900&v=2.9.444&r=stable&ec=1&o=4126&aems=0%3B0&fbp=fb.1.1796789444174.136352153468268722&obcsp=1&e",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/17409902953/?random=1796790227184&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://www.google.com/pagead/1p-user-list/867214452/?random=1796790227126&cv=11&fst=1796788800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c71v9180203665za20ozb843602597zd843602597xecxf1&gcd=13l3l3R3l5l1&dma=0&tag_exp=115938466~115938469~119948854~120213116~120385423~123322203~124706730~12",
+          "method": "GET"
+        },
+        {
+          "status": 204,
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-K95LQFJ49W&gtm=45je6c71v9256563519z8843602597za20gzb843602597zd843602597xf1&_p=1796790226463&em=tv.1~em.nE2zxTs-qR1kE2iZvBWx8YMsNV-kQNQVGnUyKSvPo_M&emd=tvd.1~i1.fem.ma.r29.n27.lINPUT.s!b64!I2pzUGFyYW1zX19fc2Vzc2lvblBhcmFtZXRlcnM&gcs=G100&gcd=13l3l",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/reforma.sistema.server/2/NfeInutilizacao/validarCertificado",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-inutilizar-numeracao.png"
+    },
+    {
+      "label": "mais ações › ativar o modo de contingência NFe",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "Ativar o modo de contingência Para ativar o modo de contingência o SEFAZ solicita que as informações abaixo sejam preenchidas. Confirme os campos abaixo e caso necessário você pode alterá-los. Digite a justificativa de entrada em contingência Mínimo 15 caracteres Data de entrada em contingência Hora de entrada em contingência ativar ambiente de contingência fechar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/templates/form.nfe.ativar.contingencia.php",
+          "method": "GET"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-ativar-o-modo-de-contingencia-nfe.png"
+    },
+    {
+      "label": "mais ações › exportar notas fiscais",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#",
+        "hash": "",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "Escolha como deseja exportar XML XML emitidos por terceiros Planilha continuar CTRL+ENTER cancelar ESC AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal m"
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://www.facebook.com/tr/?id=351823419817726&ev=PageView&dl=https%3A%2F%2Ferp.olist.com%2Fnotas_entrada%23&rl=&if=false&ts=1796790275956&iw=false&sw=1440&sh=900&udwv[em][0][v]=6360959682b924aed87ba1ffd5a4ee26ea8031c959c34d34fd4133c9f655bb48&udwv[em][0][s]=16&v=2.9.444&r=stable&ec=6&o=6174&aems=0%",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/templates/form.exportar.nfes.popup.php?tipo=E&modelo=55",
+          "method": "GET"
+        },
+        {
+          "status": 200,
+          "url": "https://sentry.olist.com/api/1412/envelope/?sentry_key=4ddb448fc5444808fc9bf5a2f9bdec30&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.120.4",
+          "method": "POST"
+        }
+      ],
+      "navigated": true,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/mais-acoes-exportar-notas-fiscais.png"
+    },
+    {
+      "label": "chip período (Últimos 30 dias)",
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"Últimos 30 dias\"), button:has-text(\"últimos 30 dias\")').first()\n    - locator resolved to <button type=\"button\" data-filter=\"4\" id=\"opc-per-ultimos-30\" class=\"btn btn-default item-per filter-apply active\" onclick=\"ativarTabPeriodo('#div-ultimos-30', this); return false;\">Últimos 30 dias</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    14 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/chip-periodo-ultimos-30-dias.png"
+    },
+    {
+      "label": "chip data de emissão",
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"data de emissão\")').first()\n    - locator resolved to <button type=\"button\" data-filter=\"1\" id=\"ordenacao-data-emissao\" class=\"btn btn-default item-ordem-campo active\">↵⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆data de emissão⇆⇆⇆⇆⇆⇆⇆⇆⇆⇆</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    14 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/chip-data-de-emissao.png"
+    },
+    {
+      "label": "chip filtros",
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"filtros\"), button:has-text(\"Filtros\")').first()\n    - locator resolved to <button type=\"button\" onclick=\"toggleFiltrosMobile();\" class=\"btn btn-default btn-ghost btn-toggle-filtros-mobile filter-active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    14 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada Últimos 30 dias data de emissão filtros limpar filtros todas 25 pend"
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/chip-filtros.png"
+    },
+    {
+      "label": "limpar filtros",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterMarcadoresNotaListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/limpar-filtros.png"
+    },
+    {
+      "label": "aba todas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterMarcadoresNotaListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/aba-todas.png"
+    },
+    {
+      "label": "aba pendentes",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/aba-pendentes.png"
+    },
+    {
+      "label": "aba registradas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterMarcadoresNotaListagem",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/aba-registradas.png"
+    },
+    {
+      "label": "aba emitidas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/aba-emitidas.png"
+    },
+    {
+      "label": "aba canceladas",
+      "error": null,
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/1/listarNotasFiscais",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresPorSituacao",
+          "method": "POST"
+        },
+        {
+          "status": 200,
+          "url": "https://erp.olist.com/services/notas.fiscais.server/2/NotaFiscal/obterTotalizadoresRestantesPorSituacao",
+          "method": "POST"
+        }
+      ],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/aba-canceladas.png"
+    },
+    {
+      "label": "linha › menu ⋯ (primeira)",
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('table tbody tr .dropdown-toggle, table tbody tr .btn-group > button, table tbody tr .opcoes-datatable button, table tbody tr td.opcoes-datatable a').first()\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/linha-menu-primeira.png",
+      "rowMenuItems": []
+    },
+    {
+      "label": "linha › Nº (abrir nota)",
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('table tbody tr td a').first()\n",
+      "before": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP"
+      },
+      "after": {
+        "url": "https://erp.olist.com/notas_entrada#list",
+        "hash": "#list",
+        "heading": "ERP",
+        "dialogs": [],
+        "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos notas de entrada buscador de notas importar xml incluir nota fiscal mais ações Notas Fiscais de Entrada por período data de emissão filtros todas 368 pendentes registradas "
+      },
+      "popup": null,
+      "network": [],
+      "navigated": false,
+      "openedDialog": false,
+      "shot": "capturas/notas-entrada-botoes/linha-n-abrir-nota.png"
+    }
+  ]
+}

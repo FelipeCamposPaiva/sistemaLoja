@@ -1,0 +1,256 @@
+{
+  "capturedAt": "2026-12-14T16:25:36.823Z",
+  "fonte": "https://erp.olist.com/contratos#list",
+  "url": "https://erp.olist.com/contratos#list",
+  "title": "ERP da Olist - Contratos",
+  "h1": "ERP",
+  "tabs": [
+    {
+      "text": "Todos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Ativos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Ativos c/ contas em atraso",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Demonstração",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Inativos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Isentos",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Baixados",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "Encerrados",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "active": false
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "href": "#",
+      "active": false
+    }
+  ],
+  "sitCounts": [
+    "Todos",
+    "Ativos",
+    "Ativos c/ contas em atraso",
+    "Demonstração",
+    "Inativos",
+    "Isentos",
+    "Baixados",
+    "Encerrados"
+  ],
+  "emptyState": "× Suporte. Neste momento, estamos enfrentando uma instabilidade em nossa central telefônica. Por esse motivo, o atendimento por esse canal está temporariamente indisponível.",
+  "buttons": [
+    {
+      "text": "Notificações",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:relative om:hover:bg-[#0A4EE4]/20 om:text-white",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "AD",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:hover:bg-[#0A4EE4]/20 om:text-white",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "AD TE",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Configurações",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:b",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Serviços",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "×",
+      "class": "close",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Incluir contrato",
+      "class": "btn btn-primary btn-fab",
+      "href": "#",
+      "id": ""
+    },
+    {
+      "text": "Ações",
+      "class": "btn btn-menu-acoes dropdown-toggle",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Voltar ao topo",
+      "class": "btn-nav-top",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Ações",
+      "class": "btn btn-menu-acoes dropdown-toggle",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Totais",
+      "class": "btn btn-default btn-toggle-totais-mobile",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Filtros e busca",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Aplicar filtros",
+      "class": "btn btn-primary",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Limpar",
+      "class": "btn btn-default",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Voltar",
+      "class": "btn btn-breadcrumb-voltar",
+      "href": "javascript:void(0)",
+      "id": ""
+    },
+    {
+      "text": "Editar",
+      "class": "btn btn-primary btn-edicao-item",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Ações",
+      "class": "btn btn-menu-acoes dropdown-toggle",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Pesquisar",
+      "class": "btn btn-default",
+      "href": "",
+      "id": "btnPesquisarContato"
+    },
+    {
+      "text": "Dados do cliente",
+      "class": "btn btn-link btn-xs show-on-view",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Remover",
+      "class": "btn btn-link btn-xs pull-right",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Consultar lista de serviços",
+      "class": "btn btn-default",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Selecione o CNAE",
+      "class": "btn btn-default dropdown-toggle form-control active",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "exibir",
+      "class": "btn btn-link",
+      "href": "",
+      "id": "textoExibirOcultar"
+    },
+    {
+      "text": "Salvar",
+      "class": "btn btn-primary checkSend",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default",
+      "href": "",
+      "id": ""
+    },
+    {
+      "text": "Voltar ao topo",
+      "class": "btn-nav-top-view show-on-view hide-from-edit",
+      "href": "",
+      "id": ""
+    }
+  ],
+  "headers": [],
+  "rows": [],
+  "filters": [
+    "Aplicar",
+    "Cancelar"
+  ],
+  "storageKeys": {
+    "cond_filters_page_notas_entrada": "[{\"id\":\"sit-\",\"tag\":\"nav\"}]",
+    "filters_page_notas_entrada": "[{\"id\":\"opc-per-todas\",\"tag\":\"button\"},{\"id\":\"ordenacao-data-emissao\",\"tag\":\"button\"},{\"id\":\"ordem-decrescente\",\"tag\":\"button\"},{\"id\":\"sit-\",\"tag\":\"nav\"}]"
+  },
+  "bodyHint": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Serviços Contratos Ordens de Serviço Notas de Serviço Cobranças Relatórios × Suporte. Neste momento, estamos enfrentando uma instabilidade em nossa central telefônica. Por esse motivo, o atendimento por esse canal está temporariamente indisponível.",
+  "totalRows": 0
+}

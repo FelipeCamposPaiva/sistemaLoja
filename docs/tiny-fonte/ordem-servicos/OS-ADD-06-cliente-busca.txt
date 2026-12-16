@@ -1,0 +1,89 @@
+AD
+TE
+ERP
+Início
+Cadastros
+Suprimentos
+Vendas
+Finanças
+Serviços
+Canal de ideias
+Indique e ganhe
+Configurações
+Fixar menu
+Serviços
+Contratos
+Ordens de Serviço
+Notas de Serviço
+Cobranças
+Relatórios
+ voltar
+início
+ serviços
+ordens de serviço
+Ordem de Serviço
+Número
+Cliente  
+dados do cliente
+Lista de preço
+Padrão
+Descrição do serviço
+Considerações finais
+Informar município de prestação do serviço diferente do tomador/prestador
+Serviços
+Descrição	Cód	Quantidade	Preço	Desconto %	Valor total	Orçar	Ações
+	
+	
+	
+	
+	
+	
+	salvar 
+adicionar serviço 
+busca avançada de itens
+Detalhes da ordem de serviço
+Data de início
+Data prevista
+Hora
+Data de conclusão
+Total serviços
+R$
+Desconto
+(Ex: 3,00 ou 10%)
+Observações do serviço
+Observações internas
+Vendedor
+Comissão %
+Valor comissão
+Técnico
+Orçar
+Pagamento
+Forma de recebimento
+Selecione
+Dinheiro
+Cartão de crédito
+Cartão de débito
+Boleto
+Cheque
+Depósito
+Crediário
+Vale-troca
+Pix
+Link de pagamento
+Cashback
+Vale-presente
+Múltiplas
+Dados adicionais 
+Dados adicionais
+Campos adicionais para ordens
+Anexos
+ procurar arquivo
+   
+O tamanho do arquivo não deve ultrapassar 2 MB
+Marcadores
+Separados por vírgula ou tab
+salvar
+cancelar
+ELEN LACERDA CLARO
+120.630.917-22
+1 result is available, use up and down arrow keys to navigate.

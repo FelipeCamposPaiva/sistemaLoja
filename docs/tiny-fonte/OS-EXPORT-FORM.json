@@ -1,0 +1,34 @@
+{
+  "texto": " voltar\ninício\n serviços\nexportação\nExportação de Ordens de Serviço\n Exportar no formato Excel (.xls) \n Exportar no formato texto (.csv)\nPeríodo\n download",
+  "html": "\n\t<div id=\"page-wrapper\">\n\t\t<div class=\"head-alerts legacy-alert\">\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t<div class=\"alert alert-warning no-print\" id=\"error-messages\"><div class=\"alert-content\"></div></div>\n\n\t\t\t\t\t</div><script type=\"text/javascript\" src=\"https://erp.olist.com/templates/form.exportacao.ordens.servico.js?v=3.93.62\"></script>\n<div class=\"panel panel-relatorio\" style=\"\">\n\t<div class=\"panel-head page-head no-print\">\n\t\t<div class=\"top-bar\">\n\t\t\t<ol class=\"breadcrumb\"><li class=\"back\"><a href=\"javascript:void(0)\" class=\"btn btn-breadcrumb-voltar\" onclick=\"closeReport();\"><i class=\"icon-back\"></i> Voltar</a></li><li><a href=\"https://erp.olist.com/\">Início</a></li><li class=\"dropdown dropdown-in dropdown-acesso-rapido-grupos\"><a href=\"javascript:void(0)\" class=\"dropdown-toggle\" onclick=\"return false;\" data-toggle=\"dropdown\" title=\"Acesso rápido\"><i class=\"fal fa-bars\" style=\"font-size: 0.65em;\"></i> Serviços</a><ul class=\"dropdown-menu\"><li class=\"\" data-key-modulo=\"0\"><a href=\"https://erp.olist.com/index\" class=\"no-icon\">Início</a></li><li class=\"\" data-key-modulo=\"1\"><a href=\"produtos#list\" class=\"no-icon\">Cadastros</a></li><li class=\"\" data-key-modulo=\"2\"><a href=\"https://erp.olist.com/estoques\" class=\"no-icon\">Suprimentos</a></li><li class=\"\" data-key-modulo=\"3\"><a href=\"vendas#list\" class=\"no-icon\">Vendas</a></li><li class=\"\" data-key-modulo=\"5\"><a href=\"https://erp.olist.com/caixa\" class=\"no-icon\">Finanças</a></li><li class=\"active\" data-key-modulo=\"6\"><a href=\"ordem_servicos\" class=\"no-icon\">Serviços</a></li></ul></li><li class=\"active\">Exportação</li></ol>\t\t</div>\n\n\t\t<div class=\"head-title\">Exportação de Ordens de Serviço</div>\n\t</div>\n\t<div class=\"panel-body\">\n\n\t\t<div class=\"filtros-relatorio\">\n\t\t\t<div class=\"form-group\">\n\t\t\t\t<label class=\"radio-inline\">\n\t\t\t\t\t<input type=\"radio\" name=\"tipoExportacao\" value=\"XLS\" checked=\"checked\"><span class=\"comp-placeholder\"></span> Exportar no formato Excel (.xls)\n\t\t\t\t</label>\n\t\t\t\t<label class=\"radio-inline\">\n\t\t\t\t\t<input type=\"radio\" name=\"tipoExportacao\" value=\"CSV\"><span class=\"comp-placeholder\"></span> Exportar no formato texto (.csv)\n\t\t\t\t</label>\n\t\t\t</div>\n\n\t\t\t<div class=\"row\">\n\t\t\t\t<div class=\"col-sm-2 form-group\" style=\"min-width: 300px;\">\n\t\t\t\t\t<label>Período</label>\n\t\t\t\t\t<div class=\"input-group\">\n\t\t\t\t\t\t<span class=\"input-group-btn\">\n\t\t\t\t\t\t\t<button type=\"button\" class=\"btn btn-default\" onclick=\"previousMonth();\"><i class=\"fa fa-fw fa-chevron-left\"></i></button>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<input id=\"mes\" type=\"text\" class=\"form-control\" value=\"12\" name=\"mes\" onchange=\"obterCobrancasDaCompetencia();\">\n\t\t\t\t\t\t<span class=\"input-group-btn\" style=\"width: 0;\"></span>\n\t\t\t\t\t\t<input id=\"ano\" type=\"text\" class=\"form-control\" value=\"2026\" name=\"ano\" onchange=\"obterCobrancasDaCompetencia();\">\n\t\t\t\t\t\t<span class=\"input-group-btn\">\n\t\t\t\t\t\t\t<button type=\"button\" class=\"btn btn-default\" onclick=\"nextMonth();\"><i class=\"fa fa-fw fa-chevron-right\"></i></button>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"disabled-placeholder\"></span>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\n\t\t\t<div class=\"controls-relatorio\">\n\t\t\t\t<button type=\"button\" class=\"btn btn-primary\" onclick=\"baixarArquivo();\"><i class=\"fa fa-fw fa-download\"></i> Download</button>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>\n\n<script type=\"text/javascript\">\n\t$(document).ready(function() {\n\t\tdestacarItemDeMenuPrincipal(\"6\", \"ordem_servicos\");\n\t\tshowPaginaRelatorio();\n\t});\n</script>\n\t</div> <!-- page-wrapper -->\n",
+  "campos": [
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "name": "tipoExportacao",
+      "value": "XLS",
+      "label": " Exportar no formato Excel (.xls)"
+    },
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "name": "tipoExportacao",
+      "value": "CSV",
+      "label": " Exportar no formato texto (.csv)"
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "mes",
+      "value": "12",
+      "label": ""
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "name": "ano",
+      "value": "2026",
+      "label": ""
+    }
+  ]
+}

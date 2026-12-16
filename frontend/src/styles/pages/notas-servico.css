@@ -1,0 +1,897 @@
+/* Notas de Serviço — especificação Tem de Tudo / espelho Olist
+ * Fundo #202020 · campos #252525 · bordas #3D3D3D · primary #0755E9
+ * Fonte: Plus Jakarta Sans
+ */
+
+.erp-shell:has(.nsv-page) .shell-content {
+    background: #202020;
+    color: #ffffff;
+}
+
+.nsv-page {
+    --nsv-bg: #202020;
+    --nsv-surface: #252525;
+    --nsv-input: #252525;
+    --nsv-text: #ffffff;
+    --nsv-muted: #a6a6a6;
+    --nsv-line: #3d3d3d;
+    --nsv-primary: #0755e9;
+    --nsv-primary-hover: #1a66f0;
+    --nsv-btn-bg: #252525;
+    --nsv-btn-border: #3d3d3d;
+    --nsv-link: #5b9fff;
+    --nsv-warn-bg: #0a4ee4;
+    --nsv-warn-border: #0a4ee4;
+    --nsv-warn-text: #ffffff;
+    --nsv-pendente: #f0c400;
+    --nsv-emitida: #48d98b;
+    --nsv-cancelada: #a0a0a0;
+    --nsv-row: #e8e8e8;
+    min-height: calc(100vh - 48px);
+    margin: -12px -16px -16px;
+    padding: 0 28px 48px;
+    background: var(--nsv-bg);
+    color: var(--nsv-text);
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+}
+
+.nsv-main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Aviso superior — faixa azul Olist NFS-e não configurada */
+.nsv-alerta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+    margin: 0 -28px 14px;
+    padding: 12px 28px;
+    background: var(--nsv-warn-bg);
+    border-bottom: 1px solid var(--nsv-warn-border);
+    color: var(--nsv-warn-text);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.nsv-alerta > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.nsv-alerta a,
+.nsv-alerta .nsv-link {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.nsv-alerta a:hover,
+.nsv-alerta .nsv-link:hover {
+    color: #e8f0ff;
+}
+
+.nsv-alerta-close {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+.nsv-alerta-close:hover {
+    opacity: 1;
+}
+
+/* 3. Breadcrumb + título */
+.nsv-page .dash-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+    color: var(--nsv-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.nsv-page .dash-crumb a,
+.nsv-page .dash-crumb .nsv-link {
+    color: var(--nsv-link);
+    text-decoration: none;
+}
+
+.nsv-page .dash-crumb a:hover,
+.nsv-page .dash-crumb .nsv-link:hover {
+    text-decoration: underline;
+}
+
+.nsv-page .dash-crumb > span:not(.nsv-link) {
+    color: #6b6b6b;
+}
+
+.nsv-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    margin-bottom: 10px;
+}
+
+.nsv-titulo {
+    margin: 10px 0 20px;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+/* 4. Botões topo */
+.nsv-acoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nsv-page .nsv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    min-height: 34px;
+    padding: 5px 14px;
+    border-radius: 19px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nsv-page .nsv-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nsv-page .nsv-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.nsv-page .nsv-btn-primary {
+    background: var(--nsv-primary);
+    border-color: var(--nsv-primary);
+    color: #ffffff;
+    padding: 5px 18px;
+}
+
+.nsv-page .nsv-btn-primary:hover:not(:disabled) {
+    background: var(--nsv-primary-hover);
+}
+
+.nsv-page .nsv-btn-ghost {
+    border-color: var(--nsv-btn-border);
+    background: var(--nsv-btn-bg);
+}
+
+.nsv-page .nsv-btn-print,
+.nsv-page .nsv-btn-send {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #ffffff;
+    padding: 5px 12px;
+}
+
+.nsv-page .nsv-btn-print:hover,
+.nsv-page .nsv-btn-send:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nsv-page .nsv-btn-voltar {
+    color: var(--nsv-link);
+    border: 0;
+    background: transparent;
+    padding: 4px 8px 4px 4px;
+    height: auto;
+    border-radius: 8px;
+    gap: 6px;
+}
+
+.nsv-aviso {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(7, 85, 233, 0.15);
+    color: #bfdbfe;
+    font-size: 13px;
+}
+
+.nsv-aviso.is-warn {
+    background: rgba(240, 196, 0, 0.12);
+    color: #fde68a;
+}
+
+/* 5. Pesquisa e filtros */
+.nsv-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.nsv-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 19px;
+    border: 1px solid var(--nsv-line);
+    background: var(--nsv-input);
+    min-width: 280px;
+    flex: 1;
+    max-width: 440px;
+    color: var(--nsv-muted);
+}
+
+.nsv-search input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--nsv-text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.nsv-search svg {
+    flex-shrink: 0;
+    opacity: 0.85;
+    color: var(--nsv-muted);
+}
+
+.nsv-search input::placeholder {
+    color: var(--nsv-muted);
+}
+
+.nsv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 19px;
+    border: 1px solid var(--nsv-line);
+    background: var(--nsv-btn-bg);
+    color: var(--nsv-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nsv-chip.is-active {
+    color: var(--nsv-text);
+    border-color: var(--nsv-primary);
+}
+
+.nsv-link {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--nsv-link);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0;
+    text-decoration: none;
+}
+
+.nsv-link:hover {
+    text-decoration: underline;
+}
+
+/* 6. Abas — nome + contagem abaixo (Olist item-sit) */
+.nsv-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    border-bottom: 1px solid var(--nsv-line);
+    margin: 10px 0 0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nsv-tabs button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--nsv-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px 18px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.nsv-tabs button.is-active {
+    color: #ffffff;
+    font-weight: 600;
+    border-bottom-color: #ffffff;
+}
+
+.nsv-tab-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nsv-tab-label {
+    line-height: 1.2;
+}
+
+.nsv-tab-count,
+.nsv-tabs em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--nsv-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    padding-left: 16px;
+}
+
+.nsv-tabs button:not(:has(.nsv-dot)) .nsv-tab-count {
+    padding-left: 0;
+}
+
+.nsv-tabs button.is-active .nsv-tab-count,
+.nsv-tabs button.is-active em {
+    color: #ffffff;
+}
+
+.nsv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* 7. Tabela */
+.nsv-table-wrap {
+    overflow: auto;
+    flex: 1;
+    margin-top: 0;
+}
+
+.nsv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: var(--nsv-row);
+    background: transparent;
+}
+
+.nsv-table th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--nsv-muted);
+    font-size: 13px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--nsv-line);
+    white-space: nowrap;
+    background: transparent;
+}
+
+.nsv-table th.nsv-col-valor,
+.nsv-table td.nsv-col-valor {
+    text-align: right;
+}
+
+.nsv-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--nsv-line);
+    vertical-align: middle;
+    color: var(--nsv-row);
+    background: transparent;
+}
+
+.nsv-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.nsv-table tbody tr.is-sel {
+    background: rgba(7, 85, 233, 0.1);
+}
+
+.nsv-table .nsv-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.nsv-col-check {
+    width: 40px;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+
+.nsv-col-acoes {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.nsv-acoes-linha {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.nsv-acoes-linha .nsv-link {
+    font-size: 12px;
+    padding: 2px 6px;
+}
+
+.nsv-acoes-linha .nsv-link.is-danger {
+    color: #fca5a5;
+}
+
+.nsv-sit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--nsv-muted);
+}
+
+.nsv-check {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--nsv-primary);
+}
+
+/* 8. Empty state — cartão central */
+.nsv-empty-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 12px 24px;
+    min-height: 320px;
+}
+
+.nsv-empty {
+    position: relative;
+    width: min(680px, 100%);
+    padding: 40px 48px 40px 40px;
+    border: 1px solid rgba(7, 85, 233, 0.45);
+    border-radius: 8px;
+    background: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: visible;
+}
+
+.nsv-empty-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 380px;
+}
+
+.nsv-empty-copy h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.nsv-empty-copy p {
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.9;
+    line-height: 1.45;
+}
+
+.nsv-empty-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nsv-empty-mascot {
+    position: relative;
+    z-index: 2;
+    width: 148px;
+    height: 148px;
+    margin-right: -20px;
+    margin-bottom: -24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 40% 32%, #3a3a3a 0%, #222 52%, #151515 100%);
+    border: 1px solid var(--nsv-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.nsv-empty-cat {
+    position: relative;
+    width: 72px;
+    height: 62px;
+    margin-top: -6px;
+}
+
+.nsv-empty-ear {
+    position: absolute;
+    top: -2px;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 22px solid #f2f2f2;
+    z-index: 0;
+}
+
+.nsv-empty-ear-l { left: 4px; transform: rotate(-18deg); }
+.nsv-empty-ear-r { right: 4px; transform: rotate(18deg); }
+
+.nsv-empty-face {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 58px;
+    height: 48px;
+    border-radius: 48% 48% 44% 44%;
+    background: #f5f5f5;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.06);
+    z-index: 1;
+}
+
+.nsv-empty-face i {
+    position: absolute;
+    top: 18px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1a1a1a;
+}
+
+.nsv-empty-face i:first-child { left: 14px; }
+.nsv-empty-face i:nth-child(2) { right: 14px; }
+
+.nsv-empty-face em {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    width: 10px;
+    height: 6px;
+    margin-left: -5px;
+    border-radius: 0 0 10px 10px;
+    background: #c4c4c4;
+    font-style: normal;
+}
+
+.nsv-empty-plug {
+    position: absolute;
+    right: 18px;
+    bottom: 22px;
+    width: 34px !important;
+    height: 34px !important;
+    color: #0a4ee4 !important;
+    opacity: 1 !important;
+    transform: rotate(-28deg);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.nsv-empty-mascot svg {
+    color: var(--nsv-muted);
+}
+
+.nsv-loading {
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--nsv-muted);
+    font-size: 14px;
+}
+
+/* 9. Rodapé ajuda */
+.nsv-ajuda {
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 0;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.nsv-ajuda p {
+    margin: 0;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.nsv-ajuda .nsv-link {
+    font-size: 13px;
+    color: var(--nsv-link);
+}
+
+/* dropdowns */
+.nsv-drop {
+    position: relative;
+}
+
+.nsv-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 40;
+    min-width: 260px;
+    max-width: 400px;
+    padding: 6px 0;
+    border-radius: 10px;
+    border: 1px solid var(--nsv-line);
+    background: #1a1a1a;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    max-height: 360px;
+    overflow: auto;
+}
+
+.nsv-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--nsv-text);
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.nsv-menu button:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nsv-menu button.is-danger {
+    color: #fca5a5;
+}
+
+.nsv-menu button.is-sel {
+    color: var(--nsv-link);
+}
+
+.nsv-menu hr {
+    border: 0;
+    border-top: 1px solid var(--nsv-line);
+    margin: 6px 0;
+}
+
+.nsv-menu strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+/* formulário */
+.nsv-form-crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0 8px;
+}
+
+.nsv-form {
+    max-width: 1100px;
+    padding-bottom: 24px;
+}
+
+.nsv-form-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 16px;
+    flex-wrap: wrap;
+}
+
+.nsv-form-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.nsv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.nsv-form-grid .nsv-span-2 {
+    grid-column: span 2;
+}
+
+.nsv-form-grid .nsv-span-3 {
+    grid-column: span 3;
+}
+
+.nsv-form-grid .nsv-span-full {
+    grid-column: 1 / -1;
+}
+
+.nsv-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.nsv-field > span,
+.nsv-field > label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--nsv-muted);
+}
+
+.nsv-field input,
+.nsv-field select,
+.nsv-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--nsv-line);
+    background: var(--nsv-input);
+    color: var(--nsv-text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 0 10px;
+    outline: none;
+}
+
+.nsv-field textarea {
+    height: auto;
+    min-height: 72px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+.nsv-field input:focus,
+.nsv-field select:focus,
+.nsv-field textarea:focus {
+    border-color: var(--nsv-primary);
+    box-shadow: 0 0 0 2px rgba(7, 85, 233, 0.25);
+}
+
+.nsv-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a6a6a6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 28px;
+}
+
+.nsv-section {
+    margin: 22px 0 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--nsv-line);
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.nsv-form-foot {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--nsv-line);
+}
+
+@media (max-width: 1100px) {
+    .nsv-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nsv-form-grid .nsv-span-3 {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 700px) {
+    .nsv-page {
+        margin: 0;
+        padding: 0 12px 40px;
+    }
+
+    .nsv-alerta {
+        margin: 0 -12px 12px;
+        padding: 10px 12px;
+    }
+
+    .nsv-empty {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 20px;
+    }
+
+    .nsv-empty-mascot {
+        margin: 0 auto -12px;
+        align-self: flex-end;
+    }
+
+    .nsv-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nsv-form-grid .nsv-span-2,
+    .nsv-form-grid .nsv-span-3,
+    .nsv-form-grid .nsv-span-full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media print {
+    .nsv-page .nsv-acoes,
+    .nsv-page .nsv-filtros,
+    .nsv-page .nsv-form-foot,
+    .nsv-page .nsv-alerta,
+    .nsv-page .nsv-check,
+    .nsv-page .nsv-ajuda {
+        display: none !important;
+    }
+
+    .nsv-page {
+        background: #fff;
+        color: #111;
+        margin: 0;
+    }
+}

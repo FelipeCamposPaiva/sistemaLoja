@@ -137,6 +137,10 @@ export function ordemDaApi(raw) {
         marcadores: detalhe?.marcadores || "",
         composicao: Array.isArray(detalhe?.composicao) ? detalhe.composicao : [],
         etapas: Array.isArray(detalhe?.etapas) ? detalhe.etapas : [],
+        estoqueLancado: Boolean(detalhe?.estoqueLancado),
+        deposito: detalhe?.deposito || "",
+        ocorrencias: Array.isArray(detalhe?.ocorrencias) ? detalhe.ocorrencias : [],
+        vendaId: detalhe?.vendaId || "",
         inicio: normalizarInstante(raw?.inicio || detalhe?.inicio),
         termino: normalizarInstante(raw?.termino || detalhe?.termino),
         inicioManual: Boolean(detalhe?.inicioManual),
@@ -164,11 +168,22 @@ function normalizarInstante(valor) {
     return String(valor).replace(" ", "T").slice(0, 19);
 }
 
+function quantidadeApi(valor) {
+    const texto = String(valor ?? "").trim();
+    if (!texto) {
+        return 1;
+    }
+    if (texto.includes(",")) {
+        return Number(texto.replace(/\./g, "").replace(",", ".")) || 1;
+    }
+    return Number(texto) || 1;
+}
+
 export function ordemParaApi(ordem) {
     return {
         cliente: ordem.cliente || "",
         produto: ordem.produto || "",
-        quantidade: Number(ordem.quantidade) || 1,
+        quantidade: quantidadeApi(ordem.quantidade),
         dataEntrega: ordem.data || null,
         hora: ordem.hora || "09:00",
         prioridade: "NORMAL",
@@ -197,6 +212,10 @@ export function ordemParaApi(ordem) {
             marcadores: ordem.marcadores || "",
             composicao: ordem.composicao || [],
             etapas: ordem.etapas || [],
+            estoqueLancado: Boolean(ordem.estoqueLancado),
+            deposito: ordem.deposito || "",
+            ocorrencias: ordem.ocorrencias || [],
+            vendaId: ordem.vendaId || "",
             inicio: ordem.inicio || "",
             termino: ordem.termino || "",
             inicioManual: Boolean(ordem.inicioManual),
@@ -244,6 +263,15 @@ export async function salvarOrdemProducao(ordem) {
 
 export async function excluirOrdemProducao(id) {
     await producao.remove(id);
+}
+
+export async function atualizarStatusOrdemProducao(id, status) {
+    return ordemDaApi(await api.put(`/producao/${id}/status`, { status, etapa: status }).then((res) => res.data));
+}
+
+export async function lancarMovimentoEstoque(movimento) {
+    const { data } = await api.post("/estoque", movimento);
+    return data;
 }
 
 export async function enviarAnexoProducao(id, arquivo) {

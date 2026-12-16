@@ -1,0 +1,33 @@
+{
+  "produtos": [
+    {
+      "criterio": "",
+      "status": 200,
+      "bytes": 0,
+      "preview": ""
+    },
+    {
+      "criterio": "opc-todos",
+      "status": 200,
+      "bytes": 0,
+      "preview": ""
+    },
+    {
+      "criterio": "opc-ativo",
+      "status": 200,
+      "bytes": 0,
+      "preview": ""
+    },
+    {
+      "criterio": "todos",
+      "status": 200,
+      "bytes": 0,
+      "preview": ""
+    }
+  ],
+  "os": {
+    "status": 200,
+    "bytes": 0,
+    "preview": ""
+  }
+}

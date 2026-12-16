@@ -1,0 +1,242 @@
+[
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "numeroOrdemServico",
+    "name": "numeroOrdemServico",
+    "ph": "",
+    "value": "725"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "contato",
+    "name": "nomeContato",
+    "ph": "Pesquise pelas iniciais do nome do cliente, pelo cpf/cnpj ou pelo e-mail",
+    "value": ""
+  },
+  {
+    "tag": "SELECT",
+    "type": "select-one",
+    "id": "idListaPreco",
+    "name": "idListaPreco",
+    "ph": "",
+    "value": "0"
+  },
+  {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "id": "descricaoProblema",
+    "name": "descricaoProblema",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "id": "observacoes",
+    "name": "observacoes",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "id": "checkbox-informar-local-prestacao",
+    "name": "checkbox-informar-local-prestacao",
+    "ph": "",
+    "value": "on"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "produto",
+    "name": "produto",
+    "ph": "Pesquise por descrição ou código",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "codigoServico",
+    "name": "codigoServico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "qtdServico",
+    "name": "qtdServico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "precounitario",
+    "name": "precounitario",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "descontoItemServico",
+    "name": "descontoItemServico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "valorTotalServico",
+    "name": "valorTotalServico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "id": "orcarServico",
+    "name": "orcarServico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "data",
+    "name": "data",
+    "ph": "",
+    "value": "16/12/2026"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "dataPrevista",
+    "name": "dataPrevista",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "horaPrevista",
+    "name": "horaPrevista",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "dataConclusao",
+    "name": "dataConclusao",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "totalServicos",
+    "name": "totalServicos",
+    "ph": "",
+    "value": "0,00"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "desconto",
+    "name": "desconto",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "id": "observacoesServico",
+    "name": "observacoesServico",
+    "ph": "",
+    "value": "Etiqueta\n• Tamanho:\n• Tipo:\n\nBanner\n• Tamanho:\n\nCaneca\n• Tipo:\n• Cor:\n\n"
+  },
+  {
+    "tag": "TEXTAREA",
+    "type": "textarea",
+    "id": "observacoesInternas",
+    "name": "observacoesInternas",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "vendedor",
+    "name": "vendedor",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "alqComissao",
+    "name": "alqComissao",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "vlrComissao",
+    "name": "vlrComissao",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "tecnico",
+    "name": "tecnico",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "id": "orcar",
+    "name": "orcar",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "SELECT",
+    "type": "select-one",
+    "id": "pag_formaPagamento",
+    "name": "pag_formaPagamento",
+    "ph": "",
+    "value": "0"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "923136020",
+    "name": "opcoes[atributos][923136020]",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "file",
+    "id": "fileUploadAnexo",
+    "name": "Filedata",
+    "ph": "",
+    "value": ""
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "id": "",
+    "name": "",
+    "ph": "",
+    "value": ""
+  }
+]

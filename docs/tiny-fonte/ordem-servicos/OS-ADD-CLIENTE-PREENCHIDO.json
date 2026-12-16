@@ -1,0 +1,26 @@
+{
+  "out": {
+    "tipo": "F",
+    "cnpj": "120.630.917-22",
+    "ie": "",
+    "rg": "",
+    "dataNascimento": "",
+    "cep": "27.250-005",
+    "cidade": "Volta Redonda",
+    "uf": "RJ",
+    "endereco": "Rua Eloy Pereira Pimentel",
+    "bairro": "Água Limpa",
+    "numero": null,
+    "complemento": "CASA 1",
+    "fone": "",
+    "celular": "(24) 99984-6374",
+    "email": ""
+  },
+  "extras": [
+    {
+      "t": "",
+      "title": "Buscar dados do CEP",
+      "id": ""
+    }
+  ]
+}

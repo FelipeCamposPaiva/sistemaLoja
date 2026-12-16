@@ -6,7 +6,10 @@ import { acharItemMenu } from "../../constants/menu";
 import { sementeBloqueada } from "../../constants/dadosApagados";
 import { configLista } from "../../constants/listasModulo";
 import ROTAS from "../../constants/rotas";
+import { criarContratoServico, listarContratosServico } from "../../services/contratosServico.service";
 import GatoPlug from "../ferramentas/GatoPlug";
+
+const API_CONTRATOS = "/contratos";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -47,17 +50,40 @@ export default function Modulo() {
     const grupoItens = achado?.irmaos || [];
 
     const cfg = configLista(pathname, titulo);
-    const [itens, setItens] = useState(() => ler(cfg.key, cfg.seed));
+    const usaApiContratos = pathname === API_CONTRATOS;
+    const [itens, setItens] = useState(() => (pathname === API_CONTRATOS ? [] : ler(cfg.key, cfg.seed)));
     const [busca, setBusca] = useState("");
     const [nome, setNome] = useState("");
     const [painel, setPainel] = useState(false);
+    const [aviso, setAviso] = useState("");
 
     useEffect(() => {
         const atual = configLista(pathname, titulo);
-        setItens(ler(atual.key, atual.seed));
         setBusca("");
         setNome("");
         setPainel(false);
+        setAviso("");
+        if (pathname === API_CONTRATOS) {
+            let vivo = true;
+            listarContratosServico({ limit: 200 }).then((data) => {
+                if (vivo) {
+                    setItens(data.itens.map((c) => ({
+                        ...c,
+                        quando: c.dataContrato
+                    })));
+                }
+            }).catch(() => {
+                if (vivo) {
+                    setItens([]);
+                    setAviso("Não foi possível carregar contratos.");
+                }
+            });
+            return () => {
+                vivo = false;
+            };
+        }
+        setItens(ler(atual.key, atual.seed));
+        return undefined;
     }, [pathname, titulo]);
 
     const visiveis = useMemo(() => {
@@ -76,8 +102,25 @@ export default function Modulo() {
         localStorage.setItem(atual.key, JSON.stringify(lista));
     }
 
-    function incluir() {
+    async function incluir() {
         if (!nome.trim()) {
+            return;
+        }
+        if (usaApiContratos) {
+            try {
+                await criarContratoServico({
+                    descricao: nome.trim(),
+                    situacao: "ATIVO",
+                    observacoes: "Cadastrado no ERP (Tiny tinha 1 ativo sem planilha no zip Olist)"
+                });
+                const data = await listarContratosServico({ limit: 200 });
+                setItens(data.itens.map((c) => ({ ...c, quando: c.dataContrato })));
+                setNome("");
+                setPainel(false);
+                setAviso("Contrato salvo no MySQL.");
+            } catch {
+                setAviso("Falha ao salvar contrato.");
+            }
             return;
         }
         const id = Date.now();
@@ -108,6 +151,7 @@ export default function Modulo() {
                         {cfg.incluir}
                     </button>
                 </div>
+                {aviso ? <p className="fer-aviso">{aviso}</p> : null}
                 <div className="fer-filtros">
                     <label className="fer-search">
                         <Search size={15} />

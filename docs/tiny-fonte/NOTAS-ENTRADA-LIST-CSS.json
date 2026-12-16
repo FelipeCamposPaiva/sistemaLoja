@@ -1,0 +1,486 @@
+{
+  "capturedAt": "2026-12-09T04:11:02.765Z",
+  "url": "https://erp.olist.com/notas_entrada#list",
+  "snippets": [
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".text-right { text-align: right; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".text-nowrap { white-space: nowrap; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".row { margin-left: -15px; margin-right: -15px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".row::before, .row::after { content: \" \"; display: table; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".row::after { clear: both; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".row-no-gutters { margin-left: 0px; margin-right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".row-no-gutters [class*=\"col-\"] { padding-left: 0px; padding-right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 { min-height: 1px; padding-left: 15px; padding-right: 15px; position: relative; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control { color: rgb(51, 51, 51); background-color: rgb(252, 251, 248); background-image: none; border: 1px solid rgb(232, 229, 217); border-radius: 6px; width: 100%; height: 42px; padding: 9px 16px; font-size: 16px; line-height: 1.42857; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; display: block; box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control:focus { border-color: rgba(103, 145, 234, 0.58); outline: 0px; box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset, rgba(103, 145, 234, 0.6) 0px 0px 8px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control::-webkit-input-placeholder { color: rgb(153, 153, 153); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control { opacity: 1; background-color: rgb(242, 240, 232); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control[disabled], fieldset[disabled] .form-control { cursor: not-allowed; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": "textarea.form-control { height: auto; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group { margin-bottom: 18px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control-static, .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .inadimplencia-banner-content-resume-item-value { min-height: 38px; margin-bottom: 0px; padding-top: 10px; padding-bottom: 10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control-static.input-lg, .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .input-lg.inadimplencia-banner-content-resume-item-value, .form-control-static.input-sm, .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .input-sm.inadimplencia-banner-content-resume-item-value { padding-left: 0px; padding-right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-sm .form-control { border-radius: 0px; height: 36px; padding: 5px 10px; font-size: 16px; line-height: 24px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-sm select.form-control { height: 36px; line-height: 36px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-sm textarea.form-control, .form-group-sm select[multiple].form-control { height: auto; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-sm .form-control-static, .form-group-sm .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .inadimplencia-banner-content-resume-item-value, .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .form-group-sm .inadimplencia-banner-content-resume-item-value { height: 36px; min-height: 38px; padding: 6px 10px; font-size: 16px; line-height: 24px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-lg .form-control { border-radius: 0px; height: 54px; padding: 10px 16px; font-size: 20px; line-height: 32px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-lg select.form-control { height: 54px; line-height: 54px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-lg textarea.form-control, .form-group-lg select[multiple].form-control { height: auto; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-lg .form-control-static, .form-group-lg .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .inadimplencia-banner-content-resume-item-value, .inadimplencia-banner-content-resume .inadimplencia-banner-content-resume-item .form-group-lg .inadimplencia-banner-content-resume-item-value { height: 54px; min-height: 42px; padding: 11px 16px; font-size: 20px; line-height: 32px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-feedback .form-control { padding-right: 52.5px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control-feedback { z-index: 2; text-align: center; pointer-events: none; width: 42px; height: 42px; line-height: 42px; display: block; position: absolute; top: 0px; right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".input-lg + .form-control-feedback, .input-group-lg + .form-control-feedback, .form-group-lg .form-control + .form-control-feedback { width: 54px; height: 54px; line-height: 54px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".input-sm + .form-control-feedback, .input-group-sm + .form-control-feedback, .form-group-sm .form-control + .form-control-feedback { width: 36px; height: 36px; line-height: 36px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-success .form-control { border-color: rgb(119, 158, 61); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-success .form-control:focus { border-color: rgb(91, 121, 47); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset, rgb(169, 202, 119) 0px 0px 6px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-success .input-group-addon { color: rgb(119, 158, 61); background-color: rgb(223, 240, 216); border-color: rgb(119, 158, 61); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-success .form-control-feedback { color: rgb(119, 158, 61); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-warning .form-control { border-color: rgb(240, 160, 40); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-warning .form-control:focus { border-color: rgb(214, 134, 15); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset, rgb(247, 202, 135) 0px 0px 6px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-warning .input-group-addon { color: rgb(240, 160, 40); background-color: rgb(252, 248, 227); border-color: rgb(240, 160, 40); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-warning .form-control-feedback { color: rgb(240, 160, 40); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .form-control { border-color: rgb(230, 78, 54); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .form-control:focus { border-color: rgb(207, 51, 26); box-shadow: rgba(0, 0, 0, 0.075) 0px 1px 1px inset, rgb(241, 158, 145) 0px 0px 6px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .input-group-addon { color: rgb(230, 78, 54); background-color: rgb(242, 222, 222); border-color: rgb(230, 78, 54); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .form-control-feedback { color: rgb(230, 78, 54); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-feedback label ~ .form-control-feedback { top: 27px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-feedback label.sr-only ~ .form-control-feedback { top: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-horizontal .form-group { margin-left: -15px; margin-right: -15px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-horizontal .form-group::before, .form-horizontal .form-group::after { content: \" \"; display: table; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-horizontal .form-group::after { clear: both; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-horizontal .has-feedback .form-control-feedback { right: 15px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".fade { opacity: 0; transition: opacity 0.15s linear; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".fade.in { opacity: 1; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".btn .badge, .banner-simular-button .badge, .banner-credito-button--disabled .badge, .banner-credito-button--ghost .badge, .banner-credito-button--secondary .badge, .banner-credito-button--primary .badge { position: relative; top: -1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".btn-xs .badge, .btn-group-xs > .btn .badge, .btn-group-xs > .banner-simular-button .badge, .btn-group-xs > .banner-credito-button--disabled .badge, .btn-group-xs > .banner-credito-button--ghost .badge, .btn-group-xs > .banner-credito-button--secondary .badge, .btn-group-xs > .banner-credito-button--primary .badge { padding: 1px 5px; top: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-default { border-color: rgb(232, 229, 217); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-default > .panel-heading { color: rgb(0, 0, 0); background-color: rgb(245, 245, 245); border-color: rgb(232, 229, 217); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-default > .panel-heading + .panel-collapse > .panel-body { border-top-color: rgb(232, 229, 217); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-default > .panel-heading .badge { color: rgb(245, 245, 245); background-color: rgb(0, 0, 0); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-default > .panel-footer + .panel-collapse > .panel-body { border-bottom-color: rgb(232, 229, 217); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".modal-backdrop.fade, #popup-backdrop-root .fade.popup-backdrop, #popup .fade.background { opacity: 0; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".modal-footer .btn + .btn, .modal-footer .banner-simular-button + .btn, .modal-footer .btn + .banner-simular-button, .modal-footer .banner-simular-button + .banner-simular-button, .modal-footer .banner-credito-button--disabled + .btn, .modal-footer .banner-credito-button--disabled + .banner-simular-button, .modal-footer .btn + .banner-credito-button--disabled, .modal-footer .banner-simular-button + .banner-credito-button--disabled, .modal-footer .banner-credito-button--disabled + .banner-credito-button--disabled, .modal-footer .banner-credito-button--ghost + .btn, .modal-footer .banner-credito-button--ghost + .banner-simular-button, .modal-footer .banner-credito-button--ghost + .banner-credito-button--disabled, .modal-footer .btn + .banner-credito-button--ghost, .modal-footer .banner-simul"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".modal-footer .btn-group .btn + .btn, .modal-footer .btn-group .banner-simular-button + .btn, .modal-footer .btn-group .btn + .banner-simular-button, .modal-footer .btn-group .banner-simular-button + .banner-simular-button, .modal-footer .btn-group .banner-credito-button--disabled + .btn, .modal-footer .btn-group .banner-credito-button--disabled + .banner-simular-button, .modal-footer .btn-group .btn + .banner-credito-button--disabled, .modal-footer .btn-group .banner-simular-button + .banner-credito-button--disabled, .modal-footer .btn-group .banner-credito-button--disabled + .banner-credito-button--disabled, .modal-footer .btn-group .banner-credito-button--ghost + .btn, .modal-footer .btn-group .banner-credito-button--ghost + .banner-simular-button, .modal-footer .btn-group .banner-credi"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".modal-footer .btn-block + .btn-block, #popup .controls-popup .btn-block + .btn-block, #popup #controls-popup .btn-block + .btn-block { margin-left: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover > .arrow { border-width: 11px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover > .arrow, .popover > .arrow::after { border-style: solid; border-color: rgba(0, 0, 0, 0); width: 0px; height: 0px; display: block; position: absolute; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover > .arrow::after { content: \"\"; border-width: 10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.top > .arrow { border-top-color: rgb(232, 229, 217); border-bottom-width: 0px; margin-left: -11px; bottom: -11px; left: 50%; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.top > .arrow::after { content: \" \"; border-top-color: rgb(252, 251, 248); border-bottom-width: 0px; margin-left: -10px; bottom: 1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.right > .arrow { border-left-width: 0px; border-right-color: rgb(232, 229, 217); margin-top: -11px; top: 50%; left: -11px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.right > .arrow::after { content: \" \"; border-left-width: 0px; border-right-color: rgb(252, 251, 248); bottom: -10px; left: 1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.bottom > .arrow { border-top-width: 0px; border-bottom-color: rgb(232, 229, 217); margin-left: -11px; top: -11px; left: 50%; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.bottom > .arrow::after { content: \" \"; border-top-width: 0px; border-bottom-color: rgb(252, 251, 248); margin-left: -10px; top: 1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.left > .arrow { border-left-color: rgb(232, 229, 217); border-right-width: 0px; margin-top: -11px; top: 50%; right: -11px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".popover.left > .arrow::after { content: \" \"; border-left-color: rgb(252, 251, 248); border-right-width: 0px; bottom: -10px; right: 1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".hide { display: none !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".text-hide { font: 0px / 0 a; color: rgba(0, 0, 0, 0); text-shadow: none; background-color: rgba(0, 0, 0, 0); border: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": "i.fa, i.far, i.fas, i.fal, i.fab, em.fa, em.far, em.fas, em.fal, em.fab { color: inherit; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table-responsive .footable > thead > tr > th[data-sort-ignore=\"true\"]:not(.nowrap) { white-space: normal; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn-menu-acoes .icon-more, .treeview-actions .btn-menu-acoes .icon-more { margin-right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn-menu-acoes .icon-more::after, .treeview-actions .btn-menu-acoes .icon-more::after { width: 20px; height: 20px; margin-top: -11px; margin-left: -10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn, .line-actions .banner-simular-button, .line-actions .banner-credito-button--disabled, .line-actions .banner-credito-button--ghost, .line-actions .banner-credito-button--secondary, .line-actions .banner-credito-button--primary, .treeview-actions .btn, .treeview-actions .banner-simular-button, .treeview-actions .banner-credito-button--disabled, .treeview-actions .banner-credito-button--ghost, .treeview-actions .banner-credito-button--secondary, .treeview-actions .banner-credito-button--primary { text-align: center; border-radius: 13px; min-width: 26px; height: 26px; padding: 0px 5px; font-size: 0.85em; line-height: 26px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn:hover, .line-actions .banner-simular-button:hover, .line-actions .banner-credito-button--disabled:hover, .line-actions .banner-credito-button--ghost:hover, .line-actions .banner-credito-button--secondary:hover, .line-actions .banner-credito-button--primary:hover, .line-actions .btn:focus, .line-actions .banner-simular-button:focus, .line-actions .banner-credito-button--disabled:focus, .line-actions .banner-credito-button--ghost:focus, .line-actions .banner-credito-button--secondary:focus, .line-actions .banner-credito-button--primary:focus, .line-actions .btn:active, .line-actions .banner-simular-button:active, .line-actions .banner-credito-button--disabled:active, .line-actions .banner-credito-button--ghost:active, .line-actions .banner-credito-button--secondary:active,"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn .fa-fw, .line-actions .banner-simular-button .fa-fw, .line-actions .banner-credito-button--disabled .fa-fw, .line-actions .banner-credito-button--ghost .fa-fw, .line-actions .banner-credito-button--secondary .fa-fw, .line-actions .banner-credito-button--primary .fa-fw, .treeview-actions .btn .fa-fw, .treeview-actions .banner-simular-button .fa-fw, .treeview-actions .banner-credito-button--disabled .fa-fw, .treeview-actions .banner-credito-button--ghost .fa-fw, .treeview-actions .banner-credito-button--secondary .fa-fw, .treeview-actions .banner-credito-button--primary .fa-fw { width: initial; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn.btn-default, .line-actions .btn-default.banner-simular-button, .line-actions .btn-default.banner-credito-button--disabled, .line-actions .banner-credito-button--ghost, .line-actions .btn-default.banner-credito-button--secondary, .line-actions .btn-default.banner-credito-button--primary, .treeview-actions .btn.btn-default, .treeview-actions .btn-default.banner-simular-button, .treeview-actions .btn-default.banner-credito-button--disabled, .treeview-actions .banner-credito-button--ghost, .treeview-actions .btn-default.banner-credito-button--secondary, .treeview-actions .btn-default.banner-credito-button--primary { border-color: rgb(232, 229, 217); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".line-actions .btn-default, .line-actions .banner-credito-button--ghost, .treeview-actions .btn-default, .treeview-actions .banner-credito-button--ghost { background-color: rgb(252, 251, 248); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table tr.fake-row > td { height: auto; padding: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table td .form-control, .table td .input-group { margin-top: -10px; margin-bottom: -10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table td .form-control ~ .help-block, .table td .input-group ~ .help-block { margin-top: 13px; margin-bottom: -10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table td .form-group { margin-top: -10px; margin-bottom: -10px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table td.form-group { margin-top: 0px; margin-bottom: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.table-condensed td .form-control, .table.table-condensed td .input-group { margin-top: -11px; margin-bottom: -11px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table td .input-group .form-control { margin: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.table-condensed .line-actions .btn-link, .table .line-actions .btn-link { color: rgb(0, 0, 0); text-decoration: underline; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.table-condensed .line-actions .btn-link:hover, .table.table-condensed .line-actions .btn-link:focus, .table.table-condensed .line-actions .btn-link:active, .table .line-actions .btn-link:hover, .table .line-actions .btn-link:focus, .table .line-actions .btn-link:active { color: rgb(10, 78, 228); }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.table-condensed .line-actions .btn-link:first-child, .table .line-actions .btn-link:first-child { padding-left: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.table-condensed .line-actions .btn-link:last-child, .table .line-actions .btn-link:last-child { padding-right: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .checkbox-datatable, .table .opcoes-datatable, .table .colunaToggle { text-align: center; width: 25px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .colunaToggle { width: 1px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .colunaToggle .footable-toggle { vertical-align: middle; cursor: pointer; background-color: rgb(245, 245, 245); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 11px; width: 22px; height: 22px; padding: 0px; line-height: 22px; transition: box-shadow 0.2s ease-out, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.1s ease-out, color 0.1s ease-out, transform 0.1s ease-out; display: none; color: rgb(97, 97, 97) !important; font-size: 0.85em !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .colunaToggle .footable-toggle::before { content: \"\"; font-variant: normal; text-rendering: auto; color: inherit; text-align: center; width: 22px; font-family: \"Font Awesome 5 Pro\"; font-style: normal; font-weight: 400; line-height: 1; display: inline-block; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .colunaToggle:hover .footable-toggle, .table .colunaToggle:active .footable-toggle { border-color: rgba(0, 0, 0, 0); outline: none; transition: box-shadow 0.2s ease-out 0.1s, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.1s ease-out, color 0.1s ease-out, transform 0.1s ease-out; box-shadow: rgba(103, 145, 234, 0.58) 0px 0px 0px 2px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table.breakpoint .colunaToggle .footable-toggle { display: block; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .footable-row-detail-name { color: rgb(97, 97, 97); font-size: 14px; font-weight: 300; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".table .opcoes-datatable .fa-ellipsis-v { display: none; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".colunaToggle .footable-toggle::before { content: \"\" !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".footable-detail-show .colunaToggle .footable-toggle::before { content: \"\" !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".panel-list .panel-body .table-responsive.m-sticky-headers td.collapse-nowrap, .panel-list .panel-body .table-responsive.m-sticky-headers th.collapse-nowrap, .table-responsive.m-sticky-headers td.collapse-nowrap, .table-responsive.m-sticky-headers th.collapse-nowrap, .panel-list .panel-body .m-sticky-headers td.collapse-nowrap, .panel-list .panel-body .m-sticky-headers th.collapse-nowrap, .m-sticky-headers td.collapse-nowrap, .m-sticky-headers th.collapse-nowrap { text-overflow: ellipsis; white-space: nowrap; max-width: 120px; overflow: hidden; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-section::before, .form-group-section::after { content: \" \"; display: table; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-section::after { clear: both; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".well .form-group-section { padding-top: 0px !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".well .form-group-section::before { display: none; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-actions::before, .form-group-actions::after { content: \" \"; display: table; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-actions::after { clear: both; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group-actions { margin: 0px; padding: 0px 0px 40px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".well .form-group-actions { padding-bottom: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .form-control { border-radius: 2px; transition: box-shadow 0.2s ease-out, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.8s ease-out, color 0.1s ease-out, transform 0.1s ease-out; box-shadow: rgba(230, 78, 54, 0.5) 0px 0px 0px 2px; border-color: rgba(0, 0, 0, 0) !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".has-error .form-control:focus { border-color: rgba(0, 0, 0, 0); outline: none; transition: box-shadow 0.2s ease-out 0.1s, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.8s ease-out, color 0.1s ease-out, transform 0.1s ease-out; box-shadow: rgba(103, 145, 234, 0.58) 0px 0px 0px 2px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-group label, label.form-group-label { margin: 0px 0px 3px 6px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": "label .btn-link { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding-top: 0px; padding-bottom: 0px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control { appearance: none; box-shadow: none; font-weight: 400; transition: box-shadow 0.2s ease-out, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.8s ease-out, color 0.1s ease-out, transform 0.1s ease-out; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control:focus { border-color: rgba(0, 0, 0, 0); outline: none; transition: box-shadow 0.2s ease-out 0.1s, border 0.2s ease-out, border-radius 0.2s ease-out, background-color 0.8s ease-out, color 0.1s ease-out, transform 0.1s ease-out; box-shadow: rgba(103, 145, 234, 0.58) 0px 0px 0px 2px; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control { border-radius: 6px; color: rgb(97, 97, 97) !important; background-color: rgb(242, 240, 232) !important; border-color: rgb(232, 229, 217) !important; }"
+    },
+    {
+      "href": "https://erp.olist.com/build/assets/styles.DvjQnIeu.css",
+      "css": ".form-control[disabled]::-webkit-input-placeholder { color: rgba(0, 0, 0, 0); }"
+    }
+  ]
+}

@@ -93,6 +93,7 @@ import {
     mesclarLeiturasPedidos
 } from "../../services/pedidoVendaImport.service";
 import { DEPOSITOS } from "../../services/estoqueLocais";
+import { emitirNfeHomologPedido, emitirNfceHomologPedido } from "../../services/notasFiscais.service";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -484,6 +485,7 @@ function acharPedido(lista, chave) {
     const k = String(chave || "");
     return (lista || []).find((p) => String(p.numero) === k)
         || (lista || []).find((p) => String(p.id) === k)
+        || (lista || []).find((p) => String(p.olistId || "") === k)
         || null;
 }
 
@@ -850,7 +852,11 @@ function PedidoEditar({ chave }) {
                 status: "EM_ABERTO",
                 vendedor: pedido.vendedor || "",
                 observacoes: `Gerada a partir do pedido ${pedido.numero}`,
-                itens: pedido.itens || []
+                itens: pedido.itens || [],
+                origemVenda: true,
+                pedidoVendaId: pedido.id || null,
+                pedidoNumero: String(pedido.numero || ""),
+                vendaTinyId: String(pedido.olistId || "")
             });
             navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${salvo.id}` });
         } catch {
@@ -1696,6 +1702,60 @@ export function ListaPedidos({ vista = "pedidos" }) {
         setAberto(null);
     }
 
+    async function gerarNfeHomolog(pedido) {
+        if (!pedido?.id) {
+            falar("Pedido sem id.");
+            return;
+        }
+        if (notaFiscalPedido(pedido)) {
+            falar(`Pedido ${pedido.numero} já possui nota fiscal.`);
+            return;
+        }
+        setTrabalhando(true);
+        setAberto(null);
+        try {
+            const ret = await emitirNfeHomologPedido(pedido.id);
+            if (ret?.ok) {
+                await carregar();
+                setAviso(`NF-e homolog ${ret.numero} autorizada (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
+                navigate(ROTAS.NOTAS_FISCAIS);
+            } else {
+                setAviso(ret?.mensagem || `Falha ao emitir NF-e do pedido ${pedido.numero}.`);
+            }
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || erro?.message || "Não foi possível emitir a NF-e.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function gerarNfceHomolog(pedido) {
+        if (!pedido?.id) {
+            falar("Pedido sem id.");
+            return;
+        }
+        if (notaFiscalPedido(pedido)) {
+            falar(`Pedido ${pedido.numero} já possui nota fiscal.`);
+            return;
+        }
+        setTrabalhando(true);
+        setAberto(null);
+        try {
+            const ret = await emitirNfceHomologPedido(pedido.id);
+            if (ret?.ok) {
+                await carregar();
+                setAviso(`NFC-e homolog ${ret.numero} autorizada (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
+                navigate(ROTAS.NOTAS_FISCAIS_CONSUMIDOR);
+            } else {
+                setAviso(ret?.mensagem || `Falha ao emitir NFC-e do pedido ${pedido.numero}.`);
+            }
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || erro?.message || "Não foi possível emitir a NFC-e.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
     function exportarPlanilha(formato = "xls", origem) {
         const base = origem || (filtrados.length ? filtrados : lista);
         exportarPlanilhaPedidos(base, formato);
@@ -1831,7 +1891,11 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 status: "EM_ABERTO",
                 vendedor: pedido.vendedor || "",
                 observacoes: `Gerada a partir do pedido ${pedido.numero}`,
-                itens: pedido.itens || []
+                itens: pedido.itens || [],
+                origemVenda: true,
+                pedidoVendaId: pedido.id || null,
+                pedidoNumero: String(pedido.numero || ""),
+                vendaTinyId: String(pedido.olistId || "")
             });
             setAviso(`OS ${salvo.numero || salvo.id} gerada`);
             navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${salvo.id}` });
@@ -1975,8 +2039,8 @@ export function ListaPedidos({ vista = "pedidos" }) {
             <div className="ctt-menu is-row pv-menu-olist">
                 <p className="pv-menu-tit">Nº {pedido.numero} · {pedido.cliente}</p>
                 <button type="button" onClick={() => navigate(rotaEditarPedido(pedido))}>editar alguns dados</button>
-                <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS)}>gerar nota fiscal</button>
-                <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS_CONSUMIDOR)}>gerar NFC-e</button>
+                <button type="button" disabled={trabalhando} onClick={() => gerarNfeHomolog(pedido)}>gerar nota fiscal (homolog)</button>
+                <button type="button" disabled={trabalhando} onClick={() => gerarNfceHomolog(pedido)}>gerar NFC-e (homolog)</button>
                 <button type="button" onClick={() => navigate(ROTAS.NFS)}>gerar nota de serviço</button>
                 <button type="button" disabled={trabalhando} onClick={() => gerarOsPedido(pedido)}>gerar ordem de serviço</button>
                 {pedido.contasLancadas ? (

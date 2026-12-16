@@ -15,15 +15,12 @@ import {
     MESES,
     formatarDataNfce,
     formatarMoedaNfce,
-    gravarNfce,
-    lerNfce,
     mesAtual,
     notaNoPeriodo,
-    proximoIdNfce,
-    proximoNumero,
     sinalValido
 } from "../../constants/notasConsumidor";
 import ROTAS from "../../constants/rotas";
+import { detalharNotaFiscal, listarNotasFiscais } from "../../services/notasFiscais.service";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -105,10 +102,13 @@ function Selos({ nota }) {
 export default function NotasFiscaisConsumidor() {
     const navigate = useNavigate();
     const { hash } = useLocation();
-    const [lista, setLista] = useState(lerNfce);
+    const [lista, setLista] = useState([]);
+    const [totalRemoto, setTotalRemoto] = useState(0);
+    const [carregando, setCarregando] = useState(true);
     const [busca, setBusca] = useState("");
-    const [aba, setAba] = useState("pendente");
-    const [periodo, setPeriodo] = useState(mesAtual);
+    const [aba, setAba] = useState("emitida");
+    const [periodo, setPeriodo] = useState(null);
+    const [periodoPronto, setPeriodoPronto] = useState(false);
     const [filtros, setFiltros] = useState(FILTROS_VAZIOS);
     const [rascunho, setRascunho] = useState(FILTROS_VAZIOS);
     const [marcados, setMarcados] = useState([]);
@@ -120,8 +120,53 @@ export default function NotasFiscaisConsumidor() {
     const [form, setForm] = useState(null);
 
     useEffect(() => {
-        gravarNfce(lista);
-    }, [lista]);
+        let vivo = true;
+        setCarregando(true);
+        const timer = setTimeout(() => {
+            listarNotasFiscais({
+                modelo: "65",
+                ano: periodo?.ano,
+                mes: periodo && periodo.modo !== "todos" ? periodo.mes + 1 : undefined,
+                q: busca.trim(),
+                limit: 2000
+            }).then((data) => {
+                if (!vivo) {
+                    return;
+                }
+                setLista(data.itens.map((n) => ({
+                    ...n,
+                    numero: String(n.numero || "").padStart(6, "0"),
+                    fantasia: n.fantasia || "",
+                    venda: n.venda !== false,
+                    estoque: Boolean(n.estoque),
+                    contas: Boolean(n.contas),
+                    sinal: n.sinal || "verde",
+                    marcadores: Array.isArray(n.marcadores) ? n.marcadores : []
+                })));
+                setTotalRemoto(data.total);
+                if (!periodoPronto) {
+                    if (data.ultimo) {
+                        setPeriodo({ ...data.ultimo, modo: "mes" });
+                    } else {
+                        setPeriodo({ ...mesAtual(), modo: "mes" });
+                    }
+                    setPeriodoPronto(true);
+                }
+            }).catch(() => {
+                if (vivo) {
+                    setAviso("Não foi possível carregar as NFC-e.");
+                }
+            }).finally(() => {
+                if (vivo) {
+                    setCarregando(false);
+                }
+            });
+        }, periodoPronto ? 250 : 0);
+        return () => {
+            vivo = false;
+            clearTimeout(timer);
+        };
+    }, [periodo, busca, periodoPronto]);
 
     useEffect(() => {
         if (hash === "#add" || hash === "#/add") {
@@ -207,11 +252,17 @@ export default function NotasFiscaisConsumidor() {
 
     function limparFiltros() {
         setBusca("");
-        setPeriodo(mesAtual());
+        setPeriodo(periodoPronto ? { ...mesAtual(), modo: "mes" } : null);
         setFiltros(FILTROS_VAZIOS);
         setRascunho(FILTROS_VAZIOS);
-        setAba("pendente");
+        setAba("emitida");
         setAberto(null);
+    }
+
+    function sefazPendente(msg) {
+        setAberto(null);
+        setMenuLinha(null);
+        setAviso(msg || "Emissão/cancelamento SEFAZ ainda pendente — histórico NFC-e é somente leitura.");
     }
 
     function abrirIncluir(navegar = true) {
@@ -237,78 +288,24 @@ export default function NotasFiscaisConsumidor() {
     }
 
     function salvarNota() {
-        const cliente = form.cliente.trim();
-        const valor = Number(String(form.valor).replace(",", "."));
-        if (!cliente || !Number.isFinite(valor) || valor < 0) {
-            setAviso("Informe o cliente e um valor válido.");
-            return;
-        }
-        const hoje = new Date().toISOString().slice(0, 10);
-        const nova = {
-            id: proximoIdNfce(lista),
-            numero: proximoNumero(lista),
-            dataEmissao: hoje,
-            cliente,
-            fantasia: form.fantasia.trim(),
-            uf: form.uf,
-            valor,
-            marcadores: form.marcador.trim() ? [form.marcador.trim()] : [],
-            status: "pendente",
-            venda: true,
-            estoque: false,
-            contas: false,
-            erro: false,
-            sinal: "amarelo"
-        };
-        setLista((atual) => [nova, ...atual]);
-        setAba("pendente");
-        setPeriodo(mesAtual());
         fecharIncluir();
-        setAviso(`NFC-e ${nova.numero} incluída como pendente.`);
+        sefazPendente("Inclusão de NFC-e aguarda biblioteca SEFAZ — use o histórico já migrado.");
     }
 
-    function autorizar(alvo) {
-        const ids = new Set(alvo.filter((n) => n.status === "pendente").map((n) => n.id));
-        if (!ids.size) {
-            setAviso("Não há notas pendentes para autorizar.");
-            return;
-        }
-        setLista((atual) => atual.map((n) => (
-            ids.has(n.id) ? { ...n, status: "emitida", erro: false, sinal: "verde", estoque: true, contas: true } : n
-        )));
-        setAberto(null);
-        setMenuLinha(null);
-        setAviso(ids.size === 1 ? "NFC-e autorizada." : `${ids.size} NFC-e autorizadas.`);
+    function autorizar() {
+        sefazPendente("Autorização SEFAZ ainda não disponível. As NFC-e migradas já estão autorizadas no histórico.");
     }
 
-    function cancelar(nota) {
-        if (nota.status === "cancelada") {
-            return;
-        }
-        setLista((atual) => atual.map((n) => (n.id === nota.id ? { ...n, status: "cancelada", sinal: "rosa" } : n)));
-        setMenuLinha(null);
-        setDetalhe(null);
-        setAviso(`NFC-e ${nota.numero} cancelada.`);
+    function cancelar() {
+        sefazPendente("Cancelamento SEFAZ ainda não disponível.");
     }
 
-    function cancelarVarias(notas) {
-        const ids = new Set(notas.filter((n) => n.status !== "cancelada").map((n) => n.id));
-        setAberto(null);
-        if (!ids.size) {
-            setAviso("Selecione notas para cancelar.");
-            return;
-        }
-        setLista((atual) => atual.map((n) => (ids.has(n.id) ? { ...n, status: "cancelada", sinal: "rosa" } : n)));
-        setMarcados([]);
-        setAviso(ids.size === 1 ? "NFC-e cancelada." : `${ids.size} NFC-e canceladas.`);
+    function cancelarVarias() {
+        sefazPendente("Cancelamento SEFAZ ainda não disponível.");
     }
 
-    function excluir(nota) {
-        setLista((atual) => atual.filter((n) => n.id !== nota.id));
-        setMarcados((atual) => atual.filter((id) => id !== nota.id));
-        setMenuLinha(null);
-        setDetalhe(null);
-        setAviso(`NFC-e ${nota.numero} excluída.`);
+    function excluir() {
+        sefazPendente("Exclusão de NFC-e migrada não é permitida.");
     }
 
     function selecionadas() {
@@ -316,8 +313,23 @@ export default function NotasFiscaisConsumidor() {
         return visiveis.filter((n) => ids.has(n.id));
     }
 
-    const rotuloMes = periodo.modo === "todos" ? "Todos" : MESES[periodo.mes];
-    const avisoWarn = aviso.startsWith("Não");
+    const rotuloMes = !periodo || periodo.modo === "todos" ? "Todos" : MESES[periodo.mes];
+    const avisoWarn = aviso.startsWith("Não") || aviso.includes("pendente") || aviso.includes("não");
+
+    useEffect(() => {
+        if (!detalhe?.id || Array.isArray(detalhe.itens)) {
+            return;
+        }
+        let vivo = true;
+        detalharNotaFiscal(detalhe.id).then((data) => {
+            if (vivo && data?.encontrada) {
+                setDetalhe((atual) => (atual && String(atual.id) === String(data.id) ? { ...atual, ...data } : atual));
+            }
+        }).catch(() => {});
+        return () => {
+            vivo = false;
+        };
+    }, [detalhe?.id]);
 
     return (
         <div className={`nfc-page nfe-page${form || detalhe ? " has-drawer" : ""}`}>
@@ -388,15 +400,15 @@ export default function NotasFiscaisConsumidor() {
                     </button>
                     {aberto === "mes" ? (
                         <div className="ctt-menu">
-                            <button type="button" className={periodo.modo === "todos" ? "is-sel" : ""} onClick={() => { setPeriodo({ ...periodo, modo: "todos" }); setAberto(null); }}>
+                            <button type="button" className={!periodo || periodo.modo === "todos" ? "is-sel" : ""} onClick={() => { setPeriodo({ ...(periodo || mesAtual()), modo: "todos" }); setAberto(null); }}>
                                 Todos
                             </button>
                             {MESES.map((nome, indice) => (
                                 <button
                                     key={nome}
                                     type="button"
-                                    className={periodo.modo === "mes" && periodo.mes === indice ? "is-sel" : ""}
-                                    onClick={() => { setPeriodo({ modo: "mes", mes: indice, ano: new Date().getFullYear() }); setAberto(null); }}
+                                    className={periodo?.modo === "mes" && periodo.mes === indice ? "is-sel" : ""}
+                                    onClick={() => { setPeriodo({ modo: "mes", mes: indice, ano: periodo?.ano || new Date().getFullYear() }); setAberto(null); }}
                                 >
                                     {nome}
                                 </button>
@@ -531,7 +543,7 @@ export default function NotasFiscaisConsumidor() {
             </table>
 
             <div className="nfe-foot">
-                <span><strong>{visiveis.length}</strong> quantidade</span>
+                <span><strong>{visiveis.length}</strong> {carregando ? "carregando" : totalRemoto > lista.length ? `de ${totalRemoto} no período` : "quantidade"}</span>
                 <span><strong>{formatarMoedaNfce(total)}</strong> valor total (R$)</span>
             </div>
             </div>

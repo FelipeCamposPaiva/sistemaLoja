@@ -1,0 +1,80 @@
+{
+  "biblioteca": "com.github.wmixvideo:nfe:4.0.113",
+  "endpointStatus": "GET /api/fiscal/sefaz/status",
+  "endpointEmissaoTeste": "POST /api/fiscal/nfe/homologacao/teste",
+  "endpointEmissaoPedido": "POST /api/fiscal/nfe/homologacao/pedido/{pedidoId}",
+  "endpointEmissaoNfcePedido": "POST /api/fiscal/nfe/homologacao/nfce/pedido/{pedidoId}",
+  "cliStatus": "mvn -q exec:java -Dexec.mainClass=com.temdetudo.erp.fiscal.FiscalSefazCli -Dexec.classpathScope=runtime",
+  "cliEmissao": "mvn -q exec:java -Dexec.mainClass=com.temdetudo.erp.fiscal.FiscalHomologCli -Dexec.classpathScope=runtime",
+  "cliEmissaoPedido": "mvn -q exec:java -Dexec.mainClass=com.temdetudo.erp.fiscal.FiscalHomologCli -Dexec.classpathScope=runtime -Dexec.args=<pedidoId>",
+  "cliEmissaoNfce": "mvn -q exec:java -Dexec.mainClass=com.temdetudo.erp.fiscal.FiscalHomologCli -Dexec.classpathScope=runtime -Dexec.args=\"nfce <pedidoId>\"",
+  "ambientePadrao": "homologacao",
+  "uf": "RJ",
+  "certificadoA1": true,
+  "cadeiaHomologacao": true,
+  "cadeiaProducao": true,
+  "cadeiaProducaoPath": "Certificado/cadeia-producao.jks",
+  "cliCadeiaProducao": "mvn -q exec:java -Dexec.mainClass=com.temdetudo.erp.fiscal.GeraCadeiaProducaoCli -Dexec.classpathScope=runtime",
+  "goLiveProducao": {
+    "flip": false,
+    "passos": [
+      "Confirmar numeração SEFAZ produção (série/próximo)",
+      "NFE_AMBIENTE=producao em local.properties",
+      "Reiniciar Spring",
+      "Smoke status cStat 107 em produção",
+      "1ª NF-e/NFC-e real com pedido controlado"
+    ]
+  },
+  "csc": {
+    "necessarioQr20": true,
+    "necessarioQr30Online": false,
+    "usado": "qrCode 3.0 (NT 2025.001) — CSC dispensado na emissão online"
+  },
+  "consultaStatus": {
+    "ok": true,
+    "cStat": "107",
+    "xMotivo": "Servico em Operacao",
+    "verAplic": "SVRS202401251654"
+  },
+  "emissaoHomologTeste": {
+    "ok": true,
+    "cStat": "100",
+    "numero": 1230,
+    "chave": "33261240424076000169550010000012301580267540",
+    "quando": "2026-12-07T13:15:07-03:00"
+  },
+  "emissaoHomologPedido": {
+    "ok": true,
+    "cStat": "100",
+    "pedidoId": 29815,
+    "pedidoNumero": "30082",
+    "id": 23013,
+    "numero": 1231,
+    "chave": "33261240424076000169550010000012311877019160",
+    "protocolo": "333260001147600",
+    "valorTotal": 2.5,
+    "quando": "2026-12-08T15:45:34-03:00"
+  },
+  "emissaoHomologNfcePedido": {
+    "ok": true,
+    "cStat": "100",
+    "modelo": "65",
+    "qr": "3.0",
+    "pedidoId": 29814,
+    "pedidoNumero": "30081",
+    "id": 23014,
+    "numero": 22233,
+    "chave": "33261240424076000169650010000222331142747076",
+    "protocolo": "333260003108422",
+    "valorTotal": 4.9,
+    "quando": "2026-12-08T16:02:52-03:00"
+  },
+  "emissaoHabilitadaProducao": false,
+  "empresaEmitente": "FASE4-EMPRESA-EMITENTE.json",
+  "proximaAcao": "Go-live produção (flip consciente) OU credenciais LI/Shopee; contrato Tiny manual",
+  "contratosApi": "GET|POST /api/contratos-servico",
+  "front": {
+    "nfe": "PedidoVenda → gerar nota fiscal (homolog)",
+    "nfce": "PedidoVenda → gerar NFC-e (homolog)"
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "url": "https://erp.olist.com/ordem_servicos#add",
+  "titulo": "ERP",
+  "corpo": "AD\nTE\nERP\nInício\nCadastros\nSuprimentos\nVendas\nFinanças\nServiços\nCanal de ideias\nIndique e ganhe\nConfigurações\nFixar menu\nServiços\nContratos\nOrdens de Serviço\nNotas de Serviço\nCobranças\nRelatórios\n voltar\ninício\n serviços\nordens de serviço\nOrdem de Serviço\nNúmero\nCliente  \ndados do cliente\nLista de preço\nPadrão\nTipo de Pessoa\nJurídica\nFísica\nEstrangeiro\nEstrangeiro no Brasil\nCPF\nContribuinte\nNão informado\nContribuinte ICMS\nContribuinte isento de Inscrição no cadastro de Contribuintes do ICMS\nNão Contribuinte, que pode ou não possuir Inscrição Estadual no Cadastro de Contribuintes do ICMS\nInscrição Estadual\nRG\nData Nascimento\nCEP\nCidade\nUF\nSelecione\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nEX\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO\nEndereço\nBairro\nNúmero\nComplemento\nTelefone\nCelular\nEmail\nDescrição do serviço\nConsiderações finais\nInformar município de prestação do serviço diferente do tomador/prestador\nServiços\nDescrição\tCód\tQuantidade\tPreço\tDesconto %\tValor total\tOrçar\tAções\n\t\n\t\n\t\n\t\n\t\n\t\n\tsalvar \nadicionar serviço \nbusca avançada de itens\nDetalhes da ordem de serviço\nData de início\nData prevista\nHora\nData de conclusão\nTotal serviços\nR$\nDesconto\n(Ex: 3,00 ou 10%)\nObservações do serviço\nObservações internas\nVendedor\nComissão %\nValor comissão\nTécnico\nOrçar\nPagamento\nForma de recebimento\nSelecione\nDinheiro\nCartão de crédito\nCartão de débito\nBoleto\nCheque\nDepósito\nCrediário\nVale-troca\nPix\nLink de pagamento\nCashback\nVale-presente\nMúltiplas\nDados adicionais \nDados adicionais\nCampos adicionais para ordens\nAnexos\n procurar arquivo\n   \nO tamanho do arquivo não deve ultrapassar 2 MB\nMarcadores\nSeparados por vírgula ou tab\nsalvar\ncancelar",
+  "campos": [
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "numeroOrdemServico",
+      "placeholder": "",
+      "value": "725",
+      "label": "Número"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "nomeContato",
+      "placeholder": "Pesquise pelas iniciais do nome do cliente, pelo cpf/cnpj ou pelo e-mail",
+      "value": "",
+      "label": "Cliente"
+    },
+    {
+      "tag": "select",
+      "type": "",
+      "name": "idListaPreco",
+      "placeholder": "",
+      "value": "0",
+      "label": "Lista de preço"
+    },
+    {
+      "tag": "select",
+      "type": "",
+      "name": "contato[tipo]",
+      "placeholder": "",
+      "value": "F",
+      "label": "Tipo de Pessoa"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[cnpj]",
+      "placeholder": "",
+      "value": "",
+      "label": "CPF"
+    },
+    {
+      "tag": "select",
+      "type": "",
+      "name": "contato[indIEDest]",
+      "placeholder": "",
+      "value": "0",
+      "label": "Contribuinte"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[ie]",
+      "placeholder": "",
+      "value": "",
+      "label": "Inscrição Estadual"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[rg]",
+      "placeholder": "",
+      "value": "",
+      "label": "RG"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[dataNascimento]",
+      "placeholder": "",
+      "value": "",
+      "label": "Data Nascimento"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[cep]",
+      "placeholder": "",
+      "value": "",
+      "label": "CEP"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[cidade]",
+      "placeholder": "",
+      "value": "",
+      "label": "Cidade"
+    },
+    {
+      "tag": "select",
+      "type": "",
+      "name": "contato[uf]",
+      "placeholder": "",
+      "value": " ",
+      "label": "UF"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[endereco]",
+      "placeholder": "",
+      "value": "",
+      "label": "Endereço"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[bairro]",
+      "placeholder": "",
+      "value": "",
+      "label": "Bairro"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[enderecoNro]",
+      "placeholder": "",
+      "value": "",
+      "label": "Número"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[complemento]",
+      "placeholder": "",
+      "value": "",
+      "label": "Complemento"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[fone]",
+      "placeholder": "",
+      "value": "",
+      "label": "Telefone"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[celular]",
+      "placeholder": "",
+      "value": "",
+      "label": "Celular"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contato[email]",
+      "placeholder": "",
+      "value": "",
+      "label": "Email"
+    },
+    {
+      "tag": "textarea",
+      "type": "",
+      "name": "descricaoProblema",
+      "placeholder": "",
+      "value": "",
+      "label": "Problema"
+    },
+    {
+      "tag": "textarea",
+      "type": "",
+      "name": "observacoes",
+      "placeholder": "",
+      "value": "",
+      "label": "Observações do recebimento"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "name": "checkbox-informar-local-prestacao",
+      "placeholder": "",
+      "value": "on",
+      "label": "Informar município de prestação do serviço diferente do tomador/prestador"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "produto",
+      "placeholder": "Pesquise por descrição ou código",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "codigoServico",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "qtdServico",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "precounitario",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "descontoItemServico",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "valorTotalServico",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "name": "orcarServico",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "data",
+      "placeholder": "",
+      "value": "16/12/2026",
+      "label": "Data de entrada"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "dataPrevista",
+      "placeholder": "",
+      "value": "",
+      "label": "Data prevista"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "horaPrevista",
+      "placeholder": "",
+      "value": "",
+      "label": "Hora"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "dataConclusao",
+      "placeholder": "",
+      "value": "",
+      "label": "Data de conclusão"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "totalServicos",
+      "placeholder": "",
+      "value": "0,00",
+      "label": "Total serviços"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "desconto",
+      "placeholder": "",
+      "value": "",
+      "label": "Desconto"
+    },
+    {
+      "tag": "textarea",
+      "type": "",
+      "name": "observacoesServico",
+      "placeholder": "",
+      "value": "Etiqueta\n• Tamanho:\n• Tipo:\n\nBanner\n• Tamanho:\n\nCaneca\n• Tipo:\n• Cor:\n\n",
+      "label": "Observações do serviço"
+    },
+    {
+      "tag": "textarea",
+      "type": "",
+      "name": "observacoesInternas",
+      "placeholder": "",
+      "value": "",
+      "label": "Observações internas"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "vendedor",
+      "placeholder": "",
+      "value": "",
+      "label": "Vendedor"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "alqComissao",
+      "placeholder": "",
+      "value": "",
+      "label": "Comissão %"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "vlrComissao",
+      "placeholder": "",
+      "value": "",
+      "label": "Valor comissão"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "tecnico",
+      "placeholder": "",
+      "value": "",
+      "label": "Técnico"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "name": "orcar",
+      "placeholder": "",
+      "value": "",
+      "label": "Orçar"
+    },
+    {
+      "tag": "select",
+      "type": "",
+      "name": "pag_formaPagamento",
+      "placeholder": "",
+      "value": "0",
+      "label": "Forma de recebimento"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "opcoes[atributos][923136020]",
+      "placeholder": "",
+      "value": "",
+      "label": "Campos adicionais para ordens"
+    },
+    {
+      "tag": "input",
+      "type": "file",
+      "name": "Filedata",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "placeholder": "",
+      "value": "",
+      "label": ""
+    }
+  ],
+  "botoes": [
+    {
+      "text": "AD TE",
+      "title": "",
+      "cls": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:g"
+    },
+    {
+      "text": "Início",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Cadastros",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Suprimentos",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Vendas",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Finanças",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Serviços",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-l"
+    },
+    {
+      "text": "Canal de ideias",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Indique e ganhe",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Configurações",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Serviços",
+      "title": "",
+      "cls": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:gro"
+    },
+    {
+      "text": "Contratos",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Ordens de Serviço",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Notas de Serviço",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Cobranças",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "Relatórios",
+      "title": "",
+      "cls": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:"
+    },
+    {
+      "text": "voltar",
+      "title": "",
+      "cls": "btn btn-breadcrumb-voltar"
+    },
+    {
+      "text": "início",
+      "title": "",
+      "cls": ""
+    },
+    {
+      "text": "serviços",
+      "title": "Acesso rápido",
+      "cls": "dropdown-toggle"
+    },
+    {
+      "text": "",
+      "title": "Pesquisar",
+      "cls": "btn btn-default"
+    },
+    {
+      "text": "dados do cliente",
+      "title": "",
+      "cls": "btn btn-link btn-xs show-on-view"
+    },
+    {
+      "text": "",
+      "title": "Recalcular preços conforme lista de preços",
+      "cls": "btn btn-default"
+    },
+    {
+      "text": "",
+      "title": "Buscar dados do CEP",
+      "cls": "btn btn-default dados-contato"
+    },
+    {
+      "text": "salvar",
+      "title": "",
+      "cls": "btn btn-link btn-salvar-completerLinhaInclusaoProduto"
+    },
+    {
+      "text": "adicionar serviço",
+      "title": "",
+      "cls": "btn btn-link btn-aNovaLinhaItem"
+    },
+    {
+      "text": "busca avançada de itens",
+      "title": "",
+      "cls": "btn btn-link"
+    },
+    {
+      "text": "salvar",
+      "title": "",
+      "cls": "btn btn-primary"
+    },
+    {
+      "text": "cancelar",
+      "title": "",
+      "cls": "btn btn-default"
+    }
+  ],
+  "secoes": [
+    "Número",
+    "Cliente",
+    "Lista de preço",
+    "Tipo de Pessoa",
+    "CPF",
+    "Contribuinte",
+    "Inscrição Estadual",
+    "RG",
+    "Data Nascimento",
+    "CEP",
+    "Cidade",
+    "UF",
+    "Endereço",
+    "Bairro",
+    "Número",
+    "Complemento",
+    "Telefone",
+    "Celular",
+    "Email",
+    "Descrição do serviço",
+    "Considerações finais",
+    "Serviços",
+    "Detalhes da ordem de serviço",
+    "Data de início",
+    "Data prevista",
+    "Hora",
+    "Data de conclusão",
+    "Total serviços",
+    "Desconto",
+    "Observações do serviço",
+    "Observações internas",
+    "Vendedor",
+    "Comissão %",
+    "Valor comissão",
+    "Técnico",
+    "Pagamento",
+    "Forma de recebimento",
+    "Dados adicionais",
+    "Dados adicionais",
+    "Campos adicionais para ordens",
+    "Anexos",
+    "Marcadores"
+  ]
+}

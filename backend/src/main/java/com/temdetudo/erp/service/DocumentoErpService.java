@@ -34,6 +34,7 @@ public class DocumentoErpService {
     private static final Set<String> SEM_PROJECAO = Set.of(
             "erp-pedidos-venda-v1",
             "erp-contatos-v2",
+            "erp-notas-entrada-v2",
             "erp-notas-entrada-v1",
             "erp-nfe-terceiros-v1",
             "erp-maquinas-v1"

@@ -6,6 +6,7 @@ import {
     FileUp,
     Filter,
     Link2,
+    MoreHorizontal,
     RefreshCw,
     Search,
     Upload,
@@ -36,7 +37,8 @@ import ModalDataEstoqueNf from "../../components/ModalDataEstoqueNf";
 import {
     aplicarEstoqueNaNota,
     estornarNotaEntrada,
-    lancarEstoqueNotaEntrada
+    lancarEstoqueNotaEntrada,
+    listarNotasEntrada
 } from "../../services/notasEntrada.service";
 
 import "../../styles/layout/app-shell.css";
@@ -104,15 +106,19 @@ export default function NotasEntrada() {
     const [lista, setLista] = useState(lerNotas);
     const [xmls, setXmls] = useState(lerXmlTerceiros);
     const [busca, setBusca] = useState(() => params.get("q") || "");
-
-    useEffect(() => {
-        const q = params.get("q");
-        if (q) {
-            setBusca(q);
-        }
-    }, [params]);
-    const [aba, setAba] = useState("todas");
-    const [periodo, setPeriodo] = useState("30");
+    const [carregando, setCarregando] = useState(true);
+    const [aba, setAba] = useState(() => {
+        try {
+            const raw = localStorage.getItem("filters_page_notas_entrada");
+            if (raw && raw.includes("sit-pendente")) return "pendente";
+            if (raw && raw.includes("sit-registrada")) return "registrada";
+            if (raw && raw.includes("sit-emitida")) return "emitida";
+            if (raw && raw.includes("sit-cancelada")) return "cancelada";
+        } catch { /* ignore */ }
+        return "todas";
+    });
+    const [periodo, setPeriodo] = useState("sem");
+    const [aviso, setAviso] = useState("");
     const [campoData, setCampoData] = useState("emissao");
     const [filtros, setFiltros] = useState({ uf: "", marcador: "" });
     const [rascunho, setRascunho] = useState({ uf: "", marcador: "" });
@@ -125,8 +131,44 @@ export default function NotasEntrada() {
     const [modoTerceiros, setModoTerceiros] = useState("sefaz");
     const [marcadoresXml, setMarcadoresXml] = useState("");
     const [arquivo, setArquivo] = useState(null);
-    const [aviso, setAviso] = useState("");
     const [chaveAcesso, setChaveAcesso] = useState("");
+
+    useEffect(() => {
+        const q = params.get("q");
+        if (q) {
+            setBusca(q);
+        }
+    }, [params]);
+
+    useEffect(() => {
+        let vivo = true;
+        setCarregando(true);
+        listarNotasEntrada()
+            .then((remotas) => {
+                if (!vivo || !Array.isArray(remotas) || !remotas.length) {
+                    return;
+                }
+                const limpas = remotas
+                    .filter((n) => /\d/.test(String(n.numero || "")))
+                    .map((n) => ({
+                        ...n,
+                        backendId: n.id,
+                        marcadores: [...(n.marcadores || [])],
+                        integracoes: [...(n.integracoes || [])]
+                    }));
+                if (!limpas.length) {
+                    return;
+                }
+                setLista(limpas);
+                setPeriodo("sem");
+                setAviso(`${limpas.length} notas de entrada carregadas`);
+            })
+            .catch(() => { /* API offline → localStorage */ })
+            .finally(() => {
+                if (vivo) setCarregando(false);
+            });
+        return () => { vivo = false; };
+    }, []);
     const [sefazAtivo, setSefazAtivo] = useState(true);
     const [contingencia, setContingencia] = useState(lerContingencia);
     const [notaEstoque, setNotaEstoque] = useState(null);
@@ -140,6 +182,20 @@ export default function NotasEntrada() {
     useEffect(() => {
         gravarNotas(lista);
     }, [lista]);
+
+    // Config de filtros no padrão Olist (filters_page_notas_entrada)
+    useEffect(() => {
+        try {
+            const payload = [
+                { id: periodo === "30" ? "opc-per-ultimos-30" : `opc-per-${periodo}`, tag: "button" },
+                { id: campoData === "emissao" ? "ordenacao-data-emissao" : `ordenacao-${campoData}`, tag: "button" },
+                { id: "ordem-decrescente", tag: "button" },
+                { id: aba === "todas" ? "sit-" : `sit-${aba}`, tag: "nav" }
+            ];
+            localStorage.setItem("filters_page_notas_entrada", JSON.stringify(payload));
+            localStorage.setItem("cond_filters_page_notas_entrada", JSON.stringify([{ id: aba === "todas" ? "sit-" : `sit-${aba}`, tag: "nav" }]));
+        } catch { /* ignore */ }
+    }, [aba, periodo, campoData]);
 
     useEffect(() => {
         const id = params.get("contato");
@@ -490,32 +546,30 @@ export default function NotasEntrada() {
     return (
         <div className={`nfe-page${painel ? " has-drawer" : ""}`} ref={raiz}>
             <div className="nfe-main">
-                <nav className="dash-crumb" aria-label="Trilha">
-                    <Link to={ROTAS.INDICE}>início</Link>
-                    <span>›</span>
-                    <span>suprimentos</span>
-                    <span>›</span>
-                    <span>notas de entrada</span>
-                </nav>
-
-                <div className="nfe-head">
-                    <h2>Notas Fiscais de Entrada</h2>
+                <div className="nfe-topo">
+                    <nav className="dash-crumb" aria-label="Trilha">
+                        <Link to={ROTAS.INDICE}>início</Link>
+                        <span>/</span>
+                        <span>suprimentos</span>
+                        <span>/</span>
+                        <span>notas de entrada</span>
+                    </nav>
                     <div className="nfe-acoes">
-                        <button type="button" className="prd-btn" onClick={() => { setPainel("chave"); setAberto(null); }}>
+                        <button type="button" className="nfe-btn" onClick={() => { setPainel("sefaz"); setAberto(null); }}>
                             <Search size={15} />
                             buscador de notas
                         </button>
-                        <button type="button" className="prd-btn" onClick={() => abrirXml("nfe")}>
+                        <button type="button" className="nfe-btn" onClick={() => abrirXml("nfe")}>
                             <CloudUpload size={15} />
-                            Importar XML da NFe
+                            importar xml
                         </button>
-                        <button type="button" className="prd-btn prd-btn-primary" onClick={() => navigate(`${ROTAS.NOTAS_ENTRADA}/nova`)}>
+                        <button type="button" className="nfe-btn nfe-btn-primary" onClick={() => navigate(`${ROTAS.NOTAS_ENTRADA}/nova`)}>
                             incluir nota fiscal
                         </button>
                         <div className="ctt-drop">
                             <button
                                 type="button"
-                                className={`prd-btn${aberto === "mais" ? " is-on" : ""}`}
+                                className={`nfe-btn nfe-btn-menu${aberto === "mais" ? " is-on" : ""}`}
                                 onClick={() => setAberto(aberto === "mais" ? null : "mais")}
                             >
                                 mais ações
@@ -524,12 +578,10 @@ export default function NotasEntrada() {
                             {aberto === "mais" ? (
                                 <div className="ctt-menu">
                                     <button type="button" onClick={enviarPendentes}>enviar notas pendentes</button>
-                                    <button type="button" onClick={abrirLancamentoSelecionadas}>lançar estoque das selecionadas</button>
                                     <button type="button" onClick={imprimirDanfes}>imprimir DANFEs autorizadas</button>
-                                    <hr />
-                                    <button type="button" onClick={() => abrirXml("nfe")}>Importar XML da NFe</button>
-                                    <button type="button" onClick={() => abrirXml("cte")}>Importar XML do CTe</button>
-                                    <button type="button" onClick={abrirTerceiros}>Importar XMLs emitidos por terceiros</button>
+                                    <button type="button" onClick={() => abrirXml("nfe")}>importar XML</button>
+                                    <button type="button" onClick={abrirTerceiros}>importação de XMLs em lote</button>
+                                    <button type="button" onClick={() => { setPainel("sefaz"); setAberto(null); }}>buscador de notas</button>
                                     <hr />
                                     <button type="button" onClick={imprimirRelatorio}>imprimir relatório</button>
                                     <button type="button" onClick={() => { setAberto(null); navigate("/ferramentas/nfe-inutilizacao"); }}>
@@ -541,11 +593,15 @@ export default function NotasEntrada() {
                                     <button type="button" onClick={() => { exportarCsv(visiveis); setAberto(null); }}>
                                         exportar notas fiscais
                                     </button>
+                                    <hr />
+                                    <button type="button" onClick={abrirLancamentoSelecionadas}>lançar estoque das selecionadas</button>
                                 </div>
                             ) : null}
                         </div>
                     </div>
                 </div>
+
+                <h2 className="nfe-titulo">Notas Fiscais de Entrada</h2>
 
                 {avisoTexto ? <p className={`nfe-aviso${avisoWarn ? " is-warn" : ""}`}>{avisoTexto}</p> : null}
 
@@ -619,7 +675,7 @@ export default function NotasEntrada() {
                             }}
                         >
                             <Filter size={14} />
-                            Filtros
+                            filtros
                         </button>
                         {aberto === "filtros" ? (
                             <div className="ctt-menu ctt-menu-form">
@@ -651,15 +707,17 @@ export default function NotasEntrada() {
                     </div>
 
                     <button type="button" className="idx-text" onClick={limparFiltros}>
-                        Limpar filtros
+                        limpar filtros
                     </button>
                 </div>
 
-                <div className="nfe-tabs">
+                <div className="nfe-tabs" role="tablist">
                     {STATUS.map((s) => (
                         <button
                             key={s.id}
                             type="button"
+                            role="tab"
+                            aria-selected={aba === s.id}
                             className={aba === s.id ? "is-active" : ""}
                             onClick={() => setAba(s.id)}
                         >
@@ -670,7 +728,7 @@ export default function NotasEntrada() {
                     ))}
                 </div>
 
-                <table className="fer-table nfe-table">
+                <table className="nfe-table">
                     <thead>
                         <tr>
                             <th className="ctt-check">
@@ -681,6 +739,7 @@ export default function NotasEntrada() {
                                     aria-label="Selecionar página"
                                 />
                             </th>
+                            <th className="nfe-opcoes" aria-label="Opções" />
                             <th>Nº</th>
                             <th>Data emissão</th>
                             <th>Remetente</th>
@@ -688,7 +747,6 @@ export default function NotasEntrada() {
                             <th>Valor</th>
                             <th>Marcadores</th>
                             <th>Integrações</th>
-                            <th />
                         </tr>
                     </thead>
                     <tbody>
@@ -702,13 +760,46 @@ export default function NotasEntrada() {
                                         aria-label={`Selecionar ${n.numero}`}
                                     />
                                 </td>
+                                <td className="nfe-opcoes ctt-row-menu">
+                                    <button type="button" onClick={() => setMenuLinha(menuLinha === n.id ? null : n.id)} aria-label="Ações">
+                                        <MoreHorizontal size={16} />
+                                    </button>
+                                    {menuLinha === n.id ? (
+                                        <div className="ctt-menu is-row">
+                                            <button type="button" onClick={() => navigate(`${ROTAS.NOTAS_ENTRADA}/${n.id}`)}>visualizar / editar</button>
+                                            <button type="button" onClick={() => { setPainel("sefaz"); setMenuLinha(null); }}>manifestação</button>
+                                            {(n.integracoes || []).includes("C") || (n.integracoes || []).includes("CC") ? (
+                                                <button type="button" onClick={() => { estornarEstoqueNota(n); toast("Contas estornadas (local)."); }}>estornar contas</button>
+                                            ) : null}
+                                            {(n.integracoes || []).includes("E") ? (
+                                                <button type="button" onClick={() => estornarEstoqueNota(n)}>estornar estoque</button>
+                                            ) : (
+                                                <button type="button" onClick={() => abrirLancamento(n)}>lançar estoque</button>
+                                            )}
+                                            <button type="button" onClick={() => navigate("/entrada_de_mercadorias")}>enviar para conferência de compra</button>
+                                            <button type="button" onClick={() => {
+                                                const clone = { ...n, id: proximoId(lista), numero: `${n.numero}-C`, chave: "" };
+                                                setLista((atual) => [clone, ...atual]);
+                                                setMenuLinha(null);
+                                                toast(`Nota ${n.numero} clonada.`);
+                                            }}>clonar nota</button>
+                                            <button type="button" onClick={() => navigate(`/notas_fiscais#add?origemEntrada=${n.id}`)}>clonar para saída</button>
+                                            <button type="button" onClick={() => {
+                                                imprimirLista(`Etiquetas NF ${n.numero}`, `<p>${n.remetente}</p><ul>${(n.itens || []).map((i) => `<li>${i.nome || i.descricao || ""} × ${i.quantidade || 1}</li>`).join("")}</ul>`);
+                                                setMenuLinha(null);
+                                            }}>imprimir etiquetas</button>
+                                            <button type="button" onClick={() => navigate("/ferramentas/nfe-inutilizacao")}>inutilizar numeração</button>
+                                            <button type="button" onClick={() => excluirNota(n)}>excluir nota</button>
+                                        </div>
+                                    ) : null}
+                                </td>
                                 <td>
                                     <Link className="nfe-num" to={`${ROTAS.NOTAS_ENTRADA}/${n.id}`}>
                                         {n.xml ? <FileUp size={13} /> : null}
                                         {n.numero}
                                     </Link>
                                 </td>
-                                <td>{formatarData(n.dataEmissao)}</td>
+                                <td className="nowrap">{formatarData(n.dataEmissao)}</td>
                                 <td>
                                     <span className="nfe-remetente">{n.remetente}</span>
                                 </td>
@@ -736,31 +827,6 @@ export default function NotasEntrada() {
                                         })}
                                     </div>
                                 </td>
-                                <td className="ctt-row-menu">
-                                    <button type="button" onClick={() => setMenuLinha(menuLinha === n.id ? null : n.id)} aria-label="Ações">
-                                        <ChevronDown size={16} />
-                                    </button>
-                                    {menuLinha === n.id ? (
-                                        <div className="ctt-menu is-row is-right">
-                                            <button type="button" onClick={() => navigate(`${ROTAS.NOTAS_ENTRADA}/${n.id}`)}>visualizar / editar</button>
-                                            <button type="button" onClick={() => abrirLancamento(n)}>
-                                                {(n.integracoes || []).includes("E") ? "corrigir data do estoque" : "lançar estoque"}
-                                            </button>
-                                            {(n.integracoes || []).includes("E") ? (
-                                                <button type="button" onClick={() => estornarEstoqueNota(n)}>estornar estoque</button>
-                                            ) : null}
-                                            <button type="button" onClick={() => navigate("/entrada_de_mercadorias")}>conferir compra</button>
-                                            <button type="button" onClick={() => {
-                                                imprimirLista(`DANFE ${n.numero}`, `<p><strong>${n.remetente}</strong></p><p>NF-e ${n.numero} — R$ ${formatarMoeda(n.valor)}</p><p>${n.chave || ""}</p>`);
-                                                setMenuLinha(null);
-                                            }}>
-                                                imprimir DANFE
-                                            </button>
-                                            <button type="button" onClick={() => cancelarNota(n)}>cancelar</button>
-                                            <button type="button" onClick={() => excluirNota(n)}>excluir</button>
-                                        </div>
-                                    ) : null}
-                                </td>
                             </tr>
                         )) : (
                             <tr>
@@ -771,8 +837,14 @@ export default function NotasEntrada() {
                 </table>
 
                 <div className="nfe-foot">
-                    <span><strong>{visiveis.length}</strong> quantidade</span>
-                    <span><strong>{formatarMoeda(total)}</strong> valor total (R$)</span>
+                    <span>
+                        <small>quantidade</small>
+                        <strong>{visiveis.length}</strong>
+                    </span>
+                    <span>
+                        <small>valor total (R$)</small>
+                        <strong>{formatarMoeda(total)}</strong>
+                    </span>
                 </div>
             </div>
 

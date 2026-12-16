@@ -55,14 +55,20 @@ const OrdensProducao = lazy(() => import("../pages/servicos/OrdensProducao.jsx")
 const OrdemServico = lazy(() => import("../pages/servicos/OS/OrdemServico"));
 const Orcamentos = lazy(() => import("../pages/servicos/OS/Orcamentos"));
 const ExportadorOS = lazy(() => import("../pages/servicos/OS/ExportadorOS"));
+const ImportadorOS = lazy(() => import("../pages/servicos/OS/ImportadorOS"));
 const RelatorioTecnicos = lazy(() => import("../pages/servicos/OS/RelatorioTecnicos"));
 const RelatorioGrupo = lazy(() => import("../pages/shared/RelatorioGrupo"));
 const RelatoriosCadastros = lazy(() => import("../pages/cadastros/RelatoriosCadastros"));
 const NfsOs = lazy(() => import("../pages/servicos/OS/NfsOs"));
+const NotasServico = lazy(() => import("../pages/servicos/NotasServico"));
 const RelatoriosServicos = lazy(() => import("../pages/servicos/RelatoriosServicos"));
+const RelatoriosSistema = lazy(() => import("../pages/servicos/RelatoriosSistema"));
+const RelatorioServicoRunner = lazy(() => import("../pages/servicos/RelatorioServicoRunner"));
 const Tecnicos = lazy(() => import("../pages/cadastros/Tecnicos"));
 const NotasEntrada = lazy(() => import("../pages/suprimentos/NotasEntrada"));
 const NotaEntradaForm = lazy(() => import("../pages/suprimentos/NotaEntradaForm"));
+const ContratosServicos = lazy(() => import("../pages/servicos/ContratosServicos"));
+const Cobrancas = lazy(() => import("../pages/servicos/Cobrancas"));
 const ControleEstoque = lazy(() => import("../pages/suprimentos/ControleEstoque"));
 const AuditoriaEstoque = lazy(() => import("../pages/suprimentos/AuditoriaEstoque"));
 const NecessidadesCompra = lazy(() => import("../pages/suprimentos/NecessidadesCompra"));
@@ -228,7 +234,7 @@ const rotasMenu = [
         MENU.flatMap((grupo) =>
             grupo.itens
                 .map((item) => item.rota)
-                .filter((rota) => rota && !String(rota).startsWith("/relatorio/") && !["/", "/index", "/dashboard", "/detalhes_versao", "/home_agenda", "/integracoes", "/integracoes", "/integracoes/nova", "/ferramentas", "/ferramentas_geral", "/contatos", "/contatos#/", "/dashboard#/vendas", "/dashboard#/financas", "/dashboard#/estoque", "/dashboard#/expedicao", "/dashboard-financeiro", "/dados_conta", "/dados_usuario", "/clientes", "/produtos", "/produtos#list", "/produto_categorias", "/categorias-produtos", "/marcas", "/marcas#list", "/vendedores", "/vendedores#list", "/moveis", "/maquinas", "/embalagens", "/embalagens#list", "/servicos", "/servicos#list", "/localizacoes", "/ponto", "/ponto/registros", "/ponto/espelho", "/ponto/ajustes", "/ponto/relatorios", "/funcionarios", "/ferias", "/rescisoes", "/informes", "/rh-avisos", "/holerite", "/guias", "/rh-documentos", "/comissoes", "/painel-producao", "/ordens_producao", "/producao", "/rh", "/crm", "/loja", "/loja-admin", "/notas-entrada", "/notas_entrada", "/notas_entrada#list", "/conferencia-compra", "/entrada_de_mercadorias", "/servicos-tomados", "/servicos_tomados", "/servicos_tomados#/", "/pdv", "/promocoes", "/relatorio_produtos_lista_precos?reajustar_precos=1", "/pedido-venda", "/vendas", "/vendas#list", "/notas_fiscais", "/notas_fiscais#list", "/notas_fiscais_consumidor", "/notas_fiscais_consumidor#list", "/separacao", "/expedicao", "/expedicao/dashboard", "/devolucoes", "/contas-receber", "/contas-pagar", "/financeiro", "/caixa", "/balancete", "/balanco-patrimonial", "/cobranca-bancaria", "/minha-conta", "/configuracoes", "/preferencias_geral", "/configuracoes/juros-multa", "/auditoria", "/estoque", "/estoque/auditoria", "/estoque/dashboard", "/ordens-compra", "/pedidos_compra", "/pedidos_compra#list", "/relatorio_necessidade_compra", "/giro-estoque", "/giro_estoque", "/fci", "/fci#list", "/inventario", "/orcamentos", "/orcamentos#list", "/orcamentos_servicos", "/orcamentos_servicos#list", "/ordem_servicos", "/ordem_servicos#list", "/ordem_servicos/relatorio-tecnicos", "/ordem_producao", "/ordem_producao#list", "/painel_ordem_servicos", "/notas_servicos", "/notas_servicos#list", "/relatorios_servicos", "/relatorios_servicos#list", "/tecnicos", "/tecnicos#list", "/nfs", "/os", "/os/nova", "/nova-os"].includes(rota))
+                .filter((rota) => rota && !String(rota).startsWith("/relatorio/") && !["/", "/index", "/dashboard", "/detalhes_versao", "/home_agenda", "/integracoes", "/integracoes", "/integracoes/nova", "/ferramentas", "/ferramentas_geral", "/contatos", "/contatos#/", "/dashboard#/vendas", "/dashboard#/financas", "/dashboard#/estoque", "/dashboard#/expedicao", "/dashboard-financeiro", "/dados_conta", "/dados_usuario", "/clientes", "/produtos", "/produtos#list", "/produto_categorias", "/categorias-produtos", "/marcas", "/marcas#list", "/vendedores", "/vendedores#list", "/moveis", "/maquinas", "/embalagens", "/embalagens#list", "/servicos", "/servicos#list", "/localizacoes", "/ponto", "/ponto/registros", "/ponto/espelho", "/ponto/ajustes", "/ponto/relatorios", "/funcionarios", "/ferias", "/rescisoes", "/informes", "/rh-avisos", "/holerite", "/guias", "/rh-documentos", "/comissoes", "/painel-producao", "/ordens_producao", "/producao", "/rh", "/crm", "/loja", "/loja-admin", "/notas-entrada", "/notas_entrada", "/notas_entrada#list", "/conferencia-compra", "/entrada_de_mercadorias", "/servicos-tomados", "/servicos_tomados", "/servicos_tomados#/", "/pdv", "/promocoes", "/relatorio_produtos_lista_precos?reajustar_precos=1", "/pedido-venda", "/vendas", "/vendas#list", "/notas_fiscais", "/notas_fiscais#list", "/notas_fiscais_consumidor", "/notas_fiscais_consumidor#list", "/separacao", "/expedicao", "/expedicao/dashboard", "/devolucoes", "/contas-receber", "/contas-pagar", "/financeiro", "/caixa", "/balancete", "/balanco-patrimonial", "/cobranca-bancaria", "/minha-conta", "/configuracoes", "/preferencias_geral", "/configuracoes/juros-multa", "/auditoria", "/estoque", "/estoque/auditoria", "/estoque/dashboard", "/ordens-compra", "/pedidos_compra", "/pedidos_compra#list", "/relatorio_necessidade_compra", "/giro-estoque", "/giro_estoque", "/fci", "/fci#list", "/inventario", "/orcamentos", "/orcamentos#list", "/orcamentos_servicos", "/orcamentos_servicos#list", "/ordem_servicos", "/ordem_servicos#list", "/ordem_servicos/relatorio-tecnicos", "/ordem_producao", "/ordem_producao#list", "/painel_ordem_servicos", "/notas_servicos", "/notas_servicos#list", "/relatorios_servicos", "/relatorios_servicos#list", "/tecnicos", "/tecnicos#list", "/nfs", "/os", "/os/nova", "/nova-os", "/contratos", "/contratos#list", "/contratos_servicos", "/contratos_servicos#list"].includes(rota))
         )
     )
 ];
@@ -311,20 +317,28 @@ export default function AppRoutes() {
                         <Route path="/painel-producao" element={<Navigate to="/painel_ordem_servicos" replace />} />
                         <Route path="/ordem_producao" element={<HashList><OrdensProducao /></HashList>} />
                         <Route path="/ordem_producao/grafica" element={<ProducaoGrafica />} />
-                        <Route path="/ordens_producao" element={<RedirectPreservando para="/ordem_producao" hashPadrao="list" />} />
+                        <Route path="/ordens_producao" element={<HashList><OrdensProducao /></HashList>} />
                         <Route path="/ordens_producao/grafica" element={<Navigate to="/ordem_producao/grafica" replace />} />
                         <Route path="/producao" element={<Navigate to="/ordem_producao#list" replace />} />
                         <Route path="/ordem_servicos/exportar" element={<ExportadorOS />} />
+                        <Route path="/exportacao_ordens_servico" element={<ExportadorOS />} />
                         <Route path="/ordem_servicos/relatorio-tecnicos" element={<RelatorioTecnicos />} />
-                        <Route path="/relatorios_servicos" element={<HashList><RelatoriosServicos /></HashList>} />
+                        <Route path="/relatorios_sistema" element={<RelatoriosSistema />} />
+                        <Route path="/relatorios_servicos" element={<RelatoriosServicos />} />
+                        <Route path="/relatorio_contrato_inicio_termino" element={<RelatorioServicoRunner />} />
+                        <Route path="/relatorio_contrato_inicio_termino_agrupado_mes" element={<RelatorioServicoRunner />} />
+                        <Route path="/relatorio_notas_fiscais_servico" element={<RelatorioServicoRunner />} />
+                        <Route path="/relatorio_ordens_servico" element={<RelatorioServicoRunner />} />
                         <Route path="/relatorio/cadastros" element={<RelatoriosCadastros />} />
                         <Route path="/relatorio/cadastros/:codigo" element={<RelatoriosCadastros />} />
                         <Route path="/relatorio/:grupo" element={<RelatorioGrupo />} />
                         <Route path="/tecnicos" element={<Tecnicos />} />
-                        <Route path="/notas_servicos" element={<HashList><NfsOs /></HashList>} />
-                        <Route path="/nfs" element={<Navigate to="/notas_servicos#list" replace />} />
-                        <Route path="/exportar_ordens_servico" element={<Navigate to="/ordem_servicos/exportar" replace />} />
-                        <Route path="/importador_ordem_servicos" element={<Navigate to="/ferramentas/importar/os" replace />} />
+                        <Route path="/notas_servico" element={<HashList><NotasServico /></HashList>} />
+                        <Route path="/notas_servicos" element={<RedirectPreservando para="/notas_servico" hashPadrao="list" />} />
+                        <Route path="/nfs" element={<Navigate to="/notas_servico#list" replace />} />
+                        <Route path="/exportar_ordens_servico" element={<Navigate to="/exportacao_ordens_servico" replace />} />
+                        <Route path="/importador_ordem_servicos" element={<ImportadorOS />} />
+                        <Route path="/ferramentas/importar/os" element={<Navigate to="/importador_ordem_servicos" replace />} />
                         <Route path="/orcamentos_servicos" element={<HashList><Orcamentos /></HashList>} />
                         <Route path="/orcamentos" element={<RedirectPreservando para="/orcamentos_servicos" hashPadrao="list" />} />
                         <Route path="/ordem_servicos" element={<HashList><OrdemServico /></HashList>} />
@@ -338,6 +352,10 @@ export default function AppRoutes() {
                         <Route path="/notas-entrada" element={<RedirectNotasEntrada />} />
                         <Route path="/notas-entrada/nova" element={<Navigate to="/notas_entrada/nova" replace />} />
                         <Route path="/notas-entrada/:id" element={<RedirectNotasEntradaId />} />
+                        <Route path="/contratos" element={<HashList><ContratosServicos /></HashList>} />
+                        <Route path="/contratos_servicos" element={<RedirectPreservando para="/contratos" hashPadrao="list" />} />
+                        <Route path="/cobrancas" element={<HashList><Cobrancas /></HashList>} />
+                        <Route path="/cobrancas_servicos" element={<RedirectPreservando para="/cobrancas" hashPadrao="list" />} />
                         <Route path="/entrada_de_mercadorias" element={<Modulo />} />
                         <Route path="/conferencia-compra" element={<Navigate to="/entrada_de_mercadorias" replace />} />
                         <Route path="/servicos_tomados" element={<HashList hash="/"><ServicosTomados /></HashList>} />

@@ -1,0 +1,1507 @@
+{
+  "capturedAt": "2026-12-14T16:53:56.895Z",
+  "fonte": "https://erp.olist.com/notas_servico",
+  "listUrl": "https://erp.olist.com/notas_servico#list",
+  "addUrl": "https://erp.olist.com/notas_servico#add",
+  "acoesMenu": [
+    {
+      "text": "Início",
+      "href": "https://erp.olist.com/index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "https://erp.olist.com/contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "notas_entrada#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "https://erp.olist.com/crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "https://erp.olist.com/caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Enviar NFS-es pendentes",
+      "href": "#",
+      "onclick": "",
+      "class": "act-nfse-enviar"
+    },
+    {
+      "text": "Imprimir relatório",
+      "href": "#",
+      "onclick": "",
+      "class": "act-relatorio"
+    },
+    {
+      "text": "Clonar nota",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Emitir cobrança",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Estornar contas",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Lançar contas",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Enviar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Compartilhar",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcar como enviada",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Cancelar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcar NFS-e como cancelada no Sistema ERP",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Consultar NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir RPS",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Imprimir NFSe",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Marcadores",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Obter XML da NFS-e",
+      "href": "",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Excluir notas",
+      "href": "#",
+      "onclick": "return false;",
+      "class": "act-excluir"
+    },
+    {
+      "text": "Alterar marcadores",
+      "href": "#",
+      "onclick": "incluirMarcadoresLoteNotasServico();",
+      "class": ""
+    },
+    {
+      "text": "Baixar XMLs NFSe",
+      "href": "#",
+      "onclick": "obterXMLsNFSe();",
+      "class": ""
+    },
+    {
+      "text": "Enviar NFSe por e-mail",
+      "href": "#",
+      "onclick": "enviarEmailNFSe();",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 1x",
+      "href": "#",
+      "onclick": "",
+      "class": ""
+    },
+    {
+      "text": "Parcelado em 2x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 3x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 4x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 5x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 6x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 7x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 8x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 9x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 10x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 11x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 12x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-multiplas forma-credito forma-boleto forma-crediario forma-personalizada"
+    },
+    {
+      "text": "Parcelado em 13x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 14x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 15x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 16x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 17x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 18x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 19x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 20x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 21x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 22x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 23x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    },
+    {
+      "text": "Parcelado em 24x",
+      "href": "#",
+      "onclick": "",
+      "class": "forma-pagamento forma-credito"
+    }
+  ],
+  "windowFns": [
+    "Paginacao",
+    "atualizarMarcacaoPaginacao",
+    "paginacao",
+    "removerPaginacao",
+    "getHtmlpaginacaoSimplificada",
+    "testeSinalizacaoRelatorios",
+    "testeSinalizacaoPreferencias",
+    "marcarAtivacaoFiltro",
+    "atualizarDadosVisualizacao",
+    "executarAcaoContextMenuItem",
+    "atualizarVisualizacaoFormulario",
+    "setarOrdenacaoTabelaFootable",
+    "exibirNotificacaoToastr",
+    "iniciarFormatacaoNumerica",
+    "xajax_listarNotasServico",
+    "xajax_obterNotaServico",
+    "xajax_incluirNota",
+    "xajax_excluirNotas",
+    "xajax_obterNota",
+    "xajax_obterNotaServicoPorVenda",
+    "xajax_obterNotaServicoPorDuplicata",
+    "xajax_salvarNota",
+    "xajax_cancelarNota",
+    "xajax_listarNotas",
+    "xajax_verificarExclusaoNotaServico",
+    "xajax_addServico",
+    "xajax_estornarContasNota",
+    "xajax_lancarContasNota",
+    "xajax_obterProximoNumeroDeNota",
+    "xajax_getSeriePadraoENumeroDaProximaNota",
+    "xajax_obterNotasParaImprimirLote",
+    "xajax_getNotaParaImpressao",
+    "xajax_setarNotasComoPendentes",
+    "xajax_obterNotaServicoPorOS",
+    "xajax_imprimirNotasServico",
+    "xajax_obterPacoteDadosImpressaoNotasServico",
+    "xajax_enviarNFSes",
+    "xajax_cancelarNFSe",
+    "xajax_enviarNFSe",
+    "xajax_getNFSe",
+    "xajax_marcarNFSeEnviada",
+    "xajax_marcarNFSeCancelada",
+    "xajax_imprimirNFSeSelecionada",
+    "xajax_getSenhaCartaoNFSe",
+    "xajax_getEnvelopeAssinaturaNFSe",
+    "xajax_getEnvelopeCancelamentoNFSe",
+    "xajax_consultarNotasFiscais",
+    "xajax_obterNotasServicoParaEnviarLote",
+    "xajax_consultarSituacaoLoteRpsEnvio",
+    "xajax_consultarSituacaoNFSeModelo",
+    "xajax_consultarLoteNFSeModelo",
+    "excluirNotificacao",
+    "notificacao_marcarComoLida",
+    "notificacao_marcarTodasComoLidas",
+    "notaId",
+    "situacao",
+    "listaServicos",
+    "idNotaACancelar",
+    "idNotaAEnviar",
+    "cacheDeveUsarServicoExternoNfse",
+    "ORIGEM_INTEGRACAO_ENOTAS",
+    "ORIGEM_INTEGRACAO_NFSE_NACIONAL",
+    "setIdLocalPrestacao",
+    "paginarNotasServico",
+    "fitrarSituacao",
+    "incluirNotaServico",
+    "editarNotaServico",
+    "onRefreshAcoesNotaServico",
+    "salvarNotaServico",
+    "cancelarEdicaoNota",
+    "imprimirNFSEaPartirDaLista",
+    "ajustarFormEnvioDocNFSe",
+    "copiarNota",
+    "estornarContasNota",
+    "lancarContasNota",
+    "abrirPopupNFSe",
+    "closePopupNfse",
+    "ajustarFormNfse",
+    "obterNotaServicoVenda",
+    "obterNotaServicoOS",
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "imprimir",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "abrirFiltroPorLabel",
+    "gerarHtmlAtributos",
+    "emitirEventoEdicaoCarregada",
+    "abrirModalRebrandOlist",
+    "abrirPopupEnvioDocumento",
+    "emitirCobranca",
+    "obterNotaServicoDuplicata",
+    "ajustarCamposModeloNFSe",
+    "abrirModalListaServicoExterno",
+    "marcarNFSeComoEnviada",
+    "marcarNFSeEnviada",
+    "abrirPopupExcluirNotaServico",
+    "excluirVendaNota",
+    "incluirMarcadoresLoteNotasServico",
+    "obterXMLsNFSe",
+    "enviarEmailNFSe",
+    "obterFiltrosNotasServico",
+    "imprimirRelatorioNotasServico",
+    "alterarSituacaoNotaServicoSuporte",
+    "selectCnaeNota",
+    "abrirPopupOutrasOpcoesNFSe",
+    "obterXMLNFSe",
+    "obterXMLNotaServicoPopup",
+    "cancelarEdicaoCtb",
+    "imprimindoNotas",
+    "proximoIdNota",
+    "idNotaAtual",
+    "idxNotaAtual",
+    "qtdeNotas",
+    "qtdeNotasImpressas",
+    "imprimirPendentes",
+    "imprimirSelecionadas",
+    "imprimirSelecionada",
+    "abrirFormSetarNotasComoPendentes",
+    "ajustarFormLoteNotasServicoPendentes",
+    "ajustarFormLoteImpressaoNotasServico"
+  ],
+  "buttons": [
+    {
+      "text": "Olist",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:justify-center om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 40
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-[40px] om:h-[40px] om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:transition-all om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 96
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 161
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "pdv",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 209
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://internet-banking.olistcontadigital.com.br",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 257
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "olist_envios",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 305
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://agents.olist.com/chats/new/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 353
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "credito_da_olist",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 401
+      }
+    },
+    {
+      "text": "AD TE",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 70,
+        "x": 16,
+        "y": 726
+      }
+    },
+    {
+      "text": "Início",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "index",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 133
+      }
+    },
+    {
+      "text": "Cadastros",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contatos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 181
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "estoques",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 229
+      }
+    },
+    {
+      "text": "Vendas",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "crm",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 277
+      }
+    },
+    {
+      "text": "Finanças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "caixa",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 325
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 373
+      }
+    },
+    {
+      "text": "Canal de ideias",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ideias",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 685
+      }
+    },
+    {
+      "text": "Indique e ganhe",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "https://cloud.comunicacao.olist.com/indique-e-ganhe",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 729
+      }
+    },
+    {
+      "text": "Configurações",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 773
+      }
+    },
+    {
+      "text": "Fixar menu",
+      "tag": "button",
+      "id": "",
+      "class": "om:relative om:inline-flex om:items-center om:h-6 om:w-10 om:cursor-pointer om:rounded-full om:transition-colors om:focus:outline-none om:bg-[#0A4EE4]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 18,
+        "h": 24,
+        "x": 123,
+        "y": 843
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 224,
+        "h": 21,
+        "x": 81,
+        "y": 24
+      }
+    },
+    {
+      "text": "Contratos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 70
+      }
+    },
+    {
+      "text": "Ordens de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "ordem_servicos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 118
+      }
+    },
+    {
+      "text": "Notas de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043F",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 166
+      }
+    },
+    {
+      "text": "Cobranças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "cobrancas",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 214
+      }
+    },
+    {
+      "text": "Relatórios",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 262
+      }
+    },
+    {
+      "text": "Configuração da Nota Fiscal Eletrônica de Serviços (NFSe)",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "parametros_notas_servico",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 390,
+        "h": 18,
+        "x": 809,
+        "y": 15
+      }
+    },
+    {
+      "text": "início",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 35,
+        "h": 18,
+        "x": 367,
+        "y": 72
+      }
+    },
+    {
+      "text": "serviços",
+      "tag": "a",
+      "id": "",
+      "class": "dropdown-toggle",
+      "href": "javascript:void(0)",
+      "onclick": "return false;",
+      "visible": true,
+      "box": {
+        "w": 66,
+        "h": 18,
+        "x": 412,
+        "y": 72
+      }
+    },
+    {
+      "text": "imprimir",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 97,
+        "h": 32,
+        "x": 967,
+        "y": 67
+      }
+    },
+    {
+      "text": "enviar pendentes",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 158,
+        "h": 32,
+        "x": 1069,
+        "y": 67
+      }
+    },
+    {
+      "text": "incluir nota fiscal",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-primary btn-fab",
+      "href": "#",
+      "onclick": "incluirNotaServico(); return false;",
+      "visible": true,
+      "box": {
+        "w": 152,
+        "h": 32,
+        "x": 1233,
+        "y": 67
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "listar();",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 807,
+        "y": 153
+      }
+    },
+    {
+      "text": "Últimos 30 dias",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle has-tipsy-top",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 123,
+        "h": 32,
+        "x": 857,
+        "y": 153
+      }
+    },
+    {
+      "text": "filtros",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-toggle",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 77,
+        "h": 32,
+        "x": 985,
+        "y": 153
+      }
+    },
+    {
+      "text": "limpar filtros",
+      "tag": "a",
+      "id": "",
+      "class": "filter-label filter-clear",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 119,
+        "h": 30,
+        "x": 1067,
+        "y": 153
+      }
+    },
+    {
+      "text": "todas",
+      "tag": "a",
+      "id": "sit-",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 82,
+        "h": 41,
+        "x": 367,
+        "y": 208
+      }
+    },
+    {
+      "text": "pendentes",
+      "tag": "a",
+      "id": "sit-1",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 118,
+        "h": 41,
+        "x": 465,
+        "y": 208
+      }
+    },
+    {
+      "text": "emitidas",
+      "tag": "a",
+      "id": "sit-2",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 102,
+        "h": 41,
+        "x": 599,
+        "y": 208
+      }
+    },
+    {
+      "text": "canceladas",
+      "tag": "a",
+      "id": "sit-3",
+      "class": "item-sit filter-apply",
+      "href": "#",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 123,
+        "h": 41,
+        "x": 718,
+        "y": 208
+      }
+    },
+    {
+      "text": "alterar pesquisa",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-primary hidden-xs",
+      "href": "",
+      "onclick": "$(\"#pesquisa-mini\").focus();",
+      "visible": true,
+      "box": {
+        "w": 149,
+        "h": 32,
+        "x": 661,
+        "y": 505
+      }
+    },
+    {
+      "text": "limpar filtros",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "$(\".filter-clear\").first().click();",
+      "visible": true,
+      "box": {
+        "w": 105,
+        "h": 32,
+        "x": 812,
+        "y": 505
+      }
+    },
+    {
+      "text": "Configurações ERP",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hov",
+      "href": "preferencias_servicos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 232,
+        "h": 40,
+        "x": 77,
+        "y": 730
+      }
+    },
+    {
+      "text": "auto",
+      "tag": "button",
+      "id": "",
+      "class": "om:px-3 om:py-1 om:rounded-full om:text-[12px] om:font-medium om:transition-all om:cursor-pointer om:text-[#3E3E3D] om:hover:text-[#10100F]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 49,
+        "h": 24,
+        "x": 145,
+        "y": 847
+      }
+    },
+    {
+      "text": "claro",
+      "tag": "button",
+      "id": "",
+      "class": "om:px-3 om:py-1 om:rounded-full om:text-[12px] om:font-medium om:transition-all om:cursor-pointer om:text-[#3E3E3D] om:hover:text-[#10100F]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 51,
+        "h": 24,
+        "x": 194,
+        "y": 847
+      }
+    },
+    {
+      "text": "escuro",
+      "tag": "button",
+      "id": "",
+      "class": "om:px-3 om:py-1 om:rounded-full om:text-[12px] om:font-medium om:transition-all om:cursor-pointer om:bg-[#E8EFFF] om:text-[#0A4EE4] om:shadow-sm",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 60,
+        "h": 24,
+        "x": 244,
+        "y": 847
+      }
+    },
+    {
+      "text": "voltar",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-breadcrumb-voltar",
+      "href": "javascript:void(0)",
+      "onclick": "cancelarEdicaoNota();",
+      "visible": true,
+      "box": {
+        "w": 77,
+        "h": 30,
+        "x": 367,
+        "y": 67
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "toggleDatepicker('#dataEmissao');",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 1333,
+        "y": 252
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "displayWait('pleasewait');autoCompletarContato('contato','setIdContato', [1, 0]);",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 1333,
+        "y": 502
+      }
+    },
+    {
+      "text": "Buscar dados do CEP",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "obterDadosCEP($('#cep').val());",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 556,
+        "y": 672
+      }
+    },
+    {
+      "text": "remover",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-link btn-xs pull-right",
+      "href": "",
+      "onclick": "event.preventDefault(); limparCodigoTribNacional();",
+      "visible": true,
+      "box": {
+        "w": 76,
+        "h": 28,
+        "x": 952,
+        "y": 1098
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "buscarListaCodTribNacional();",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 988,
+        "y": 1131
+      }
+    },
+    {
+      "text": "remover",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-link btn-xs pull-right",
+      "href": "",
+      "onclick": "event.preventDefault(); limparCodListaNBS();",
+      "visible": true,
+      "box": {
+        "w": 76,
+        "h": 28,
+        "x": 693,
+        "y": 1186
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "buscarListaNBS();",
+      "visible": true,
+      "box": {
+        "w": 32,
+        "h": 32,
+        "x": 729,
+        "y": 1219
+      }
+    },
+    {
+      "text": "salvar",
+      "tag": "button",
+      "id": "botaoSalvar",
+      "class": "btn btn-primary",
+      "href": "",
+      "onclick": "salvarNotaServico();",
+      "visible": true,
+      "box": {
+        "w": 81,
+        "h": 32,
+        "x": 367,
+        "y": 844
+      }
+    },
+    {
+      "text": "cancelar",
+      "tag": "button",
+      "id": "botaoCancelar",
+      "class": "btn btn-default",
+      "href": "",
+      "onclick": "cancelarEdicaoNota(true);",
+      "visible": true,
+      "box": {
+        "w": 80,
+        "h": 32,
+        "x": 453,
+        "y": 844
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "text": "todas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"\" class=\"item-sit filter-apply\" id=\"sit-\">Todas <span class=\"totalizador-aba\" data-total-id=\"geral\"></span></a>"
+    },
+    {
+      "text": "pendentes",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"1\" class=\"item-sit filter-apply\" id=\"sit-1\"><div class=\"icone_pendente icon-led icon-led-yellow has-tipsy\" original-title=\"Pendente\"></div> Pendentes <span class=\"totalizador-aba\" data-total-id=\"1\"></span></a>"
+    },
+    {
+      "text": "emitidas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"2\" class=\"item-sit filter-apply\" id=\"sit-2\"><div class=\"icone_emitida icon-led icon-led-green has-tipsy\" original-title=\"Emitida\"></div> Emitidas <span class=\"totalizador-aba\" data-total-id=\"2\"></span></a>"
+    },
+    {
+      "text": "canceladas",
+      "class": "item-sit filter-apply",
+      "active": false,
+      "html": "<a href=\"#\" data-filter=\"3\" class=\"item-sit filter-apply\" id=\"sit-3\"><div class=\"icone_cancelada icon-led icon-led-grey has-tipsy\" original-title=\"Cancelada\"></div> Canceladas <span class=\"totalizador-aba\" data-total-id=\"3\"></span></a>"
+    },
+    {
+      "text": "mais Situação:Todas",
+      "class": "dropdown-toggle",
+      "active": false,
+      "html": "<a class=\"dropdown-toggle\" data-toggle=\"dropdown\" href=\"#\"><span class=\"tabdrop-more-default\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span><span class=\"tabdrop-more-mobile hide\"><span class=\"btn btn-menu-acoes\"><span class=\"tab-label\">Situação:</span>Todas <span class=\"totalizador-aba\" data-total-id=\"geral\"></span></span></span></a>"
+    },
+    {
+      "text": "Parcelas",
+      "class": "",
+      "active": false,
+      "html": "<a href=\"#\" onclick=\"alterarAbaParcelas('parcelas'); return false;\">Parcelas</a>"
+    },
+    {
+      "text": "Vales-troca",
+      "class": "",
+      "active": false,
+      "html": "<a href=\"#\" onclick=\"alterarAbaParcelas('vales'); return false;\">Vales-troca</a>"
+    },
+    {
+      "text": "mais mais",
+      "class": "dropdown-toggle",
+      "active": false,
+      "html": "<a class=\"dropdown-toggle\" data-toggle=\"dropdown\" href=\"#\"><span class=\"tabdrop-more-default\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span><span class=\"tabdrop-more-mobile hide\"><span class=\"btn btn-menu-acoes\">mais <i class=\"icon-more\"></i></span></span></a>"
+    }
+  ],
+  "headers": [
+    "Nº",
+    "Dias",
+    "Data",
+    "Valor",
+    "Forma",
+    "Detalhes",
+    "",
+    "Nº",
+    "Código",
+    "Valor",
+    "Observações",
+    ""
+  ],
+  "formLabels": [
+    "Período",
+    "Marcador",
+    "Série",
+    "Número DPS",
+    "Número NFS-e",
+    "Data emissão",
+    "Id Externo NFS-e",
+    "Tomador não identificado",
+    "Contato",
+    "Tipo de pessoa",
+    "CPF",
+    "Inscrição estadual",
+    "Inscrição municipal",
+    "Código de regime tributário",
+    "CEP",
+    "Município",
+    "UF",
+    "Bairro",
+    "Endereço",
+    "Número",
+    "Complemento",
+    "E-mail",
+    "Fone / Fax",
+    "Descrição",
+    "Valor",
+    "Código de Tributação Nacional",
+    "Código de Tributação do Município",
+    "Nomenclatura Brasileira de Serviços (NBS)",
+    "Código de natureza da operação (NFSe)",
+    "Informar município de prestação do serviço diferente do tomador/prestador",
+    "Local da prestação do serviço",
+    "IR",
+    "Valor do IR",
+    "ISS",
+    "Valor ISS",
+    "INSS",
+    "Valor do INSS",
+    "ISS Retido",
+    "Enviar Alíquota ISSQN (pAliq) na DPS",
+    "Cálculo ligado Cálculo automático dos impostos federais. Por padrão, os impostos federais são calculados e destacados ap",
+    "COFINS",
+    "Valor do COFINS",
+    "PIS",
+    "Valor do PIS",
+    "Percentual retenção - Contribuições Sociais",
+    "Valor retido - Contribuições Sociais",
+    "Valor total",
+    "Valor líquido",
+    "Percentual Federal",
+    "Percentual Estadual",
+    "Percentual Municipal",
+    "Percentual da alíquota do SN",
+    "Vendedor",
+    "Comissão",
+    "Valor comissão",
+    "Forma de recebimento",
+    "Conta",
+    "Meio",
+    "Gateway",
+    "Conta bancária",
+    "Bandeira",
+    "Condição de pagamento de cartão",
+    "Vencimento",
+    "Categoria",
+    "Permitir pagamento com Boleto e Pix",
+    "Condição de pagamento",
+    "Enviar notificações de cobrança beta",
+    "Observações",
+    "Texto IR",
+    "Marcadores"
+  ],
+  "formFooter": [
+    {
+      "text": "Imprimir",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "onclick": ""
+    },
+    {
+      "text": "Enviar pendentes",
+      "class": "btn btn-default featured-action prevent-dbclick has-tipsy",
+      "onclick": ""
+    },
+    {
+      "text": "Últimos 30 dias",
+      "class": "btn btn-default item-per filter-apply active",
+      "onclick": "ativarTabPeriodo('#div-ultimos-30', this); return false;"
+    },
+    {
+      "text": "Sem filtro",
+      "class": "btn btn-default item-per filter-apply",
+      "onclick": "ativarTabPeriodo('', this); return false;"
+    },
+    {
+      "text": "Do dia",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-data', this); return false;"
+    },
+    {
+      "text": "Do mês",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-mes', this); return false;"
+    },
+    {
+      "text": "Do intervalo",
+      "class": "btn btn-default item-per",
+      "onclick": "ativarTabPeriodo('#div-periodo', this); return false;"
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Aplicar",
+      "class": "btn btn-primary filter-apply",
+      "onclick": ""
+    },
+    {
+      "text": "Cancelar",
+      "class": "btn btn-default filter-toggle",
+      "onclick": ""
+    },
+    {
+      "text": "Alterar pesquisa",
+      "class": "btn btn-primary hidden-xs",
+      "onclick": "$(\"#pesquisa-mini\").focus();"
+    },
+    {
+      "text": "Alterar pesquisa",
+      "class": "btn btn-primary hidden-sm hidden-md hidden-lg",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Limpar filtros",
+      "class": "btn btn-default",
+      "onclick": "$(\".filter-clear\").first().click();"
+    },
+    {
+      "text": "Totais",
+      "class": "btn btn-default btn-toggle-totais-mobile",
+      "onclick": "toggleTotaisMobile();"
+    },
+    {
+      "text": "Filtros e busca",
+      "class": "btn btn-default btn-ghost btn-toggle-filtros-mobile filter-active",
+      "onclick": "toggleFiltrosMobile();"
+    },
+    {
+      "text": "Aplicar filtros",
+      "class": "btn btn-primary",
+      "onclick": "listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Limpar",
+      "class": "btn btn-default",
+      "onclick": "removerTodosFiltros(); listar(); ocultarFiltrosMobile();"
+    },
+    {
+      "text": "Editar",
+      "class": "btn btn-primary btn-edicao-item",
+      "onclick": "habilitarEdicao();"
+    },
+    {
+      "text": "Gerar parcelas",
+      "class": "btn btn-default forma-pagamento forma-multiplas forma-boleto forma-crediario forma-duplicata_mercantil forma-cheque form",
+      "onclick": "gerarParcelasManualmente();"
+    },
+    {
+      "text": "salvar",
+      "class": "btn btn-primary",
+      "onclick": "salvarNotaServico();"
+    },
+    {
+      "text": "cancelar",
+      "class": "btn btn-default",
+      "onclick": "cancelarEdicaoNota(true);"
+    }
+  ]
+}

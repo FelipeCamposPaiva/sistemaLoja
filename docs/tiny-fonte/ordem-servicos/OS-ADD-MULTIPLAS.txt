@@ -1,0 +1,55 @@
+
+Forma de recebimento
+Selecione
+Dinheiro
+Cartão de crédito
+Cartão de débito
+Boleto
+Cheque
+Depósito
+Crediário
+Vale-troca
+Pix
+Link de pagamento
+Cashback
+Vale-presente
+Múltiplas
+Categoria
+Selecione
+13º
+Contabilidade
+Água
+Aluguéis e Condomínio
+Alvará
+IPTU
+Luz
+Material de Limpeza
+Sindicato
+Sistema
+Taxa de Incendio
+Telecomunicação, Internet
+Vale Alimentação
+Vale Combustivel
+Vale Refeição
+Vale Transporte
+13° - FGTS
+13° - INSS
+13º
+Admissional
+Ferias
+Ferias - 1/3
+Ferias - FGTS
+Ferias - INSS
+Folha Sálarial
+Folha Sálarial - FGTS
+Folha Sálarial - INSS
+Recisão
+Sindicato
+Vale Combustivel
+Vale Refeição
+Vale Transporte
+Comissão - Recarga Cartão
+Compra - Imovel
+Compra - Maquina
+Compra - Reforma...
+Compra - S

@@ -1,0 +1,403 @@
+{
+  "capturedAt": "2026-12-16T05:16:50.387Z",
+  "dialogs": [],
+  "passos": {
+    "40-periodo-dia": {
+      "erro": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByText('do dia', { exact: true })\n",
+      "dialogs": []
+    },
+    "41-periodo-mes": {
+      "erro": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByText('do mês', { exact: true })\n",
+      "dialogs": []
+    },
+    "42-periodo-intervalo": {
+      "erro": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByText('do intervalo', { exact: true })\n",
+      "dialogs": []
+    },
+    "43-periodo-previstos": {
+      "erro": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for getByText('previstos para', { exact: true })\n",
+      "dialogs": []
+    },
+    "44-imprimir-topo": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios imprimir CTRL+ENTER mais ações fechar ESC",
+      "popup": null,
+      "dialogs": []
+    },
+    "45-selecao-mais": {
+      "erro": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('button, a').filter({ hasText: /^mais ações$/ }).last()\n",
+      "dialogs": []
+    },
+    "46-imprimir-detalhe": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios imprimir CTRL+ENTER layout padrão mais ações fechar ESC",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-imprimir-estrutura": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios imprimir CTRL+ENTER mais ações fechar ESC",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-imprimir-etiquetas-dos-produtos": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "Imprimir etiquetas Modelo da etiqueta Pimaco Quantidade obtida através do estoque atual Produto Quantidade TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) reutilizar folha imprimir cancelar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-imprimir-necessidade-materiais": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios imprimir CTRL+ENTER mais ações fechar ESC",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-visualizar-tarefas": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "Tarefas da Ordem de Produção Etapas Tarefa Data Início Data Termino Situação 1 03/10/2026 22 03/10/2026 22:05 2 03/10/2026 22:10 03/10/2026 :22:11 coter jgf hgfh hgfh fechar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-ocorrências": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "Ocorrências Data Ocorrência 03/10/2026 23:57:00 Alteração da tarefa 1 data de início = 03/10/2026 22 data de término = 03/10/2026 22:05 situação Finalizada 03/10/2026 23:57:22 Alteração da tarefa 2 data de início = 03/10/2026 22:10 data de término = 03/10/2026 :22:11 situação Finalizada fechar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-clonar": {
+      "url": "https://erp.olist.com/ordens_producao#add",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos ordens de produção Ordem de Produção Produto a ser produzido Quantidade UN Data (dd/mm/aaaa) Data prevista (dd/mm/aaaa) Número da OP Número da ordem de produção Composição Produto Código (SKU) Quantidade Quantidade Total PAPEL FOTOGRAFICO BRILHANTE GLOSSY 230G - A4 96303 2,0000 FL 2,0000 FL HM - Personalizado HM-002 30,0000 UN 30,0000 UN Etapas da Produção Nro Etapa Data Início Data Fim Situação 1 1 03/10/2026 22 03/10/2026 22:05 2 2 03/10/2026 22:10 03/10/2026 :22:11 3 coter -- -- 4 jgf -- -- 5 hgfh -- -- 6 hgfh -- -- Observações Marcadores Separados por vírgula ou tab salvar cancelar",
+      "popup": null,
+      "dialogs": []
+    },
+    "46-marcadores": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "Marcadores Marcadores Separados por vírgula ou tab salvar AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V 01 imprimir lançar estoque alterar marcadores mais ações ",
+      "popup": null,
+      "dialogs": []
+    },
+    "47-form-add": {
+      "url": "https://erp.olist.com/ordens_producao#add",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos ordens de produção Ordem de Produção Produto a ser produzido Quantidade un Data (dd/mm/aaaa) Data prevista (dd/mm/aaaa) Número da OP Número da ordem de produção Composição Etapas da Produção Nro Etapa Data Início Data Fim Situação Observações Marcadores Separados por vírgula ou tab salvar cancelar",
+      "popup": null,
+      "dialogs": []
+    },
+    "48-form-edit": {
+      "url": "https://erp.olist.com/ordens_producao#edit/960932147",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos ordens de produção Ordem de Produção V pendente Produto a ser produzido Quantidade UN Data (dd/mm/aaaa) Data prevista (dd/mm/aaaa) Número da OP Número da ordem de produção Composição Produto Código (SKU) Quantidade Quantidade Total PAPEL FOTOGRAFICO BRILHANTE GLOSSY 230G - A4 96303 2,0000 FL 2,0000 FL HM - Personalizado HM-002 30,0000 UN 30,0000 UN Etapas da Produção Nro Etapa Data Início Data Fim Situação 1 1 03/10/2026 22 03/10/2026 22:05 2 2 03/10/2026 22:10 03/10/2026 :22:11 3 coter -- -- 4 jgf -- -- 5 hgfh -- -- 6 hgfh -- -- Observações Marcadores Separados por vírgula ou tab salvar cancelar",
+      "popup": null,
+      "dialogs": []
+    },
+    "49-vazio": {
+      "erro": "Error: locator.fill: Error: strict mode violation: locator('input[placeholder*=\\'Pesquise\\']') resolved to 2 elements:\n    1) <input type=\"text\" id=\"pesquisa-mini\" class=\"form-control\" onkeypress=\"if (event.keyCode == 13) {listar();}\" placeholder=\"Pesquise pelo produto ou número da ordem\"/> aka getB",
+      "dialogs": []
+    },
+    "50-finalizada": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Sua pesquisa não retornou resultados. Tente outras opções de situações, períodos ou remova os filtros. alterar pesquisa limpar filtros",
+      "popup": null,
+      "dialogs": []
+    },
+    "51-cancelada": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Sua pesquisa não retornou resultados. Tente outras opções de situações, períodos ou remova os filtros. alterar pesquisa limpar filtros",
+      "popup": null,
+      "dialogs": []
+    },
+    "52-andamento": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Sua pesquisa não retornou resultados. Tente outras opções de situações, períodos ou remova os filtros. alterar pesquisa limpar filtros",
+      "popup": null,
+      "dialogs": []
+    },
+    "53-todas": {
+      "url": "https://erp.olist.com/ordens_producao#list",
+      "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios início suprimentos ordens de produção imprimir incluir ordem de produção Ordens de produção por período filtros todas 01 em aberto 01 em andamento finalizada cancelada Número Pedidos Data Data Prevista Código (SKU) - Descrição do produto Quantidade Un Marcadores Integrações 1 03/10/2026 08/10/2026 TOPO DE BOLO SIMPLES - PERSONALIZADO (PRAZO DE 3-5 DIAS UTEIS) 1,0000 UN V ",
+      "popup": null,
+      "dialogs": []
+    }
+  },
+  "formAdd": {
+    "labels": [
+      "Período Sem filtro Do dia Do mês Do intervalo Previstos para",
+      "Período",
+      "De",
+      "Até",
+      "Número do Pedido de Venda",
+      "Número do Pedido de Venda",
+      "Produto a ser produzido",
+      "Produto a ser produzido",
+      "Quantidade un",
+      "Quantidade",
+      "Data (dd/mm/aaaa)",
+      "Data",
+      "Data prevista (dd/mm/aaaa)",
+      "Data prevista",
+      "Data Término (dd/mm/aaaa)",
+      "Data Término",
+      "Número da OP Número da ordem de produção",
+      "Número da OP",
+      "Pedidos Relacionados",
+      "Composição",
+      "Etapas da Produção",
+      "Observações",
+      "Observações",
+      "Marcadores Separados por vírgula ou tab",
+      "Marcadores"
+    ],
+    "inputs": [
+      {
+        "id": "novo-menu-habilitado",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "pesquisa-mini",
+        "name": null,
+        "placeholder": "Pesquise pelo produto ou número da ordem",
+        "type": "text"
+      },
+      {
+        "id": "mes",
+        "name": "mes",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "p-data",
+        "name": "p-data",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "data-ini",
+        "name": "data-ini",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "data-fim",
+        "name": "data-fim",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "numeroPedido",
+        "name": "numeroPedido",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "",
+        "name": null,
+        "placeholder": null,
+        "type": "checkbox"
+      },
+      {
+        "id": "marcado960932147",
+        "name": "marcado960932147",
+        "placeholder": null,
+        "type": "checkbox"
+      },
+      {
+        "id": "",
+        "name": null,
+        "placeholder": null,
+        "type": "checkbox"
+      },
+      {
+        "id": "itemNumber",
+        "name": "itemNumber",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "id",
+        "name": "id",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "idOrigem",
+        "name": "idOrigem",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "gerarOC",
+        "name": "gerarOC",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "gerarOP",
+        "name": "gerarOP",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "produto",
+        "name": "produto",
+        "placeholder": "Pesquise por descrição, código (SKU) ou GTIN",
+        "type": "text"
+      },
+      {
+        "id": "idProduto",
+        "name": "idProduto",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "quantidade",
+        "name": "quantidade",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "dataInicio",
+        "name": "dataInicio",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "dataPrevista",
+        "name": "dataPrevista",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "dataTermino",
+        "name": "dataTermino",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "numero",
+        "name": "numero",
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "observacoes",
+        "name": "observacoes",
+        "placeholder": null,
+        "type": null
+      },
+      {
+        "id": "campoMarcacoesObjeto",
+        "name": "campoMarcacoesObjeto",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "",
+        "name": null,
+        "placeholder": null,
+        "type": "text"
+      },
+      {
+        "id": "configuracoesFrameImpressaoEtiquetas",
+        "name": "configuracoesFrameImpressaoEtiquetas",
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "dec_qtde",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "dec_valor",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "jsParams___sessionParameters",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "jsParams_xajax",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "jsParams_menuLisChat",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      },
+      {
+        "id": "jsParams_menu",
+        "name": null,
+        "placeholder": null,
+        "type": "hidden"
+      }
+    ],
+    "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos ordens de produção Ordem de Produção Produto a ser produzido Quantidade un Data (dd/mm/aaaa) Data prevista (dd/mm/aaaa) Número da OP Número da ordem de produção Composição Etapas da Produção Nro Etapa Data Início Data Fim Situação Observações Marcadores Separados por vírgula ou tab salvar cancelar"
+  },
+  "formEdit": {
+    "text": "AD TE ERP Início Cadastros Suprimentos Vendas Finanças Serviços Canal de ideias Indique e ganhe Configurações Fixar menu Suprimentos WMS Novo Controle de Estoques Ordens de Compra Serviços Tomados Notas de Entrada Conferência de compra Ordens de Produção Necessidades de Compra Giro de Estoque FCI Relatórios voltar início suprimentos ordens de produção Ordem de Produção V pendente Produto a ser produzido Quantidade UN Data (dd/mm/aaaa) Data prevista (dd/mm/aaaa) Número da OP Número da ordem de produção Composição Produto Código (SKU) Quantidade Quantidade Total PAPEL FOTOGRAFICO BRILHANTE GLOSSY 230G - A4 96303 2,0000 FL 2,0000 FL HM - Personalizado HM-002 30,0000 UN 30,0000 UN Etapas da Produção Nro Etapa Data Início Data Fim Situação 1 1 03/10/2026 22 03/10/2026 22:05 2 2 03/10/2026 22:10 03/10/2026 :22:11 3 coter -- -- 4 jgf -- -- 5 hgfh -- -- 6 hgfh -- -- Observações Marcadores Separados por vírgula ou tab salvar cancelar",
+    "buttons": [
+      "Notificações",
+      "AD",
+      "AD\nTE",
+      "Início",
+      "Cadastros",
+      "Suprimentos",
+      "Vendas",
+      "Finanças",
+      "Serviços",
+      "Canal de ideias",
+      "Indique e ganhe",
+      "Configurações",
+      "Suprimentos",
+      "WMS\n\nNovo",
+      "Controle de Estoques",
+      "Ordens de Compra",
+      "Serviços Tomados",
+      "Notas de Entrada",
+      "Conferência de compra",
+      "Ordens de Produção",
+      "Necessidades de Compra",
+      "Giro de Estoque",
+      "FCI",
+      "Relatórios",
+      "Início",
+      "Suprimentos",
+      "Início",
+      "Cadastros",
+      "Suprimentos",
+      "Vendas",
+      "Finanças",
+      "Serviços",
+      "Imprimir",
+      "Incluir ordem de produção",
+      "Mais açõesAções",
+      "Imprimir relatório",
+      "por período",
+      "Sem filtro",
+      "Do dia",
+      "Do mês",
+      "Do intervalo",
+      "Previstos para",
+      "Aplicar",
+      "Cancelar",
+      "filtros",
+      "Aplicar",
+      "Cancelar",
+      "limpar filtros",
+      "Todas 01",
+      "Em aberto 01"
+    ]
+  },
+  "pager": {
+    "html": "",
+    "text": false
+  }
+}

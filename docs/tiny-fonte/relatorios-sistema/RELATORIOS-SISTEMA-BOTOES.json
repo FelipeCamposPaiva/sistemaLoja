@@ -1,0 +1,789 @@
+{
+  "capturedAt": "2026-12-14T20:16:48.243Z",
+  "fonte": "https://erp.olist.com/relatorios_sistema?id=6",
+  "pageUrl": "https://erp.olist.com/relatorios_sistema?id=6",
+  "acoesMenu": [
+    {
+      "text": "Início",
+      "href": "index",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Cadastros",
+      "href": "contatos",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Suprimentos",
+      "href": "estoques",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Vendas",
+      "href": "crm",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Finanças",
+      "href": "caixa",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "Serviços",
+      "href": "contratos#list",
+      "onclick": "",
+      "class": "no-icon"
+    },
+    {
+      "text": "ferramentas",
+      "href": "ferramentas_geral",
+      "onclick": "",
+      "class": "no-icon"
+    }
+  ],
+  "windowFns": [
+    "atualizarTituloRelatorio",
+    "atualizarSubtituloRelatorio",
+    "imprimir",
+    "testeSinalizacaoRelatorios",
+    "showPaginaRelatorio",
+    "ajustarRelatorioPorStatus",
+    "moverAvisosSistemaParaOTopoDaPagina",
+    "displayWaitRelatorios",
+    "gerarHtmlAtributos",
+    "temaSistema",
+    "ocultarMsgAvisoSistema",
+    "cancelAnimationFrame",
+    "cancelIdleCallback",
+    "abrirPopupFiltros",
+    "abrirPopupUsuarioSuporte",
+    "abrirConfigColunasVisiveis",
+    "abrirFiltroPorLabel",
+    "abrirModalRebrandOlist",
+    "excluirNotificacao"
+  ],
+  "buttons": [
+    {
+      "text": "Olist",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:justify-center om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 40
+      }
+    },
+    {
+      "text": "",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-[40px] om:h-[40px] om:rounded-full om:overflow-hidden om:flex om:items-center om:justify-center om:transition-all om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 96
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://erp.olist.com/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 161
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "pdv",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 209
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://internet-banking.olistcontadigital.com.br",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 257
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "olist_envios",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 305
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "https://agents.olist.com/chats/new/",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 353
+      }
+    },
+    {
+      "text": "",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-10 om:h-10 om:rounded-lg om:flex om:items-center om:justify-center om:transition-all om:group om:relative om:cursor-pointer",
+      "href": "credito_da_olist",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 40,
+        "x": 16,
+        "y": 401
+      }
+    },
+    {
+      "text": "AD TE",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-10 om:rounded-lg om:flex om:flex-col om:items-center om:transition-all om:group om:relative om:pb-2 om:cursor-pointer",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 40,
+        "h": 70,
+        "x": 16,
+        "y": 726
+      }
+    },
+    {
+      "text": "Início",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "index",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 133
+      }
+    },
+    {
+      "text": "Cadastros",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "contatos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 181
+      }
+    },
+    {
+      "text": "Suprimentos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "estoques",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 229
+      }
+    },
+    {
+      "text": "Vendas",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "crm",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 277
+      }
+    },
+    {
+      "text": "Finanças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om:text-[#615F56]",
+      "href": "caixa",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 325
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-[12px] om:py-2.5 om:rounded-lg om:text-left om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 373
+      }
+    },
+    {
+      "text": "Canal de ideias",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "ideias",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 685
+      }
+    },
+    {
+      "text": "Indique e ganhe",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "https://cloud.comunicacao.olist.com/indique-e-ganhe",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 729
+      }
+    },
+    {
+      "text": "Configurações",
+      "tag": "button",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 24,
+        "h": 40,
+        "x": 72,
+        "y": 773
+      }
+    },
+    {
+      "text": "Fixar menu",
+      "tag": "button",
+      "id": "",
+      "class": "om:relative om:inline-flex om:items-center om:h-6 om:w-10 om:cursor-pointer om:rounded-full om:transition-colors om:focus:outline-none om:bg-[#0A4EE4]",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 18,
+        "h": 24,
+        "x": 123,
+        "y": 843
+      }
+    },
+    {
+      "text": "Serviços",
+      "tag": "button",
+      "id": "",
+      "class": "om:flex om:items-center om:gap-2 om:w-full om:text-left om:cursor-pointer om:group",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 224,
+        "h": 21,
+        "x": 81,
+        "y": 24
+      }
+    },
+    {
+      "text": "Contratos",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 70
+      }
+    },
+    {
+      "text": "Ordens de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "ordem_servicos",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 118
+      }
+    },
+    {
+      "text": "Notas de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "notas_servico#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 166
+      }
+    },
+    {
+      "text": "Cobranças",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:hover:bg-[#1F1F1E]/4 om:hover:text-[#10100F] om",
+      "href": "cobrancas",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 214
+      }
+    },
+    {
+      "text": "Relatórios",
+      "tag": "a",
+      "id": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7EDF8] om:text-[#043FBE]",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 240,
+        "h": 40,
+        "x": 73,
+        "y": 262
+      }
+    },
+    {
+      "text": "início",
+      "tag": "a",
+      "id": "",
+      "class": "",
+      "href": "index",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 35,
+        "h": 18,
+        "x": 367,
+        "y": 21
+      }
+    },
+    {
+      "text": "serviços",
+      "tag": "a",
+      "id": "",
+      "class": "dropdown-toggle",
+      "href": "contratos#list",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 66,
+        "h": 18,
+        "x": 412,
+        "y": 21
+      }
+    },
+    {
+      "text": "outros relatórios",
+      "tag": "button",
+      "id": "",
+      "class": "btn btn-primary",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 159,
+        "h": 32,
+        "x": 1214,
+        "y": 17
+      }
+    },
+    {
+      "text": "Criar relatório com a Lis",
+      "tag": "button",
+      "id": "",
+      "class": "",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 215,
+        "h": 44,
+        "x": 1132,
+        "y": 171
+      }
+    },
+    {
+      "text": "Contratos",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-link active",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 260,
+        "h": 38,
+        "x": 367,
+        "y": 294
+      }
+    },
+    {
+      "text": "Notas de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-link ",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 260,
+        "h": 38,
+        "x": 367,
+        "y": 334
+      }
+    },
+    {
+      "text": "Ordens de Serviço",
+      "tag": "a",
+      "id": "",
+      "class": "btn btn-link ",
+      "href": "",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 260,
+        "h": 38,
+        "x": 367,
+        "y": 374
+      }
+    },
+    {
+      "text": "Início e Término de Contratos Consulte os contratos conforme suas datas de início e término.",
+      "tag": "a",
+      "id": "",
+      "class": "list-group-item rel-report",
+      "href": "relatorio_contrato_inicio_termino",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 330
+      }
+    },
+    {
+      "text": "Início e Término de Contratos por Mês Consulte os contratos agrupados por mês.",
+      "tag": "a",
+      "id": "",
+      "class": "list-group-item rel-report",
+      "href": "relatorio_contrato_inicio_termino_agrupado_mes",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 397
+      }
+    },
+    {
+      "text": "Relatório de Notas de Serviço Consulte as notas fiscais de serviços emitidas.",
+      "tag": "a",
+      "id": "",
+      "class": "list-group-item rel-report",
+      "href": "relatorio_notas_fiscais_servico",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 696,
+        "h": 68,
+        "x": 662,
+        "y": 525
+      }
+    },
+    {
+      "text": "Relatório de Ordens de Serviço Consulte as ordens de serviço registradas no sistema.",
+      "tag": "a",
+      "id": "",
+      "class": "list-group-item rel-report",
+      "href": "relatorio_ordens_servico",
+      "onclick": "",
+      "visible": true,
+      "box": {
+        "w": 696,
+        "h": 67,
+        "x": 662,
+        "y": 654
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "text": "Contratos",
+      "class": "btn btn-link active",
+      "active": true,
+      "href": "",
+      "html": "<a class=\"btn btn-link active\"><div class=\"space-content\"><span class=\"wrapper-name\">Contratos</span></div></a>"
+    },
+    {
+      "text": "Notas de Serviço",
+      "class": "btn btn-link ",
+      "active": false,
+      "href": "",
+      "html": "<a class=\"btn btn-link \"><div class=\"space-content\"><span class=\"wrapper-name\">Notas de Serviço</span></div></a>"
+    },
+    {
+      "text": "Ordens de Serviço",
+      "class": "btn btn-link ",
+      "active": false,
+      "href": "",
+      "html": "<a class=\"btn btn-link \"><div class=\"space-content\"><span class=\"wrapper-name\">Ordens de Serviço</span></div></a>"
+    }
+  ],
+  "groups": [
+    {
+      "tag": "h2",
+      "text": "ERP",
+      "class": "om:text-[20px] om:pb-[20px] om:font-semibold om:text-[#10100F] om:truncate om:leading-tight"
+    },
+    {
+      "tag": "h3",
+      "text": "Contratos",
+      "class": "page-header"
+    },
+    {
+      "tag": "h3",
+      "text": "Notas de Serviço",
+      "class": "page-header"
+    },
+    {
+      "tag": "h3",
+      "text": "Ordens de Serviço",
+      "class": "page-header"
+    }
+  ],
+  "cards": [
+    {
+      "text": "início serviços relatorios outros relatórios Relatórios de Serviços Gere e analise relatórios para acompanhar o desempenho de suas operações Com a Lis, nossa IA, você cria relatórios personalizados em minutos. Diga o que quer analisar e rec",
+      "class": "panel panel-list relatorios-sistema",
+      "href": "index",
+      "html": "<div class=\"panel panel-list relatorios-sistema\"><div class=\"panel-head page-head \" data-is-react=\"true\"><div class=\"top-bar\"><ol class=\"breadcrumb\"><li><a href=\"index\">Início</a></li><li class=\"dropdown dropdown-in dropdown-acesso-rapido-grupos\"><a href=\"contratos#list\" class=\"dropdown-toggle\" data-toggle=\"dropdown\" title=\"Acesso rápido\"><i class=\"fal fa-bars\" style=\"font-size: 0.65em;\"></i> Serviços</a><ul class=\"dropdown-menu\"><li class=\"\"><a href=\"index\" class=\"no-icon\">Início</a></li><li class=\"\"><a href=\"contatos\" class=\"no-icon\">Cadastros</a></li><li class=\"\"><a href=\"estoques\" class=\"no-icon\">Suprimentos</a></li><li class=\"\"><a href=\"crm\" class=\"no-icon\">Vendas</a></li><li class=\"\"><a href=\"caixa\" class=\"no-icon\">Finanças</a></li><li class=\"active\"><a href=\"contratos#list\" class=\"no-icon\">Serviços</a></li><li class=\"\"><a href=\"ferramentas_geral\" class=\"no-icon\">ferramentas</a></li></ul></li><li class=\"active\">relatorios</li></ol><div class=\"external-actions featured-actions-scope-react\"><div style=\"opacity: 1;\"><div class=\"featured-actions-container\"><button type=\"button\" class=\"btn btn-primary\"><i class=\"fal fa-file-alt\"></i>&nbsp;outros relatórios</button></div></div></di",
+      "box": {
+        "w": 1116,
+        "h": 920,
+        "x": 312,
+        "y": 0
+      }
+    },
+    {
+      "text": "Contratos Início e Término de Contratos Consulte os contratos conforme suas datas de início e término. Início e Término de Contratos por Mês Consulte os contratos agrupados por mês. Notas de Serviço Relatório de Notas de Serviço Consulte as",
+      "class": "relatorios-list col-md-12",
+      "href": "relatorio_contrato_inicio_termino",
+      "html": "<div class=\"relatorios-list col-md-12\"><div class=\"tab-pane\"><div class=\"list-group list-group-stack\"><h3 class=\"page-header\">Contratos</h3><a href=\"relatorio_contrato_inicio_termino\" class=\"list-group-item rel-report\"><span class=\"list-group-item-heading\">Início e Término de Contratos</span><span class=\"list-group-item-text\">Consulte os contratos conforme suas datas de início e término.</span></a><a href=\"relatorio_contrato_inicio_termino_agrupado_mes\" class=\"list-group-item rel-report\"><span class=\"list-group-item-heading\">Início e Término de Contratos por Mês</span><span class=\"list-group-item-text\">Consulte os contratos agrupados por mês.</span></a><h3 class=\"page-header\">Notas de Serviço</h3><a href=\"relatorio_notas_fiscais_servico\" class=\"list-group-item rel-report\"><span class=\"list-group-item-heading\">Relatório de Notas de Serviço</span><span class=\"list-group-item-text\">Consulte as notas fiscais de serviços emitidas.</span></a><h3 class=\"page-header\">Ordens de Serviço</h3><a href=\"relatorio_ordens_servico\" class=\"list-group-item rel-report\"><span class=\"list-group-item-heading\">Relatório de Ordens de Serviço</span><span class=\"list-group-item-text\">Consulte as ordens de se",
+      "box": {
+        "w": 726,
+        "h": 446,
+        "x": 647,
+        "y": 294
+      }
+    }
+  ],
+  "linksRel": [
+    {
+      "text": "Relatórios",
+      "href": "relatorios_sistema?id=6",
+      "onclick": "",
+      "class": "om:w-full om:flex om:items-center om:gap-1.5 om:px-3 om:py-2.5 om:rounded-lg om:transition-colors om:text-left om:group om:relative om:cursor-pointer om:bg-[#E7"
+    },
+    {
+      "text": "Início e Término de Contratos Consulte os contratos conforme suas datas de início e término.",
+      "href": "relatorio_contrato_inicio_termino",
+      "onclick": "",
+      "class": "list-group-item rel-report"
+    },
+    {
+      "text": "Início e Término de Contratos por Mês Consulte os contratos agrupados por mês.",
+      "href": "relatorio_contrato_inicio_termino_agrupado_mes",
+      "onclick": "",
+      "class": "list-group-item rel-report"
+    },
+    {
+      "text": "Relatório de Notas de Serviço Consulte as notas fiscais de serviços emitidas.",
+      "href": "relatorio_notas_fiscais_servico",
+      "onclick": "",
+      "class": "list-group-item rel-report"
+    },
+    {
+      "text": "Relatório de Ordens de Serviço Consulte as ordens de serviço registradas no sistema.",
+      "href": "relatorio_ordens_servico",
+      "onclick": "",
+      "class": "list-group-item rel-report"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "",
+      "id": "novo-menu-habilitado",
+      "type": "hidden",
+      "label": "",
+      "value": "S",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_featureFlags",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"release_downloadv2_relatorio_personalizado\":{\"enabled\":true,\"variant\":\"disabled\"}}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_relatorios_personalizados",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"permissoesModulos\":{\"vendas\":true,\"ContasReceber\":true,\"ContasPagar\":true,\"contato\":true,\"estoque\":true,\"produto\":true},\"permissoesUsuario\":{\"podeEd",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_relatorios",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"idGrupoModulo\":6}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams___sessionParameters",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"httpDir\":\"https:\\/\\/erp.olist.com\\/\",\"ambiente\":\"online\",\"environment\":\"online\",\"versaoSistema\":\"3.93.44\",\"sentry\":{\"enabled\":true},\"bannersExternos",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_xajax",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"Xjx-Page-Ver\":\"3.93.44\",\"cacheVersion\":\"3.93.44\",\"shouldUseV2\":false}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_menuLisChat",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"enabled\":true,\"exibirFuncoesLisPdv\":false}",
+      "placeholder": "",
+      "options": []
+    },
+    {
+      "name": "",
+      "id": "jsParams_menu",
+      "type": "hidden",
+      "label": "",
+      "value": "{\"menu\":{\"activeProductId\":\"erp\",\"productMenu\":[{\"label\":\"In\\u00edcio\",\"iconName\":\"HomeOutline\",\"link\":\"index\",\"external\":false,\"description\":null,\"su",
+      "placeholder": "",
+      "options": []
+    }
+  ]
+}
