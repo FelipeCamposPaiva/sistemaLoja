@@ -780,8 +780,9 @@ export default function OrdensProducao() {
         }
     }
 
-    function escolherProduto(produto) {
+    async function escolherProduto(produto) {
         setErro("");
+        const composicao = composicaoDoProduto(produto);
         setForm((atual) => ({
             ...atual,
             produto: produto.nome,
@@ -789,8 +790,20 @@ export default function OrdensProducao() {
             produtoId: produto.id || "",
             unidade: produto.unidade || atual.unidade || "UN",
             categoria: produto.categoria || produto.grupo || "",
-            composicao: composicaoDoProduto(produto)
+            composicao
         }));
+        const enriquecida = await Promise.all(composicao.map(async (linha) => {
+            if (linha.unidade && linha.produtoId) {
+                return linha;
+            }
+            const achado = await produtoPorSkuOuNome(linha.sku, linha.produto);
+            return {
+                ...linha,
+                unidade: linha.unidade || achado?.unidade || "",
+                produtoId: linha.produtoId || achado?.id || ""
+            };
+        }));
+        setForm((atual) => (atual && atual.produto === produto.nome ? { ...atual, composicao: enriquecida } : atual));
     }
 
     const painelOrdem = painel?.ids?.length === 1 ? ordens.find((item) => item.id === painel.ids[0]) : null;
