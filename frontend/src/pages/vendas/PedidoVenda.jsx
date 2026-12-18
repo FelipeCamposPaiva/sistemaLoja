@@ -75,10 +75,17 @@ import { listarProdutos } from "../../services/produto.service";
 import { ouvirPrecos } from "../../constants/precoPromocional";
 import ImportadorMassa from "../cadastros/ImportadorMassa";
 import {
+    buscarPedidosPorNumero,
     carregarPainelVendasContato,
     excluirPedidoVenda,
     lancarEstoquePedido,
     lancarEstoquePedidos,
+    lancarContasPedido,
+    receberPedido,
+    financeiroPedido,
+    estornarContasPedido,
+    estornarEstoquePedido,
+    cancelarPedidoVenda,
     listarPedidosDoContato,
     listarPedidosVenda,
     marcarFlagsPedido,
@@ -93,7 +100,9 @@ import {
     mesclarLeiturasPedidos
 } from "../../services/pedidoVendaImport.service";
 import { DEPOSITOS } from "../../services/estoqueLocais";
+import { centavos, parcelasCentavos } from "../../constants/vendaCalculo";
 import { emitirNfeHomologPedido, emitirNfceHomologPedido } from "../../services/notasFiscais.service";
+import PedidoVendaForm from "./PedidoVendaForm";
 
 import "../../styles/layout/app-shell.css";
 import "../../styles/pages/indice.css";
@@ -103,10 +112,10 @@ import "../../styles/pages/produtos.css";
 import "../../styles/pages/os.css";
 import "../../styles/pages/pedidos-venda.css";
 
-const COLUNAS_KEY = "erp-pv-colunas-v3";
+const COLUNAS_KEY = "erp-pv-colunas-v4";
 const HOJE = new Date();
 const POR_PAGINA = 50;
-const FORMAS_PAGAMENTO = ["Cartão de crédito", "PIX", "Boleto", "Transferência"];
+const FORMAS_PAGAMENTO = ["Dinheiro", "PIX", "Cartão de débito", "Cartão de crédito", "Transferência", "Boleto", "Cheque", "Crediário"];
 const ORDEM_CHIPS = ["todas", "em-aberto", "aprovado", "preparando", "faturado", "pronto", "enviado", "entregue", "nao-entregue", "cancelado", "dados-incompletos"];
 
 function tituloAba(label) {
@@ -150,15 +159,23 @@ const VISTAS = {
 };
 
 function periodoPadrao() {
+    const fim = new Date(HOJE);
+    const inicio = new Date(HOJE);
+    inicio.setDate(inicio.getDate() - 29);
     return {
-        modo: "mes",
+        modo: "intervalo",
         campo: "venda",
         mes: HOJE.getMonth(),
         ano: HOJE.getFullYear(),
         dia: isoDate(HOJE),
-        de: isoDate(HOJE),
-        ate: isoDate(HOJE)
+        de: isoDate(inicio),
+        ate: isoDate(fim)
     };
+}
+
+function periodoUltimos30(periodo) {
+    const padrao = periodoPadrao();
+    return periodo?.modo === "intervalo" && periodo.de === padrao.de && periodo.ate === padrao.ate;
 }
 
 function dataCampoPedido(pedido, campo) {
@@ -198,7 +215,7 @@ function rotuloPeriodo(periodo) {
         return d && m && y ? `${d}/${m}/${y}` : "do dia";
     }
     if (periodo.modo === "intervalo") {
-        return "intervalo";
+        return periodoUltimos30(periodo) ? "Últimos 30 dias" : "intervalo";
     }
     return MESES[periodo.mes] || "mês";
 }
@@ -300,7 +317,23 @@ function marcarIncompleto(pedido, clientes) {
     return { ...pedido, dadosIncompletos: pedidoIncompleto(pedido, clientes) };
 }
 
+function pedidoCombinaBusca(pedido, termo, clientes) {
+    if (!termo) {
+        return true;
+    }
+    const doc = documentoCliente(pedido, clientes);
+    const itensTxt = (pedido.itens || []).map((item) => `${item.sku || ""} ${item.descricao || ""} ${item.gtin || item.codigoBarras || ""}`).join(" ");
+    const texto = [pedido.numero, pedido.cliente, fantasiaPedido(pedido, clientes), pedido.vendedor, pedido.origem, pedido.status, pedido.cfop, pedido.naturezaOperacao, pedido.marcadores, pedido.rastreio, cidadePedido(pedido, clientes), doc, pedido.notaFiscal, notaFiscalPedido(pedido), formaPagamentoPedido(pedido), itensTxt]
+        .join(" ")
+        .toLowerCase();
+    const digitos = termo.replace(/\D/g, "");
+    return texto.includes(termo) || (digitos.length >= 3 && String(doc || "").replace(/\D/g, "").includes(digitos));
+}
+
 function statusPagamento(pedido) {
+    if (pedido.situacaoFinanceira) {
+        return pedido.situacaoFinanceira;
+    }
     if (pedido.pagamento) {
         return pedido.pagamento;
     }
@@ -465,7 +498,9 @@ function filtrosVazios() {
         envio: "",
         sku: "",
         cidade: "",
-        pagamento: ""
+        pagamento: "",
+        formaPagamento: "",
+        entrega: ""
     };
 }
 
@@ -474,7 +509,7 @@ function abasDaVista(meta) {
 }
 
 function chavePedido(pedido) {
-    return String(pedido?.numero || pedido?.id || "");
+    return String(pedido?.olistId || pedido?.numero || pedido?.id || "");
 }
 
 function rotaEditarPedido(pedido) {
@@ -739,6 +774,8 @@ function PedidoEditar({ chave }) {
     const [menu, setMenu] = useState(false);
     const [fichaCliente, setFichaCliente] = useState(false);
     const [ultimas, setUltimas] = useState(false);
+    const [financeiro, setFinanceiro] = useState(null);
+    const [valorReceber, setValorReceber] = useState("");
     const [form, setForm] = useState({
         clienteId: "",
         cliente: "",
@@ -750,14 +787,28 @@ function PedidoEditar({ chave }) {
 
     useEffect(() => {
         let vivo = true;
-        Promise.all([listarPedidosVenda(), listarClientes().catch(() => [])]).then(([lista, cadastro]) => {
+        Promise.all([
+            buscarPedidosPorNumero([chave]).catch(() => []),
+            listarClientes().catch(() => [])
+        ]).then(async ([diretos, cadastro]) => {
             if (!vivo) {
                 return;
             }
-            const achado = acharPedido(lista, chave);
+            let achado = acharPedido(diretos, chave);
+            if (!achado) {
+                const lista = await listarPedidosVenda().catch(() => []);
+                if (!vivo) {
+                    return;
+                }
+                achado = acharPedido(lista, chave);
+            }
             setPedido(achado);
             setClientes(Array.isArray(cadastro) ? cadastro : []);
             if (achado) {
+                const canonica = chavePedido(achado);
+                if (canonica && String(chave || "") !== canonica) {
+                    navigate(rotaEditarPedido(achado), { replace: true });
+                }
                 setForm({
                     clienteId: achado.clienteId || "",
                     cliente: achado.cliente || "",
@@ -776,6 +827,14 @@ function PedidoEditar({ chave }) {
             vivo = false;
         };
     }, [chave]);
+
+    useEffect(() => {
+        if (!pedido?.id) {
+            setFinanceiro(null);
+            return;
+        }
+        financeiroPedido(pedido.id).then(setFinanceiro).catch(() => setFinanceiro(null));
+    }, [pedido?.id, pedido?.contasLancadas, pedido?.valorRecebido]);
 
     useEffect(() => {
         if (!pedido?.clienteId && !pedido?.cliente) {
@@ -843,6 +902,10 @@ function PedidoEditar({ chave }) {
         setTrabalhando(true);
         setMenu(false);
         try {
+            if (pedido.osId) {
+                navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${pedido.osId}` });
+                return;
+            }
             const salvo = await salvarOS({
                 ...osVazia(),
                 clienteId: pedido.clienteId || "",
@@ -858,6 +921,18 @@ function PedidoEditar({ chave }) {
                 pedidoNumero: String(pedido.numero || ""),
                 vendaTinyId: String(pedido.olistId || "")
             });
+            const historico = [...(pedido.historico || []), {
+                quando: new Date().toISOString(),
+                tipo: "os",
+                texto: `Ordem de serviço ${salvo.numero || salvo.id} vinculada`,
+                usuario: "operador"
+            }];
+            await atualizarPedidoVenda(pedido.id, {
+                ...pedido,
+                osId: salvo.id,
+                osNumero: String(salvo.numero || salvo.id),
+                historico
+            });
             navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${salvo.id}` });
         } catch {
             setAviso("Não foi possível gerar a ordem de serviço.");
@@ -869,7 +944,13 @@ function PedidoEditar({ chave }) {
     async function emitirCobranca() {
         setMenu(false);
         if (!pedido.contasLancadas) {
-            await mudarFlag({ contasLancadas: true }, `Cobrança lançada em ${pedido.numero}.`);
+            await lancarContasPedido(pedido.id, {
+                formaPagamento: pedido.formaPagamento,
+                condicaoPagamento: pedido.condicaoPagamento,
+                parcelas: pedido.parcelas,
+                pagamentos: pedido.pagamentos
+            });
+            setAviso(`Cobrança lançada em ${pedido.numero}.`);
         }
         navigate(ROTAS.CONTAS_RECEBER);
     }
@@ -941,6 +1022,124 @@ function PedidoEditar({ chave }) {
         }
     }
 
+    async function estornarContasFicha() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            await estornarContasPedido(pedido.id);
+            setPedido((atual) => ({ ...atual, contasLancadas: false, situacaoFinanceira: "estornado", pagamento: "estornado" }));
+            setAviso(`Contas estornadas em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível estornar as contas.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function estornarEstoqueFicha() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const resumo = await estornarEstoquePedido(pedido.id);
+            if (resumo?.pedido) {
+                setPedido(resumo.pedido);
+            }
+            setAviso(`Estoque estornado em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível estornar o estoque.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function lancarContasFicha() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            await lancarContasPedido(pedido.id, {
+                formaPagamento: pedido.formaPagamento,
+                condicaoPagamento: pedido.condicaoPagamento,
+                parcelas: pedido.parcelas,
+                intervaloDias: pedido.intervaloDias,
+                primeiroVencimento: pedido.primeiroVencimento,
+                valorRecebido: pedido.valorRecebido,
+                pagamentos: pedido.pagamentos
+            });
+            const dados = await financeiroPedido(pedido.id);
+            setFinanceiro(dados);
+            setPedido((atual) => ({ ...atual, contasLancadas: true, situacaoFinanceira: dados.situacao, valorRecebido: dados.valorPago }));
+            setAviso(`Contas lançadas em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível lançar as contas.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function lancarEstoqueFicha() {
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const resumo = await lancarEstoquePedido(pedido.id);
+            if (resumo?.pedido) {
+                setPedido(resumo.pedido);
+            }
+            setAviso(resumo?.mensagem || `Estoque lançado em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível lançar o estoque.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function cancelarFicha() {
+        if (!window.confirm(`Cancelar o pedido ${pedido.numero}? Estoque e contas serão estornados.`)) {
+            return;
+        }
+        setTrabalhando(true);
+        setMenu(false);
+        try {
+            const resumo = await cancelarPedidoVenda(pedido.id);
+            const dados = await financeiroPedido(pedido.id);
+            setFinanceiro(dados);
+            setPedido(resumo?.pedido ? { ...pedido, ...resumo.pedido, status: "CANCELADO" } : { ...pedido, status: "CANCELADO", contasLancadas: false, estoqueLancado: false });
+            setForm((atual) => ({ ...atual, status: "CANCELADO" }));
+            setAviso(`Pedido ${pedido.numero} cancelado.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível cancelar o pedido.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
+    async function gravarEntrega(parcial) {
+        setTrabalhando(true);
+        try {
+            const historico = [...(pedido.historico || []), {
+                quando: new Date().toISOString(),
+                tipo: "entrega",
+                texto: "Entrega atualizada",
+                usuario: "operador"
+            }];
+            const situacao = parcial.situacaoEntrega || pedido.situacaoEntrega;
+            const itens = (pedido.itens || []).map((item) => ({
+                ...item,
+                quantidadeEntregue: situacao === "entregue" || situacao === "retirado"
+                    ? Number(item.quantidade || 0)
+                    : situacao === "pendente"
+                        ? 0
+                        : Number(item.quantidadeEntregue || 0)
+            }));
+            const salvo = await atualizarPedidoVenda(pedido.id, { ...pedido, ...parcial, itens, historico });
+            setPedido(salvo);
+            setAviso("Entrega atualizada.");
+        } catch {
+            setAviso("Não foi possível atualizar a entrega.");
+        } finally {
+            setTrabalhando(false);
+        }
+    }
+
     async function mudarFlag(flags, mensagem) {
         setTrabalhando(true);
         setMenu(false);
@@ -993,8 +1192,26 @@ function PedidoEditar({ chave }) {
     const canal = form.origem || pedido.origem;
     const intermediador = canal && !["Loja", "PDV", "Olist"].includes(canal) ? canal : "Sem intermediador";
     const formaRecebimento = formaPagamentoPedido(pedido) || "Não definida";
-    const condicaoPagamento = String(contato?.condicaoPagamento || "").trim();
+    const condicaoPagamento = String(pedido.condicaoPagamento || contato?.condicaoPagamento || "").trim();
     const diasCondicao = /^\d+$/.test(condicaoPagamento) ? Number(condicaoPagamento) : null;
+    const parcelasFicha = (financeiro?.titulos || []).length
+        ? financeiro.titulos.map((titulo, indice) => ({
+            n: titulo.parcela || indice + 1,
+            data: titulo.vencimento,
+            valor: titulo.valor
+        }))
+        : parcelasCentavos(centavos(pedido.valor || 0), pedido.condicaoPagamento === "À vista" ? 1 : (pedido.parcelas || 1)).map((valor, indice) => {
+            const base = pedido.primeiroVencimento ? new Date(`${pedido.primeiroVencimento}T12:00:00`) : (pedido.data ? new Date(pedido.data) : null);
+            if (base && !Number.isNaN(base.getTime()) && indice > 0) {
+                base.setDate(base.getDate() + indice * Number(pedido.intervaloDias || 30));
+            }
+            return { n: indice + 1, data: base, valor: valor / 100 };
+        });
+    const saldoPendente = pedido.status === "CANCELADO"
+        ? 0
+        : financeiro?.titulos?.some((titulo) => String(titulo.status || "").toUpperCase() !== "CANCELADO")
+            ? Number(financeiro.saldo || 0)
+            : Math.max(0, Number(pedido.valor || 0) - Number(financeiro?.valorPago || pedido.valorRecebido || 0));
     const dataParcela = (() => {
         if (!pedido.data) {
             return null;
@@ -1041,11 +1258,19 @@ function PedidoEditar({ chave }) {
                                 <button type="button" disabled={trabalhando} onClick={gerarOs}><ClipboardList size={15} /> gerar ordem de serviço</button>
                                 <button type="button" disabled={trabalhando} onClick={emitirCobranca}><CreditCard size={15} /> emitir cobrança</button>
                                 <button type="button" disabled={trabalhando} onClick={() => (pedido.contasLancadas
-                                    ? mudarFlag({ contasLancadas: false }, `Contas estornadas em ${pedido.numero}.`)
+                                    ? estornarContasFicha()
                                     : (setMenu(false), setAviso("Este pedido não tem contas lançadas.")))}><Undo2 size={15} /> estornar contas</button>
                                 <button type="button" disabled={trabalhando} onClick={() => (pedido.estoqueLancado
-                                    ? mudarFlag({ estoqueLancado: false }, `Estoque estornado em ${pedido.numero}.`)
+                                    ? estornarEstoqueFicha()
                                     : (setMenu(false), setAviso("Este pedido não tem estoque lançado.")))}><Warehouse size={15} /> estornar estoque</button>
+                                {!pedido.contasLancadas ? (
+                                    <button type="button" disabled={trabalhando} onClick={lancarContasFicha}><Check size={15} /> lançar contas</button>
+                                ) : null}
+                                {!pedido.estoqueLancado ? (
+                                    <button type="button" disabled={trabalhando} onClick={lancarEstoqueFicha}><Warehouse size={15} /> lançar estoque</button>
+                                ) : null}
+                                <button type="button" disabled={trabalhando} onClick={cancelarFicha}><CircleX size={15} /> cancelar venda</button>
+                                <button type="button" onClick={() => navigate(`${ROTAS.PEDIDO_VENDA}#editar/${pedido.numero}`)}><Pencil size={15} /> editar pedido</button>
                                 <button type="button" onClick={() => navigate(ROTAS.ORDENS_COMPRA)}><Package size={15} /> gerar ordem de compra</button>
                                 <hr />
                                 <button type="button" onClick={copiarLink}><Share2 size={15} /> compartilhar</button>
@@ -1155,7 +1380,7 @@ function PedidoEditar({ chave }) {
                                 <th className="is-num">Qtde</th>
                                 <th>UN</th>
                                 <th className="is-num">Preço lista</th>
-                                <th className="is-num">% Desc</th>
+                                <th className="is-num">Desc</th>
                                 <th className="is-num">Preço un</th>
                                 <th className="is-num">Preço total</th>
                             </tr>
@@ -1306,12 +1531,14 @@ function PedidoEditar({ chave }) {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>{diasCondicao == null ? "—" : diasCondicao}</td>
-                                            <td>{dataParcela ? dataPedidoBr(dataParcela) : "—"}</td>
-                                            <td className="is-num">{moedaPedido(pedido.valor || totalProdutos)}</td>
-                                        </tr>
+                                        {parcelasFicha.map((parcela) => (
+                                            <tr key={parcela.n}>
+                                                <td>{parcela.n}</td>
+                                                <td>{diasCondicao == null ? "—" : diasCondicao}</td>
+                                                <td>{parcela.data ? dataPedidoBr(String(parcela.data).length === 10 ? `${parcela.data}T12:00:00` : parcela.data) : "—"}</td>
+                                                <td className="is-num">{moedaPedido(parcela.valor)}</td>
+                                            </tr>
+                                        ))}
                                     </tbody>
                                 </table>
                             </>
@@ -1359,6 +1586,71 @@ function PedidoEditar({ chave }) {
                         <span>Observações internas<strong>{pedido.observacoesInternas || "—"}</strong></span>
                         {primeiraVenda ? <em>1ª venda</em> : null}
                     </section>
+                    <section className="pv-ficha-extra">
+                        <h2>Contas a receber e caixa</h2>
+                        <span>Situação financeira<strong>{financeiro?.situacao || pedido.situacaoFinanceira || "não lançado"}</strong></span>
+                        <span>Valor recebido<strong>{moedaPedido(financeiro?.valorPago || pedido.valorRecebido || 0)}</strong></span>
+                        <span>Saldo pendente<strong>{moedaPedido(saldoPendente)}</strong></span>
+                        <span>Nota fiscal<strong>{pedido.notaFiscal ? `${pedido.notaFiscal} · ${pedido.situacaoNf || "vinculada"}` : "sem nota"}</strong></span>
+                        <span>Ordem de serviço<strong>{pedido.osNumero || pedido.osId ? (pedido.osNumero || pedido.osId) : "sem OS"}</strong></span>
+                        {(financeiro?.titulos || []).map((titulo) => (
+                            <span key={titulo.id}>Título {titulo.parcela || titulo.id}<strong>{moedaPedido(titulo.valor)} · {titulo.status} · {titulo.vencimento || ""}</strong></span>
+                        ))}
+                        <label>
+                            Receber
+                            <input value={valorReceber} onChange={(e) => setValorReceber(e.target.value)} placeholder="0,00" disabled={pedido.status === "CANCELADO"} />
+                        </label>
+                        <button type="button" disabled={trabalhando || pedido.status === "CANCELADO"} onClick={async () => {
+                            setTrabalhando(true);
+                            try {
+                                const dados = await receberPedido(pedido.id, { valor: valorReceber, forma: pedido.formaPagamento, chave: `${pedido.id}-${Date.now()}` });
+                                setFinanceiro(dados);
+                                setPedido((atual) => ({ ...atual, contasLancadas: true, situacaoFinanceira: dados.situacao, valorRecebido: dados.valorPago }));
+                                setValorReceber("");
+                                setAviso("Recebimento registrado.");
+                            } catch (erro) {
+                                setAviso(erro?.response?.data?.mensagem || "Não foi possível registrar o recebimento.");
+                            } finally {
+                                setTrabalhando(false);
+                            }
+                        }}>registrar recebimento</button>
+                    </section>
+                    <section className="pv-ficha-extra">
+                        <h2>Entrega</h2>
+                        <label>
+                            Situação
+                            <select value={pedido.situacaoEntrega || "pendente"} disabled={trabalhando || pedido.status === "CANCELADO"} onChange={(e) => gravarEntrega({ situacaoEntrega: e.target.value })}>
+                                <option value="pendente">Pendente</option>
+                                <option value="parcial">Parcial</option>
+                                <option value="entregue">Entregue</option>
+                                <option value="retirado">Retirado</option>
+                            </select>
+                        </label>
+                        <span>Tipo<strong>{pedido.entrega?.tipo || pedido.formaEnvio || "—"}</strong></span>
+                        <label>
+                            Responsável
+                            <input defaultValue={pedido.entrega?.responsavel || ""} disabled={trabalhando || pedido.status === "CANCELADO"} onBlur={(e) => gravarEntrega({ entrega: { ...(pedido.entrega || {}), responsavel: e.target.value } })} />
+                        </label>
+                        <label>
+                            Prevista
+                            <input type="date" value={String(pedido.previsto || pedido.entrega?.previsto || "").slice(0, 10)} disabled={trabalhando || pedido.status === "CANCELADO"} onChange={(e) => gravarEntrega({ previsto: e.target.value, entrega: { ...(pedido.entrega || {}), previsto: e.target.value } })} />
+                        </label>
+                        <label>
+                            Efetiva
+                            <input type="date" value={String(pedido.entrega?.efetiva || "").slice(0, 10)} disabled={trabalhando || pedido.status === "CANCELADO"} onChange={(e) => gravarEntrega({ entrega: { ...(pedido.entrega || {}), efetiva: e.target.value } })} />
+                        </label>
+                        <span>Itens<strong>{(pedido.itens || []).map((item) => `${item.descricao || item.sku}: ${item.quantidadeEntregue || 0}/${item.quantidade || 0}`).join(" · ") || "—"}</strong></span>
+                    </section>
+                    <section className="pv-ficha-extra">
+                        <h2>Histórico</h2>
+                        {(pedido.historico || []).length === 0 && !(financeiro?.caixa || []).length ? <span>Sem alterações registradas.</span> : null}
+                        {(pedido.historico || []).map((item, indice) => (
+                            <span key={`${item.quando}-${indice}`}>{item.quando}<strong>{item.texto}</strong></span>
+                        ))}
+                        {(financeiro?.caixa || []).map((mov) => (
+                            <span key={`cx-${mov.id}`}>{mov.dataMovimento}<strong>{mov.tipo} {moedaPedido(mov.valor)}</strong></span>
+                        ))}
+                    </section>
                 </>
             ) : null}
         </div>
@@ -1369,6 +1661,13 @@ export default function PedidoVenda() {
     const { hash, pathname, search } = useLocation();
     if (pathname === "/vendas" && (!hash || hash === "#")) {
         return <Navigate to={{ pathname: "/vendas", search, hash: "list" }} replace />;
+    }
+    if (hash === "#add" || hash === "#/add") {
+        return <PedidoVendaForm />;
+    }
+    const formulario = String(hash).match(/^#editar\/([^/?#]+)/);
+    if (formulario) {
+        return <PedidoVendaForm chave={decodeURIComponent(formulario[1])} />;
     }
     const editar = String(hash).match(/^#edit\/([^/?#]+)/);
     if (editar) {
@@ -1410,6 +1709,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
     const [rascunhoColunas, setRascunhoColunas] = useState(colunasSalvas);
     const [pagina, setPagina] = useState(1);
     const [porPaginaLista, setPorPaginaLista] = useState(20);
+    const [ordem, setOrdem] = useState({ campo: "data", dir: "desc" });
     const formVazio = {
         cliente: "",
         clienteId: "",
@@ -1601,7 +1901,17 @@ export function ListaPedidos({ vista = "pedidos" }) {
             if (filtros.cidade && cidadePedido(p, clientes).toLowerCase() !== filtros.cidade.toLowerCase()) {
                 return false;
             }
-            if (filtros.pagamento && statusPagamento(p) !== filtros.pagamento) {
+            if (filtros.pagamento === "não lançado") {
+                if (p.contasLancadas || statusPagamento(p) === "recebido" || statusPagamento(p) === "parcial") {
+                    return false;
+                }
+            } else if (filtros.pagamento && statusPagamento(p) !== filtros.pagamento) {
+                return false;
+            }
+            if (filtros.formaPagamento && String(p.formaPagamento || "") !== filtros.formaPagamento) {
+                return false;
+            }
+            if (filtros.entrega && String(p.situacaoEntrega || "pendente") !== filtros.entrega) {
                 return false;
             }
             if (filtros.sku) {
@@ -1611,17 +1921,23 @@ export function ListaPedidos({ vista = "pedidos" }) {
                     return false;
                 }
             }
-            if (!termo) {
-                return true;
-            }
-            const doc = documentoCliente(p, clientes);
-            const itensTxt = (p.itens || []).map((item) => `${item.sku || ""} ${item.descricao || ""}`).join(" ");
-            return [p.numero, p.cliente, fantasiaPedido(p, clientes), p.vendedor, p.origem, p.status, p.cfop, p.naturezaOperacao, p.marcadores, p.rastreio, cidadePedido(p, clientes), doc, p.notaFiscal, notaFiscalPedido(p), formaPagamentoPedido(p), itensTxt]
-                .join(" ")
-                .toLowerCase()
-                .includes(termo);
+            return pedidoCombinaBusca(p, termo, clientes);
+        }).sort((a, b) => {
+            const dir = ordem.dir === "asc" ? 1 : -1;
+            const valor = (pedido) => {
+                if (ordem.campo === "total") return Number(pedido.valor || 0);
+                if (ordem.campo === "numero") return Number(pedido.numero) || String(pedido.numero || "");
+                if (ordem.campo === "cliente") return String(pedido.cliente || "").toLowerCase();
+                if (ordem.campo === "data") return new Date(pedido.data || 0).getTime();
+                return String(pedido[ordem.campo] || "").toLowerCase();
+            };
+            const va = valor(a);
+            const vb = valor(b);
+            if (va < vb) return -1 * dir;
+            if (va > vb) return 1 * dir;
+            return 0;
         });
-    }, [lista, busca, aba, filtros, periodo, olist, clientes]);
+    }, [lista, busca, aba, filtros, periodo, olist, clientes, ordem]);
 
     const contagens = useMemo(() => {
         const base = lista.filter((p) => {
@@ -1634,11 +1950,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
             if (filtros.origem && p.origem !== filtros.origem) {
                 return false;
             }
-            const termo = busca.trim().toLowerCase();
-            if (!termo) {
-                return true;
-            }
-            return [p.numero, p.cliente, p.vendedor, p.origem, p.status].join(" ").toLowerCase().includes(termo);
+            return pedidoCombinaBusca(p, busca.trim().toLowerCase(), clientes);
         });
         const mapa = {};
         abasTodas.forEach((item) => {
@@ -1646,6 +1958,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
         });
         return mapa;
     }, [lista, busca, filtros.origem, periodo, olist, abasTodas, clientes]);
+
 
     const porPagina = olist ? porPaginaLista : POR_PAGINA;
     const paginas = Math.max(1, Math.ceil(filtrados.length / porPagina));
@@ -1716,8 +2029,13 @@ export function ListaPedidos({ vista = "pedidos" }) {
         try {
             const ret = await emitirNfeHomologPedido(pedido.id);
             if (ret?.ok) {
+                await atualizarPedidoVenda(pedido.id, {
+                    ...pedido,
+                    notaFiscal: String(ret.numero || ret.id || ""),
+                    situacaoNf: String(ret.cStat) === "100" ? "autorizada" : "rejeitada"
+                });
                 await carregar();
-                setAviso(`NF-e homolog ${ret.numero} autorizada (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
+                setAviso(`NF-e homolog ${ret.numero} ${String(ret.cStat) === "100" ? "autorizada" : "não autorizada"} (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
                 navigate(ROTAS.NOTAS_FISCAIS);
             } else {
                 setAviso(ret?.mensagem || `Falha ao emitir NF-e do pedido ${pedido.numero}.`);
@@ -1743,8 +2061,13 @@ export function ListaPedidos({ vista = "pedidos" }) {
         try {
             const ret = await emitirNfceHomologPedido(pedido.id);
             if (ret?.ok) {
+                await atualizarPedidoVenda(pedido.id, {
+                    ...pedido,
+                    notaFiscal: String(ret.numero || ret.id || ""),
+                    situacaoNf: String(ret.cStat) === "100" ? "autorizada" : "rejeitada"
+                });
                 await carregar();
-                setAviso(`NFC-e homolog ${ret.numero} autorizada (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
+                setAviso(`NFC-e homolog ${ret.numero} ${String(ret.cStat) === "100" ? "autorizada" : "não autorizada"} (cStat ${ret.cStat}) — pedido ${pedido.numero}.`);
                 navigate(ROTAS.NOTAS_FISCAIS_CONSUMIDOR);
             } else {
                 setAviso(ret?.mensagem || `Falha ao emitir NFC-e do pedido ${pedido.numero}.`);
@@ -1808,12 +2131,217 @@ export function ListaPedidos({ vista = "pedidos" }) {
         }
     }
 
+    async function cortarFretePedido(pedido) {
+        const frete = Number(pedido?.freteCliente || 0);
+        if (!pedido?.id) {
+            falar("Pedido sem id.");
+            return;
+        }
+        if (!frete) {
+            falar(`Pedido ${pedido.numero} não tem frete para cortar.`);
+            return;
+        }
+        if (!window.confirm(`Remover o frete de ${moedaPedido(frete)} do pedido ${pedido.numero}?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            await atualizarPedidoVenda(pedido.id, {
+                ...pedido,
+                freteCliente: 0,
+                valor: Math.max(0, Number(pedido.valor || 0) - frete),
+                historico: [...(pedido.historico || []), {
+                    quando: new Date().toISOString(),
+                    tipo: "frete",
+                    texto: "Frete cortado",
+                    usuario: "operador"
+                }]
+            });
+            await carregar();
+            falar(`Frete cortado no pedido ${pedido.numero}.`);
+        } catch {
+            falar("Não foi possível cortar o frete.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function cortarFretesSelecionados() {
+        if (!selecionados.length) {
+            falar("Selecione os pedidos.");
+            return;
+        }
+        if (!window.confirm(`Remover o frete de ${selecionados.length} pedido(s) selecionado(s)?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        let ok = 0;
+        try {
+            for (const pedido of selecionados) {
+                const frete = Number(pedido.freteCliente || 0);
+                if (!frete) {
+                    continue;
+                }
+                await atualizarPedidoVenda(pedido.id, {
+                    ...pedido,
+                    freteCliente: 0,
+                    valor: Math.max(0, Number(pedido.valor || 0) - frete)
+                });
+                ok += 1;
+            }
+            await carregar();
+            setMarcados([]);
+            falar(ok ? `Frete cortado em ${ok} pedido(s).` : "Nenhum pedido selecionado tinha frete.");
+        } catch {
+            falar("Não foi possível cortar os fretes.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function gerarNfceSelecionados() {
+        const alvos = selecionados.filter((pedido) => !notaFiscalPedido(pedido));
+        if (!alvos.length) {
+            falar("Selecione pedidos sem nota fiscal.");
+            return;
+        }
+        if (!window.confirm(`Emitir NFC-e de homologação para ${alvos.length} pedido(s)?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        let ok = 0;
+        let erros = 0;
+        try {
+            for (const pedido of alvos) {
+                const ret = await emitirNfceHomologPedido(pedido.id);
+                if (ret?.ok) {
+                    await atualizarPedidoVenda(pedido.id, {
+                        ...pedido,
+                        notaFiscal: String(ret.numero || ret.id || ""),
+                        situacaoNf: String(ret.cStat) === "100" ? "autorizada" : "rejeitada"
+                    });
+                    ok += 1;
+                } else {
+                    erros += 1;
+                }
+            }
+            await carregar();
+            setMarcados([]);
+            falar(`${ok} NFC-e emitida(s)${erros ? `, ${erros} com falha` : ""}.`);
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
     async function lancarUm(pedido) {
         setTrabalhando(true);
         try {
             const resumo = await lancarEstoquePedido(pedido.id);
             await carregar();
             setAviso(resumo.ok ? `Estoque lançado em ${pedido.numero}.` : resumo.mensagem || "Não foi possível lançar o estoque.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function lancarContasSelecionados() {
+        const alvos = filtrados.filter((p) => marcados.includes(p.id) && !p.contasLancadas);
+        if (!alvos.length) {
+            setAviso("Selecione pedidos sem contas lançadas.");
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            for (const pedido of alvos) {
+                await lancarContasPedido(pedido.id, {
+                    formaPagamento: pedido.formaPagamento,
+                    condicaoPagamento: pedido.condicaoPagamento,
+                    parcelas: pedido.parcelas,
+                    pagamentos: pedido.pagamentos
+                });
+            }
+            await carregar();
+            setMarcados([]);
+            setAviso("Contas lançadas.");
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível lançar as contas.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function lancarContas(pedido) {
+        setTrabalhando(true);
+        try {
+            await lancarContasPedido(pedido.id, {
+                formaPagamento: pedido.formaPagamento,
+                condicaoPagamento: pedido.condicaoPagamento,
+                parcelas: pedido.parcelas,
+                intervaloDias: pedido.intervaloDias,
+                primeiroVencimento: pedido.primeiroVencimento,
+                valorRecebido: pedido.valorRecebido,
+                pagamentos: pedido.pagamentos
+            });
+            await carregar();
+            setAviso(`Contas lançadas em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível lançar as contas.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function estornarContas(pedido) {
+        if (!window.confirm(`Estornar as contas do pedido ${pedido.numero}?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            await estornarContasPedido(pedido.id);
+            await carregar();
+            setAviso(`Contas estornadas em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível estornar as contas.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function estornarEstoque(pedido) {
+        if (!window.confirm(`Estornar o estoque do pedido ${pedido.numero}?`)) {
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            await estornarEstoquePedido(pedido.id);
+            await carregar();
+            setAviso(`Estoque estornado em ${pedido.numero}.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível estornar o estoque.");
+        } finally {
+            setTrabalhando(false);
+            setAberto(null);
+        }
+    }
+
+    async function cancelarPedido(pedido) {
+        if (!window.confirm(`Cancelar o pedido ${pedido.numero}? Estoque e contas serão estornados.`)) {
+            return;
+        }
+        setTrabalhando(true);
+        try {
+            await cancelarPedidoVenda(pedido.id);
+            await carregar();
+            setAviso(`Pedido ${pedido.numero} cancelado.`);
+        } catch (erro) {
+            setAviso(erro?.response?.data?.mensagem || "Não foi possível cancelar o pedido.");
         } finally {
             setTrabalhando(false);
             setAberto(null);
@@ -1882,6 +2410,10 @@ export function ListaPedidos({ vista = "pedidos" }) {
     async function gerarOsPedido(pedido) {
         setTrabalhando(true);
         try {
+            if (pedido.osId) {
+                navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${pedido.osId}` });
+                return;
+            }
             const salvo = await salvarOS({
                 ...osVazia(),
                 clienteId: pedido.clienteId || "",
@@ -1896,6 +2428,18 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 pedidoVendaId: pedido.id || null,
                 pedidoNumero: String(pedido.numero || ""),
                 vendaTinyId: String(pedido.olistId || "")
+            });
+            const historico = [...(pedido.historico || []), {
+                quando: new Date().toISOString(),
+                tipo: "os",
+                texto: `Ordem de serviço ${salvo.numero || salvo.id} vinculada`,
+                usuario: "operador"
+            }];
+            await atualizarPedidoVenda(pedido.id, {
+                ...pedido,
+                osId: salvo.id,
+                osNumero: String(salvo.numero || salvo.id),
+                historico
             });
             setAviso(`OS ${salvo.numero || salvo.id} gerada`);
             navigate({ pathname: ROTAS.ORDEM_SERVICO, hash: `edit/${salvo.id}` });
@@ -2020,9 +2564,10 @@ export function ListaPedidos({ vista = "pedidos" }) {
         busca
         || aba !== meta.abaPadrao
         || filtros.origem || filtros.estoque || filtros.contas || filtros.vendedor || filtros.marcador || filtros.envio || filtros.sku || filtros.cidade || filtros.pagamento
-        || periodo.modo !== "mes"
-        || periodo.mes !== mesPadrao.mes
-        || periodo.ano !== mesPadrao.ano
+        || filtros.formaPagamento || filtros.entrega
+        || periodo.modo !== mesPadrao.modo
+        || periodo.de !== mesPadrao.de
+        || periodo.ate !== mesPadrao.ate
     );
     const selecionados = filtrados.filter((p) => marcados.includes(p.id));
     const pendentesEstoque = selecionados.filter((p) => !p.estoqueLancado);
@@ -2044,15 +2589,17 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 <button type="button" onClick={() => navigate(ROTAS.NFS)}>gerar nota de serviço</button>
                 <button type="button" disabled={trabalhando} onClick={() => gerarOsPedido(pedido)}>gerar ordem de serviço</button>
                 {pedido.contasLancadas ? (
-                    <button type="button" onClick={() => mudarFlag(pedido, { contasLancadas: false }, `Contas estornadas em ${pedido.numero}.`)}>estornar contas</button>
+                    <button type="button" disabled={trabalhando} onClick={() => estornarContas(pedido)}>estornar contas</button>
                 ) : (
-                    <button type="button" onClick={() => mudarFlag(pedido, { contasLancadas: true }, `Contas lançadas em ${pedido.numero}.`)}>lançar contas</button>
+                    <button type="button" disabled={trabalhando} onClick={() => lancarContas(pedido)}>lançar contas</button>
                 )}
                 {pedido.estoqueLancado ? (
-                    <button type="button" onClick={() => mudarFlag(pedido, { estoqueLancado: false }, `Estoque estornado em ${pedido.numero}.`)}>estornar estoque</button>
+                    <button type="button" disabled={trabalhando} onClick={() => estornarEstoque(pedido)}>estornar estoque</button>
                 ) : (
                     <button type="button" disabled={trabalhando} onClick={() => lancarUm(pedido)}>lançar estoque</button>
                 )}
+                <button type="button" onClick={() => navigate(`${ROTAS.PEDIDO_VENDA}#editar/${pedido.numero}`)}>editar pedido</button>
+                <button type="button" disabled={trabalhando} onClick={() => cancelarPedido(pedido)}>cancelar venda</button>
                 <button type="button" onClick={() => navigate(ROTAS.ORDENS_COMPRA)}>gerar ordem de compra</button>
                 <button type="button" onClick={() => {
                     const url = `${window.location.origin}${rotaEditarPedido(pedido)}`;
@@ -2066,7 +2613,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                 <button type="button" onClick={() => window.print()}>imprimir carnê</button>
                 <button type="button" onClick={() => window.print()}>imprimir pedido para produção</button>
                 <button type="button" onClick={() => navigate(rotaOrdemDoPedido(pedido))}>gerar ordem de produção</button>
-                <button type="button" onClick={() => falar("Frete cortado neste pedido.")}>cortar fretes</button>
+                <button type="button" disabled={trabalhando} onClick={() => cortarFretePedido(pedido)}>cortar fretes</button>
                 <button type="button" onClick={() => navigate(`${ROTAS.SEPARACAO}/${pedido.id}`)}>bipar pedido</button>
                 {pedido.separacao !== "SEPARADO" ? (
                     <button type="button" onClick={() => mudarFlag(pedido, { separacao: pedido.separacao === "SEPARANDO" ? "SEPARADO" : "SEPARANDO" }, `Separação atualizada em ${pedido.numero}.`)}>
@@ -2121,7 +2668,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                             <button type="button" className="pv2-acao" onClick={() => { setAberto(null); window.print(); }}>
                                 <Printer size={15} /> imprimir
                             </button>
-                            <button type="button" className="pv2-acao" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                            <button type="button" className="pv2-acao" onClick={() => navigate(ROTAS.INTEGRACOES)}>
                                 <Download size={15} /> receber do e-commerce
                             </button>
                             <button type="button" className="pv2-incluir" onClick={abrirIncluir}>
@@ -2139,13 +2686,13 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                 </button>
                                 {aberto === "topo-mais" ? (
                                     <div className="ctt-menu pv-topo-mais">
-                                        <button type="button" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                                        <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                             <Download size={15} /> receber pedidos do e-commerce
                                         </button>
                                         <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                             <Upload size={15} /> importar pedidos do e-commerce
                                         </button>
-                                        <button type="button" onClick={() => falar("A situação de envio continua a do pedido. A atualização automática depende da integração.")}>
+                                        <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                             <RefreshCw size={15} /> atualizar situação de envio dos pedidos
                                         </button>
                                         <button type="button" onClick={() => { navigate(ROTAS.MULTI_EMPRESAS); setAberto(null); }}>
@@ -2316,10 +2863,36 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                                 <span className="pv2-filtros-caixa">
                                                     <select value={rascunho.pagamento} onChange={(e) => setRascunho((a) => ({ ...a, pagamento: e.target.value }))}>
                                                         <option value="">Todos</option>
-                                                        <option value="recebido">Recebido</option>
+                                                        <option value="não lançado">Não lançado</option>
                                                         <option value="aguardando recebimento">Aguardando recebimento</option>
+                                                        <option value="parcial">Parcial</option>
+                                                        <option value="recebido">Recebido</option>
+                                                        <option value="inadimplente">Inadimplente</option>
                                                     </select>
                                                     <small>Status de recebimento</small>
+                                                </span>
+                                            </label>
+                                            <label>
+                                                <span><CreditCard size={15} /> Forma de pagamento</span>
+                                                <span className="pv2-filtros-caixa">
+                                                    <select value={rascunho.formaPagamento} onChange={(e) => setRascunho((a) => ({ ...a, formaPagamento: e.target.value }))}>
+                                                        <option value="">Todas</option>
+                                                        {FORMAS_PAGAMENTO.map((forma) => <option key={forma} value={forma}>{forma}</option>)}
+                                                    </select>
+                                                    <small>Forma usada no pedido</small>
+                                                </span>
+                                            </label>
+                                            <label>
+                                                <span><Package size={15} /> Entrega</span>
+                                                <span className="pv2-filtros-caixa">
+                                                    <select value={rascunho.entrega} onChange={(e) => setRascunho((a) => ({ ...a, entrega: e.target.value }))}>
+                                                        <option value="">Todas</option>
+                                                        <option value="pendente">Pendente</option>
+                                                        <option value="parcial">Parcial</option>
+                                                        <option value="entregue">Entregue</option>
+                                                        <option value="retirado">Retirado</option>
+                                                    </select>
+                                                    <small>Situação da entrega</small>
                                                 </span>
                                             </label>
                                             <label>
@@ -2541,7 +3114,9 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                     </th>
                                     {COLUNAS_PEDIDO.filter((coluna) => visivel(coluna.id)).map((coluna) => (
                                         <th key={coluna.id} className={`pv2-c-${coluna.id}`} title={coluna.label} aria-label={coluna.label}>
-                                            {coluna.id === "foto" ? "" : (ROTULO_CURTO[coluna.id] || coluna.label)}
+                                            <button type="button" className="pv2-ordem" onClick={() => setOrdem((atual) => ({ campo: coluna.id, dir: atual.campo === coluna.id && atual.dir === "desc" ? "asc" : "desc" }))}>
+                                                {coluna.id === "foto" ? "" : (ROTULO_CURTO[coluna.id] || coluna.label)}
+                                            </button>
                                         </th>
                                     ))}
                                 </tr>
@@ -2596,16 +3171,6 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                                 </td>
                                             ) : null}
                                             {visivel("numero") ? <td className="pv2-c-numero"><Link className="pv2-num" to={rotaEditarPedido(pedido)}>{textoCelula(pedido.numero)}</Link></td> : null}
-                                            {visivel("ecommerce") ? (
-                                                <td className="pv2-c-ecommerce" title={ecommerce || undefined}>
-                                                    {ecommerce || "—"}
-                                                </td>
-                                            ) : null}
-                                            {visivel("nf") ? (
-                                                <td className="pv2-c-nf" title={nf || undefined}>
-                                                    {nf ? <Link to={ROTAS.NOTAS_FISCAIS}>{nf}</Link> : "—"}
-                                                </td>
-                                            ) : null}
                                             {visivel("data") ? <td className="pv2-c-data" title={quando.cheio || undefined}>{quando.curto || "—"}</td> : null}
                                             {visivel("previsto") ? <td className="pv2-c-previsto" title={previsto.cheio || undefined}>{previsto.curto || "—"}</td> : null}
                                             {visivel("despacho") ? <td className="pv2-c-despacho" title={despacho.cheio || undefined}>{despacho.curto || "—"}</td> : null}
@@ -2624,6 +3189,36 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                                     <Link to={contato || rotaEditarPedido(pedido)} title={contato ? "Abrir cadastro do cliente" : nomeCliente}>{nomeCliente}</Link>
                                                 </span>
                                             </td> : null}
+                                            {visivel("documento") ? (
+                                                <td className="pv2-c-documento" title={documento || undefined}>
+                                                    {documento && contato ? <Link to={contato}>{documento}</Link> : textoCelula(documento)}
+                                                </td>
+                                            ) : null}
+                                            {visivel("total") ? <td className="pv2-c-total is-num">{moedaPedido(pedido.valor)}</td> : null}
+                                            {visivel("ecommerce") ? (
+                                                <td className="pv2-c-ecommerce" title={ecommerce || undefined}>
+                                                    {ecommerce || "—"}
+                                                </td>
+                                            ) : null}
+                                            {visivel("rastreio") ? (
+                                                <td className="pv2-c-rastreio" title={pedido.rastreio || undefined}>
+                                                    {pedido.rastreio && rastreioUrl ? <a href={rastreioUrl} target="_blank" rel="noreferrer">{pedido.rastreio}</a> : textoCelula(pedido.rastreio)}
+                                                </td>
+                                            ) : null}
+                                            {visivel("marcadores") ? <td className="pv2-c-marcadores" title={pedido.marcadores || undefined}>{pedido.marcadores || "—"}</td> : null}
+                                            {visivel("integracoes") ? (
+                                                <td className="pv2-c-integracoes">
+                                                    <span className="os-int" title="E = e-commerce · C = contas a receber">
+                                                        <em className={origemEcommerce(pedido.origem) ? "is-on pv-int-e" : "pv-int-e"} title="E-commerce">E</em>
+                                                        <Link to={ROTAS.CONTAS_RECEBER} title="Contas a receber"><em className={pedido.contasLancadas ? "is-on" : ""}>C</em></Link>
+                                                    </span>
+                                                </td>
+                                            ) : null}
+                                            {visivel("nf") ? (
+                                                <td className="pv2-c-nf" title={nf || undefined}>
+                                                    {nf ? <Link to={ROTAS.NOTAS_FISCAIS}>{nf}</Link> : "—"}
+                                                </td>
+                                            ) : null}
                                             {visivel("fantasia") ? (
                                                 <td className="pv2-c-fantasia" title={fantasia || undefined}>
                                                     {fantasia && contato ? <Link to={contato}>{fantasia}</Link> : textoCelula(fantasia)}
@@ -2644,33 +3239,19 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                                     ) : "—"}
                                                 </td>
                                             ) : null}
-                                            {visivel("documento") ? (
-                                                <td className="pv2-c-documento" title={documento || undefined}>
-                                                    {documento && contato ? <Link to={contato}>{documento}</Link> : textoCelula(documento)}
-                                                </td>
-                                            ) : null}
                                             {visivel("pagamento") ? (
                                                 <td className="pv2-c-pagamento">
                                                     <Link to={ROTAS.CONTAS_RECEBER} title={tituloAba(pagamento)} aria-label={tituloAba(pagamento)}>
-                                                        <span className="pv2-dot" style={{ background: pedido.contasLancadas ? "#22c55e" : "#facc15" }} />
+                                                        <span className="pv2-dot" style={{ background: pagamento === "recebido" ? "#22c55e" : pagamento === "parcial" ? "#38bdf8" : "#facc15" }} />
                                                     </Link>
                                                 </td>
                                             ) : null}
+                                            {visivel("formaPagamento") ? <td>{textoCelula(pedido.formaPagamento)}</td> : null}
+                                            {visivel("condicao") ? <td>{textoCelula(pedido.condicaoPagamento)}</td> : null}
+                                            {visivel("origem") ? <td>{textoCelula(pedido.origem)}</td> : null}
+                                            {visivel("entrega") ? <td>{textoCelula(pedido.situacaoEntrega || "pendente")}</td> : null}
+                                            {visivel("situacaoNf") ? <td>{textoCelula(pedido.situacaoNf || (nf ? "vinculada" : "sem nota"))}</td> : null}
                                             {visivel("envio") ? <td className="pv2-c-envio" title={pedido.formaEnvio || undefined}>{textoCelula(pedido.formaEnvio)}</td> : null}
-                                            {visivel("rastreio") ? (
-                                                <td className="pv2-c-rastreio" title={pedido.rastreio || undefined}>
-                                                    {pedido.rastreio && rastreioUrl ? <a href={rastreioUrl} target="_blank" rel="noreferrer">{pedido.rastreio}</a> : textoCelula(pedido.rastreio)}
-                                                </td>
-                                            ) : null}
-                                            {visivel("marcadores") ? <td className="pv2-c-marcadores" title={pedido.marcadores || undefined}>{pedido.marcadores || "—"}</td> : null}
-                                            {visivel("integracoes") ? (
-                                                <td className="pv2-c-integracoes">
-                                                    <span className="os-int" title="E = e-commerce · C = contas a receber">
-                                                        <em className={origemEcommerce(pedido.origem) ? "is-on pv-int-e" : "pv-int-e"} title="E-commerce">E</em>
-                                                        <Link to={ROTAS.CONTAS_RECEBER} title="Contas a receber"><em className={pedido.contasLancadas ? "is-on" : ""}>C</em></Link>
-                                                    </span>
-                                                </td>
-                                            ) : null}
                                             {visivel("andamento") ? (
                                                 <td className="pv2-c-andamento">
                                                     <Link to={rotaAndamentoPedido(pedido)} title={rotuloAndamentoPedido(pedido)} aria-label={rotuloAndamentoPedido(pedido)}>
@@ -2713,7 +3294,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                         <button type="button" onClick={() => navigate(ROTAS.NOTAS_FISCAIS)}><FileText size={15} /> gerar notas fiscais</button>
                                         <button type="button" onClick={() => window.print()}><Printer size={15} /> imprimir pedidos</button>
                                         <button type="button" disabled={trabalhando} onClick={lancarSelecionados}><Warehouse size={15} /> lançar estoque</button>
-                                        <button type="button" disabled={trabalhando} onClick={() => aplicarFlagsSelecionados({ contasLancadas: true }, "Contas lançadas.")}><Check size={15} /> lançar contas</button>
+                                        <button type="button" disabled={trabalhando} onClick={() => lancarContasSelecionados()}><Check size={15} /> lançar contas</button>
                                         <button type="button" disabled={trabalhando} onClick={() => enviarParaExpedicao(selecionados, "Pedidos na fila de coleta da expedição.")}><Package size={15} /> enviar para expedição</button>
                                         <button type="button" onClick={() => exportarPlanilha("xls", selecionados)}><FileSpreadsheet size={15} /> exportar selecionados</button>
                                     </div>
@@ -2723,6 +3304,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                     ) : null}
                     <footer className="ctt-foot pv2-foot">
                         <p>Mostrando {inicioPagina} a {fimPagina} de {filtrados.length} registros</p>
+                        <p className="pv-totais">{marcados.length ? `${marcados.length} selecionados` : `${filtrados.length} quantidade`} · {moedaPedido(marcados.length ? selecionados.reduce((acc, p) => acc + Number(p.valor || 0), 0) : totalLista)}</p>
                         <nav className="ctt-pag" aria-label="Páginas">
                             <button type="button" disabled={paginaAtual <= 1} onClick={() => setPagina(paginaAtual - 1)} aria-label="Anterior">
                                 <ChevronLeft size={16} />
@@ -2850,7 +3432,7 @@ export function ListaPedidos({ vista = "pedidos" }) {
                             <button type="button" className="os-ghost" onClick={() => window.print()}>
                                 <Printer size={14} /> imprimir
                             </button>
-                            <button type="button" className="os-ghost" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                            <button type="button" className="os-ghost" onClick={() => navigate(ROTAS.INTEGRACOES)}>
                                 receber do e-commerce
                             </button>
                         </>
@@ -2867,16 +3449,16 @@ export function ListaPedidos({ vista = "pedidos" }) {
                             </button>
                             {aberto === "topo-mais" ? (
                                 <div className="ctt-menu pv-topo-mais">
-                                    <button type="button" onClick={() => falar("Nenhum pedido novo recebido do e-commerce.")}>
+                                    <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                         <Download size={14} /> receber pedidos do e-commerce
                                     </button>
-                                    <button type="button" onClick={() => falar("Importe o pedido pela integração do e-commerce.")}>
+                                    <button type="button" onClick={() => { setImportadorMassa(true); setAberto(null); }}>
                                         <Upload size={14} /> importar pedido do e-commerce
                                     </button>
-                                    <button type="button" onClick={() => falar("Situação de envio atualizada com o e-commerce.")}>
+                                    <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                         <RefreshCw size={14} /> atualizar situação de envio dos pedidos
                                     </button>
-                                    <button type="button" onClick={() => falar("Consulta Pedidos.com / AliExpress ainda não está ligada.")}>
+                                    <button type="button" onClick={() => { navigate(ROTAS.INTEGRACOES); setAberto(null); }}>
                                         <Search size={14} /> consultar pedidos.com/aliexpress
                                     </button>
                                     <button type="button" onClick={() => window.print()}>
@@ -3031,8 +3613,35 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                 Forma de recebimento da venda
                                 <select value={rascunho.pagamento} onChange={(e) => setRascunho((a) => ({ ...a, pagamento: e.target.value }))}>
                                     <option value="">Todas</option>
-                                    <option value="recebido">recebido</option>
+                                    <option value="não lançado">não lançado</option>
                                     <option value="aguardando recebimento">aguardando recebimento</option>
+                                    <option value="parcial">parcial</option>
+                                    <option value="recebido">recebido</option>
+                                    <option value="inadimplente">inadimplente</option>
+                                </select>
+                            </label>
+                            <label>
+                                Forma de pagamento
+                                <select value={rascunho.formaPagamento} onChange={(e) => setRascunho((a) => ({ ...a, formaPagamento: e.target.value }))}>
+                                    <option value="">Todas</option>
+                                    <option>Dinheiro</option>
+                                    <option>PIX</option>
+                                    <option>Cartão de débito</option>
+                                    <option>Cartão de crédito</option>
+                                    <option>Transferência</option>
+                                    <option>Boleto</option>
+                                    <option>Cheque</option>
+                                    <option>Crediário</option>
+                                </select>
+                            </label>
+                            <label>
+                                Situação da entrega
+                                <select value={rascunho.entrega} onChange={(e) => setRascunho((a) => ({ ...a, entrega: e.target.value }))}>
+                                    <option value="">Todas</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="parcial">Parcial</option>
+                                    <option value="entregue">Entregue</option>
+                                    <option value="retirado">Retirado</option>
                                 </select>
                             </label>
                             <label>
@@ -3380,8 +3989,8 @@ export function ListaPedidos({ vista = "pedidos" }) {
                             <button type="button" onClick={() => navigate(ROTAS.NFS)}>
                                 <FileText size={14} /> gerar notas fiscais
                             </button>
-                            <button type="button" onClick={() => falar("Situação sincronizada com o e-commerce.")}>sincronizar situação</button>
-                            <button type="button" onClick={() => falar("Fretes cortados nos pedidos selecionados.")}>cortar fretes</button>
+                            <button type="button" onClick={() => navigate(ROTAS.INTEGRACOES)}>sincronizar situação</button>
+                            <button type="button" disabled={trabalhando} onClick={cortarFretesSelecionados}>cortar fretes</button>
                             <button type="button" onClick={() => window.print()}>imprimir etiqueta</button>
                             <button type="button" disabled={trabalhando} onClick={() => aplicarFlagsSelecionados({ separacao: "SEPARANDO" }, "Pedidos enviados para separação.")}>enviar para separação</button>
                             <button type="button" disabled={trabalhando} onClick={() => enviarParaExpedicao(selecionados, "Pedidos na fila de coleta da expedição.")}>enviar para expedição</button>
@@ -3392,13 +4001,13 @@ export function ListaPedidos({ vista = "pedidos" }) {
                                 {aberto === "bulk-mais" ? (
                                     <div className="ctt-menu pv-bulk-mais">
                                         <button type="button" onClick={() => navigate(ROTAS.NFS)}>gerar notas fiscais em lote</button>
-                                        <button type="button" onClick={() => falar("NFC-e em lote ainda não habilitada.")}>gerar notas consumidor (NFC-e)</button>
+                                        <button type="button" disabled={trabalhando} onClick={gerarNfceSelecionados}>gerar notas consumidor (NFC-e)</button>
                                         <button type="button" onClick={() => navigate(ROTAS.NFS)}>gerar notas de serviço</button>
-                                        <button type="button" onClick={() => falar("Situação sincronizada com o e-commerce.")}>sincronização com e-commerce</button>
+                                        <button type="button" onClick={() => navigate(ROTAS.INTEGRACOES)}>sincronização com e-commerce</button>
                                         <button type="button" onClick={() => window.print()}>imprimir pedidos</button>
                                         <button type="button" onClick={() => window.print()}>imprimir etiquetas</button>
                                         <button type="button" disabled={trabalhando} onClick={lancarSelecionados}>lançar estoque</button>
-                                        <button type="button" disabled={trabalhando} onClick={() => aplicarFlagsSelecionados({ contasLancadas: true }, "Contas lançadas.")}>lançar contas</button>
+                                        <button type="button" disabled={trabalhando} onClick={() => lancarContasSelecionados()}>lançar contas</button>
                                         <button type="button" onClick={() => {
                                             const rotas = selecionados.map((pedido) => rotaOrdemDoPedido(pedido));
                                             if (!rotas.length) {

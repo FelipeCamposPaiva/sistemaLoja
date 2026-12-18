@@ -3,6 +3,7 @@ package com.temdetudo.erp.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -29,6 +30,29 @@ public class Caixa {
     private Long referenciaId;
 
     private String categoria;
+
+    private LocalDate competencia;
+
+    @Column(name = "cliente_id")
+    private Integer clienteId;
+
+    @Column(name = "cliente_nome", length = 180)
+    private String clienteNome;
+
+    @Column(length = 255)
+    private String marcadores;
+
+    @Column(length = 80)
+    private String conta;
+
+    @Column(name = "forma_pagamento", length = 40)
+    private String formaPagamento;
+
+    @Column(columnDefinition = "LONGTEXT")
+    private String anexos;
+
+    @Column(name = "saldo_informado")
+    private BigDecimal saldoInformado;
 
     public Long getId() {
         return id;
@@ -92,5 +116,69 @@ public class Caixa {
 
     public void setCategoria(String categoria) {
         this.categoria = categoria;
+    }
+
+    public LocalDate getCompetencia() {
+        return competencia;
+    }
+
+    public void setCompetencia(LocalDate competencia) {
+        this.competencia = competencia;
+    }
+
+    public Integer getClienteId() {
+        return clienteId;
+    }
+
+    public void setClienteId(Integer clienteId) {
+        this.clienteId = clienteId;
+    }
+
+    public String getClienteNome() {
+        return clienteNome;
+    }
+
+    public void setClienteNome(String clienteNome) {
+        this.clienteNome = clienteNome;
+    }
+
+    public String getMarcadores() {
+        return marcadores;
+    }
+
+    public void setMarcadores(String marcadores) {
+        this.marcadores = marcadores;
+    }
+
+    public String getConta() {
+        return conta;
+    }
+
+    public void setConta(String conta) {
+        this.conta = conta;
+    }
+
+    public String getFormaPagamento() {
+        return formaPagamento;
+    }
+
+    public void setFormaPagamento(String formaPagamento) {
+        this.formaPagamento = formaPagamento;
+    }
+
+    public String getAnexos() {
+        return anexos;
+    }
+
+    public void setAnexos(String anexos) {
+        this.anexos = anexos;
+    }
+
+    public BigDecimal getSaldoInformado() {
+        return saldoInformado;
+    }
+
+    public void setSaldoInformado(BigDecimal saldoInformado) {
+        this.saldoInformado = saldoInformado;
     }
 }

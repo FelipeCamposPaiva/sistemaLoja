@@ -11,6 +11,8 @@ import java.util.List;
 public interface CaixaRepository
         extends JpaRepository<Caixa, Long> {
 
+    List<Caixa> findByOrigemAndReferenciaId(String origem, Long referenciaId);
+
     @Query("SELECT c FROM Caixa c WHERE c.dataMovimento >= :inicio AND c.dataMovimento < :fim ORDER BY c.dataMovimento DESC, c.id DESC")
     List<Caixa> findByPeriodo(
             @Param("inicio") LocalDateTime inicio,

@@ -18,6 +18,13 @@ public interface PedidoVendaRepository extends JpaRepository<PedidoVenda, Intege
 
     List<PedidoVenda> findByNumeroIn(Collection<String> numeros);
 
+    @Query(value = """
+            SELECT *
+            FROM pedidos_venda
+            WHERE JSON_UNQUOTE(JSON_EXTRACT(detalhes, '$.olistId')) IN (:chaves)
+            """, nativeQuery = true)
+    List<PedidoVenda> findByOlistIdIn(@Param("chaves") Collection<String> chaves);
+
     List<PedidoVenda> findByDataPedidoGreaterThanEqual(LocalDateTime inicio);
 
     List<PedidoVenda> findByDataPedidoBetweenOrderByDataPedidoDesc(LocalDateTime inicio, LocalDateTime fim);

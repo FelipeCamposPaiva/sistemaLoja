@@ -13,6 +13,10 @@ import com.temdetudo.erp.repository.EstoqueMovimentacaoRepository;
 import com.temdetudo.erp.repository.PedidoVendaRepository;
 import com.temdetudo.erp.repository.ProdutoRepository;
 import com.temdetudo.erp.service.NaturezaOperacaoService;
+import com.temdetudo.erp.service.PedidoVendaOperacaoService;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
@@ -40,8 +44,10 @@ public class PedidoVendaController {
     private final EstoqueMovimentacaoRepository estoqueRepository;
     private final ClienteRepository clienteRepository;
     private final NaturezaOperacaoService naturezaService;
+    private final PedidoVendaOperacaoService operacao;
     private final DataSource dataSource;
     private final ObjectMapper mapper;
+    private final com.temdetudo.erp.repository.LocalEstoqueRepository locais;
 
     public PedidoVendaController(
             PedidoVendaRepository repository,
@@ -49,16 +55,20 @@ public class PedidoVendaController {
             EstoqueMovimentacaoRepository estoqueRepository,
             ClienteRepository clienteRepository,
             NaturezaOperacaoService naturezaService,
+            PedidoVendaOperacaoService operacao,
             DataSource dataSource,
-            ObjectMapper mapper
+            ObjectMapper mapper,
+            com.temdetudo.erp.repository.LocalEstoqueRepository locais
     ) {
         this.repository = repository;
         this.produtoRepository = produtoRepository;
         this.estoqueRepository = estoqueRepository;
         this.clienteRepository = clienteRepository;
         this.naturezaService = naturezaService;
+        this.operacao = operacao;
         this.dataSource = dataSource;
         this.mapper = mapper;
+        this.locais = locais;
     }
 
     @PostConstruct
@@ -198,6 +208,11 @@ public class PedidoVendaController {
         return null;
     }
 
+    @GetMapping("/proximo-numero")
+    public Map<String, String> proximoNumero() {
+        return Map.of("numero", operacao.proximoNumero());
+    }
+
     @GetMapping("/por-numero")
     public List<PedidoVenda> porNumero(@RequestParam(defaultValue = "") String numeros) {
         List<String> lista = new ArrayList<>();
@@ -210,7 +225,15 @@ public class PedidoVendaController {
         if (lista.isEmpty()) {
             return List.of();
         }
-        return repository.findByNumeroIn(lista);
+        List<PedidoVenda> achados = new ArrayList<>(repository.findByNumeroIn(lista));
+        if (achados.size() < lista.size()) {
+            for (PedidoVenda p : repository.findByOlistIdIn(lista)) {
+                if (achados.stream().noneMatch(e -> java.util.Objects.equals(e.getId(), p.getId()))) {
+                    achados.add(p);
+                }
+            }
+        }
+        return achados;
     }
 
     @GetMapping("/{id}")
@@ -222,9 +245,11 @@ public class PedidoVendaController {
     public PedidoVenda salvar(@RequestBody PedidoVenda pedido) {
         preparar(pedido);
         if (pedido.getNumero() == null || pedido.getNumero().isBlank()) {
-            pedido.setNumero("PV-" + (repository.count() + 1));
+            pedido.setNumero(operacao.proximoNumero());
         }
-        return repository.save(pedido);
+        PedidoVenda salvo = repository.save(pedido);
+        operacao.sincronizarReserva(salvo);
+        return salvo;
     }
 
     @PostMapping("/importar")
@@ -261,20 +286,75 @@ public class PedidoVendaController {
 
     @PutMapping("/{id}")
     public PedidoVenda atualizar(@PathVariable Integer id, @RequestBody PedidoVenda pedido) {
+        PedidoVenda existente = repository.findById(id).orElseThrow();
         pedido.setId(id);
+        if (pedido.getNotaFiscalId() == null) {
+            pedido.setNotaFiscalId(existente.getNotaFiscalId());
+        }
         preparar(pedido);
-        return repository.save(pedido);
+        PedidoVenda salvo = repository.save(pedido);
+        operacao.sincronizarReserva(salvo);
+        return salvo;
     }
 
     @DeleteMapping("/{id}")
-    public void excluir(@PathVariable Integer id) {
+    public ResponseEntity<?> excluir(@PathVariable Integer id) {
+        PedidoVenda pedido = repository.findById(id).orElseThrow();
+        if (Boolean.TRUE.equals(pedido.getEstoqueLancado()) || Boolean.TRUE.equals(pedido.getContasLancadas())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensagem", "Cancele o pedido para estornar estoque e contas antes de excluir."));
+        }
+        operacao.liberarReserva(id);
         repository.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{id}/lancar-estoque")
     @Transactional
     public Map<String, Object> lancarEstoque(@PathVariable Integer id) {
-        return lancarUm(repository.findById(id).orElseThrow());
+        return operacao.lancarEstoque(id);
+    }
+
+    @PostMapping("/{id}/estornar-estoque")
+    public Map<String, Object> estornarEstoque(@PathVariable Integer id) {
+        return operacao.estornarEstoque(id);
+    }
+
+    @GetMapping("/{id}/financeiro")
+    public Map<String, Object> financeiro(@PathVariable Integer id) {
+        return operacao.financeiro(id);
+    }
+
+    @PostMapping("/{id}/lancar-contas")
+    public ResponseEntity<?> lancarContas(@PathVariable Integer id, @RequestBody(required = false) Map<String, Object> corpo) {
+        try {
+            return ResponseEntity.ok(operacao.lancarContas(id, corpo == null ? Map.of() : corpo));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("mensagem", ex.getMessage()));
+        }
+    }
+
+    @PostMapping("/{id}/receber")
+    public ResponseEntity<?> receber(@PathVariable Integer id, @RequestBody Map<String, Object> corpo) {
+        try {
+            return ResponseEntity.ok(operacao.receber(id, corpo == null ? Map.of() : corpo));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("mensagem", ex.getMessage()));
+        }
+    }
+
+    @PostMapping("/{id}/estornar-contas")
+    public Map<String, Object> estornarContas(@PathVariable Integer id) {
+        return operacao.estornarContas(id);
+    }
+
+    @PostMapping("/{id}/cancelar")
+    public ResponseEntity<?> cancelar(@PathVariable Integer id) {
+        try {
+            return ResponseEntity.ok(operacao.cancelar(id));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("mensagem", ex.getMessage()));
+        }
     }
 
     @PostMapping("/lancar-estoque")
@@ -291,7 +371,7 @@ public class PedidoVendaController {
                         erros++;
                         continue;
                     }
-                    Map<String, Object> resumo = lancarUm(pedido);
+                    Map<String, Object> resumo = operacao.lancarEstoque(pedido.getId());
                     if (Boolean.TRUE.equals(resumo.get("ok"))) {
                         ok++;
                     } else {
@@ -476,6 +556,9 @@ public class PedidoVendaController {
         }
         if (pedido.getExpedicao() == null || pedido.getExpedicao().isBlank()) {
             pedido.setExpedicao("PENDENTE");
+        }
+        if (pedido.getLocalId() == null) {
+            pedido.setLocalId(locais.findBySiglaIgnoreCase("EST").map(local -> local.getId()).orElse(null));
         }
         aplicarNatureza(pedido);
     }
